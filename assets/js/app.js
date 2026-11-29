@@ -851,7 +851,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // relative to normal, not evidence that the location has entered a wet/dry season.
  const seasonLabel=historicalTypeLabel;
  // 「優先日期」是全月評分最高的前5天；「本月適打日期」則列出所有符合適打門檻的日期，兩者用途不同。
- const best=[...assessmentDays].sort((a,b)=>a.grade-b.grade||a.chance-b.chance||a.amount-b.amount||a.date.localeCompare(b.date)).slice(0,5);
+ const best=[...playable].sort((a,b)=>a.grade-b.grade||a.chance-b.chance||a.amount-b.amount||a.date.localeCompare(b.date)).slice(0,5);
  const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"資料不足，暫無推薦日期";
  const playableDates=playable.map(x=>x.date);
  const playableDateSet=new Set(playableDates);
@@ -859,7 +859,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // Recommend a continuous five-day travel window only when all five dates have usable data.
  const planningDates=dates.filter(d=>d>=today());
  const fiveDayWindows=buildFiveDayWindows(dailyAssessment,planningDates);
- const preferredWindow=fiveDayWindows[0]||null;
+ const preferredWindow=pickRecommendedFiveDayWindows(fiveDayWindows,1)[0]||null;
  const dateRange=preferredWindow?Number(preferredWindow.days[0].date.slice(5,7))+"月"+Number(preferredWindow.days[0].date.slice(8,10))+"日 ～ "+Number(preferredWindow.days[4].date.slice(5,7))+"月"+Number(preferredWindow.days[4].date.slice(8,10))+"日":"資料不足，無法推薦連續5天";
  const modelDescription=Number.isFinite(seasonRatio)?
   (modelType==="明顯偏濕"?"模式估計月雨量明顯高於常年約 "+Math.round((seasonRatio-1)*100)+"%。":
