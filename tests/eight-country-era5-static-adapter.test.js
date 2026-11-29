@@ -29,7 +29,7 @@ function snowDataset(regions=Object.fromEntries(allRegions.filter(x=>["JP","KR"]
 function course(id){return {id,subregionId:id,regionalClimate:{subregionId:id,representativePoint:{latitude:26.1,longitude:127.7},timezone:"Asia/Tokyo"}};}
 
 test("Japan and Korea monthly adapters load and calculate the 43-region snowfall baseline",async()=>{
- for(const id of ["JP-OKI-MAIN-SOUTH","KR-SEOUL"]){
+ for(const id of ["JP-OKI-MAIN-SOUTH","KR-CAP-01"]){
   let baseCalls=0,snowCalls=0;
   const fetchImpl=async url=>{
    const path=new URL(url).pathname;
