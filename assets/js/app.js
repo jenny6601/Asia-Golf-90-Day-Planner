@@ -8,6 +8,7 @@ import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendatio
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
+import {getAppMonthlyTop3Selection} from "./monthly-top3-app-integration.js";
 const $=id=>document.getElementById(id),S={};
 let climateBackAction=null,departureFormReturnAction=null,departureCoursePriorityIds=[],exitConfirmed=false,exitDialogOpen=false;
 function ensureHomeExitGuard(){
@@ -503,6 +504,42 @@ function renderJapanClusterMenu(region,prefecture){
  }
  out.append(grid);
 }
+function resolveMonthlyTop3SubregionId(country,subregion,courses=[]){
+ const entries=S.directory.subregions.filter(item=>item.countryCode===country);
+ const labelMatch=entries.find(item=>[item.label,item.subregion,item.id].filter(Boolean).includes(subregion));
+ if(labelMatch)return labelMatch.id;
+ const courseIds=new Set((courses||[]).map(course=>course.id));
+ const courseMatch=entries.find(item=>item.representativeCourseId&&courseIds.has(item.representativeCourseId)||
+  (item.clusterCourseIds||[]).some(id=>courseIds.has(id)));
+ return courseMatch?.id||null;
+}
+function appendMonthlyTop3Panel(container,group,month){
+ if(!group.subregionId)return;
+ const panel=node("section",undefined,"monthly-top3-app-panel");
+ panel.append(node("h3","本分區本月推薦五天行程 Top 3"));
+ panel.append(node("p","依本分區及月份獨立排序；排名僅代表相對候選，不保證天氣或實際適打。","monthly-analysis-note"));
+ const body=node("div",undefined,"monthly-top3-app-list");
+ body.append(node("p","正在讀取本分區推薦資料…","monthly-analysis-note"));
+ panel.append(body);container.append(panel);
+ getAppMonthlyTop3Selection({countryCode:group.country,subregionId:group.subregionId,month,subregion:{id:group.subregionId,countryCode:group.country,label:group.subregion}})
+  .then(model=>{
+   body.replaceChildren();
+   if(!model){body.append(node("p","本月份尚無可用的 Top 3 推薦資料。","monthly-analysis-note"));return}
+   body.append(node("p",model.qualityLabelZh+"。"+model.guidanceZh,"monthly-source-note"));
+   for(const item of model.recommendations){
+    const card=node("article",undefined,"monthly-top3-app-card");
+    card.append(node("strong","TOP "+item.rank+"｜"+item.startDate+" ～ "+item.endDate));
+    card.append(node("p","打球日期："+(item.golfDates||[]).join("、")));
+    const meta=node("div",undefined,"monthly-top3-app-meta");
+    meta.append(node("span",item.displayLabelZh||"候選"));
+    if(Number.isFinite(item.planningScore))meta.append(node("span","規劃分數 "+item.planningScore));
+    card.append(meta);
+    if(item.displayReasons?.length)card.append(node("p","注意："+item.displayReasons.join("、"),"risk-summary"));
+    body.append(card);
+   }
+  })
+  .catch(error=>{body.replaceChildren(node("p","推薦資料暫時無法載入；原有月分析不受影響。","monthly-analysis-note"))});
+}
 function coursesForSubregion(courses,subregion){
  const tokens=subregion.split(/[・／]/).map(x=>x.trim()).filter(Boolean);
  return courses.filter(course=>{
@@ -564,7 +601,7 @@ async function renderRegionClimate(){
  status.textContent=(S.directory.countries.find(c=>c.code===country)?.nameZh||country)+"｜"+defined.length+" 個地理分區、"+countrySubregions.length+" 個次分區；已指定 "+representativeCount+" 個代表球場。";
 }
 
-async function renderRegionMonths(country,region,months,courses,subregion=""){
+async function renderRegionMonths(country,region,months,courses,subregion="",subregionId=null){
  const representativeCourses=courses.filter(course=>course.regionalClimate?.isRepresentative||course.regionalRepresentative);
  if(representativeCourses.length)courses=representativeCourses.slice(0,1);
  const out=$("region-report"),status=$("climate-status");out.replaceChildren();
