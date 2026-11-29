@@ -22,4 +22,4 @@ jobs:
       - name: Validate five-region acquisition manifest
         run: python scripts/validate_okinawa_jma_batch_manifest.py
       - name: Run manifest regression tests
-        run: python -m unittest discover -s tests -p 'test_okinawa_jma_batch_manifest.py' -v
+        run: python -m unittest discover -s tests -p 'test_okinawa_jma_batch_manifest.py' -v\n          python -m unittest discover -s tests -p 'test_jma_obsdl_daily_records.py' -v
