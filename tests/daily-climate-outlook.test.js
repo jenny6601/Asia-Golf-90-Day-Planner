@@ -14,9 +14,9 @@ test("builds every daily estimate from D17 through D90 with explicit horizon ban
  assert.equal(rows.length,74);
  assert.equal(rows[0].date,"2026-12-12");
  assert.equal(rows[0].lead,17);
- assert.equal(rows[0].band,"D17–D18");
- assert.equal(rows[2].band,"D19–D45");
- assert.equal(rows[28].band,"D19–D45");
+ assert.equal(rows[0].band,"D17–D45");
+ assert.equal(rows[2].band,"D17–D45");
+ assert.equal(rows[28].band,"D17–D45");
  assert.equal(rows[29].band,"D46–D90");
  assert.equal(rows[30].band,"D46–D90");
  assert.equal(rows.at(-1).lead,90);
