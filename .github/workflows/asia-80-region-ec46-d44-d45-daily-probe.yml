@@ -26,6 +26,7 @@ jobs:
       - name: Probe all 80 regions for daily Tmin and JP-KR snowfall evidence
         run: node scripts/probe_asia_80_region_ec46_d44_d45_daily.mjs
       - name: Upload 80-region EC46 daily safety evidence report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: asia-80-region-ec46-d44-d45-daily-probe
