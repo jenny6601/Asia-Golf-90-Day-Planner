@@ -1,4 +1,4 @@
-import {getAppMonthlyTop3Selection} from "./assets/js/monthly-top3-app-integration.js";
+import {getAppMonthlyTop3Selection} from "../../assets/js/monthly-top3-app-integration.js";
 const $=id=>document.getElementById(id);
 const status=$("status"),result=$("result"),country=$("country"),region=$("region"),month=$("month");
 let registry,selectedSubregion;
@@ -6,9 +6,9 @@ const countryNames={JP:"日本",KR:"韓國",CN:"中國",VN:"越南",TH:"泰國",
 function option(select,value,label){const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)}
 async function start(){
  try{
-  registry=await fetch("./weather-subregions.json").then(r=>{if(!r.ok)throw Error("分區目錄讀取失敗");return r.json()});
-  const data=await fetch("./data/asia-80-region-monthly-top3-display-policy.json").then(r=>{if(!r.ok)throw Error("推薦資料讀取失敗");return r.json()});
-  if(data.totalRegions!==80||data.totalRecommendations!==720)throw Error("推薦資料數量不符");
+  registry=await fetch("../../config/global/weather-subregions.json").then(r=>{if(!r.ok)throw Error("分區目錄讀取失敗");return r.json()});
+  const data=await fetch("../../public/data/asia-80-region-monthly-top3-display-policy.json").then(r=>{if(!r.ok)throw Error("推薦資料讀取失敗");return r.json()});
+  if(data.totalRegions!==80||data.totalRecommendations<0||data.totalRecommendations>720||data.monthlyRegionBuckets!==240)throw Error("推薦資料數量不符");
   window.__previewDataset=data;
   for(const c of registry.countries)option(country,c.countryCode,countryNames[c.countryCode]||c.countryNameZh||c.countryCode);
   const availableMonths=[...new Set(data.regions.flatMap(r=>(r.monthlyRecommendations||[]).map(m=>m.month)))].sort();
@@ -17,7 +17,7 @@ async function start(){
   region.addEventListener("change",render);
   month.addEventListener("change",render);
   populateRegions();
-  status.textContent="資料載入成功：80 區、240 組月份、720 筆推薦。";
+  status.textContent=`資料載入成功：${data.totalRegions} 區、${data.monthlyRegionBuckets} 組月份、${data.totalRecommendations} 筆實際推薦。`;
  }catch(e){status.textContent="載入失敗："+e.message;status.classList.add("warn")}
 }
 function populateRegions(){
