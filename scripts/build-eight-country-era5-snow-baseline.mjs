@@ -34,7 +34,8 @@ const save=async(index,records)=>{
  if(process.env.GITHUB_ACTIONS==="true"){
   execFileSync("git",["add",CHECK_PATH+"/batch-"+String(index+1).padStart(2,"0")+".json"]);
   try{execFileSync("git",["commit","-m","Save ERA5 snow checkpoint "+(index+1)+"/10"]);}catch(e){if(!String(e.message).includes("exit code 1"))throw e}
-  execFileSync("git",["push","origin",BRANCH]);
+  execFileSync("git",["pull","--rebase","origin",BRANCH],{stdio:"inherit"});
+  execFileSync("git",["push","origin",BRANCH],{stdio:"inherit"});
  }
  console.log("Saved validated snow batch",index+1,"/10");
 };
