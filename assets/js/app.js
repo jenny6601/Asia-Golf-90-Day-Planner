@@ -791,7 +791,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // Aggregate the complete month into a practical golf-planning assessment.
  const dailyAssessment=dates.map(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
-  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
+  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
   const seasonal=seasonalDailyRows.filter(x=>x.date===date),historical=historicalNormals.map(n=>n.days?.find(x=>x.date===date)).filter(Boolean);
   const mean=(arr,key)=>{const v=arr.map(x=>x?.[key]).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   const isForecast=lead>=0&&lead<16&&actual.length>0;
@@ -808,7 +808,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
   // Historical frequency is a climatological caution signal, not a daily forecast.
-  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:sampleCourses[0]?.countryCode,lowTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,snowFrequency:historicalSnowFrequency});
+  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:sampleCourses[0]?.countryCode,lowTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,weatherCodes:actual.map(x=>x.code)});
   const freezingRisk=environmentalRisk.freezingRisk;
   const snowRisk=environmentalRisk.snowRisk;
   if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk&&!freezingRisk)return {date,valid:false};
