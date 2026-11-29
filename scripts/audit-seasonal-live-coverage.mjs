@@ -254,8 +254,8 @@ async function main() {
   };
 
   await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await writeFile(OUTPUT_PATH, `${JSON.stringify(summary, null, 2)}\\n`, "utf8");
-  console.log(`\\nAudit report: ${path.relative(ROOT, OUTPUT_PATH)}`);
+  await writeFile(OUTPUT_PATH, `${JSON.stringify(summary, null, 2)}\n`, "utf8");
+  console.log(`\nAudit report: ${path.relative(ROOT, OUTPUT_PATH)}`);
   console.log(`Summary: ${summary.successfulRequests}/${summary.sampledPointCount} requests; ${summary.usablePoints} points with both forecast windows usable.`);
 
   if (summary.failedRequests > 0 || summary.usablePoints !== summary.sampledPointCount) {
