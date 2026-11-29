@@ -9,6 +9,7 @@ const FINAL_PATH="public/data/long-range/era5-1991-2020-normals.json";
 const CHECKPOINT_PATH="public/data/long-range/era5-checkpoints";
 const BRANCH="asia-eight-country-shared-engine";
 const BATCH_SIZE=10;
+const REQUEST_GROUP_SIZE=2;
 const [courses,registry]=await Promise.all([
   fs.readFile(new URL("../config/global/courses.json",import.meta.url),"utf8").then(JSON.parse),
   fs.readFile(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8").then(JSON.parse)
@@ -25,6 +26,9 @@ const START="1991-01-01",END="2020-12-31";
 const DAILY="temperature_2m_max,temperature_2m_min,dew_point_2m_mean,relative_humidity_2m_mean,wind_speed_10m_mean,precipitation_sum";
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const batchName=index=>"batch-"+String(index+1).padStart(2,"0")+".json";
+const partialName=(index,part)=>"batch-"+String(index+1).padStart(2,"0")+"-part-"+String(part+1).padStart(2,"0")+".json";
+const partialUrl=(index,part)=>new URL(partialName(index,part),CHECKPOINT_DIR);
+const partialPath=(index,part)=>CHECKPOINT_PATH+"/"+partialName(index,part);
 const batchPath=index=>CHECKPOINT_PATH+"/"+batchName(index);
 const batchUrl=index=>new URL(batchName(index),CHECKPOINT_DIR);
 const finiteOrNull=value=>value===null||Number.isFinite(value);
@@ -68,6 +72,44 @@ async function loadCheckpoint(index,batch){
     return null;
   }
 }
+function validatePartial(checkpoint,index,partIndex,part){
+  if(checkpoint?.schemaVersion!==1||checkpoint?.referencePeriod!=="1991-2020"||
+     checkpoint?.batchIndex!==index||checkpoint?.partIndex!==partIndex||
+     !Array.isArray(checkpoint.regionIds)||checkpoint.regionIds.length!==part.length||
+     !checkpoint.regions||Object.keys(checkpoint.regions).length!==part.length)
+    throw new Error("Partial checkpoint metadata mismatch: "+partialName(index,partIndex));
+  for(let i=0;i<part.length;i++){
+    if(checkpoint.regionIds[i]!==part[i].id)throw new Error("Partial checkpoint region order mismatch: "+partialName(index,partIndex));
+    validateRegion(checkpoint.regions[part[i].id],part[i]);
+  }
+  return checkpoint;
+}
+async function loadPartial(index,partIndex,part){
+  try{
+    const checkpoint=JSON.parse(await fs.readFile(partialUrl(index,partIndex),"utf8"));
+    validatePartial(checkpoint,index,partIndex,part);
+    console.log("Validated saved partial:",partialName(index,partIndex));
+    return checkpoint;
+  }catch(error){
+    if(error.code!=="ENOENT")console.warn("Partial checkpoint invalid; only this small group will be downloaded again:",partialName(index,partIndex),error.message);
+    return null;
+  }
+}
+async function savePartial(index,partIndex,part,partRegions){
+  const checkpoint={schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",referencePeriod:"1991-2020",batchIndex:index,partIndex,regionIds:part.map(x=>x.id),savedAt:new Date().toISOString(),regions:partRegions};
+  validatePartial(checkpoint,index,partIndex,part);
+  await fs.mkdir(CHECKPOINT_DIR,{recursive:true});
+  const temp=new URL(partialName(index,partIndex)+".tmp",CHECKPOINT_DIR);
+  await fs.writeFile(temp,JSON.stringify(checkpoint));
+  await fs.rename(temp,partialUrl(index,partIndex));
+  console.log("Partial checkpoint saved and validated:",partialName(index,partIndex));
+  if(process.env.GITHUB_ACTIONS==="true"){
+    execFileSync("git",["add",partialPath(index,partIndex)],{stdio:"inherit"});
+    execFileSync("git",["commit","-m","Save ERA5 partial checkpoint "+(index+1)+"/8 group "+(partIndex+1)],{stdio:"inherit"});
+    execFileSync("git",["push","origin",BRANCH],{stdio:"inherit"});
+    console.log("Partial checkpoint committed to",BRANCH);
+  }
+}
 async function saveCheckpoint(index,batch,batchRegions){
   const checkpoint={schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",referencePeriod:"1991-2020",batchIndex:index,regionIds:batch.map(x=>x.id),savedAt:new Date().toISOString(),regions:batchRegions};
   validateCheckpoint(checkpoint,index,batch);
@@ -97,9 +139,9 @@ async function fetchBatch(batch){
   });
   const url="https://archive-api.open-meteo.com/v1/archive?"+q;
   let lastError=null;
-  for(let attempt=0;attempt<9;attempt++){
+  for(let attempt=0;attempt<7;attempt++){
     try{
-      const response=await fetch(url,{signal:AbortSignal.timeout(180000)});
+      const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
       if(response.ok){
         const payload=await response.json();
         const items=Array.isArray(payload)?payload:[payload];
@@ -113,12 +155,12 @@ async function fetchBatch(batch){
     }catch(error){
       lastError=error;
       if(error.message?.startsWith("ERA5 batch HTTP ")&&!/429|5\d\d/.test(error.message))throw error;
-      const delay=Math.min(120000,10000*Math.pow(2,attempt));
+      const delay=Math.min(60000,8000*Math.pow(2,attempt))+Math.floor(Math.random()*3000);
       console.warn("ERA5 batch attempt",attempt+1,"failed:",error.cause?.code||error.message,"retry in",delay,"ms");
-      if(attempt<8)await sleep(delay);
+      if(attempt<6)await sleep(delay);
     }
   }
-  throw new Error("ERA5 batch retry limit exceeded: "+(lastError?.cause?.code||lastError?.message||"unknown"));
+  throw new Error("ERA5 small-group retry limit exceeded: "+(lastError?.cause?.code||lastError?.message||"unknown"));
 }
 const dayNumber=date=>{
   // ERA5 leap days are excluded so the 30-year climatology maps to
@@ -168,14 +210,30 @@ for(let offset=0;offset<regions.length;offset+=BATCH_SIZE){
     console.log("Skipping previously completed batch",index+1,"of 8");
     continue;
   }
-  console.log("Downloading ERA5 batch",index+1,"of 8:",batch.map(x=>x.id).join(", "));
-  const payloads=await fetchBatch(batch);
+  console.log("Preparing ERA5 batch",index+1,"of 8:",batch.map(x=>x.id).join(", "));
   const batchRegions={};
-  for(let j=0;j<batch.length;j++)batchRegions[batch[j].id]=buildRegion(batch[j],payloads[j]?.daily);
+  for(let partOffset=0,partIndex=0;partOffset<batch.length;partOffset+=REQUEST_GROUP_SIZE,partIndex++){
+    const part=batch.slice(partOffset,partOffset+REQUEST_GROUP_SIZE);
+    const savedPart=await loadPartial(index,partIndex,part);
+    if(savedPart){
+      Object.assign(batchRegions,savedPart.regions);
+      console.log("Skipping completed ERA5 request group",partIndex+1,"of",Math.ceil(batch.length/REQUEST_GROUP_SIZE));
+      continue;
+    }
+    console.log("Downloading ERA5 request group",partIndex+1,"of",Math.ceil(batch.length/REQUEST_GROUP_SIZE),":",part.map(x=>x.id).join(", "));
+    const payloads=await fetchBatch(part);
+    const partRegions={};
+    for(let j=0;j<part.length;j++)partRegions[part[j].id]=buildRegion(part[j],payloads[j]?.daily);
+    await savePartial(index,partIndex,part,partRegions);
+    Object.assign(batchRegions,partRegions);
+    console.log("ERA5 regions durably checkpointed:",Object.keys(batchRegions).length,"/",batch.length,"in batch",index+1);
+    if(partOffset+REQUEST_GROUP_SIZE<batch.length)await sleep(3000);
+  }
+  if(Object.keys(batchRegions).length!==batch.length)throw new Error("ERA5 batch partial checkpoint merge failed: "+batchName(index));
   await saveCheckpoint(index,batch,batchRegions);
   Object.assign(completed,batchRegions);
   console.log("ERA5 baseline regions validated:",Object.keys(completed).length,"/ 80");
-  if(offset+BATCH_SIZE<regions.length)await sleep(10000);
+  if(offset+BATCH_SIZE<regions.length)await sleep(5000);
 }
 
 if(Object.keys(completed).length!==80||new Set(Object.keys(completed)).size!==80)throw new Error("Final region count validation failed");
