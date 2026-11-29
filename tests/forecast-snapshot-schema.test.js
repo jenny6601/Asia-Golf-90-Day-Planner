@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {buildRegionalForecastSnapshot,DAILY_FORECAST_FIELDS,SNOW_FORECAST_FIELDS} from "../assets/js/forecast-snapshot-schema.js";
+import {buildRegionalForecastSnapshot,DAILY_FORECAST_FIELDS,SNOW_FORECAST_FIELDS,isOkinawaLiveValidationExcluded} from "../assets/js/forecast-snapshot-schema.js";
 
 function payload(days=16, includeSnow=true) {
   const time=Array.from({length:days},(_,i)=>new Date(Date.UTC(2026,10,30+i,12)).toISOString().slice(0,10));
@@ -35,4 +35,10 @@ test("preserves null forecast values instead of coercing them to zero",()=>{
  const p=payload();p.daily.precipitation_sum[0]=null;
  const result=buildRegionalForecastSnapshot({...base,payload:p});
  assert.equal(result.forecast.daily.precipitation_sum[0],null);
+});
+
+test("Okinawa is excluded from live validation while remaining in the regional registry",()=>{
+ assert.equal(isOkinawaLiveValidationExcluded({countryCode:"JP",region:"沖繩",id:"JP-OKI-MAIN-NORTH"}),true);
+ assert.equal(isOkinawaLiveValidationExcluded({countryCode:"JP",region:"北海道",id:"JP-HKD-SAPPORO"}),false);
+ assert.equal(isOkinawaLiveValidationExcluded({countryCode:"KR",region:"沖繩",id:"KR-TEST"}),false);
 });
