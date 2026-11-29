@@ -1,0 +1,24 @@
+name: Eight-country 80-region D17-D90 batch tests
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "assets/js/**"
+      - "tests/**"
+      - ".github/workflows/eight-country-d17-d90-batch-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/regional-long-range-outlook.test.js tests/weekly-seasonal-outlook.test.js tests/monthly-seasonal-outlook.test.js tests/eight-country-regional-outlooks.test.js
