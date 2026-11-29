@@ -38,7 +38,7 @@ async function fetchRegion(region){
  if(dailySignals.some(x=>!x.available))throw Error("EC46 D44-D45 daily signal missing");
  return {countryCode:region.countryCode,subregionId:region.id,today,seasonalPayload:{weekly:wm.weekly||null,monthly:wm.monthly||null},historicalDays,dailySignals};
 }
-async function mapLimit(items,limit,fn){const out=new Array(items.length);let cursor=0;await Promise.all(Array.from({length:limit},async()=>{while(true){const i=cursor++;if(i>=items.length)return;try{out[i]=await fn(items[i]);}catch(e){out[i]={error:e instanceof Error?e.message:String(e)};}}}));return out;}
+async function mapLimit(items,limit,fn){const out=new Array(items.length);let cursor=0;await Promise.all(Array.from({length:limit},async()=>{while(true){const i=cursor++;if(i>=items.length)return;let lastError;for(let attempt=0;attempt<3;attempt++){try{out[i]=await fn(items[i]);lastError=null;break;}catch(e){lastError=e;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));}}if(lastError)out[i]={error:lastError instanceof Error?lastError.message:String(lastError)};}}));return out;}
 if(era5.regionCount!==80||era5.referencePeriod!=="1991-2020")throw Error("ERA5 dataset version/region count mismatch");
 const regions=registry.countries.flatMap(g=>(g.subregions||[]).map(r=>({...r,countryCode:g.countryCode})));
 if(regions.length!==80||regions.some(r=>!COUNTRIES.has(r.countryCode)))throw Error("Expected exactly 80 regions across eight countries");
