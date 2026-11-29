@@ -35,7 +35,8 @@ function rainPenalty(day){
 function assessGolfDay(region,date){
  const period=periodForDate(region.outlook?.periods||[],date);
  const daily=dailySignalFor(region.dailySignals,date);
- const historical=period?.historical||null;
+ const historicalDay=(region.historicalDays||[]).find(row=>row.date===date)||null;
+ const historical=historicalDay?{rainFrequencyPct:finite(historicalDay.rainFrequency)?historicalDay.rainFrequency*100: null,meanDailyRainMm:historicalDay.rainMean}:period?.historical||null;
  const penalty=rainPenalty({historical});
  let modelAdjustment=0,modelEvidence=false,modelLabel="季節訊號不足";
  if(daily){
