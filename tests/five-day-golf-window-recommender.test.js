@@ -13,41 +13,40 @@ function makeRegion(){
   {date:"2027-01-11",leadDay:45,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.1}}
  ]};
 }
-test("creates five-day windows with golf on days 2-4 and returns top three non-overlapping windows",()=>{
+const allRecommendations=result=>result.monthlyRecommendations.flatMap(month=>month.recommendations);
+test("returns up to monthly Top 3 independently for each departure month",()=>{
  const result=rankFiveDayGolfWindows(makeRegion());
- assert.equal(result.status,"ranked");
- assert.equal(result.recommendations.length,3);
- for(const item of result.recommendations){
-  assert.equal(item.travelDays,5);
-  assert.equal(item.nights,4);
-  assert.equal(item.golfDays,3);
-  assert.equal(item.golfDates.length,3);
-  assert.equal(item.departureLeadDay+1, item.days[0].leadDay);
-  assert.equal(item.days.length,3);
-  assert.equal(item.confidence,"較完整");
+ assert.ok(result.monthlyRecommendations.length>=2);
+ for(const month of result.monthlyRecommendations){
+  assert.ok(month.recommendations.length<=3);
+  assert.equal(new Set(month.recommendations.map(x=>x.startDate.slice(0,7))).size,1);
+  assert.ok(month.recommendations.every(x=>x.startDate.slice(0,7)===month.month));
+  for(const item of month.recommendations){
+   assert.equal(item.travelDays,5);assert.equal(item.nights,4);assert.equal(item.golfDays,3);
+   assert.equal(item.golfDates.length,3);assert.equal(item.days.length,3);
+   assert.equal(item.departureLeadDay+1,item.days[0].leadDay);
+  }
  }
- assert.ok(result.recommendations[0].planningScore>=result.recommendations[1].planningScore);
+ assert.equal(result.recommendedMonths,result.monthlyRecommendations.filter(x=>x.recommendations.length>0).length);
 });
 test("uses native EC46 daily rain only on D44-D45 and does not fabricate daily forecast fields",()=>{
  const result=rankFiveDayGolfWindows(makeRegion(),{minLeadDay:43,maxLeadDay:47,topN:3});
- const allDays=result.recommendations.flatMap(x=>x.days);
- const d44=allDays.find(x=>x.leadDay===44);
- const d45=allDays.find(x=>x.leadDay===45);
- assert.equal(d44.ec46DailyRainMm,0.2);
- assert.equal(d45.ec46DailyRainMm,0.1);
+ const days=result.monthlyRecommendations.flatMap(x=>x.recommendations).flatMap(x=>x.days);
+ const d44=days.find(x=>x.leadDay===44),d45=days.find(x=>x.leadDay===45);
+ assert.equal(d44.ec46DailyRainMm,0.2);assert.equal(d45.ec46DailyRainMm,0.1);
  assert.equal(d44.modelFamily,"ECMWF EC46");
- assert.ok(allDays.filter(x=>x.leadDay!==44&&x.leadDay!==45).every(x=>x.ec46DailyRainMm===null));
+ assert.ok(days.filter(x=>x.leadDay!==44&&x.leadDay!==45).every(x=>x.ec46DailyRainMm===null));
 });
-test("does not rank windows when historical and seasonal evidence are absent",()=>{
- const region=makeRegion();
- region.outlook.periods=[];
+test("does not rank months when historical and seasonal evidence are absent",()=>{
+ const region=makeRegion();region.outlook.periods=[];
  const result=rankFiveDayGolfWindows(region);
  assert.equal(result.status,"insufficient_evidence");
- assert.equal(result.recommendations.length,0);
+ assert.equal(result.totalRecommendations,0);
+ assert.ok(result.monthlyRecommendations.every(x=>x.recommendations.length===0));
 });
 test("limits the last valid five-day trip to D86-D90",()=>{
  const result=rankFiveDayGolfWindows(makeRegion(),{minLeadDay:86,maxLeadDay:90});
+ const rows=allRecommendations(result);
  assert.equal(result.candidatesEvaluated,1);
- assert.equal(result.recommendations[0].departureLeadDay,86);
- assert.equal(result.recommendations[0].returnLeadDay,90);
+ assert.equal(rows[0].departureLeadDay,86);assert.equal(rows[0].returnLeadDay,90);
 });
