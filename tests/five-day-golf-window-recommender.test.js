@@ -100,3 +100,15 @@ test("applies a daytime cold penalty to golf-window ranking, but not for overnig
  assert.ok(cold.planningScore<mild.planningScore);
  assert.ok(mild.days.every(day=>day.historicalMeanLowC===-5));
 });
+
+test("allows controlled cold-penalty sensitivity variants",()=>{
+ const region=makeRegion();region.historicalDays=[];
+ for(let offset=16;offset<90;offset++){
+  const d=new Date(region.today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+offset);
+  region.historicalDays.push({date:d.toISOString().slice(0,10),rainFrequency:20,rainMean:1.2,highMean:3,lowMean:-4});
+ }
+ const current=rankFiveDayGolfWindows(region,{minLeadDay:20,maxLeadDay:24});
+ const noPenalty=rankFiveDayGolfWindows(region,{minLeadDay:20,maxLeadDay:24,coldPenaltyModerate:0,coldPenaltySevere:0});
+ assert.equal(current.monthlyRecommendations[0].recommendations[0].planningScore,
+              noPenalty.monthlyRecommendations[0].recommendations[0].planningScore-20);
+});
