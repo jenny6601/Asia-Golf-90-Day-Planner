@@ -110,13 +110,25 @@ for (let index = 0; index < regions.length; index++) {
         commitSha: process.env.GITHUB_SHA || null
       });
       resultRecord.snapshot = snapshot;
-      const requiredForecast = ["precipitation_probability_max", "precipitation_sum", "temperature_2m_min", "temperature_2m_max"];
-      const completeForecast = snapshot.forecast.daily.time.length >= 1
-        && requiredForecast.every(key => snapshot.forecast.daily.coverage[key]?.valid === snapshot.forecast.daily.coverage[key]?.expected);
+      const requiredForecast = [
+        "precipitation_probability_max", "precipitation_sum",
+        "temperature_2m_min", "temperature_2m_max",
+        ...(region.countryCode === "JP" || region.countryCode === "KR" ? ["snowfall_sum"] : [])
+      ];
+      // Open-Meteo commonly returns a partial final forecast day. Require the
+      // first 15 valid days; retain day 16 with nulls rather than mislabelling it.
+      const completeForecast = snapshot.forecast.daily.time.length === 16
+        && requiredForecast.every(key =>
+          snapshot.forecast.daily.fields[key]?.slice(0, 15).length === 15
+          && snapshot.forecast.daily.fields[key].slice(0, 15).every(finite));
       const seasonalAvailable = snapshot.quality.seasonalWeeklyFieldsAvailable || snapshot.quality.seasonalMonthlyFieldsAvailable;
       const historyAvailable = snapshot.historicalClimateReference.days.length === 74;
       resultRecord.status = completeForecast && seasonalAvailable && historyAvailable ? "complete" : "partial";
-      if (!completeForecast) resultRecord.errors.push("Required daily forecast fields incomplete");
+      resultRecord.warnings = [];
+      if (snapshot.quality.forecastDay16HasMissingValues) resultRecord.warnings.push("D16 contains provider nulls; D01-D15 are checked separately.");
+      if (!completeForecast) resultRecord.errors.push("Required D01-D15 forecast fields incomplete");
+      if (!seasonalAvailable) resultRecord.errors.push("No valid weekly/monthly seasonal signals");
+      if (!historyAvailable) resultRecord.errors.push("Historical daily baseline incomplete");
       if (!seasonalAvailable) resultRecord.errors.push("No valid weekly/monthly seasonal signals");
       if (!historyAvailable) resultRecord.errors.push("Historical daily baseline incomplete");
     }
@@ -141,7 +153,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   localDateRange: referenceDates.length ? { earliest: referenceDates.sort()[0], latest: referenceDates.at(-1) } : null,
   scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length, liveValidationSubregions: includedRecords.length, excludedOkinawaSubregions: excludedOkinawa },
-  method: "One representative point per subregion. Each regional record stores normalized D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snow metrics; other six countries do not apply snow rules. Missing values remain null.",
+  method: "One representative point per subregion. D01-D15 core daily fields are the completeness gate; D16 is retained with provider nulls when the endpoint has not populated all fields. Each record stores D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snowfall; other six countries do not apply snow rules. Missing values remain null.",
   counts: { complete, partial, failed, excludedByScope: excludedOkinawa, total: records.length },
   allRegionsComplete: complete === includedRecords.length,
   records
