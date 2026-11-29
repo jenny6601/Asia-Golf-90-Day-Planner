@@ -110,3 +110,12 @@ test("seasonal API reports independent weekly and monthly coverage",async()=>{
  assert.equal(result.seasonalQuality.monthly.valid,true);
  assert.equal(result.seasonalQuality.monthly.signalFields,1);
 });
+
+test("seasonal API rejects impossible calendar dates instead of accepting normalized dates",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  weekly:{time:["2027-02-30"],precipitation_efi:[0.7]},
+  monthly:{time:["2027-02-01"],precipitation_anomaly:[null]}
+ })});
+ await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
+});
