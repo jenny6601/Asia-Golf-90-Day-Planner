@@ -1,6 +1,10 @@
 name: Build Asia 80-region App data integration preview
 
 on:
+  push:
+    branches: [phase1-station-independent-multisource]
+    paths:
+      - "assets/js/app.js"
   workflow_dispatch:
     inputs:
       source_run_id:
