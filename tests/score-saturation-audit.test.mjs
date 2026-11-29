@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {buildScoreSaturationAudit} from "../scripts/audit_asia_80_region_top3_score_saturation.mjs";
 
 function fixture(){
- const countries=["JP",...Array(36).fill("JP"),...Array(6).fill("KR"),...Array(7).fill("CN"),...Array(6).fill("VN"),...Array(7).fill("TH"),...Array(8).fill("MY"),"SG",...Array(8).fill("ID")];
+ const countries=[...Array(37).fill("JP"),...Array(6).fill("KR"),...Array(7).fill("CN"),...Array(6).fill("VN"),...Array(7).fill("TH"),...Array(8).fill("MY"),"SG",...Array(8).fill("ID")];
  return {
   totalRegions:80,
   regions:Array.from({length:80},(_,i)=>{
@@ -17,7 +17,7 @@ function fixture(){
      startDate:"2026-12-01"
     }))
    }));
-   return {countryCode:countries[i%8],subregionId:"R"+i,monthlyRecommendations};
+   return {countryCode:countries[i],subregionId:"R"+i,monthlyRecommendations};
   })
  };
 }
