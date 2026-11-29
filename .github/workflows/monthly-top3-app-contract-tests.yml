@@ -34,6 +34,6 @@ jobs:
         with:
           node-version: "22"
       - name: Run App data contract and loader tests
-        run: node --test tests/monthly-top3-recommendations.test.js tests/monthly-top3-data-loader.test.mjs tests/monthly-top3-display-adapter.test.mjs tests/monthly-top3-app-integration.test.mjs
+        run: node --test tests/monthly-top3-recommendations.test.js tests/monthly-top3-data-loader.test.mjs tests/monthly-top3-display-adapter.test.mjs tests/monthly-top3-app-integration.test.mjs tests/monthly-top3-app-screen-wiring.test.mjs tests/monthly-top3-preview-page.test.mjs
       - name: Note
         run: echo "Real generated artifact, region directory, representative courses, loader and display adapter are validated by the integrated 80-region safety-veto workflow."
