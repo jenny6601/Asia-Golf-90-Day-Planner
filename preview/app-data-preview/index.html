@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asia Golf Climate｜80區 Top 3 整合預覽</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#0b1118;color:#e7edf4}
+body{margin:0;padding:20px;max-width:900px;margin-inline:auto}h1{font-size:1.35rem;margin:8px 0}p{color:#aab7c5;line-height:1.6}
+.panel{background:#131d28;border:1px solid #344353;border-radius:14px;padding:16px;margin:14px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:grid;gap:6px;color:#aab7c5;font-size:.9rem}
+select{background:#0b1118;color:#eef4fa;border:1px solid #526477;border-radius:8px;padding:11px;font:inherit}
+.status{padding:10px 12px;border-radius:8px;background:#1c2c3b;margin-top:12px}
+.item{border-top:1px solid #344353;padding:14px 0}.item:first-child{border-top:0}
+.rank{font-size:1.1rem;font-weight:700}.muted{color:#aab7c5;font-size:.9rem}.warn{color:#f5c879}
+.tag{display:inline-block;border:1px solid #526477;border-radius:20px;padding:3px 9px;margin:3px;font-size:.8rem}
+button{background:#1d5c45;color:white;border:0;border-radius:8px;padding:10px 14px;font:inherit}
+small{color:#9aabba}
+</style></head><body>
+<h1>Asia Golf Climate｜80 區每月 Top 3</h1>
+<p>獨立整合預覽頁：選擇國家、分區與月份，讀取該區三個五天行程候選。此頁不修改正式 App，也不代表正式部署。</p>
+<section class="panel">
+<div class="controls">
+<label>國家<select id="country"></select></label>
+<label>分區<select id="region"></select></label>
+<label>月份<select id="month"></select></label>
+</div>
+<div id="status" class="status">正在載入 80 區推薦資料…</div>
+</section>
+<section class="panel"><div id="result"><p>請選擇國家、分區及月份。</p></div></section>
+<p><small>排名只代表同一分區、同一月份內的相對排序，不是適打機率保證。D17–D90 屬季節／歷史綜合規劃參考，請於出發前再確認短期預報。</small></p>
+<script type="module" src="./preview.js"></script>
+</body></html>
