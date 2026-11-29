@@ -84,7 +84,7 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
             return {"forecast": [{"date": "2026-12-01"} for _ in range(7)]}
         result = MODULE.fetch_foreca(point, "secret", request=fake_request)
         self.assertEqual(result["hourly_count"], 48)
-        self.assertIn("/110.00000,20.00000?", seen[0][0])
+        self.assertIn("/110.02000,20.02000?", seen[0][0])
         self.assertIn("tz=Asia%2FTokyo", seen[0][0])
         self.assertEqual(seen[0][1]["Authorization"], "Bearer secret")
 
