@@ -10,7 +10,8 @@ function makeRegion(code,index){
   {startDate:dates[0],endDate:dates[28],periodType:"weekly",modelFamily:"ECMWF EC46",tendency:"偏乾訊號",historical:{rainFrequencyPct:20+(index%4)*3,meanDailyRainMm:1.2}},
   {startDate:dates[29],endDate:dates[73],periodType:"monthly",modelFamily:"ECMWF SEAS5",tendency:"偏乾訊號",historical:{rainFrequencyPct:24,meanDailyRainMm:1.5}}
  ];
- return {countryCode:code,subregionId:code+"-"+index,today,outlook:{periods},dailySignals:[
+ const historicalDays=dates.map((date,i)=>({date,rainFrequency:((i+index)%5)*0.08,rainMean:((i+index)%5)*0.7}));
+ return {countryCode:code,subregionId:code+"-"+index,today,outlook:{periods},historicalDays,dailySignals:[
   {date:dates[27],leadDay:44,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.2}},
   {date:dates[28],leadDay:45,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.1}}
  ]};
@@ -30,6 +31,13 @@ test("ranks all 80 regions independently with monthly Top 3",()=>{
  }
  assert.equal(Object.hasOwn(result,"globalTopWindows"),false);
  assert.equal(Object.hasOwn(result,"byCountry"),false);
+});
+test("uses date-specific ERA5 climatology to differentiate monthly candidate windows",()=>{
+ const result=buildEightCountryGolfRecommendations(fixture());
+ const region=result.regions[0];
+ const month=region.monthlyRecommendations.find(x=>x.recommendations.length>=2);
+ assert.ok(month);
+ assert.notEqual(month.recommendations[0].planningScore,month.recommendations[1].planningScore);
 });
 test("rejects missing regions and country distribution errors",()=>{
  assert.throws(()=>buildEightCountryGolfRecommendations(fixture().slice(1)),/exactly 80/);
