@@ -1,0 +1,33 @@
+name: Okinawa Five Region JMA Station Audit
+
+on:
+  push:
+    branches:
+      - audit-okinawa-jma-five-region
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit-okinawa-jma-five-region
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: node --check scripts/audit-okinawa-five-region-jma-stations.mjs
+      - name: Run read-only JMA station audit
+        run: node scripts/audit-okinawa-five-region-jma-stations.mjs
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: okinawa-five-region-jma-station-audit
+          path: data/audits/okinawa-five-region-jma-station-audit.json
+          if-no-files-found: error
+          retention-days: 90
