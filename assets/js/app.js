@@ -176,6 +176,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
   const snowRelevant=["JP","KR"].includes(course.countryCode);
+  // Open-Meteo units: snowfall_sum is cm; snow_depth_mean is metres.
   const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=0.01));
   const activeSnow=snowRelevant&&Number.isFinite(r.snowfall)&&r.snowfall>0;
   const adjustedGrade=snowRisk?3:activeSnow?Math.max(grade,2):grade;
@@ -807,6 +808,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
+  // Historical frequency is a climatological caution signal, not a daily forecast.
   const activeSnow=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>0)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>=0.01));
   const snowRisk=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>=3)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>=0.01));
   const historicalSnowRisk=snowRelevant&&Number.isFinite(historicalSnowFrequency)&&historicalSnowFrequency>0;
