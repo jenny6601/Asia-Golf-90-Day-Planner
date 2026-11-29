@@ -37,7 +37,7 @@ export function auditFinalRecommendations(dataset) {
 
     for (const month of region.monthlyRecommendations) {
       checkedBuckets++;
-      assert(/^\\d{4}-(0[1-9]|1[0-2])$/.test(month.month||""), "Invalid month: "+key);
+      assert(/^\d{4}-(0[1-9]|1[0-2])$/.test(month.month||""), "Invalid month: "+key);
       monthlyCounts[month.month]=(monthlyCounts[month.month]||0)+1;
       const rows=month.recommendations;
       assert(Array.isArray(rows) && rows.length===3, "Expected 3 candidates: "+key+" "+month.month);
@@ -49,8 +49,8 @@ export function auditFinalRecommendations(dataset) {
           "Invalid planning score: "+label);
         if (i>0) assert(rows[i-1].planningScore>=item.planningScore,
           "Ranks are not sorted by descending score: "+label);
-        assert(/^\\d{4}-\\d{2}-\\d{2}$/.test(item.startDate||"") &&
-          /^\\d{4}-\\d{2}-\\d{2}$/.test(item.endDate||"") &&
+        assert(/^\d{4}-\d{2}-\d{2}$/.test(item.startDate||"") &&
+          /^\d{4}-\d{2}-\d{2}$/.test(item.endDate||"") &&
           gapDays(item.startDate,item.endDate)===4,
           "Invalid five-day trip window: "+label);
         assert(item.startDate.slice(0,7)===month.month, "Departure month mismatch: "+label);
