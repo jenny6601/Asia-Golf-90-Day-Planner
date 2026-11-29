@@ -147,5 +147,5 @@ test("non-Japan/Korea regions do not request or expose snowfall normals",async()
  const mock=async url=>{calls.push(String(url));return {ok:true,json:async()=>dataset}};
  const result=await fetchCourseHistoricalWeekNormals({id:"th-test",countryCode:"TH",regionalClimate:{subregionId:"TH-test"}},["2027-01-16"],mock);
  assert.equal(calls.some(url=>url.includes("snow-normals")),false);
- assert.equal(result.days[0].snowfallDayFrequency,undefined);
+ assert.equal(result.days[0].snowfallDayFrequency,null);
 });
