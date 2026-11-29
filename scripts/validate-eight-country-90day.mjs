@@ -29,6 +29,7 @@ for(const s of subregions){
 if(countries.length!==8||subregions.length!==80)throw new Error("Expected eight countries and 80 subregions");
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const results=[];
+const forecastSnapshots=[];
 for(const subregion of subregions){
  const course=byCourse.get(subregion.representativeCourseId);
  const result={countryCode:subregion.countryCode,countryNameZh:subregion.countryNameZh,subregionId:subregion.id,subregion:subregion.label||subregion.subregion,representativeCourseId:course?.id||null,representativeCourseName:course?.name||null,referenceDate};
@@ -56,6 +57,45 @@ for(const subregion of subregions){
    minTemperatureSampleYears:Math.min(...rows.map(x=>x.historicalTemperatureSampleYears))
   });
   const weekly=seasonal.weekly||{},monthly=seasonal.monthly||{};
+  const pickSeries=(block,keys)=>Object.fromEntries([
+   ["time",Array.isArray(block?.time)?block.time:[]],
+   ...keys.map(key=>[key,Array.isArray(block?.[key])?block[key]:[]])
+  ]);
+  const shortRecord=shortForecast.courses?.[0]||{};
+  const dailyKeys=["precipitation_probability_max","precipitation_sum","temperature_2m_min","temperature_2m_max","weather_code",...(subregion.countryCode==="JP"||subregion.countryCode==="KR"?["snowfall_sum","snow_depth_mean"]:[])];
+  forecastSnapshots.push({
+   countryCode:subregion.countryCode,
+   subregionId:subregion.id,
+   representativeCourseId:course.id,
+   representativeCourseName:course.name,
+   representativePoint:{latitude:representativeCourse.latitude,longitude:representativeCourse.longitude,timezone:representativeCourse.timezone},
+   forecast:{
+    provider:shortForecast.provider||"Open-Meteo Forecast API",
+    retrievedAt:shortForecast.fetchedAt||shortRecord.fetchedAt||new Date().toISOString(),
+    timezone:shortRecord.timezone||representativeCourse.timezone,
+    grid:{latitude:shortRecord.latitude??null,longitude:shortRecord.longitude??null,elevation:shortRecord.elevation??null},
+    validDates:Array.isArray(actualDaily.time)?actualDaily.time:[],
+    daily:pickSeries(actualDaily,dailyKeys),
+    issueTime:null,
+    issueTimeNote:"Provider model initialization time is not exposed; retrievedAt is not an issue time."
+   },
+   seasonal:{
+    provider:seasonal.provider||"Open-Meteo Seasonal Forecast API",
+    model:seasonal.model||null,
+    retrievedAt:seasonal.fetchedAt||new Date().toISOString(),
+    timezone:seasonal.timezone||representativeCourse.timezone,
+    weekly:pickSeries(weekly,["precipitation_mean","precipitation_anomaly","precipitation_efi","precipitation_anomaly_gt0","temperature_2m_anomaly"]),
+    monthly:pickSeries(monthly,["precipitation_mean","precipitation_anomaly","temperature_2m_anomaly"])
+   },
+   historicalReference:{
+    provider:history.provider||"Open-Meteo Historical Weather API",
+    referencePeriod:history.referencePeriod||null,
+    startYear:history.startYear??null,
+    endYear:history.endYear??null,
+    role:"static climate context; not a forecast and not duplicated in daily snapshots",
+    dataset:"ERA5 1991-2020 regional normals"
+   }
+  });
   const coverage=(block,fields)=>Object.fromEntries(fields.map(k=>{
    const values=block?.[k]||[],expected=block?.time?.length||0,valid=values.filter(finite).length;
    return [k,{valid,expected,coverage:expected?valid/expected:0}];
@@ -102,11 +142,32 @@ for(const subregion of subregions){
  if(results.length%5===0)console.log("Validated subregions:",results.length,"/",subregions.length);
  await sleep(250);
 }
+const archivePath="data/eight-country-forecast-snapshots/"+referenceDate+".json";
+let archiveStatus={written:false,path:archivePath,records:forecastSnapshots.length,expected:80};
+if(forecastSnapshots.length===80&&new Set(forecastSnapshots.map(x=>x.subregionId)).size===80){
+ const archive={
+  schemaVersion:1,
+  archiveType:"eight-country-daily-forecast-and-seasonal-signal-snapshot",
+  asOf:referenceDate,
+  timezone:"Asia/Taipei",
+  retrievedAt:new Date().toISOString(),
+  subregionCount:80,
+  uniqueSubregionCount:new Set(forecastSnapshots.map(x=>x.subregionId)).size,
+  forecastHorizonDays:16,
+  seasonalSignalHorizon:"provider weekly/monthly valid periods as returned",
+  sourceIssueTimePolicy:"Provider issue/initialization time is not exposed by the current API adapter; retrieval timestamps are stored separately and must not be treated as issue times.",
+  historicalReferencePolicy:"Historical climate normals are referenced by dataset and period, not duplicated in each daily archive.",
+  records:forecastSnapshots
+ };
+ await fs.mkdir("data/eight-country-forecast-snapshots",{recursive:true});
+ await fs.writeFile(archivePath,JSON.stringify(archive,null,2));
+ archiveStatus={...archiveStatus,written:true,uniqueSubregions:archive.uniqueSubregionCount,bytes:Buffer.byteLength(JSON.stringify(archive))};
+}
 const countrySummary=countryOrder.map(code=>{
  const rows=results.filter(x=>x.countryCode===code);
  return {countryCode:code,countryNameZh:rows[0]?.countryNameZh||code,subregions:rows.length,passed:rows.filter(x=>x.pass).length,failed:rows.filter(x=>!x.pass).length,meanD17D45Coverage:rows.length?rows.reduce((s,x)=>s+(x.d17D45?.combined||0),0)/(rows.length*29):0,meanD46D90Coverage:rows.length?rows.reduce((s,x)=>s+(x.d46D90?.combined||0),0)/(rows.length*45):0};
 });
-const report={generatedAt:new Date().toISOString(),referenceDate,horizon:"D17-D90 (74 days)",scope:"All eight countries and all 80 regional representative climate points; equal per-subregion validation, Okinawa is included within Japan and is not a separate priority.",method:"For each representative point, validate D01-D16 with the live daily forecast, D17-D90 with ECMWF seasonal signals plus ERA5 1991-2020 same-calendar-day normals, and monthly summaries with the production per-metric fallback and production classifier. This validates data completeness and rule consistency, not forecast skill.",countrySummary,subregionResults:results,allPass:results.length===80&&results.every(x=>x.pass),limitations:["ERA5 is reanalysis, not on-course observations.","ECMWF seasonal weekly/monthly fields are anomaly context, not deterministic daily forecasts.","rainChanceEstimate is adjusted historical wet-day frequency, not calibrated daily precipitation probability.","A passing data-completeness gate does not establish forecast accuracy; archived forecast-versus-observation pairs are needed for skill verification.","Monthly sample checks use the same production classifier and do not alter UI or thresholds."]};
+const report={generatedAt:new Date().toISOString(),referenceDate,forecastArchive:archiveStatus,horizon:"D17-D90 (74 days)",scope:"All eight countries and all 80 regional representative climate points; equal per-subregion validation, Okinawa is included within Japan and is not a separate priority.",method:"For each representative point, validate D01-D16 with the live daily forecast, D17-D90 with ECMWF seasonal signals plus ERA5 1991-2020 same-calendar-day normals, and monthly summaries with the production per-metric fallback and production classifier. This validates data completeness and rule consistency, not forecast skill.",countrySummary,subregionResults:results,allPass:results.length===80&&results.every(x=>x.pass),limitations:["ERA5 is reanalysis, not on-course observations.","ECMWF seasonal weekly/monthly fields are anomaly context, not deterministic daily forecasts.","rainChanceEstimate is adjusted historical wet-day frequency, not calibrated daily precipitation probability.","A passing data-completeness gate does not establish forecast accuracy; archived forecast-versus-observation pairs are needed for skill verification.","Monthly sample checks use the same production classifier and do not alter UI or thresholds."]};
 await fs.mkdir("artifacts/eight-country-validation",{recursive:true});
 await fs.writeFile("artifacts/eight-country-validation/eight-country-90day-validation.json",JSON.stringify(report,null,2));
 const lines=["# Eight-Country D17-D90 and Monthly Engine Validation","",`Generated: ${report.generatedAt}`,`Reference date (Asia/Taipei): ${referenceDate}`,"",`**All 80 regional points:** ${report.allPass?"PASS":"FAIL"}`,"","| Country | Subregions | Passed | Failed | D17-D45 combined coverage | D46-D90 combined coverage |","|---|---:|---:|---:|---:|---:|",...countrySummary.map(x=>`| ${x.countryNameZh} | ${x.subregions} | ${x.passed} | ${x.failed} | ${(x.meanD17D45Coverage*100).toFixed(1)}% | ${(x.meanD46D90Coverage*100).toFixed(1)}% |`),"","## Per-subregion result","", "| Country | Subregion | Representative | D17-D45 | D46-D90 | Missing core fields | Error | Result |","|---|---|---|---:|---:|---:|---|---|",...results.map(x=>`| ${x.countryNameZh||x.countryCode} | ${x.subregion||x.subregionId} | ${x.representativeCourseName||"—"} | ${x.d17D45?.combined??0}/29 | ${x.d46D90?.combined??0}/45 | ${(x.total?.missingHigh||0)+(x.total?.missingLow||0)+(x.total?.missingRainAmount||0)+(x.total?.missingRainFrequency||0)} | ${(x.error||"—").replaceAll("|","/")} | ${x.pass?"PASS":"FAIL"} |`),"","## Limitations",...report.limitations.map(x=>"- "+x)];
