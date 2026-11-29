@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {fetchOkinawaLongRange,interpretPrecipitationEfi} from "../assets/js/long-range-api.js";
+import {fetchOkinawaLongRange,interpretPrecipitationEfi,fetchCourseHistoricalWeekNormals} from "../assets/js/long-range-api.js";
 
 test("long-range adapter requests weekly and monthly ECMWF seasonal diagnostics for three Okinawa zones",async()=>{
  const urls=[];
@@ -37,4 +37,30 @@ test("EFI is interpreted as a qualitative anomaly signal, not probability",()=>{
  assert.equal(interpretPrecipitationEfi(-0.7).tone,"dry");
  assert.equal(interpretPrecipitationEfi(0.1).tone,"neutral");
  assert.equal(interpretPrecipitationEfi(null).tone,"unknown");
+});
+
+
+test("stored 80-region ERA5 normals preserve nested sample counts and sample-weighted means",async()=>{
+ const daily=Array.from({length:365},(_,i)=>({
+  dayOfYear:i+1,
+  sampleDays:{rain:i+1,high:900,low:900},
+  rainSampleYears:30,temperatureSampleYears:30,
+  rainFrequency:50,rainMean:i+1,rainP10:0,rainP50:1,rainP90:4,
+  highMean:25,lowMean:18,highP90:28,lowP10:15
+ }));
+ const dataset={
+  regionCount:80,referencePeriod:"1991-2020",
+  provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
+  regions:{test_region:{id:"test_region",status:"complete",daily}}
+ };
+ const mock=async()=>({ok:true,json:async()=>dataset});
+ const course={id:"test-course",regionalClimate:{subregionId:"test_region",representativePoint:{latitude:26,longitude:128},timezone:"Asia/Tokyo"}};
+ const result=await fetchCourseHistoricalWeekNormals(course,["2027-01-16"],mock);
+ const day=result.days[0];
+ const weighted=Array.from({length:31},(_,i)=>(i+1)*(i+1)).reduce((a,b)=>a+b,0)/
+  Array.from({length:31},(_,i)=>i+1).reduce((a,b)=>a+b,0);
+ assert.equal(day.sampleDays.rain,16);
+ assert.equal(day.sampleDays.temperature,900);
+ assert.equal(day.rainSampleYears,30);
+ assert.ok(Math.abs(day.rainMean-weighted)<1e-10);
 });
