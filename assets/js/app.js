@@ -8,7 +8,7 @@ import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendatio
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
-import {getAppMonthlyTop3Selection} from "./monthly-top3-app-integration.js";
+import {getAppMonthlyTop3Selection,getAppMonthlyTop3Months} from "./monthly-top3-app-integration.js";
 const $=id=>document.getElementById(id),S={};
 let climateBackAction=null,departureFormReturnAction=null,departureCoursePriorityIds=[],exitConfirmed=false,exitDialogOpen=false;
 function ensureHomeExitGuard(){
@@ -516,13 +516,25 @@ function resolveMonthlyTop3SubregionId(country,subregion,courses=[]){
 function appendMonthlyTop3Panel(container,group,month){
  if(!group.subregionId)return;
  const panel=node("section",undefined,"monthly-top3-app-panel");
- panel.append(node("h3","本分區本月推薦五天行程 Top 3"));
+ panel.append(node("h3","本分區每月推薦五天行程 Top 3"));
  panel.append(node("p","依本分區及月份獨立排序；排名僅代表相對候選，不保證天氣或實際適打。","monthly-analysis-note"));
+ const monthLabel=node("label","選擇推薦月份","monthly-top3-month-label");
+ const monthSelect=node("select",undefined,"monthly-top3-month-select");
+ monthSelect.setAttribute("aria-label","選擇本分區 Top 3 推薦月份");
+ monthLabel.append(monthSelect);panel.append(monthLabel);
  const body=node("div",undefined,"monthly-top3-app-list");
  body.append(node("p","正在讀取本分區推薦資料…","monthly-analysis-note"));
  panel.append(body);container.append(panel);
- getAppMonthlyTop3Selection({countryCode:group.country,subregionId:group.subregionId,month,subregion:{id:group.subregionId,countryCode:group.country,label:group.subregion},url:"./public/data/asia-80-region-monthly-top3-display-policy.json"})
-  .then(model=>{
+ const args={countryCode:group.country,subregionId:group.subregionId,
+  subregion:{id:group.subregionId,countryCode:group.country,label:group.subregion},
+  url:"./public/data/asia-80-region-monthly-top3-display-policy.json"};
+ let requestSequence=0;
+ const renderSelection=async selectedMonth=>{
+  const sequence=++requestSequence;
+  body.replaceChildren(node("p","正在讀取 "+selectedMonth+" 推薦資料…","monthly-analysis-note"));
+  try{
+   const model=await getAppMonthlyTop3Selection({...args,month:selectedMonth});
+   if(sequence!==requestSequence)return;
    body.replaceChildren();
    if(!model){body.append(node("p","本月份尚無可用的 Top 3 推薦資料。","monthly-analysis-note"));return}
    body.append(node("p",model.qualityLabelZh+"。"+model.guidanceZh,"monthly-source-note"));
@@ -537,8 +549,22 @@ function appendMonthlyTop3Panel(container,group,month){
     if(item.displayReasons?.length)card.append(node("p","注意："+item.displayReasons.join("、"),"risk-summary"));
     body.append(card);
    }
-  })
-  .catch(error=>{body.replaceChildren(node("p","推薦資料暫時無法載入；原有月分析不受影響。","monthly-analysis-note"))});
+  }catch(error){
+   if(sequence!==requestSequence)return;
+   body.replaceChildren(node("p","推薦資料暫時無法載入；原有月分析不受影響。","monthly-analysis-note"));
+  }
+ };
+ getAppMonthlyTop3Months(args).then(months=>{
+  monthSelect.replaceChildren();
+  for(const value of months)monthSelect.add(new Option(value,value));
+  if(!months.length){body.replaceChildren(node("p","本分區目前沒有可用的月份推薦資料。","monthly-analysis-note"));return}
+  const initial=months.includes(month)?month:months[0];
+  monthSelect.value=initial;
+  renderSelection(initial);
+ }).catch(()=>{
+  body.replaceChildren(node("p","推薦月份目錄暫時無法載入；原有月分析不受影響。","monthly-analysis-note"));
+ });
+ monthSelect.addEventListener("change",()=>renderSelection(monthSelect.value));
 }
 function coursesForSubregion(courses,subregion){
  const tokens=subregion.split(/[・／]/).map(x=>x.trim()).filter(Boolean);
