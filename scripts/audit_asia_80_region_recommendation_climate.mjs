@@ -98,6 +98,12 @@ export function buildRecommendationClimateAudit(source, recommendations) {
     recommendationCount: bucket.recommendationCount,
     cautionCount: bucket.cautionCount,
     reviewStatus: bucket.cautionCount === 0 ? "no_major_flag" : bucket.cautionCount === bucket.recommendationCount ? "all_recommendations_flagged" : "mixed_caution",
+    reviewLabelZh: bucket.cautionCount === 0 ? "未觸發主要歷史氣候警示" : bucket.cautionCount === bucket.recommendationCount ? "三個推薦時段均有氣候風險" : "部分推薦時段有氣候風險",
+    userGuidanceZh: bucket.cautionCount === 0
+      ? "可優先比較這三個時段；仍須查看出發前短期天氣預報"
+      : bucket.cautionCount === bucket.recommendationCount
+        ? "三個時段均須審慎評估；建議比較其他月份或相鄰分區"
+        : "先比較沒有警示的推薦時段，再評估有警示的日期",
     flags: [...bucket.flags].sort(),
     recommendations: bucket.recommendations
   })).sort((a,b) => a.countryCode.localeCompare(b.countryCode) || a.subregionId.localeCompare(b.subregionId) || a.departureMonth.localeCompare(b.departureMonth));
