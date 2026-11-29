@@ -175,7 +175,11 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
-  const snowRelevant=["JP","KR"].includes(course.countryCode);\n  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=1));\n  const activeSnow=snowRelevant&&Number.isFinite(r.snowfall)&&r.snowfall>0;\n  const adjustedGrade=snowRisk?3:activeSnow?Math.max(grade,2):grade;\n  r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
+  const snowRelevant=["JP","KR"].includes(course.countryCode);
+  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=1));
+  const activeSnow=snowRelevant&&Number.isFinite(r.snowfall)&&r.snowfall>0;
+  const adjustedGrade=snowRisk?3:activeSnow?Math.max(grade,2):grade;
+  r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
  const assessment=node("section",undefined,"departure-week-analysis");
