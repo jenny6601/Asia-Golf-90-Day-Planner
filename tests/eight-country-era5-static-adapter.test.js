@@ -21,7 +21,7 @@ function snowDataset(){
   snowfallDayFrequency:i<31?10:0
  }));
  return {schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
-  referencePeriod:"1991-2020",regionCount:80,regions:{"JP-OKI-MAIN-SOUTH":{
+  referencePeriod:"1991-2020",regionCount:43,regions:{"JP-OKI-MAIN-SOUTH":{
    id:"JP-OKI-MAIN-SOUTH",status:"complete",daily
   }}};
 }
