@@ -50,26 +50,27 @@ test("course forecast requests daily weather condition and apparent temperature 
  assert.equal(result.courses[0].daily.weather_code[0],1);
 });
 
-test("snowfall amount and snow depth are not requested for any country",async()=>{
- for(const countryCode of ["JP","KR","CN","VN","TH","MY","SG","ID"]){
+test("snowfall fields are requested only for Japan and Korea courses",async()=>{
+ for(const countryCode of ["JP","KR","TH"]){
   let daily;
   await fetchCourseForecast([{id:"test",name:"Test",countryCode,latitude:1,longitude:1,timezone:"Asia/Tokyo"}],async url=>{
    daily=new URL(url).searchParams.get("daily");
-   return {ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:1,longitude:1,daily:{time:["2026-12-01"],weather_code:[71]},hourly:{time:["2026-12-01T06:00"]}})};
+   return {ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:1,longitude:1,daily:{time:["2026-12-01"],snowfall_sum:[0],snow_depth_mean:[0]},hourly:{time:["2026-12-01T06:00"]}})};
   });
-  assert.equal(daily.includes("snowfall_sum"),false,countryCode);
-  assert.equal(daily.includes("snow_depth_mean"),false,countryCode);
-  assert.equal(daily.includes("weather_code"),true,countryCode);
+  assert.equal(daily.includes("snowfall_sum"),countryCode==="JP"||countryCode==="KR");
+  assert.equal(daily.includes("snow_depth_mean"),countryCode==="JP"||countryCode==="KR");
  }
 });
 
-test("Japan and Korea forecasts retain snow weather codes for safety assessment",async()=>{
+
+test("Japan and Korea course forecasts preserve real snowfall and snow-depth values",async()=>{
  for(const countryCode of ["JP","KR"]){
-  const daily={time:["2026-12-01","2026-12-02"],weather_code:[71,3]};
-  const result=await fetchCourseForecast([{id:"snow-test",name:"Snow Test",countryCode,latitude:35,longitude:139,timezone:"Asia/Tokyo"}],async url=>{
-   assert.match(new URL(url).searchParams.get("daily"),/weather_code/);
-   return {ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:35,longitude:139,daily,hourly:{time:["2026-12-01T06:00"]}})};
-  });
+  const daily={time:["2026-12-01","2026-12-02"],weather_code:[71,3],snowfall_sum:[2.4,0],snow_depth_mean:[1.2,0]};
+  const result=await fetchCourseForecast([{id:"snow-test",name:"Snow Test",countryCode,latitude:35,longitude:139,timezone:"Asia/Tokyo"}],async()=>({
+   ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:35,longitude:139,daily,hourly:{time:["2026-12-01T06:00"]}})
+  }));
+  assert.deepEqual(result.courses[0].daily.snowfall_sum,[2.4,0]);
+  assert.deepEqual(result.courses[0].daily.snow_depth_mean,[1.2,0]);
   assert.deepEqual(result.courses[0].daily.weather_code,[71,3]);
  }
 });
