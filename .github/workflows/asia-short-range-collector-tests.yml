@@ -1,4 +1,4 @@
-name: Asia short-range collector tests
+name: Asia short-range collector and comparison tests
 
 on:
   push:
@@ -6,7 +6,9 @@ on:
       - phase1-station-independent-multisource
     paths:
       - "scripts/collect_asia_short_range_sources.py"
+      - "scripts/compare_asia_short_range_sources.py"
       - "tests/test_asia_short_range_collector.py"
+      - "tests/test_asia_short_range_comparison.py"
       - ".github/workflows/asia-short-range-collector-tests.yml"
   workflow_dispatch:
 
@@ -23,7 +25,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile collector
-        run: python -m py_compile scripts/collect_asia_short_range_sources.py
-      - name: Run collector unit tests
-        run: python -m unittest discover -s tests -p "test_asia_short_range_collector.py" -v
+      - name: Compile collector and comparator
+        run: |
+          python -m py_compile scripts/collect_asia_short_range_sources.py
+          python -m py_compile scripts/compare_asia_short_range_sources.py
+      - name: Run collector and comparison unit tests
+        run: python -m unittest discover -s tests -p "test_asia_short_range_*.py" -v
