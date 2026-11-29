@@ -187,6 +187,14 @@ export function buildEightCountrySnapshotRecord({
     quality: {
       forecastDateCount: daily.time.length,
       forecastDailyFieldsComplete: Object.values(daily.coverage).every(x => x.valid === x.expected && x.expected > 0),
+      forecastFirst15DaysComplete: daily.time.length >= 15 && [
+        ...DAILY_FIELDS,
+        ...(countryCode === "JP" || countryCode === "KR" ? ["snowfall_sum"] : [])
+      ].every(key => daily.fields[key]?.slice(0, 15).length === 15 && daily.fields[key].slice(0, 15).every(finite)),
+      forecastDay16HasMissingValues: daily.time.length >= 16 && [
+        ...DAILY_FIELDS,
+        ...(countryCode === "JP" || countryCode === "KR" ? ["snowfall_sum"] : [])
+      ].some(key => !finite(daily.fields[key]?.[15])),
       seasonalWeeklyFieldsAvailable: Object.values(weekly.coverage).some(x => x.valid > 0),
       seasonalMonthlyFieldsAvailable: Object.values(monthly.coverage).some(x => x.valid > 0),
       historicalReferenceDays: history.length,
