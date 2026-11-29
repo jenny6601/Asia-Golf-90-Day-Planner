@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {fetchOkinawaLongRange,interpretPrecipitationEfi,fetchCourseHistoricalWeekNormals} from "../assets/js/long-range-api.js";
+import {fetchOkinawaLongRange,interpretPrecipitationEfi,fetchCourseHistoricalWeekNormals,fetchCourseSeasonalForecast} from "../assets/js/long-range-api.js";
 
 test("long-range adapter requests weekly and monthly ECMWF seasonal diagnostics for three Okinawa zones",async()=>{
  const urls=[];
@@ -63,4 +63,50 @@ test("stored 80-region ERA5 normals preserve nested sample counts and sample-wei
  assert.equal(day.sampleDays.temperature,900);
  assert.equal(day.rainSampleYears,30);
  assert.ok(Math.abs(day.rainMean-weighted)<1e-10);
+});
+
+test("seasonal API rejects time axes with invalid or unsorted dates",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  weekly:{time:["2026-12-14","2026-12-07"],precipitation_efi:[0.7,0.2]},
+  monthly:{time:["2027-01-01"],precipitation_anomaly:[2]}
+ })});
+ await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
+});
+
+test("seasonal API ignores malformed metric arrays and keeps valid monthly fallback",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  weekly:{time:["2026-12-14","2026-12-21"],precipitation_efi:[0.8]},
+  monthly:{time:["2027-01-01"],precipitation_mean:[150],precipitation_anomaly:[25],temperature_2m_anomaly:[1]}
+ })});
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.equal(result.weekly,null);
+ assert.deepEqual(result.monthly.time,["2027-01-01"]);
+ assert.equal(result.seasonalQuality.weekly.reason,"no-numeric-signal");
+ assert.equal(result.seasonalQuality.monthly.valid,true);
+ assert.equal(result.seasonalQuality.monthly.signalFields,3);
+});
+
+test("seasonal API rejects time-only or non-numeric payloads",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  weekly:{time:["2026-12-14"],precipitation_efi:[null]},
+  monthly:{time:["2027-01-01"],temperature_2m_anomaly:[null]}
+ })});
+ await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
+});
+
+test("seasonal API reports independent weekly and monthly coverage",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  weekly:{time:["2026-12-14"],precipitation_efi:[0.6],precipitation_anomaly_gt0:[70]},
+  monthly:{time:["2027-01-01"],precipitation_anomaly:[20]}
+ })});
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.equal(result.seasonalQuality.weekly.valid,true);
+ assert.equal(result.seasonalQuality.weekly.periods,1);
+ assert.equal(result.seasonalQuality.weekly.signalFields,2);
+ assert.equal(result.seasonalQuality.monthly.valid,true);
+ assert.equal(result.seasonalQuality.monthly.signalFields,1);
 });
