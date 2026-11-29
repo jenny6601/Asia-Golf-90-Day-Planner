@@ -1,0 +1,29 @@
+name: Phase 1 multi-source policy checks
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "config/global/phase1-multisource-source-policy.json"
+      - "tests/phase1-multisource-source-policy.test.mjs"
+      - ".github/workflows/phase1-multisource-policy-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate policy JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('config/global/phase1-multisource-source-policy.json','utf8'))"
+      - name: Run Phase 1 policy contract tests
+        run: node --test tests/phase1-multisource-source-policy.test.mjs
