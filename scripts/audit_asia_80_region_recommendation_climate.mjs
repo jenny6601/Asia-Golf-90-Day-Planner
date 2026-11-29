@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 /**
  * Read-only climate plausibility audit for the 80-region monthly Top 3 report.
@@ -93,17 +94,20 @@ export function buildRecommendationClimateAudit(source, recommendations) {
   };
 }
 
-const sourcePath = process.argv[2] || "artifacts/asia-80-region-d17-d90-outlook.json";
-const recommendationPath = process.argv[3] || "artifacts/asia-80-region-golf-recommendations.json";
-const outputPath = process.argv[4] || "artifacts/asia-80-region-recommendation-climate-audit.json";
-const source = JSON.parse(await fs.readFile(sourcePath, "utf8"));
-const recommendations = JSON.parse(await fs.readFile(recommendationPath, "utf8"));
-const report = buildRecommendationClimateAudit(source, recommendations);
-await fs.writeFile(outputPath, JSON.stringify(report, null, 2));
-console.log(JSON.stringify({
-  totalRegions: report.totalRegions,
-  totalWindows: report.totalWindows,
-  cautionWindows: report.cautionWindows,
-  noMajorFlagWindows: report.noMajorFlagWindows,
-  byCountry: report.byCountry
-}));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const sourcePath = process.argv[2] || "artifacts/asia-80-region-d17-d90-outlook.json";
+  const recommendationPath = process.argv[3] || "artifacts/asia-80-region-golf-recommendations.json";
+  const outputPath = process.argv[4] || "artifacts/asia-80-region-recommendation-climate-audit.json";
+  const source = JSON.parse(await fs.readFile(sourcePath, "utf8"));
+  const recommendations = JSON.parse(await fs.readFile(recommendationPath, "utf8"));
+  const report = buildRecommendationClimateAudit(source, recommendations);
+  await fs.writeFile(outputPath, JSON.stringify(report, null, 2));
+  console.log(JSON.stringify({
+    totalRegions: report.totalRegions,
+    totalWindows: report.totalWindows,
+    cautionWindows: report.cautionWindows,
+    noMajorFlagWindows: report.noMajorFlagWindows,
+    byCountry: report.byCountry
+  }));
+  
+}
