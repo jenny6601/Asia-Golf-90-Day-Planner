@@ -3,7 +3,7 @@
   "archiveType": "asia-golf-climate-eight-country-daily-forecast-snapshot",
   "runDateTaipei": "2026-11-30",
   "runDateTimezone": "Asia/Taipei",
-  "generatedAt": "2026-11-29T22:24:24.250Z",
+  "generatedAt": "2026-11-29T22:28:59.348Z",
   "localDateRange": {
     "earliest": "2026-11-30",
     "latest": "2026-11-30"
@@ -45,10 +45,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:30.909Z",
+        "retrievedAt": "2026-11-29T22:28:01.583Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -2445,13 +2445,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 6,
+                "suitable": 5,
                 "watch": 1,
                 "poor": 24
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -2523,11 +2523,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -2963,10 +2958,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:31.691Z",
+        "retrievedAt": "2026-11-29T22:28:02.335Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -5364,12 +5359,12 @@
               "label": "不優先安排",
               "counts": {
                 "suitable": 4,
-                "watch": 2,
+                "watch": 1,
                 "poor": 25
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -5439,11 +5434,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 2,
-                "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 2,
                 "status": "可打"
               },
@@ -5881,10 +5871,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:32.449Z",
+        "retrievedAt": "2026-11-29T22:28:02.988Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -8281,13 +8271,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 18,
                 "poor": 5
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -8359,11 +8349,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -8799,10 +8784,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:33.183Z",
+        "retrievedAt": "2026-11-29T22:28:03.650Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -11199,13 +11184,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 5,
+                "suitable": 4,
                 "watch": 0,
                 "poor": 26
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -11277,11 +11262,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -11717,10 +11697,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:33.921Z",
+        "retrievedAt": "2026-11-29T22:28:04.318Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -14117,13 +14097,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 5,
+                "suitable": 4,
                 "watch": 8,
                 "poor": 18
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -14195,11 +14175,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -14635,10 +14610,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:34.650Z",
+        "retrievedAt": "2026-11-29T22:28:05.196Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -17035,13 +17010,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 11,
                 "poor": 12
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -17113,11 +17088,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -17553,10 +17523,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:35.385Z",
+        "retrievedAt": "2026-11-29T22:28:06.063Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -19954,12 +19924,12 @@
               "label": "不優先安排",
               "counts": {
                 "suitable": 5,
-                "watch": 12,
+                "watch": 11,
                 "poor": 14
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -20031,11 +20001,6 @@
                 "date": "2026-12-14",
                 "grade": 1,
                 "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 2,
-                "status": "可打"
               },
               {
                 "date": "2026-12-16",
@@ -20471,10 +20436,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:36.079Z",
+        "retrievedAt": "2026-11-29T22:28:07.035Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -22871,13 +22836,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 17,
                 "poor": 6
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -22947,11 +22912,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -23389,10 +23349,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:36.775Z",
+        "retrievedAt": "2026-11-29T22:28:08.128Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -25789,13 +25749,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 1,
+                "suitable": 0,
                 "watch": 0,
                 "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -25867,11 +25827,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -26307,10 +26262,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:37.526Z",
+        "retrievedAt": "2026-11-29T22:28:08.995Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -28707,13 +28662,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 2,
+                "suitable": 1,
                 "watch": 0,
                 "poor": 29
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -28785,11 +28740,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -29225,10 +29175,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:38.165Z",
+        "retrievedAt": "2026-11-29T22:28:09.816Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -31627,11 +31577,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -31701,11 +31651,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -32143,10 +32088,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:38.916Z",
+        "retrievedAt": "2026-11-29T22:28:10.874Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -34544,12 +34489,12 @@
               "label": "不優先安排",
               "counts": {
                 "suitable": 0,
-                "watch": 1,
+                "watch": 0,
                 "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -34621,11 +34566,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 2,
-                "status": "可打"
               },
               {
                 "date": "2026-12-16",
@@ -35061,10 +35001,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:39.607Z",
+        "retrievedAt": "2026-11-29T22:28:11.740Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -37461,13 +37401,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 9,
+                "suitable": 8,
                 "watch": 16,
                 "poor": 6
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -37538,11 +37478,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
                 "status": "適打"
               },
               {
@@ -37979,10 +37914,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:40.279Z",
+        "retrievedAt": "2026-11-29T22:28:12.650Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -40379,13 +40314,13 @@
             "summary": {
               "label": "降雨需留意",
               "counts": {
-                "suitable": 11,
+                "suitable": 10,
                 "watch": 14,
                 "poor": 6
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -40456,11 +40391,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -40897,10 +40827,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:41.003Z",
+        "retrievedAt": "2026-11-29T22:28:13.758Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -43297,13 +43227,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 7,
+                "suitable": 6,
                 "watch": 6,
                 "poor": 18
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -43374,11 +43304,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -43815,10 +43740,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:41.675Z",
+        "retrievedAt": "2026-11-29T22:28:14.568Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -46215,13 +46140,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 13,
                 "poor": 10
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -46293,11 +46218,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -46733,10 +46653,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:42.340Z",
+        "retrievedAt": "2026-11-29T22:28:15.465Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -49133,13 +49053,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 9,
+                "suitable": 8,
                 "watch": 18,
                 "poor": 4
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -49210,11 +49130,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -49651,10 +49566,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:43.013Z",
+        "retrievedAt": "2026-11-29T22:28:16.290Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -52051,13 +51966,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 19,
                 "poor": 4
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -52129,11 +52044,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -52569,10 +52479,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:43.706Z",
+        "retrievedAt": "2026-11-29T22:28:17.085Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -54969,13 +54879,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 6,
+                "suitable": 5,
                 "watch": 6,
                 "poor": 19
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -55047,11 +54957,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -55487,10 +55392,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:44.396Z",
+        "retrievedAt": "2026-11-29T22:28:17.984Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -57887,13 +57792,13 @@
             "summary": {
               "label": "大致適打",
               "counts": {
-                "suitable": 19,
+                "suitable": 18,
                 "watch": 5,
                 "poor": 7
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -57964,11 +57869,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -58405,10 +58305,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:45.049Z",
+        "retrievedAt": "2026-11-29T22:28:18.744Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -60805,13 +60705,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 12,
                 "poor": 11
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -60883,11 +60783,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -61323,10 +61218,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:45.767Z",
+        "retrievedAt": "2026-11-29T22:28:19.678Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -63723,13 +63618,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 9,
+                "suitable": 8,
                 "watch": 17,
                 "poor": 5
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -63799,11 +63694,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 1,
                 "status": "適打"
               },
@@ -64241,10 +64131,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:46.494Z",
+        "retrievedAt": "2026-11-29T22:28:20.533Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -66641,13 +66531,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 17,
                 "poor": 6
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -66717,11 +66607,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 1,
                 "status": "適打"
               },
@@ -67159,10 +67044,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:47.346Z",
+        "retrievedAt": "2026-11-29T22:28:21.628Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -69559,13 +69444,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 18,
                 "poor": 5
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -69636,11 +69521,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -70077,10 +69957,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:48.094Z",
+        "retrievedAt": "2026-11-29T22:28:22.594Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -72477,13 +72357,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 6,
+                "suitable": 5,
                 "watch": 19,
                 "poor": 6
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -72555,11 +72435,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -73040,10 +72915,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:48.835Z",
+        "retrievedAt": "2026-11-29T22:28:23.370Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -75440,13 +75315,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 6,
+                "suitable": 5,
                 "watch": 17,
                 "poor": 8
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -75517,11 +75392,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -75958,10 +75828,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:49.526Z",
+        "retrievedAt": "2026-11-29T22:28:24.145Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -78358,13 +78228,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 8,
+                "suitable": 7,
                 "watch": 14,
                 "poor": 9
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -78434,11 +78304,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -78876,10 +78741,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:50.273Z",
+        "retrievedAt": "2026-11-29T22:28:24.966Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -81277,12 +81142,12 @@
               "label": "不優先安排",
               "counts": {
                 "suitable": 0,
-                "watch": 3,
+                "watch": 2,
                 "poor": 28
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -81354,11 +81219,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 2,
-                "status": "可打"
               },
               {
                 "date": "2026-12-16",
@@ -81794,10 +81654,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:51.001Z",
+        "retrievedAt": "2026-11-29T22:28:25.746Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -84196,11 +84056,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -84270,11 +84130,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -84712,10 +84567,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:51.677Z",
+        "retrievedAt": "2026-11-29T22:28:26.520Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -87112,13 +86967,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 4,
+                "suitable": 3,
                 "watch": 2,
                 "poor": 25
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -87190,11 +87045,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -87630,10 +87480,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:52.362Z",
+        "retrievedAt": "2026-11-29T22:28:27.220Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -90030,13 +89880,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 1,
+                "suitable": 0,
                 "watch": 0,
                 "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -90108,11 +89958,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -90548,10 +90393,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:53.119Z",
+        "retrievedAt": "2026-11-29T22:28:27.992Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -92948,13 +92793,13 @@
             "summary": {
               "label": "降雨需留意",
               "counts": {
-                "suitable": 16,
+                "suitable": 15,
                 "watch": 5,
                 "poor": 10
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -93026,11 +92871,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -93466,10 +93306,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:53.803Z",
+        "retrievedAt": "2026-11-29T22:28:28.807Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -95866,13 +95706,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 5,
+                "suitable": 4,
                 "watch": 1,
                 "poor": 25
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -95944,11 +95784,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -96384,10 +96219,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:54.530Z",
+        "retrievedAt": "2026-11-29T22:28:29.885Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -98784,13 +98619,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 5,
+                "suitable": 4,
                 "watch": 0,
                 "poor": 26
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -98860,11 +98695,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -99302,10 +99132,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:55.263Z",
+        "retrievedAt": "2026-11-29T22:28:30.776Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -101702,13 +101532,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 4,
+                "suitable": 3,
                 "watch": 0,
                 "poor": 27
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -101780,11 +101610,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -102220,10 +102045,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:55.989Z",
+        "retrievedAt": "2026-11-29T22:28:31.607Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -104620,13 +104445,13 @@
             "summary": {
               "label": "大致適打",
               "counts": {
-                "suitable": 24,
+                "suitable": 23,
                 "watch": 2,
                 "poor": 5
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -104698,11 +104523,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -105138,10 +104958,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:56.716Z",
+        "retrievedAt": "2026-11-29T22:28:32.421Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -107538,13 +107358,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 4,
+                "suitable": 3,
                 "watch": 19,
                 "poor": 8
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -107616,11 +107436,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -108056,10 +107871,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:57.407Z",
+        "retrievedAt": "2026-11-29T22:28:33.150Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -110456,13 +110271,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 7,
+                "suitable": 6,
                 "watch": 2,
                 "poor": 22
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -110534,11 +110349,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -110974,10 +110784,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:58.095Z",
+        "retrievedAt": "2026-11-29T22:28:33.806Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -113330,13 +113140,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 1,
+                "suitable": 0,
                 "watch": 0,
                 "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -113408,11 +113218,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -113848,10 +113653,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:58.827Z",
+        "retrievedAt": "2026-11-29T22:28:34.450Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -116204,13 +116009,13 @@
             "summary": {
               "label": "大致適打",
               "counts": {
-                "suitable": 23,
+                "suitable": 22,
                 "watch": 2,
                 "poor": 6
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -116280,11 +116085,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -116722,10 +116522,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:23:59.555Z",
+        "retrievedAt": "2026-11-29T22:28:35.109Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -119080,11 +118880,11 @@
               "counts": {
                 "suitable": 17,
                 "watch": 2,
-                "poor": 12
+                "poor": 11
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -119154,11 +118954,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -119596,10 +119391,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:00.280Z",
+        "retrievedAt": "2026-11-29T22:28:35.744Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -121952,13 +121747,13 @@
             "summary": {
               "label": "降雨需留意",
               "counts": {
-                "suitable": 19,
+                "suitable": 18,
                 "watch": 4,
                 "poor": 8
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -122030,11 +121825,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -122470,10 +122260,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:01.018Z",
+        "retrievedAt": "2026-11-29T22:28:36.406Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -124826,13 +124616,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 27,
+                "suitable": 26,
                 "watch": 3,
                 "poor": 1
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -124902,11 +124692,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -125344,10 +125129,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:01.698Z",
+        "retrievedAt": "2026-11-29T22:28:37.141Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -127701,12 +127486,12 @@
               "label": "不優先安排",
               "counts": {
                 "suitable": 6,
-                "watch": 21,
+                "watch": 20,
                 "poor": 4
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -127776,11 +127561,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 2,
-                "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 2,
                 "status": "可打"
               },
@@ -128218,10 +127998,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:02.365Z",
+        "retrievedAt": "2026-11-29T22:28:37.799Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -130574,13 +130354,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 31,
+                "suitable": 30,
                 "watch": 0,
                 "poor": 0
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -130650,11 +130430,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -131092,10 +130867,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:03.090Z",
+        "retrievedAt": "2026-11-29T22:28:38.471Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -133450,11 +133225,11 @@
               "counts": {
                 "suitable": 3,
                 "watch": 3,
-                "poor": 25
+                "poor": 24
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -133526,11 +133301,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 3,
-                "status": "不適"
               },
               {
                 "date": "2026-12-16",
@@ -133966,10 +133736,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:03.823Z",
+        "retrievedAt": "2026-11-29T22:28:39.553Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -136324,11 +136094,11 @@
               "counts": {
                 "suitable": 4,
                 "watch": 1,
-                "poor": 26
+                "poor": 25
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -136398,11 +136168,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -136840,10 +136605,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:04.496Z",
+        "retrievedAt": "2026-11-29T22:28:40.274Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -139197,12 +138962,12 @@
               "label": "降雨需留意",
               "counts": {
                 "suitable": 16,
-                "watch": 5,
+                "watch": 4,
                 "poor": 10
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -139274,11 +139039,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 2,
-                "status": "可打"
               },
               {
                 "date": "2026-12-16",
@@ -139714,10 +139474,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:05.185Z",
+        "retrievedAt": "2026-11-29T22:28:40.892Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -142070,13 +141830,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 26,
+                "suitable": 25,
                 "watch": 3,
                 "poor": 2
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -142148,11 +141908,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -142588,10 +142343,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:05.891Z",
+        "retrievedAt": "2026-11-29T22:28:41.794Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -144944,13 +144699,13 @@
             "summary": {
               "label": "降雨需留意",
               "counts": {
-                "suitable": 13,
+                "suitable": 12,
                 "watch": 3,
                 "poor": 15
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -145022,11 +144777,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -145462,10 +145212,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:06.567Z",
+        "retrievedAt": "2026-11-29T22:28:42.805Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -147818,13 +147568,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 26,
+                "suitable": 25,
                 "watch": 1,
                 "poor": 4
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -147896,11 +147646,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -148336,10 +148081,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:07.293Z",
+        "retrievedAt": "2026-11-29T22:28:43.539Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -150692,13 +150437,13 @@
             "summary": {
               "label": "降雨需留意",
               "counts": {
-                "suitable": 10,
+                "suitable": 9,
                 "watch": 3,
                 "poor": 18
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -150768,11 +150513,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -151210,10 +150950,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:08.025Z",
+        "retrievedAt": "2026-11-29T22:28:44.192Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -153566,13 +153306,13 @@
             "summary": {
               "label": "大致適打",
               "counts": {
-                "suitable": 19,
+                "suitable": 18,
                 "watch": 5,
                 "poor": 7
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -153643,11 +153383,6 @@
               {
                 "date": "2026-12-14",
                 "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
                 "status": "適打"
               },
               {
@@ -154084,10 +153819,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:08.767Z",
+        "retrievedAt": "2026-11-29T22:28:44.908Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -156442,11 +156177,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 16,
-                "poor": 15
+                "poor": 14
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -156516,11 +156251,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -156958,10 +156688,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:09.442Z",
+        "retrievedAt": "2026-11-29T22:28:45.807Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -159314,13 +159044,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 27,
+                "suitable": 26,
                 "watch": 4,
                 "poor": 0
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -159390,11 +159120,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 1,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 1,
                 "status": "適打"
               },
@@ -159832,10 +159557,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:10.130Z",
+        "retrievedAt": "2026-11-29T22:28:46.461Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -162188,13 +161913,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 25,
+                "suitable": 24,
                 "watch": 3,
                 "poor": 3
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -162266,11 +161991,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 0,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -162706,10 +162426,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:10.872Z",
+        "retrievedAt": "2026-11-29T22:28:47.115Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -165064,11 +164784,11 @@
               "counts": {
                 "suitable": 4,
                 "watch": 13,
-                "poor": 14
+                "poor": 13
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -165140,11 +164860,6 @@
                 "date": "2026-12-14",
                 "grade": 2,
                 "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 3,
-                "status": "不適"
               },
               {
                 "date": "2026-12-16",
@@ -165580,10 +165295,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:11.685Z",
+        "retrievedAt": "2026-11-29T22:28:47.839Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -167936,13 +167651,13 @@
             "summary": {
               "label": "整體適打",
               "counts": {
-                "suitable": 24,
+                "suitable": 23,
                 "watch": 4,
                 "poor": 3
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -168012,11 +167727,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 0,
-                "status": "適打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 0,
                 "status": "適打"
               },
@@ -168454,10 +168164,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:12.450Z",
+        "retrievedAt": "2026-11-29T22:28:48.488Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -170812,11 +170522,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 16,
-                "poor": 15
+                "poor": 14
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -170886,11 +170596,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -171328,10 +171033,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:13.188Z",
+        "retrievedAt": "2026-11-29T22:28:49.134Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -173686,11 +173391,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -173760,11 +173465,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -174202,10 +173902,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:13.919Z",
+        "retrievedAt": "2026-11-29T22:28:49.790Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -176560,11 +176260,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -176634,11 +176334,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -177076,10 +176771,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:14.660Z",
+        "retrievedAt": "2026-11-29T22:28:50.428Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -179434,11 +179129,11 @@
               "counts": {
                 "suitable": 1,
                 "watch": 3,
-                "poor": 27
+                "poor": 26
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -179508,11 +179203,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -179950,10 +179640,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:15.357Z",
+        "retrievedAt": "2026-11-29T22:28:51.058Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -182308,11 +181998,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -182382,11 +182072,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -182824,10 +182509,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:16.104Z",
+        "retrievedAt": "2026-11-29T22:28:51.691Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -185181,12 +184866,12 @@
               "label": "不優先安排",
               "counts": {
                 "suitable": 4,
-                "watch": 14,
+                "watch": 13,
                 "poor": 13
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -185256,11 +184941,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 2,
-                "status": "可打"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 2,
                 "status": "可打"
               },
@@ -185698,10 +185378,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:16.836Z",
+        "retrievedAt": "2026-11-29T22:28:52.349Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -188056,11 +187736,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -188130,11 +187810,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -188572,10 +188247,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:17.574Z",
+        "retrievedAt": "2026-11-29T22:28:52.985Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -190930,11 +190605,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -191004,11 +190679,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -191446,10 +191116,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:18.259Z",
+        "retrievedAt": "2026-11-29T22:28:53.575Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "SG",
           "countryNameZh": "新加坡",
@@ -193804,11 +193474,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -193878,11 +193548,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -194320,10 +193985,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:18.995Z",
+        "retrievedAt": "2026-11-29T22:28:54.299Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -196676,13 +196341,13 @@
             "summary": {
               "label": "不優先安排",
               "counts": {
-                "suitable": 6,
+                "suitable": 5,
                 "watch": 5,
                 "poor": 20
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -196754,11 +196419,6 @@
                 "date": "2026-12-14",
                 "grade": 3,
                 "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
-                "grade": 1,
-                "status": "適打"
               },
               {
                 "date": "2026-12-16",
@@ -197194,10 +196854,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:19.681Z",
+        "retrievedAt": "2026-11-29T22:28:54.954Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -199552,11 +199212,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -199626,11 +199286,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -200068,10 +199723,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:20.407Z",
+        "retrievedAt": "2026-11-29T22:28:55.602Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -202426,11 +202081,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -202500,11 +202155,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -202942,10 +202592,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:21.141Z",
+        "retrievedAt": "2026-11-29T22:28:56.246Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -205300,11 +204950,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -205374,11 +205024,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -205816,10 +205461,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:21.820Z",
+        "retrievedAt": "2026-11-29T22:28:56.867Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -208174,11 +207819,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -208248,11 +207893,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -208690,10 +208330,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:22.545Z",
+        "retrievedAt": "2026-11-29T22:28:57.669Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -211048,11 +210688,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -211122,11 +210762,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -211564,10 +211199,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:23.220Z",
+        "retrievedAt": "2026-11-29T22:28:58.328Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -213922,11 +213557,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -213996,11 +213631,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
@@ -214438,10 +214068,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:24:23.900Z",
+        "retrievedAt": "2026-11-29T22:28:58.998Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "f7a51671b93bcb7ab5e8feb2818aece95cb486df",
+        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -216796,11 +216426,11 @@
               "counts": {
                 "suitable": 0,
                 "watch": 0,
-                "poor": 31
+                "poor": 30
               },
-              "validDays": 31,
+              "validDays": 30,
               "expectedDays": 31,
-              "coverage": 1
+              "coverage": 0.967741935483871
             },
             "dailyGrades": [
               {
@@ -216870,11 +216500,6 @@
               },
               {
                 "date": "2026-12-14",
-                "grade": 3,
-                "status": "不適"
-              },
-              {
-                "date": "2026-12-15",
                 "grade": 3,
                 "status": "不適"
               },
