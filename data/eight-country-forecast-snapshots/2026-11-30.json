@@ -3,7 +3,7 @@
   "archiveType": "asia-golf-climate-eight-country-daily-forecast-snapshot",
   "runDateTaipei": "2026-11-30",
   "runDateTimezone": "Asia/Taipei",
-  "generatedAt": "2026-11-29T22:28:59.348Z",
+  "generatedAt": "2026-11-29T22:30:11.701Z",
   "localDateRange": {
     "earliest": "2026-11-30",
     "latest": "2026-11-30"
@@ -45,10 +45,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:01.583Z",
+        "retrievedAt": "2026-11-29T22:29:13.827Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -2958,10 +2958,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:02.335Z",
+        "retrievedAt": "2026-11-29T22:29:14.558Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -5871,10 +5871,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:02.988Z",
+        "retrievedAt": "2026-11-29T22:29:15.234Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -8784,10 +8784,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:03.650Z",
+        "retrievedAt": "2026-11-29T22:29:15.948Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -11697,10 +11697,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:04.318Z",
+        "retrievedAt": "2026-11-29T22:29:16.687Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -14610,10 +14610,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:05.196Z",
+        "retrievedAt": "2026-11-29T22:29:17.353Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -17523,10 +17523,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:06.063Z",
+        "retrievedAt": "2026-11-29T22:29:18.052Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -20436,10 +20436,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:07.035Z",
+        "retrievedAt": "2026-11-29T22:29:18.700Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -23349,10 +23349,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:08.128Z",
+        "retrievedAt": "2026-11-29T22:29:19.408Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -26262,10 +26262,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:08.995Z",
+        "retrievedAt": "2026-11-29T22:29:20.111Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -29175,10 +29175,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:09.816Z",
+        "retrievedAt": "2026-11-29T22:29:20.722Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -32088,10 +32088,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:10.874Z",
+        "retrievedAt": "2026-11-29T22:29:21.367Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -35001,10 +35001,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:11.740Z",
+        "retrievedAt": "2026-11-29T22:29:22.020Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -37914,10 +37914,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:12.650Z",
+        "retrievedAt": "2026-11-29T22:29:22.832Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -40827,10 +40827,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:13.758Z",
+        "retrievedAt": "2026-11-29T22:29:23.561Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -43740,10 +43740,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:14.568Z",
+        "retrievedAt": "2026-11-29T22:29:24.241Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -46653,10 +46653,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:15.465Z",
+        "retrievedAt": "2026-11-29T22:29:25.472Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -49566,10 +49566,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:16.290Z",
+        "retrievedAt": "2026-11-29T22:29:26.267Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -52479,10 +52479,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:17.085Z",
+        "retrievedAt": "2026-11-29T22:29:26.944Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -55392,10 +55392,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:17.984Z",
+        "retrievedAt": "2026-11-29T22:29:27.619Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -58305,10 +58305,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:18.744Z",
+        "retrievedAt": "2026-11-29T22:29:28.278Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -61218,10 +61218,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:19.678Z",
+        "retrievedAt": "2026-11-29T22:29:28.947Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -64131,10 +64131,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:20.533Z",
+        "retrievedAt": "2026-11-29T22:29:29.626Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -67044,10 +67044,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:21.628Z",
+        "retrievedAt": "2026-11-29T22:29:30.317Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -69957,10 +69957,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:22.594Z",
+        "retrievedAt": "2026-11-29T22:29:30.997Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -72915,10 +72915,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:23.370Z",
+        "retrievedAt": "2026-11-29T22:29:31.692Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -75828,10 +75828,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:24.145Z",
+        "retrievedAt": "2026-11-29T22:29:32.378Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -78741,10 +78741,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:24.966Z",
+        "retrievedAt": "2026-11-29T22:29:33.066Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -81654,10 +81654,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:25.746Z",
+        "retrievedAt": "2026-11-29T22:29:33.747Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -84567,10 +84567,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:26.520Z",
+        "retrievedAt": "2026-11-29T22:29:34.428Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -87480,10 +87480,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:27.220Z",
+        "retrievedAt": "2026-11-29T22:29:35.102Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -90393,10 +90393,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:27.992Z",
+        "retrievedAt": "2026-11-29T22:29:35.798Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "JP",
           "countryNameZh": "日本",
@@ -93306,10 +93306,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:28.807Z",
+        "retrievedAt": "2026-11-29T22:29:36.475Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -96219,10 +96219,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:29.885Z",
+        "retrievedAt": "2026-11-29T22:29:37.698Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -99132,10 +99132,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:30.776Z",
+        "retrievedAt": "2026-11-29T22:29:38.623Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -102045,10 +102045,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:31.607Z",
+        "retrievedAt": "2026-11-29T22:29:39.297Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -104958,10 +104958,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:32.421Z",
+        "retrievedAt": "2026-11-29T22:29:40.472Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -107871,10 +107871,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:33.150Z",
+        "retrievedAt": "2026-11-29T22:29:41.392Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "KR",
           "countryNameZh": "韓國",
@@ -110784,10 +110784,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:33.806Z",
+        "retrievedAt": "2026-11-29T22:29:42.075Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -113653,10 +113653,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:34.450Z",
+        "retrievedAt": "2026-11-29T22:29:42.762Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -116522,10 +116522,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:35.109Z",
+        "retrievedAt": "2026-11-29T22:29:43.454Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -119391,10 +119391,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:35.744Z",
+        "retrievedAt": "2026-11-29T22:29:44.135Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -122260,10 +122260,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:36.406Z",
+        "retrievedAt": "2026-11-29T22:29:44.834Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -125129,10 +125129,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:37.141Z",
+        "retrievedAt": "2026-11-29T22:29:45.516Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -127998,10 +127998,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:37.799Z",
+        "retrievedAt": "2026-11-29T22:29:46.202Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "CN",
           "countryNameZh": "中國",
@@ -130867,10 +130867,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:38.471Z",
+        "retrievedAt": "2026-11-29T22:29:46.882Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -133736,10 +133736,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:39.553Z",
+        "retrievedAt": "2026-11-29T22:29:48.619Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -136605,10 +136605,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:40.274Z",
+        "retrievedAt": "2026-11-29T22:29:49.551Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -139474,10 +139474,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:40.892Z",
+        "retrievedAt": "2026-11-29T22:29:50.240Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -142343,10 +142343,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:41.794Z",
+        "retrievedAt": "2026-11-29T22:29:51.169Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -145212,10 +145212,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:42.805Z",
+        "retrievedAt": "2026-11-29T22:29:52.692Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "VN",
           "countryNameZh": "越南",
@@ -148081,10 +148081,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:43.539Z",
+        "retrievedAt": "2026-11-29T22:29:53.610Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -150950,10 +150950,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:44.192Z",
+        "retrievedAt": "2026-11-29T22:29:54.292Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -153819,10 +153819,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:44.908Z",
+        "retrievedAt": "2026-11-29T22:29:55.048Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -156688,10 +156688,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:45.807Z",
+        "retrievedAt": "2026-11-29T22:29:55.989Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -159557,10 +159557,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:46.461Z",
+        "retrievedAt": "2026-11-29T22:29:56.791Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -162426,10 +162426,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:47.115Z",
+        "retrievedAt": "2026-11-29T22:29:57.464Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -165295,10 +165295,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:47.839Z",
+        "retrievedAt": "2026-11-29T22:29:58.251Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "TH",
           "countryNameZh": "泰國",
@@ -168164,10 +168164,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:48.488Z",
+        "retrievedAt": "2026-11-29T22:29:58.940Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -171033,10 +171033,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:49.134Z",
+        "retrievedAt": "2026-11-29T22:29:59.615Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -173902,10 +173902,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:49.790Z",
+        "retrievedAt": "2026-11-29T22:30:00.878Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -176771,10 +176771,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:50.428Z",
+        "retrievedAt": "2026-11-29T22:30:01.796Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -179640,10 +179640,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:51.058Z",
+        "retrievedAt": "2026-11-29T22:30:02.489Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -182509,10 +182509,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:51.691Z",
+        "retrievedAt": "2026-11-29T22:30:03.162Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -185378,10 +185378,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:52.349Z",
+        "retrievedAt": "2026-11-29T22:30:03.840Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -188247,10 +188247,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:52.985Z",
+        "retrievedAt": "2026-11-29T22:30:04.542Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "MY",
           "countryNameZh": "馬來西亞",
@@ -191116,10 +191116,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:53.575Z",
+        "retrievedAt": "2026-11-29T22:30:05.221Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "SG",
           "countryNameZh": "新加坡",
@@ -193985,10 +193985,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:54.299Z",
+        "retrievedAt": "2026-11-29T22:30:06.061Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -196854,10 +196854,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:54.954Z",
+        "retrievedAt": "2026-11-29T22:30:06.865Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -199723,10 +199723,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:55.602Z",
+        "retrievedAt": "2026-11-29T22:30:07.558Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -202592,10 +202592,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:56.246Z",
+        "retrievedAt": "2026-11-29T22:30:08.259Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -205461,10 +205461,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:56.867Z",
+        "retrievedAt": "2026-11-29T22:30:08.944Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -208330,10 +208330,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:57.669Z",
+        "retrievedAt": "2026-11-29T22:30:09.863Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -211199,10 +211199,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:58.328Z",
+        "retrievedAt": "2026-11-29T22:30:10.662Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
@@ -214068,10 +214068,10 @@
       "snapshot": {
         "schemaVersion": 1,
         "recordType": "eight-country-regional-daily-snapshot",
-        "retrievedAt": "2026-11-29T22:28:58.998Z",
+        "retrievedAt": "2026-11-29T22:30:11.351Z",
         "providerIssueTime": null,
         "providerIssueTimeStatus": "not-exposed-by-current-forecast-endpoint",
-        "commitSha": "be781f162e27bd4266c4e8be589472cb0f3365a9",
+        "commitSha": "bfdda4021830fd3fa5912c123092a508a33afd48",
         "geography": {
           "countryCode": "ID",
           "countryNameZh": "印尼",
