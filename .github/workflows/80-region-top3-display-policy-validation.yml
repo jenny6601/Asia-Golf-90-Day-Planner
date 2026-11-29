@@ -37,10 +37,19 @@ jobs:
         run: node scripts/apply_asia_80_region_recommendation_display_policy.mjs
       - name: Test App selection adapter
         run: node --test tests/monthly-top3-display-adapter.test.mjs
+      - name: Audit real 80-region App selection reads
+        run: node scripts/audit_asia_80_region_app_selection_reads.mjs
       - name: Upload display-policy validation artifact
         uses: actions/upload-artifact@v4
         with:
           name: asia-80-region-monthly-top3-display-policy
           path: artifacts/asia-80-region-monthly-top3-display-policy.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload real App selection read audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-app-selection-read-audit
+          path: artifacts/asia-80-region-app-selection-read-audit.json
           if-no-files-found: error
           retention-days: 7
