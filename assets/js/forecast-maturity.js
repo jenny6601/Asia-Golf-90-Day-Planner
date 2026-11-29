@@ -75,21 +75,6 @@ export function buildMaturityEvidence({ date, today, forecastDaily = null, weekl
     };
   }
 
-  if (maturity.band === "D17-D18") {
-    const available = weeklyTrend && typeof weeklyTrend === "object" &&
-      Object.values(weeklyTrend).some(value => finite(value));
-    return {
-      date, ...maturity,
-      sourceType: available ? "weekly-trend-only" : "transition-data-unavailable",
-      status: available ? "trend-only" : "insufficient-data",
-      weatherEvidence: null,
-      weeklyTrend: available ? { ...weeklyTrend } : null,
-      confidence: { type: "trend-source-availability", value: available ? "available-not-daily-confidence" : null },
-      historicalReference: null,
-      rankingInputEligible: false
-    };
-  }
-
   const outlook = seasonalOutlook && typeof seasonalOutlook === "object" ? seasonalOutlook : null;
   const hist = historical && typeof historical === "object" ? historical : null;
   const hasOutlook = !!outlook && Object.values(outlook).some(value => finite(value));
