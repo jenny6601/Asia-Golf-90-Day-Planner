@@ -1,0 +1,55 @@
+name: Build Asia 80-region App data integration preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful 80-region monthly Top 3 build Run ID"
+        required: true
+        default: "46270332513"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  app-data-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration modules
+        uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test display policy, selection adapter and runtime loader
+        run: |
+          node --test tests/recommendation-display-policy.test.mjs
+          node --test tests/monthly-top3-display-adapter.test.mjs
+          node --test tests/monthly-top3-data-loader.test.mjs
+      - name: Download source Top 3 data
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-80-region-monthly-top3-final
+          path: artifacts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+      - name: Apply display policy and audit App selection reads
+        run: |
+          node scripts/apply_asia_80_region_recommendation_display_policy.mjs
+          node scripts/audit_asia_80_region_app_selection_reads.mjs
+      - name: Assemble same-origin App data preview package
+        run: |
+          mkdir -p app-data-preview/data
+          cp artifacts/asia-80-region-monthly-top3-display-policy.json app-data-preview/data/asia-80-region-monthly-top3-display-policy.json
+          cp artifacts/asia-80-region-app-selection-read-audit.json app-data-preview/asia-80-region-app-selection-read-audit.json
+          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('app-data-preview/data/asia-80-region-monthly-top3-display-policy.json','utf8')); const a=JSON.parse(fs.readFileSync('app-data-preview/asia-80-region-app-selection-read-audit.json','utf8')); fs.writeFileSync('app-data-preview/manifest.json',JSON.stringify({product:'Asia Golf 90 App data integration preview',regions:d.totalRegions,monthlyBuckets:d.monthlyRegionBuckets,recommendations:d.totalRecommendations,selectionAudit:a.valid?'passed':'failed',productionDeployment:false,uiChanged:false},null,2));"
+      - name: Upload App data integration preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-golf-90-app-data-integration-preview
+          path: app-data-preview/
+          if-no-files-found: error
+          retention-days: 14
