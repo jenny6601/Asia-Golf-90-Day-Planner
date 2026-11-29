@@ -15,7 +15,8 @@ const mean = values => {
   const valid = values.filter(finite);
   return valid.length ? valid.reduce((sum, value) => sum + value, 0) / valid.length : null;
 };
-const valueAt = (row, path) => path.split(".").reduce((value, key) => value?.[key], row);\nconst weightedMean = (rows, valueKey, weightKey) => {
+const valueAt = (row, path) => path.split(".").reduce((value, key) => value?.[key], row);
+const weightedMean = (rows, valueKey, weightKey) => {
   const valid = rows.filter(row => finite(valueAt(row, valueKey)));
   if (!valid.length) return null;
   let total = 0, weights = 0;
