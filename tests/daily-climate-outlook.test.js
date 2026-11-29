@@ -14,8 +14,9 @@ test("builds every daily estimate from D17 through D90 with explicit horizon ban
  assert.equal(rows.length,74);
  assert.equal(rows[0].date,"2026-12-12");
  assert.equal(rows[0].lead,17);
- assert.equal(rows[0].band,"D17–D45");
- assert.equal(rows[28].band,"D17–D45");
+ assert.equal(rows[0].band,"D17–D18");
+ assert.equal(rows[2].band,"D19–D45");
+ assert.equal(rows[28].band,"D19–D45");
  assert.equal(rows[29].band,"D46–D90");
  assert.equal(rows[30].band,"D46–D90");
  assert.equal(rows.at(-1).lead,90);
@@ -41,7 +42,7 @@ test("D17-D45 weekly seasonal signals adjust historical rain frequency and tempe
 
 test("D46-D90 uses monthly signals and excludes weekly signals",()=>{
  const payload={weekly:{time:["2026-12-14"],precipitation_efi:[0.9],precipitation_anomaly_gt0:[90],precipitation_mean:[9],precipitation_anomaly:[4],temperature_2m_anomaly:[2]},monthly:{time:["2027-01-01"],precipitation_mean:[120],precipitation_anomaly:[-20],temperature_2m_anomaly:[-1],wind_speed_10m_mean:[3]}};
- const row=buildDailyClimateOutlook(payload,[history("2027-01-11")],today,90).find(x=>x.date==="2027-01-11");
+ const row=buildDailyClimateOutlook(payload,[history("2027-01-10")],today,90).find(x=>x.date==="2027-01-10");
  assert.equal(row.lead,46);
  assert.equal(row.band,"D46–D90");
  assert.equal(row.seasonal.precipitationEfi,null);
