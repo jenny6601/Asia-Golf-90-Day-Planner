@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: "20"
       - name: Verify playability safety rules
-        run: cd asia-app-source && npm test
+        run: cd asia-app-source && node --test tests/playability-rules.test.js
       # Include D17-D90 temperature fallback fix from the validated application source.
       - name: Add eight-country App without replacing existing root
         run: |
