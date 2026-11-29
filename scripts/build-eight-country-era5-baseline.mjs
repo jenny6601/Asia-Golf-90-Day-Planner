@@ -219,7 +219,7 @@ async function fetchRegionYearSegments(index,regionIndex,region){
     for(const key of keys)merged[key].push(...segment[key]);
     await sleep(1200);
   }
-  const expectedTotal=10957;
+  const expectedTotal=10958;
   if(merged.time.length!==expectedTotal||merged.time[0]!=="1991-01-01"||merged.time.at(-1)!=="2020-12-31")
     throw new Error("Combined yearly ERA5 sequence invalid for "+region.id+": "+merged.time.length);
   for(const key of keys.slice(1))if(merged[key].length!==expectedTotal)throw new Error("Combined ERA5 field length mismatch: "+region.id+" "+key);
