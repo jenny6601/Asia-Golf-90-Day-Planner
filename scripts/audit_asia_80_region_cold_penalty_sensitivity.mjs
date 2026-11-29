@@ -15,8 +15,16 @@ export function buildColdPenaltySensitivity(source) {
     throw new Error("Sensitivity analysis requires a complete 80-region source outlook");
   }
   const results = new Map(SCENARIOS.map(s => [s.id, []]));
-  for (const region of source.regions) {
-    if (region.status !== "complete") throw new Error("Incomplete source region: " + region.subregionId);
+  for (const row of source.regions) {
+    if (!row?.outlook?.today || !row?.outlook?.periods) throw new Error("Malformed source outlook region: " + row?.subregionId);
+    const region = {
+      countryCode: row.countryCode,
+      subregionId: row.subregionId,
+      today: row.outlook.today,
+      outlook: row.outlook,
+      dailySignals: row.dailySignals || [],
+      historicalDays: row.historicalDays || []
+    };
     for (const scenario of SCENARIOS) {
       const ranked = rankFiveDayGolfWindows(region, {
         topN: 3, minLeadDay: 17, maxLeadDay: 90,
