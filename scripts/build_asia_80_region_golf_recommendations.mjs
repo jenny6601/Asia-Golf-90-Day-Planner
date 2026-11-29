@@ -11,7 +11,8 @@ const regions=(input.regions||[]).map(row=>({
  subregionId:row.subregionId,
  today:row.outlook?.today,
  outlook:row.outlook,
- dailySignals:row.dailySignals||[]
+ dailySignals:row.dailySignals||[],
+ historicalDays:row.historicalDays||[]
 }));
 const report=buildEightCountryGolfRecommendations(regions);
 report.sourceArtifact={
