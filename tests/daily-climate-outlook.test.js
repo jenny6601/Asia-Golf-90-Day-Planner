@@ -79,3 +79,22 @@ test("historical feels-like low and high ranges receive the seasonal temperature
  assert.equal(row.feelsLikeMaxEstimateC,23.2);
  assert.equal(row.fieldQuality.feelsLike,"historical-apparent-temperature-plus-seasonal-temperature-adjustment");
 });
+
+test("history-only climatology cannot receive a medium-low forecast confidence label",()=>{
+ const row=buildDailyClimateOutlook({},[history("2026-12-14",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30})],today,90).find(x=>x.date==="2026-12-14");
+ assert.equal(row.sourceType,"historical-climate-reference");
+ assert.ok(row.confidenceScore<68);
+ assert.notEqual(row.confidence,"中低");
+});
+
+test("usable weekly or monthly seasonal evidence raises long-range confidence without reaching high",()=>{
+ const baseline=history("2026-12-14",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30});
+ const historicalOnly=buildDailyClimateOutlook({},[baseline],today,90).find(x=>x.date==="2026-12-14");
+ const withSignal=buildDailyClimateOutlook({
+  weekly:{time:["2026-12-14"],precipitation_efi:[0.6],precipitation_mean:[8],precipitation_anomaly:[2],temperature_2m_anomaly:[0.5]},
+  monthly:{time:["2026-12-01"],precipitation_mean:[160],precipitation_anomaly:[20]}
+ },[baseline],today,90).find(x=>x.date==="2026-12-14");
+ assert.ok(withSignal.confidenceScore>historicalOnly.confidenceScore);
+ assert.ok(withSignal.confidenceScore<=75);
+ assert.notEqual(withSignal.confidence,"高");
+});
