@@ -29,9 +29,9 @@ test("every published region has 365 ordered daily normals with valid sample cou
   const courseIds = new Set(courses.map(course => course.id));
   for (const country of registry.countries) {
     for (const config of country.subregions || []) {
-      assert.ok(courseIds.has(config.representativeCourseId), `missing representative course: ${config.region.id}`);
-      const region = dataset.regions[config.region.id];
-      assert.ok(region, `missing ERA5 region: ${config.region.id}`);
+      assert.ok(courseIds.has(config.representativeCourseId), `missing representative course: ${config.id}`);
+      const region = dataset.regions[config.id];
+      assert.ok(region, `missing ERA5 region: ${config.id}`);
       assert.equal(region.countryCode, country.countryCode);
       assert.equal(region.status, "complete");
       assert.equal(region.daily.length, 365);

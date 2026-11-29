@@ -1,27 +1,98 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {fetchCourseHistoricalMonthlyClimate,fetchCourseHistoricalWeekNormals} from "../assets/js/long-range-api.js";
 
-function dataset(){
+const registry=JSON.parse(readFileSync(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8"));
+const allRegions=registry.countries.flatMap(country=>(country.subregions||[]).map(region=>({id:region.id,countryCode:country.countryCode})));
+function baselineDataset(){
  const daily=Array.from({length:365},(_,i)=>({
   dayOfYear:i+1,sampleDays:{rain:900,high:900,low:900},rainSampleYears:30,temperatureSampleYears:30,
   rainFrequency:50,rainMean:2,rainP10:0,rainP50:1,rainP90:5,
   highMean:25,lowMean:15,highP90:29,lowP10:10
  }));
+ const regions=Object.fromEntries(allRegions.map(({id,countryCode})=>[id,{id,countryCode,status:"complete",daily}]));
  return {schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
-  referencePeriod:"1991-2020",regionCount:80,regions:{"JP-OKI-MAIN-SOUTH":{
-   id:"JP-OKI-MAIN-SOUTH",status:"complete",daily
-  }}};
+  referencePeriod:"1991-2020",regionCount:80,regions};
 }
+function snowRegion(id){
+ const daily=Array.from({length:365},(_,i)=>({
+  dayOfYear:i+1,sampleDays:930,snowfallMeanCm:i<31?0.2:0,
+  snowfallDayFrequency:i<31?10:0
+ }));
+ return {id,status:"complete",daily};
+}
+function snowDataset(regions=Object.fromEntries(allRegions.filter(x=>["JP","KR"].includes(x.countryCode)).map(({id})=>[id,snowRegion(id)]))){
+ return {schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
+  referencePeriod:"1991-2020",regionCount:43,regions};
+}
+function course(id){return {id,subregionId:id,regionalClimate:{subregionId:id,representativePoint:{latitude:26.1,longitude:127.7},timezone:"Asia/Tokyo"}};}
 
-test("80-region ERA5 static normals power historical weekly and monthly adapters",async()=>{
- let calls=0,requested=null;
- const fetchImpl=async url=>{calls++;requested=new URL(url);return {ok:true,json:async()=>dataset()}};
- const course={id:"okinawa-test",subregionId:"JP-OKI-MAIN-SOUTH",regionalClimate:{subregionId:"JP-OKI-MAIN-SOUTH",representativePoint:{latitude:26.1,longitude:127.7},timezone:"Asia/Tokyo"}};
- const monthly=await fetchCourseHistoricalMonthlyClimate(course,fetchImpl);
- const weekly=await fetchCourseHistoricalWeekNormals(course,["2027-01-15"],fetchImpl);
- assert.equal(calls,1,"static 80-region JSON should be fetched once and cached");
- assert.match(requested.pathname,/public\/data\/long-range\/era5-1991-2020-normals\.json$/);
+test("Japan and Korea monthly adapters load and calculate the 43-region snowfall baseline",async()=>{
+ for(const id of ["JP-OKI-MAIN-SOUTH","KR-CAP-01"]){
+  let baseCalls=0,snowCalls=0;
+  const fetchImpl=async url=>{
+   const path=new URL(url).pathname;
+   if(path.endsWith("snow-normals.json")){snowCalls++;return {ok:true,json:async()=>snowDataset()};}
+   baseCalls++;return {ok:true,json:async()=>baselineDataset()};
+  };
+  const monthly=await fetchCourseHistoricalMonthlyClimate(course(id),fetchImpl);
+  assert.equal(baseCalls,1, id+" loads base ERA5 dataset once");
+  assert.equal(snowCalls,1,id+" loads snowfall dataset once");
+  assert.ok(Math.abs(monthly.monthly[0].snowfallCm-6)<1e-9,JSON.stringify(monthly.monthly[0]));
+  assert.ok(Math.abs(monthly.monthly[0].snowfallDays-3)<1e-9);
+  assert.equal(monthly.monthly[1].snowfallCm,0);
+  assert.equal(monthly.monthly[1].snowfallDays,0);
+ }
+});
+
+test("all 37 non-snow regions do not request or expose snowfall baseline",async()=>{
+ const nonSnowRegions=allRegions.filter(x=>!["JP","KR"].includes(x.countryCode));
+ assert.equal(nonSnowRegions.length,37);
+ for(const {id,countryCode} of nonSnowRegions){
+  let calls=0;
+  const fetchImpl=async url=>{
+   calls++;
+   assert.ok(!new URL(url).pathname.endsWith("snow-normals.json"),countryCode+" "+id+" must not request snowfall");
+   return {ok:true,json:async()=>baselineDataset()};
+  };
+  const monthly=await fetchCourseHistoricalMonthlyClimate(course(id),fetchImpl);
+  assert.equal(calls,1,countryCode+" "+id+" should load only the base ERA5 dataset");
+  assert.equal(monthly.monthly[0].snowfallCm,null,countryCode+" "+id+" must not expose snowfall");
+  assert.equal(monthly.monthly[0].snowfallDays,null,countryCode+" "+id+" must not expose snowfall days");
+ }
+});
+
+test("Japan and Korea fail closed when snowfall dataset is missing, malformed, or incomplete",async()=>{
+ for(const snowPayload of [
+  null,
+  {schemaVersion:1,referencePeriod:"1991-2020",regionCount:42,regions:{}},
+  snowDataset({"JP-OKI-MAIN-SOUTH":{id:"JP-OKI-MAIN-SOUTH",status:"complete",daily:[{dayOfYear:2} ]}})
+ ]){
+  const fetchImpl=async url=>{
+   if(new URL(url).pathname.endsWith("snow-normals.json")){
+    if(snowPayload===null)return {ok:false,status:404,json:async()=>({})};
+    return {ok:true,json:async()=>snowPayload};
+   }
+   return {ok:true,json:async()=>baselineDataset()};
+  };
+  const monthly=await fetchCourseHistoricalMonthlyClimate(course("JP-OKI-MAIN-SOUTH"),fetchImpl);
+  assert.equal(monthly.monthly[0].snowfallCm,null);
+  assert.equal(monthly.monthly[0].snowfallDays,null);
+  assert.equal(monthly.monthly[0].rain,62,"snow failure must not affect rainfall baseline");
+ }
+});
+
+test("80-region ERA5 weekly and monthly temperature/rain adapters remain unchanged",async()=>{
+ let calls=0;
+ const fetchImpl=async url=>{
+  calls++;
+  const path=new URL(url).pathname;
+  return {ok:true,json:async()=>path.endsWith("snow-normals.json")?snowDataset():baselineDataset()};
+ };
+ const monthly=await fetchCourseHistoricalMonthlyClimate(course("JP-OKI-MAIN-SOUTH"),fetchImpl);
+ const weekly=await fetchCourseHistoricalWeekNormals(course("JP-OKI-MAIN-SOUTH"),["2027-01-15"],fetchImpl);
+ assert.equal(calls,2,"base and snowfall datasets each fetched once per region");
  assert.equal(monthly.source,"stored-80-region-era5-normals");
  assert.equal(monthly.monthly[0].rain,62);
  assert.equal(monthly.monthly[0].rainDays,15.5);
@@ -36,7 +107,7 @@ test("80-region ERA5 static normals power historical weekly and monthly adapters
 });
 
 test("unknown static subregion fails closed instead of silently using another region",async()=>{
- const course={id:"unknown",subregionId:"XX-UNKNOWN"};
- const fetchImpl=async()=>({ok:true,json:async()=>dataset()});
- await assert.rejects(fetchCourseHistoricalWeekNormals(course,["2027-01-15"],fetchImpl),/缺少有效分區/);
+ const unknown=course("XX-UNKNOWN");
+ const fetchImpl=async()=>({ok:true,json:async()=>baselineDataset()});
+ await assert.rejects(fetchCourseHistoricalWeekNormals(unknown,["2027-01-15"],fetchImpl),/缺少有效分區/);
 });
