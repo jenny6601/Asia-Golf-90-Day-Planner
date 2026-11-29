@@ -7,6 +7,7 @@ import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCou
 import {buildDailyClimateOutlook} from "./daily-climate-outlook.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendation-windows.js";
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
+import {assessEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
 import {getAppMonthlyTop3Selection,getAppMonthlyTop3Months} from "./monthly-top3-app-integration.js";
@@ -72,6 +73,7 @@ function createWeatherIcon(code, historical=false, probability=null){
  svg.setAttribute("viewBox","0 0 64 64");svg.setAttribute("role","img");
  const rain=historical?Number.isFinite(probability)&&probability>=30:
   Number.isFinite(code)&&((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95);
+ const snow=!historical&&[71,73,75,77,85,86].includes(code);
  const thunder=!historical&&Number.isFinite(code)&&code>=95;
  const sunny=!historical&&Number.isFinite(code)&&code===0;
  const partly=!historical&&Number.isFinite(code)&&(code===1||code===2);
@@ -89,7 +91,8 @@ function createWeatherIcon(code, historical=false, probability=null){
   for(const [x,y] of [[21,51],[32,53],[43,51]])add("path",{d:`M${x} ${y-4} Q${x-5} ${y+2} ${x} ${y+5} Q${x+5} ${y+2} ${x} ${y-4} Z`,fill:"#49c8ff",stroke:"#1689d0","stroke-width":1});
  }
  if(thunder)add("path",{d:"M34 39 L25 52 L33 51 L29 61 L43 45 L35 46 Z",fill:"#ffd22e",stroke:"#e89b00","stroke-width":1});
- if(!sunny&&!partly&&!cloud&&!rain&&!thunder)add("path",{d:"M10 43 C5 42 6 34 12 32 C13 24 23 21 29 26 C34 16 49 21 50 31 C59 31 60 42 53 45 Z",fill:"#f7fbff",stroke:"#829bb1","stroke-width":2.4});
+ if(snow){const flake=add("text",{x:32,y:57,"text-anchor":"middle","font-size":20,fill:"#42bff5"});flake.textContent="❄"}
+ if(!sunny&&!partly&&!cloud&&!rain&&!thunder&&!snow)add("path",{d:"M10 43 C5 42 6 34 12 32 C13 24 23 21 29 26 C34 16 49 21 50 31 C59 31 60 42 53 45 Z",fill:"#f7fbff",stroke:"#829bb1","stroke-width":2.4});
  return svg;
 }
 function renderSevenDayVisual(host,rows,historical=false,onSelectDate=null){
@@ -178,6 +181,9 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
   r.playabilityStatus=tooHot||grade===3?"不適":grade===2?"可打":"適打";
+  const countryCode=course.countryCode||course.country||"";
+  if(!hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:r.low,weatherCodes:r.actual?[r.code]:[],actualForecast:r.actual}))r.playabilityStatus="資料不足";
+  else if(assessEnvironmentalUnsuitability({countryCode,lowTemp:r.low,weatherCodes:r.actual?[r.code]:[]}).unsuitable)r.playabilityStatus="不適";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
  const assessment=node("section",undefined,"departure-week-analysis");
@@ -856,7 +862,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // Aggregate the complete month into a practical golf-planning assessment.
  const dailyAssessment=dates.map(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
-  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i]}}).filter(Boolean);
+  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i]}}).filter(Boolean);
   const seasonal=seasonalDailyRows.filter(x=>x.date===date),historical=historicalNormals.map(n=>n.days?.find(x=>x.date===date)).filter(Boolean);
   const mean=(arr,key)=>{const v=arr.map(x=>x?.[key]).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   const isForecast=lead>=0&&lead<16&&actual.length>0;
@@ -868,13 +874,20 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const rainChance=firstAvailableMetric(actualChance,seasonalChance,historicalChance);
   const rainAmount=firstAvailableMetric(actualAmount,seasonalAmount,historicalAmount);
   const highTemp=firstAvailableMetric(actualHigh,seasonalHigh,historicalHigh);
-  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount))return {date,valid:false};
-  const classification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
+  const actualLow=mean(actual,"low"),seasonalLow=mean(seasonal,"lowEstimate"),historicalLow=mean(historical,"lowMean");
+  const lowTemp=firstAvailableMetric(actualLow,seasonalLow,historicalLow);
+  const countryCode=group.country||group.countryCode||"";
+  const weatherCodes=actual.map(x=>x.code);
+  if(!hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:isForecast?actualLow:lowTemp,weatherCodes,actualForecast:isForecast}))return {date,valid:false};
+  const environmental=assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes:isForecast?weatherCodes:[]});
+  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!environmental.unsuitable)return {date,valid:false};
+  const classification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp})||(environmental.unsuitable?{grade:3,status:"不適",playable:false}:null);
   if(!classification)return {date,valid:false};
+  if(environmental.unsuitable){classification.grade=3;classification.status="不適";classification.playable=false;}
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
-  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,source};
+  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,lowTemp,snowRisk:environmental.snowRisk,freezingRisk:environmental.freezingRisk,source};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
  monthlyDailyAssessmentForWeeks=assessmentDays;
@@ -1028,7 +1041,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const icon=createWeatherIcon(code,!isForecast&&!useSeasonal,rainProb);icon.classList.add("monthly-day-icon");
   const dayAssessment=byDate.get(date),playabilityStatus=dayAssessment?.status||"資料不足";
   const statusClass=playabilityStatus==="適打"?"monthly-status-good":playabilityStatus==="可打"?"monthly-status-watch":playabilityStatus==="不適"?"monthly-status-bad":"monthly-status-unknown";
-  card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast?weatherLabel(code):useSeasonal?(modeText(seasonalEntries.map(x=>x.weather))||"長期氣候估計"):(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
+  card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast&&[71,73,75,77,85,86].includes(code)?"降雪":isForecast?weatherLabel(code):useSeasonal?(modeText(seasonalEntries.map(x=>x.weather))||"長期氣候估計"):(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
   card.append(node("b",Number.isFinite(highValue)?highValue.toFixed(0)+"°":"—","monthly-day-high"),node("span",Number.isFinite(lowValue)?lowValue.toFixed(0)+"°":"—","monthly-day-low"));
   card.append(node("small",isForecast?"雨機率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):useSeasonal?"雨日頻率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):"歷史雨頻 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"),"monthly-day-rain"));
   if(useSeasonal){
@@ -1165,8 +1178,8 @@ async function renderSelectedWeekReport(group,week,records,month,cachedForecasts
  const courses=(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).slice(0,3);
  const report=section(host,(dates.some(date=>leadFor(date)>=0&&leadFor(date)<16)?"七天逐日天氣預報｜":"歷史同期七天天氣參考｜")+week.start+" ～ "+add(week.start,6));
  const median=values=>{const a=values.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2};
- const wxLabel=code=>{if(!Number.isFinite(code))return "資料不足";if(code===0)return "晴朗";if(code<=2)return "晴時多雲";if(code===3)return "陰天";if(code>=51&&code<=57)return "毛毛雨";if(code>=61&&code<=67)return "降雨";if(code>=80&&code<=82)return "陣雨";if(code>=95)return "雷雨";return "多雲"};
- const wxIcon=code=>!Number.isFinite(code)?"—":code===0?"☀️":code<=2?"🌤️":code===3?"☁️":code>=51&&code<=67?"🌧️":code>=80&&code<=82?"🌦️":code>=95?"⛈️":"☁️";
+ const wxLabel=code=>{if(!Number.isFinite(code))return "資料不足";if([71,73,75,77,85,86].includes(code))return "降雪";if(code===0)return "晴朗";if(code<=2)return "晴時多雲";if(code===3)return "陰天";if(code>=51&&code<=57)return "毛毛雨";if(code>=61&&code<=67)return "降雨";if(code>=80&&code<=82)return "陣雨";if(code>=95)return "雷雨";return "多雲"};
+ const wxIcon=code=>!Number.isFinite(code)?"—":[71,73,75,77,85,86].includes(code)?"❄️":code===0?"☀️":code<=2?"🌤️":code===3?"☁️":code>=51&&code<=67?"🌧️":code>=80&&code<=82?"🌦️":code>=95?"⛈️":"☁️";
  let forecasts=Array.isArray(cachedForecasts)?cachedForecasts:[];
  const hasNearTermDate=dates.some(date=>leadFor(date)>=0&&leadFor(date)<16);
  if(hasNearTermDate&&courses.length&&!forecasts.length){
