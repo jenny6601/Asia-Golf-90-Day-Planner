@@ -1479,6 +1479,29 @@ nav.monthly-jump-nav button.monthly-jump-button:active{
   padding:0 10px 10px!important;
 }
 
+/* Hard override for the monthly Top 3 panel on cached mobile browsers. */
+#climate-explorer #region-report .monthly-top3-app-panel,
+#climate-explorer #region-report .monthly-top3-app-panel *{
+ color:#173f35!important;
+}
+#climate-explorer #region-report .monthly-top3-app-panel{
+ background:#f2f8f4!important;border-color:#cbded2!important;
+}
+#climate-explorer #region-report .monthly-top3-app-panel .monthly-top3-app-card{
+ background:#fff!important;border-color:#cbded2!important;
+}
+#climate-explorer #region-report .monthly-top3-app-panel h3,
+#climate-explorer #region-report .monthly-top3-app-panel .monthly-top3-app-card>strong{
+ color:#145b43!important;
+}
+#climate-explorer #region-report .monthly-top3-app-panel .monthly-analysis-note,
+#climate-explorer #region-report .monthly-top3-app-panel .monthly-source-note{
+ color:#426457!important;
+}
+#climate-explorer #region-report .monthly-top3-app-panel select{
+ background:#fff!important;color:#173f35!important;border:1px solid #9eb8a8!important;
+}
+
 /* Monthly regional Top 3 recommendation panel; additive styles only. */
 .monthly-top3-app-panel{margin:14px 0;padding:14px;border:1px solid #cbded2;border-radius:12px;background:#f2f8f4!important;color:#173f35!important}
 .monthly-top3-app-panel h3{margin:0 0 8px;font-size:1rem;color:#145b43!important}
