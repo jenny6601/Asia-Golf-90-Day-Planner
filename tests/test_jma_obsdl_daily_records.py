@@ -48,5 +48,14 @@ class JmaObsdlAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate date"):
             parse_obsdl_csv(text)
 
+    def test_reads_cp932_encoded_obsdl_csv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "91107.csv"
+            path.write_bytes(CSV.encode("cp932"))
+            parsed = read_obsdl_csv(path)
+            self.assertEqual(parsed["stationName"], "札幌")
+            self.assertIn("1991-01-01", parsed["records"])
+
+
 if __name__ == "__main__":
     unittest.main()
