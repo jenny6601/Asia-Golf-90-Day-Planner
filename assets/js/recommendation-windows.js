@@ -15,17 +15,14 @@ export function buildFiveDayWindows(assessment, dates) {
   return windows.sort((a, b) => a.grade - b.grade || a.chance - b.chance || a.amount - b.amount || a.start.localeCompare(b.start));
 }
 
-// Qualifying windows come first; closest alternatives fill any remaining slots.
+// Never recommend a trip whose three core golf days include an unsuitable day.
 export function pickRecommendedFiveDayWindows(windows, limit = 3) {
-  const compare = (a, b) => b.coreEligible - a.coreEligible || a.coreGrade - b.coreGrade || b.eligibleDays - a.eligibleDays || a.grade - b.grade || a.chance - b.chance || a.amount - b.amount || a.start.localeCompare(b.start);
-  const qualified = windows.filter(x => x.qualifies).sort(compare);
-  const fallback = windows.filter(x => !x.qualifies).sort(compare);
+  const compare = (a, b) => a.coreGrade - b.coreGrade || b.eligibleDays - a.eligibleDays || a.grade - b.grade || a.chance - b.chance || a.amount - b.amount || a.start.localeCompare(b.start);
+  const qualified = windows.filter(x => x.qualifies && x.coreEligible === 3).sort(compare);
   const picked = [];
-  const addSeparated = list => { for (const item of list) { if (picked.length >= limit) break; if (!picked.some(x => dateGap(item.start, x.start) < 5)) picked.push(item); } };
-  addSeparated(qualified);
-  // Fill remaining distinct trip slots with the closest non-qualifying windows
-  // before considering overlapping qualifying windows.
-  addSeparated(fallback);
-  if (picked.length < limit) for (const item of fallback) { if (picked.length >= limit) break; if (!picked.includes(item)) picked.push(item); }
-  return picked.map(item => ({ ...item, recommendationType: item.qualifies ? "符合核心條件" : "接近條件（替代推薦）", explanation: item.qualifies ? "中間連續3天均達到適打或可打，符合主要打球日條件。" : "中間連續3天有" + item.coreEligible + "天達到適打或可打；已依核心日適打程度及五天整體條件，選出最接近的替代日期。" }));
+  for (const item of qualified) {
+    if (picked.length >= limit) break;
+    if (!picked.some(x => dateGap(item.start, x.start) < 5)) picked.push(item);
+  }
+  return picked.map(item => ({ ...item, recommendationType: "符合核心條件", explanation: "中間連續3天均達到適打或可打；不含不適打日。" }));
 }
