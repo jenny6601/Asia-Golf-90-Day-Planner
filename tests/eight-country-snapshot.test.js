@@ -15,6 +15,7 @@ const base = {
     precipitation_sum: [0, 1],
     temperature_2m_min: [8, 7],
     temperature_2m_max: [16, 15],
+    weather_code: [71, 3],
     snowfall_sum: [0, 0],
     snow_depth_mean: [0, 0]
   },
@@ -35,7 +36,7 @@ test("Japan/Korea snapshot retains snow fields and missing values as null", () =
   assert.equal(record.quality.snowRuleApplies, true);
   assert.equal(record.providerIssueTime, null);
   const december = record.monthlyAssessment.find(month => month.month === "2026-12");
-  assert.equal(december.dailyGrades.find(day => day.date === "2026-12-17").grade, 3);
+  assert.equal(december.dailyGrades.find(day => day.date === "2026-12-17").grade, 1);
   assert.ok(december.summary.expectedDays > december.summary.validDays);
   assert.equal(december.summary.label, "資料不足");
 });
@@ -61,6 +62,7 @@ test("a provider-partial D16 does not invalidate complete D01-D15 coverage", () 
       precipitation_sum: [...values.slice(0, 15), null],
       temperature_2m_min: values,
       temperature_2m_max: values,
+      weather_code: values,
       snowfall_sum: [...values.slice(0, 15), null],
       snow_depth_mean: [...values.slice(0, 15), null]
     }
