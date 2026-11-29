@@ -781,6 +781,16 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // When the seasonal endpoint omits a field, show the available historical
  // analogue explicitly rather than presenting every seasonal tile as "資料不足".
  const historicalMeanTemp=Number.isFinite(high)&&Number.isFinite(low)?(high+low)/2:null;
+ // Snowfall is not included in the published 80-region ERA5 normals. This is a clearly labelled cold-season screening, not measured snowfall.
+ const snowClimateLabel=Number.isFinite(historicalMeanTemp)&&Number.isFinite(historicalRain)?
+  (historicalMeanTemp<=0&&historicalRain>=20?"降雪條件高（低溫且有降水）":
+   historicalMeanTemp<=2&&historicalRain>=15?"可能降雪或雨雪混合":
+   historicalMeanTemp<=4&&historicalRain>=30?"需留意低溫降水與結冰":"降雪條件較低"):
+  "降雪資料不足，無法判定";
+ const snowClimateDetail=snowClimateLabel==="降雪條件高（低溫且有降水）"?"歷史月均氣溫接近或低於冰點，且有降水；可能出現降雪、積雪或球場冬季休場。":
+  snowClimateLabel==="可能降雪或雨雪混合"?"氣溫接近冰點且有降水，可能出現降雪或雨雪混合；需確認球場開放狀態。":
+  snowClimateLabel==="需留意低溫降水與結冰"?"低溫與降水同時存在，需留意雨雪混合、結冰及球場限制。":
+  snowClimateLabel==="降雪條件較低"?"依歷史月均氣溫與降水條件，降雪可能性相對較低。":"目前沒有實測降雪量／降雪日數資料，不以雨量代替降雪量。";
  const stats=node("div",undefined,"monthly-analysis-stats"),statItems=[
   [Number.isFinite(seasonRain)?"季節模式月均降雨":"歷史月平均降雨（季節模式未提供）",Number.isFinite(seasonRain)?seasonRain:historicalRain," mm"],
   ["季節模式降雨距平",rainAnomaly," mm"],
@@ -790,9 +800,10 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   ["季節模式雲量（歷史資料未擷取）",cloud," %"],
   ["歷史月平均最高溫",high," °C"],["歷史月平均最低溫",low," °C"],
   ["歷史月降雨量",historicalRain," mm"],["歷史月降雨日數（≥1 mm）",rainDays," 日"],
-  ["歷史月平均日雨量",dailyRain," mm／日"],["歷史月最高單日雨量",maxRain," mm"]
+  ["歷史月平均日雨量",dailyRain," mm／日"],["歷史月最高單日雨量",maxRain," mm"],["降雪條件（氣溫＋降水推估，非實測雪量）",null,""]
  ];
- for(const [label,value,unit] of statItems){const item=node("article",undefined,"monthly-analysis-stat");const shown=Number.isFinite(value)?value.toFixed(1)+unit:(label.includes("距平")?"無歷史距平可替代":"此資料來源未提供");item.append(node("small",label),node("strong",shown));stats.append(item)}
+ for(const [label,value,unit] of statItems){const item=node("article",undefined,"monthly-analysis-stat");const shown=label.startsWith("降雪條件")?snowClimateLabel:Number.isFinite(value)?value.toFixed(1)+unit:(label.includes("距平")?"無歷史距平可替代":"此資料來源未提供");item.append(node("small",label),node("strong",shown));stats.append(item)}
+ title.append(node("p","❄️ "+snowClimateDetail+"（目前為氣候條件推估，非 ERA5 實測降雪資料）","monthly-source-note"));
  title.append(stats);
  const coverage=node("p","資料覆蓋：季節模式月資料 "+season.length+"/"+(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length+" 個球場；ERA5 歷史月統計 "+hist.length+"/"+(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length+" 個球場。季節模式缺值時以歷史統計作參考，不代表季節預報。","monthly-source-note");
  title.append(coverage);
@@ -934,6 +945,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const seasonPoints=node("div",undefined,"monthly-playability-season-points");
  const pointRows=[
   ["歷史同期",historyDescription,"history"],
+  ["降雪／冬季風險",snowClimateDetail,"history"],
   ["模式推估",modelDescription,"model"],
   ["整體判讀",monthlySummary.description,"playable"],
   ["✓",playableDescription,"playable"]
@@ -958,7 +970,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  summary.append(priority,allPlayable,week);
  const notes=node("div",undefined,"monthly-playability-notes");
  const noteRows=[
-  ["🎯 日期評估","依降雨頻率及估計雨量排序，並非保證晴天。"],
+  ["🎯 日期評估","依降雨頻率及估計雨量排序，並非保證晴天。寒冷月份另顯示降雪條件推估；尚未納入逐日實測降雪量。"],
   ["📊 資料來源","優先使用前16天逐日預報；其他日期採 ERA5 歷史同期統計與可取得的週／月季節模式訊號。"],
   ["⛳ 適打天數","僅列入資料完整且可評估的日期；出發前仍須確認最新降雨、風勢及雷雨警示。"],
   ["ⓘ 說明","月分析的優先五天行程依整段5天的降雨條件排序；週分析 Top 1–3 則優先要求中間連續3天均為適打或可打，供安排主要球敘。若合格組數不足，會以最接近條件的日期補足並註明。資料不足的日期不列入評估。"]
