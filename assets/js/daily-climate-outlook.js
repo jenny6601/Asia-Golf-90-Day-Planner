@@ -133,10 +133,12 @@ function weatherType(rainFrequency, dailyRainMm, wetDayRainMm, rainP90, cloudAno
   return { label: "相對乾燥／晴時多雲", code: 1, frequencyBand, amountBand, consistency };
 }
 function confidence(sampleYears, seasonalEvidence, hasTemperature, hasRain) {
+  // Historical sample coverage describes climatology quality, not forecast skill.
+  // Keep history-only long-range estimates below the "中低" threshold.
   const coverage = clamp(sampleYears / 10, 0, 1);
-  let score = Math.round(25 + coverage * 45 + Math.min(3, seasonalEvidence) * 7 + (hasTemperature ? 5 : 0) + (hasRain ? 4 : 0));
-  score = clamp(score, 0, 85); // Long-range daily estimates are never labelled high confidence.
-  const label = score >= 70 ? "中低" : score >= 52 ? "偏低" : sampleYears >= 5 ? "低" : "資料不足";
+  let score = Math.round(15 + coverage * 35 + Math.min(3, seasonalEvidence) * 8 + (hasTemperature ? 5 : 0) + (hasRain ? 4 : 0));
+  score = clamp(score, 0, 75); // Long-range daily estimates are never labelled high confidence.
+  const label = score >= 68 ? "中低" : score >= 50 ? "偏低" : sampleYears >= 5 ? "低" : "資料不足";
   return { score, label };
 }
 
@@ -178,7 +180,8 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const windMean = finite(w?.windMean) ? w.windMean : finite(m?.windMean) ? m.windMean : null;
     const weather = weatherType(rainChance, rainEstimate, wetDayRainEstimate, adjustedRainP90, m?.cloudAnomaly);
     const seasonalEvidence = (w ? Object.values(w).filter(finite).length : 0) + (m ? Object.values(m).filter(finite).length : 0);
-    const quality = confidence(Math.min(rainSamples, tempSamples), rainSignal?.evidence || 0, finite(high) && finite(low), finite(rainChance) && finite(rainEstimate));
+    const confidenceSeasonalEvidence = Math.min(3, Math.ceil(seasonalEvidence / 3));
+    const quality = confidence(Math.min(rainSamples, tempSamples), confidenceSeasonalEvidence, finite(high) && finite(low), finite(rainChance) && finite(rainEstimate));
     const hasHistory = samples > 0 || rainSamples > 0 || tempSamples > 0;
     const hasSeasonalSignal = seasonalEvidence > 0;
     const sourceType = hasHistory && hasSeasonalSignal
