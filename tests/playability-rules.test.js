@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability} from "../assets/js/playability-rules.js";
+import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "../assets/js/playability-rules.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "../assets/js/recommendation-windows.js";
 
 const countries=["JP","KR","CN","VN","TH","MY","SG","ID"];
@@ -106,4 +106,25 @@ test("actual daily snow forecast remains a hard override in Japan and Korea",()=
 test("freezing threshold remains active even when daily snowfall is climatological only",()=>{
  const result=assessDailyEnvironmentalUnsuitability({countryCode:"KR",lowTemp:0,snowfall:1.2,actualForecast:false});
  assert.deepEqual(result,{freezingRisk:true,snowRisk:false,unsuitable:true});
+});
+
+test("missing minimum temperature blocks a daily playable classification in all eight countries",()=>{
+ for(const countryCode of countries){
+  assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:null,weatherCodes:[0],actualForecast:true}),false,countryCode);
+  assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:0,weatherCodes:[0],actualForecast:true}),true,countryCode);
+ }
+});
+
+test("Japan and Korea require an actual forecast weather code to assess snow risk",()=>{
+ for(const countryCode of ["JP","KR"]){
+  assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:4,weatherCodes:[null],actualForecast:true}),false,countryCode);
+  assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:4,weatherCodes:[],actualForecast:true}),false,countryCode);
+  assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:4,weatherCodes:["71"],actualForecast:true}),true,countryCode);
+ }
+});
+
+test("the other six countries do not require a snow weather code",()=>{
+ for(const countryCode of countries.filter(code=>!["JP","KR"].includes(code))){
+  assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:4,weatherCodes:[null],actualForecast:true}),true,countryCode);
+ }
 });
