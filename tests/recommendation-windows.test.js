@@ -58,13 +58,13 @@ test("the three core days may mix suitable and playable statuses",()=>{
  assert.deepEqual(match.coreDays.map(x=>x.status),["適打","可打","適打"]);
 });
 
-test("a distinct near-match fallback is preferred over a second overlapping qualifying window",()=>{
+test("overlapping qualifying windows are deduplicated and unsuitable fallback windows are omitted",()=>{
  const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-12","2026-12-13"];
  const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(makeAssessment(eligible),dates),3);
+ assert.equal(top.length,1);
  assert.equal(top[0].qualifies,true);
- assert.equal(top[1].qualifies,false);
- assert.equal(top[1].coreEligible,2);
- assert.ok((Date.parse(top[1].start+"T12:00:00Z")-Date.parse(top[0].start+"T12:00:00Z"))/86400000>=5);
+ assert.equal(top[0].coreEligible,3);
+ assert.ok(top.every(x=>x.coreDays.every(day=>["適打","可打"].includes(day.status))));
 });
 
 test("a complete 90-day planning horizon produces exactly 86 rolling five-day trips",()=>{
