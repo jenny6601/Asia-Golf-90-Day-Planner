@@ -73,9 +73,41 @@ export function buildRecommendationClimateAudit(source, recommendations) {
     if (row.flags.some(flag => flag.includes("rain_risk"))) item.highRainWindows++;
     if (row.flags.some(flag => flag.includes("daytime_cold"))) item.coldWindows++;
   }
+  const buckets = new Map();
+  for (const row of rows) {
+    const key = row.countryCode + "|" + row.subregionId + "|" + row.departureMonth;
+    const bucket = buckets.get(key) || {
+      countryCode: row.countryCode,
+      subregionId: row.subregionId,
+      departureMonth: row.departureMonth,
+      recommendationCount: 0,
+      cautionCount: 0,
+      flags: new Set(),
+      recommendations: []
+    };
+    bucket.recommendationCount++;
+    if (row.climateScreen === "caution") bucket.cautionCount++;
+    row.flags.forEach(flag => bucket.flags.add(flag));
+    bucket.recommendations.push({rank: row.rank, startDate: row.startDate, endDate: row.endDate, golfDates: row.golfDates, flags: row.flags});
+    buckets.set(key, bucket);
+  }
+  const monthlyRegions = [...buckets.values()].map(bucket => ({
+    countryCode: bucket.countryCode,
+    subregionId: bucket.subregionId,
+    departureMonth: bucket.departureMonth,
+    recommendationCount: bucket.recommendationCount,
+    cautionCount: bucket.cautionCount,
+    reviewStatus: bucket.cautionCount === 0 ? "no_major_flag" : bucket.cautionCount === bucket.recommendationCount ? "all_recommendations_flagged" : "mixed_caution",
+    flags: [...bucket.flags].sort(),
+    recommendations: bucket.recommendations
+  })).sort((a,b) => a.countryCode.localeCompare(b.countryCode) || a.subregionId.localeCompare(b.subregionId) || a.departureMonth.localeCompare(b.departureMonth));
+  const monthlyStatusCounts = monthlyRegions.reduce((acc, bucket) => {
+    acc[bucket.reviewStatus] = (acc[bucket.reviewStatus] || 0) + 1;
+    return acc;
+  }, {});
   const flagged = rows.filter(row => row.climateScreen === "caution").length;
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     audit: "ERA5_1991_2020_RECOMMENDATION_CLIMATE_PLAUSIBILITY",
     purpose: "Read-only screening of recommended golf windows against same-calendar historical climate",
     thresholds: {
@@ -89,7 +121,10 @@ export function buildRecommendationClimateAudit(source, recommendations) {
     totalWindows: rows.length,
     cautionWindows: flagged,
     noMajorFlagWindows: rows.length - flagged,
+    monthlyRegionBuckets: monthlyRegions.length,
+    monthlyStatusCounts,
     byCountry,
+    monthlyRegions,
     rows
   };
 }
