@@ -32,7 +32,7 @@ async function render(){
  result.replaceChildren();
  const wait=document.createElement("p");wait.textContent="正在讀取所選分區月份…";result.append(wait);
  try{
-  const model=await getAppMonthlyTop3Selection({countryCode:country.value,subregionId:region.value,month:month.value,subregion:selectedSubregion});
+  const model=await getAppMonthlyTop3Selection({countryCode:country.value,subregionId:region.value,month:month.value,subregion:selectedSubregion,url:"../../public/data/asia-80-region-monthly-top3-display-policy.json"});
   result.replaceChildren();
   if(!model){result.textContent="此分區目前沒有該月份推薦資料。";return}
   const heading=document.createElement("h2");heading.textContent=model.regionLabel+"｜"+model.month;result.append(heading);
