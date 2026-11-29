@@ -93,10 +93,10 @@ export function buildEightCountrySnapshotRecord({
   }));
 
   const months = new Map();
-  const addMonthDay = (date, grade) => {
+  const addMonthDay = (date, classification) => {
     const month = date.slice(0, 7);
     if (!months.has(month)) months.set(month, []);
-    months.get(month).push({ date, grade });
+    months.get(month).push({ date, grade: classification.grade, status: classification.status });
   };
   for (let i = 0; i < daily.time.length; i++) {
     const date = daily.time[i];
@@ -105,7 +105,7 @@ export function buildEightCountrySnapshotRecord({
       rainAmount: daily.fields.precipitation_sum[i],
       highTemp: daily.fields.temperature_2m_max[i]
     });
-    if (classification) addMonthDay(date, classification.grade);
+    if (classification) addMonthDay(date, classification);
   }
   for (const row of outlookRows) {
     const classification = classifyMonthlyDay({
@@ -113,15 +113,14 @@ export function buildEightCountrySnapshotRecord({
       rainAmount: row.rainEstimate,
       highTemp: row.highEstimate
     });
-    if (classification) addMonthDay(row.date, classification.grade);
+    if (classification) addMonthDay(row.date, classification);
   }
   const monthlyAssessment = [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, days]) => {
     const summary = summarizeMonthlyWeather(days, asOfLocalDate, days.map(day => day.date));
-    const eligible = days.filter(day => day.grade <= 2).sort((a, b) => a.grade - b.grade || a.date.localeCompare(b.date));
     return {
       month,
       summary: { label: summary.label, counts: summary.counts, validDays: summary.validDays, expectedDays: summary.expectedDays, coverage: summary.coverage },
-      topThreeCandidateDates: eligible.slice(0, 3).map(day => ({ date: day.date, grade: day.grade }))
+      dailyGrades: days
     };
   });
 
