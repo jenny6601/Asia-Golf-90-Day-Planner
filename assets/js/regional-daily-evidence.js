@@ -89,8 +89,8 @@ export function buildRegionalDailyEvidence({
 
   const rain = maturity.weatherEvidence || {};
   const shortRange = maturity.band === "D01-D16";
-  const transition = maturity.band === "D17-D18";
-  const longRange = maturity.band === "D19-D46" || maturity.band === "D47-D90";
+  const transition = maturity.band === "D17-D45" && maturity.status === "trend-only";
+  const longRange = maturity.band === "D17-D45" || maturity.band === "D46-D90";
 
   return {
     schemaVersion: 1,
