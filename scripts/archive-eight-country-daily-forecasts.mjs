@@ -127,6 +127,8 @@ for (let index = 0; index < regions.length; index++) {
       ];
       // Open-Meteo commonly returns a partial final forecast day. Require the
       // first 15 valid days; retain day 16 with nulls rather than mislabelling it.
+      // Snapshot playability grading separately fails closed when minimum
+      // temperature is missing, or when JP/KR actual weather_code is missing.
       const completeForecast = snapshot.forecast.daily.time.length === 16
         && requiredForecast.every(key =>
           snapshot.forecast.daily.fields[key]?.slice(0, 15).length === 15
