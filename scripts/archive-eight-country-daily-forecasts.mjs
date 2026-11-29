@@ -168,4 +168,4 @@ console.log(JSON.stringify({
   generatedAt: report.generatedAt, counts: report.counts,
   allRegionsComplete: report.allRegionsComplete
 }, null, 2));
-if (records.length !== 80 || excludedOkinawa !== 5 || failed > 0) process.exitCode = 1;
+if (records.length !== 80 || excludedOkinawa !== 5 || partial > 0 || failed > 0) process.exitCode = 1;
