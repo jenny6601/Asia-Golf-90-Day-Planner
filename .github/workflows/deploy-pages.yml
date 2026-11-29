@@ -47,6 +47,8 @@ jobs:
           cp asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
           cp asia-app-source/assets/js/long-range-api.js asia-eight-country/assets/js/long-range-api.js
           cp asia-app-source/assets/css/style.css asia-eight-country/assets/css/style.css
+          # Bust mobile browser caches so the repaired stylesheet and script are actually reloaded.
+          sed -i 's/asia-golf-validation-subregion-registry-v4/asia-golf-contrast-snow-v5/g' asia-eight-country/index.html
           node --check asia-eight-country/assets/js/app.js
           node --check asia-eight-country/assets/js/long-range-api.js
           test -s asia-eight-country/index.html
