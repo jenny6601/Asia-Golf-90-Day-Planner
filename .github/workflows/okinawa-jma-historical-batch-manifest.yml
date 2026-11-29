@@ -1,0 +1,25 @@
+name: Okinawa JMA Historical Batch 1 Manifest Checks
+
+on:
+  push:
+    branches:
+      - audit-okinawa-jma-five-region
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit-okinawa-jma-five-region
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate five-region acquisition manifest
+        run: python scripts/validate_okinawa_jma_batch_manifest.py
+      - name: Run manifest regression tests
+        run: python -m unittest tests/test_okinawa_jma_batch_manifest.py -v
