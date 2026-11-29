@@ -1,4 +1,4 @@
-name: Monthly Top 3 App data contract tests
+name: Monthly Top 3 App contract unit tests
 
 on:
   push:
@@ -6,18 +6,16 @@ on:
       - phase1-station-independent-multisource
     paths:
       - "assets/js/monthly-top3-recommendations.js"
+      - "assets/js/monthly-top3-data-loader.js"
+      - "assets/js/monthly-top3-display-adapter.js"
+      - "assets/js/monthly-top3-app-integration.js"
       - "tests/monthly-top3-recommendations.test.js"
-      - "scripts/validate_asia_80_region_monthly_top3_app_contract.mjs"
+      - "tests/monthly-top3-data-loader.test.mjs"
+      - "tests/monthly-top3-display-adapter.test.mjs"
+      - "tests/monthly-top3-app-integration.test.mjs"
       - ".github/workflows/monthly-top3-app-contract-tests.yml"
-  workflow_dispatch:
-    inputs:
-      source_run_id:
-        description: "Successful recommendation build Run ID"
-        required: true
-        default: "46270332513"
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
@@ -30,15 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run strict monthly Top 3 data contract tests
-        run: node --test tests/monthly-top3-recommendations.test.js
-      - name: Download final monthly Top 3 artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: asia-80-region-monthly-top3-final
-          path: artifacts
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: ${{ inputs.source_run_id }}
-      - name: Validate real 80-region artifact against App registry and representative courses
-        run: node scripts/validate_asia_80_region_monthly_top3_app_contract.mjs
+      - name: Run App data contract and loader tests
+        run: node --test tests/monthly-top3-recommendations.test.js tests/monthly-top3-data-loader.test.mjs tests/monthly-top3-display-adapter.test.mjs tests/monthly-top3-app-integration.test.mjs
+      - name: Note
+        run: echo "Real generated artifact, region directory, representative courses, loader and display adapter are validated by the integrated 80-region safety-veto workflow."
