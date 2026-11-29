@@ -82,8 +82,7 @@ export function buildRecommendationClimateAudit(source, recommendations) {
       highRain: "rain frequency >=65% AND mean daily rainfall >=5 mm",
       severeDaytimeCold: "mean daily high <5C",
       daytimeCold: "mean daily high <10C",
-      note: "Daily minimum temperature is reported as context only; it does not independently trigger a daytime golf caution."
-      note: "Screening thresholds are transparent review flags, not calibrated playable-weather probabilities. Flags do not automatically remove Top 3 candidates."
+      note: "Daily minimum temperature is context only; it does not independently trigger a daytime golf caution. Thresholds are screening flags, not calibrated playable-weather probabilities, and do not automatically remove Top 3 candidates."
     },
     totalRegions: recommendations.totalRegions,
     totalWindows: rows.length,
