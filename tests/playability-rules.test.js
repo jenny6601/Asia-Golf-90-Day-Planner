@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {assessEnvironmentalUnsuitability} from "../assets/js/playability-rules.js";
+import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "../assets/js/recommendation-windows.js";
 
 const countries=["JP","KR","CN","VN","TH","MY","SG","ID"];
 
@@ -49,4 +50,32 @@ test("zero-degree threshold is inclusive and positive temperatures are not freez
 test("missing temperature and zero snow values do not create a false override",()=>{
  const result=assessEnvironmentalUnsuitability({countryCode:"JP",lowTemp:null,snowfall:0,snowDepth:0,weatherCodes:[0]});
  assert.deepEqual(result,{freezingRisk:false,snowRisk:false,unsuitable:false});
+});
+
+
+const integrationDates=Array.from({length:5},(_,i)=>"2026-12-"+String(i+1).padStart(2,"0"));
+function buildSafetyIntegratedWindow(countryCode,override){
+ const assessment=integrationDates.map((date,index)=>{
+  const lowTemp=override.kind==="freeze"&&index===2?0:8;
+  const weatherCodes=override.kind==="snow"&&index===2?[71]:[0];
+  const risk=assessEnvironmentalUnsuitability({countryCode,lowTemp,snowfall:0,snowDepth:0,weatherCodes});
+  const status=risk.unsuitable?"不適":"適打";
+  return {date,valid:true,grade:risk.unsuitable?3:0,chance:10,amount:.2,status};
+ });
+ return pickRecommendedFiveDayWindows(buildFiveDayWindows(assessment,integrationDates),3);
+}
+
+test("safety overrides flow through to trip recommendations: freezing excludes core days in all eight countries",()=>{
+ for(const countryCode of countries){
+  const recommended=buildSafetyIntegratedWindow(countryCode,{kind:"freeze"});
+  assert.equal(recommended.length,0,countryCode+" must not recommend a trip with a 0°C core day");
+ }
+});
+
+test("snowfall excludes core days only in Japan and Korea, not the other six countries",()=>{
+ for(const countryCode of countries){
+  const recommended=buildSafetyIntegratedWindow(countryCode,{kind:"snow"});
+  if(["JP","KR"].includes(countryCode))assert.equal(recommended.length,0,countryCode+" snow day must be excluded");
+  else assert.equal(recommended.length,1,countryCode+" must not apply snow override");
+ }
 });
