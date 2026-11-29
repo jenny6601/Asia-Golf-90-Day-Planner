@@ -561,7 +561,7 @@ function renderSubregionMenu(country,region){
   else card.append(node("small","代表球場資料待補"));
   card.addEventListener("click",()=>{
    const selected=representative?[representative]:[];
-   renderRegionMonths(country,region,monthOptions(),selected,subregion.label||subregion.subregion||subregion.id);
+   renderRegionMonths(country,region,monthOptions(),selected,subregion.label||subregion.subregion||subregion.id,subregion.id);
   });
   grid.append(card);
  }
@@ -661,7 +661,8 @@ async function renderRegionMonths(country,region,months,courses,subregion="",sub
   return {month,outlook,rain,low,high,rainDays,avgDaily:Number.isFinite(avgDaily)?avgDaily:(Number.isFinite(rain)?rain/days:null),maxDaily,
    status:season.length&&hist.length?"季節預測＋歷史統計":season.length?"季節預測可用":hist.length?"歷史氣候參考":valid.length?"天氣資料暫缺":"待建置"};
  });
- const group={region:scopeName,rootRegion:region,subregion,country,courses:valid,months};
+ const resolvedSubregionId=subregionId||resolveMonthlyTop3SubregionId(country,subregion,valid);
+ const group={region:scopeName,rootRegion:region,subregion,subregionId:resolvedSubregionId,country,courses:valid,months};
  const actionRow=node("tr");actionRow.append(node("th","本月週分析"));for(const item of monthData){const td=node("td"),monthLabel=Number(item.month.slice(5,7))+"月",btn=node("button",monthLabel+"週分析","region-select");btn.type="button";btn.addEventListener("click",()=>renderMonthlyClimateAnalysis(group,item.month,records,historicalResults,true));td.append(btn);actionRow.append(td)}body.append(actionRow);
  const monthlyAnalysisRow=node("tr");monthlyAnalysisRow.append(node("th","本月分析"));for(const item of monthData){const td=node("td"),monthLabel=Number(item.month.slice(5,7))+"月",btn=node("button",monthLabel+"分析","monthly-analysis-open");btn.type="button";btn.addEventListener("click",()=>renderMonthlyClimateAnalysis(group,item.month,records,historicalResults));td.append(btn);monthlyAnalysisRow.append(td)}body.append(monthlyAnalysisRow);
  const metrics=[
@@ -886,6 +887,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   historicalTypeLabel==="偏乾季"?"偏乾季，降雨相對較少。":
   "季節轉換型，雨量介於乾季與雨季之間。";
  const suitabilitySection=section(host,"③ "+month+"｜本月高爾夫適打評估");suitabilitySection.id="monthly-section-3";suitabilitySection.classList.add("monthly-suitability-section");
+ appendMonthlyTop3Panel(suitabilitySection,group,month);
  const summary=node("div",undefined,"monthly-playability-card");
  const reportHeader=node("header",undefined,"monthly-playability-header");
  const headerTitle=node("strong",month.slice(0,4)+"年"+monthIndex+"月適打評估");
