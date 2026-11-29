@@ -127,7 +127,7 @@ test("stored Japan/Korea ERA5 daily normals expose snowfall frequency for monthl
   rainFrequency:20,rainMean:0.5,rainP10:0,rainP50:0.2,rainP90:1,highMean:18,lowMean:10,highP90:22,lowP10:6
  }));
  const snowDaily=Array.from({length:365},(_,i)=>({
-  dayOfYear:i+1,sampleDays:{snowfall:30},snowfallMeanCm:i===15?0.4:0,snowfallDayFrequency:i===15?25:0
+  dayOfYear:i+1,sampleDays:930,snowfallMeanCm:i===15?0.4:0,snowfallDayFrequency:i===15?25:0
  }));
  const base={regionCount:80,referencePeriod:"1991-2020",provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
   regions:{"JP-test":{id:"JP-test",status:"complete",daily}}};
@@ -135,8 +135,8 @@ test("stored Japan/Korea ERA5 daily normals expose snowfall frequency for monthl
  const mock=async url=>({ok:true,json:async()=>String(url).includes("snow-normals")?snow:base});
  const course={id:"jp-test",countryCode:"JP",regionalClimate:{subregionId:"JP-test"}};
  const result=await fetchCourseHistoricalWeekNormals(course,["2027-01-16"],mock);
- assert.equal(result.days[0].snowfallMeanCm,0.4);
- assert.equal(result.days[0].snowfallDayFrequency,25);
+ assert.ok(Math.abs(result.days[0].snowfallMeanCm-0.4/31)<1e-10);
+ assert.ok(Math.abs(result.days[0].snowfallDayFrequency-25/31)<1e-10);
 });
 
 test("non-Japan/Korea regions do not request or expose snowfall normals",async()=>{
