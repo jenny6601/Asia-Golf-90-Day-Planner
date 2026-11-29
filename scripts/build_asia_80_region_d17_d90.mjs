@@ -30,13 +30,17 @@ function circularDistance(a,b) {
   const d=Math.abs(a-b);
   return Math.min(d,365-d);
 }
+function valueAt(row,path) {
+  return path.split(".").reduce((value,key)=>value?.[key],row);
+}
 function weighted(rows,key,weightKey) {
-  const valid=rows.filter(row=>Number.isFinite(row[key]));
+  const valid=rows.filter(row=>Number.isFinite(valueAt(row,key)));
   if(!valid.length) return null;
   let sum=0,weights=0;
   for(const row of valid) {
-    const w=Number.isFinite(row[weightKey]) && row[weightKey]>0 ? row[weightKey] : 1;
-    sum+=row[key]*w; weights+=w;
+    const value=valueAt(row,key), candidate=valueAt(row,weightKey);
+    const w=Number.isFinite(candidate) && candidate>0 ? candidate : 1;
+    sum+=value*w; weights+=w;
   }
   return sum/weights;
 }
