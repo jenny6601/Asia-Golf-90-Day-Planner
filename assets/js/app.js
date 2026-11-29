@@ -149,15 +149,15 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
  const modeText=(values)=>{const v=values.filter(x=>typeof x==="string"&&x.length);if(!v.length)return null;const counts=new Map();v.forEach(x=>counts.set(x,(counts.get(x)||0)+1));return [...counts.entries()].sort((x,y)=>y[1]-x[1])[0][0]};
  const rows=dates.map(date=>{
   const lead=leadFor(date),dailyEntries=monthlyContext?.forecastCourses
-   ?monthlyContext.forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],feel:f.daily.apparent_temperature_max?.[i],prob:f.daily.precipitation_probability_max?.[i],rain:f.daily.precipitation_sum?.[i]}}).filter(Boolean)
+   ?monthlyContext.forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],feel:f.daily.apparent_temperature_max?.[i],prob:f.daily.precipitation_probability_max?.[i],rain:f.daily.precipitation_sum?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean)
    :[];
   const i=(daily?.time||[]).indexOf(date),hRows=monthlyContext?.historicalNormals?.map(n=>n.days?.find(x=>x.date===date)).filter(Boolean)||[],h=monthlyContext?hRows[0]:historical.find(x=>x.date===date);
   const actual=monthlyContext?lead>=0&&lead<16&&dailyEntries.length>0:lead>=0&&lead<=15&&i>=0;
   const seasonalEntries=seasonal.filter(x=>x.date===date),sd=seasonalEntries[0];
   if(actual){
-   const entries=monthlyContext?dailyEntries:[{code:daily.weather_code?.[i],high:daily.temperature_2m_max?.[i],low:daily.temperature_2m_min?.[i],feel:daily.apparent_temperature_max?.[i],prob:daily.precipitation_probability_max?.[i],rain:daily.precipitation_sum?.[i]}];
+   const entries=monthlyContext?dailyEntries:[{code:daily.weather_code?.[i],high:daily.temperature_2m_max?.[i],low:daily.temperature_2m_min?.[i],feel:daily.apparent_temperature_max?.[i],prob:daily.precipitation_probability_max?.[i],rain:daily.precipitation_sum?.[i],snowfall:daily.snowfall_sum?.[i],snowDepth:daily.snow_depth_mean?.[i]}];
    const code=mode(entries.map(x=>x.code));
-   return {date,actual:true,seasonal:false,code,high:mean(entries.map(x=>x.high)),low:mean(entries.map(x=>x.low)),feel:mean(entries.map(x=>x.feel)),prob:mean(entries.map(x=>x.prob)),rain:mean(entries.map(x=>x.rain)),rainKind:"forecast",label:wxLabel(code)};
+   return {date,actual:true,seasonal:false,code,high:mean(entries.map(x=>x.high)),low:mean(entries.map(x=>x.low)),feel:mean(entries.map(x=>x.feel)),prob:mean(entries.map(x=>x.prob)),rain:mean(entries.map(x=>x.rain)),snowfall:mean(entries.map(x=>x.snowfall)),snowDepth:mean(entries.map(x=>x.snowDepth)),rainKind:"forecast",label:wxLabel(code)};
   }
   if(sd){
    const code=mode(seasonalEntries.map(x=>x.code));
@@ -175,7 +175,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
-  r.playabilityStatus=tooHot||grade===3?"不適":grade===2?"可打":"適打";
+  const snowRelevant=["JP","KR"].includes(course.countryCode);\n  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=1));\n  const activeSnow=snowRelevant&&Number.isFinite(r.snowfall)&&r.snowfall>0;\n  const adjustedGrade=snowRisk?3:activeSnow?Math.max(grade,2):grade;\n  r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
  const assessment=node("section",undefined,"departure-week-analysis");
