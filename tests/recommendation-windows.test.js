@@ -28,6 +28,14 @@ test("no unsuitable core day is ever returned as a recommended trip",()=>{
  assert.ok(top.every(x=>x.coreDays.every(day=>["適打","可打"].includes(day.status))));
 });
 
+test("returns exactly two recommendations when only two windows qualify",()=>{
+ const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-10","2026-12-11","2026-12-12"];
+ const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(makeAssessment(eligible),dates),3);
+ assert.equal(top.length,2);
+ assert.ok(top.every(x=>x.qualifies&&x.coreEligible===3));
+ assert.deepEqual(top.map(x=>x.coreStart),["2026-12-02","2026-12-10"]);
+});
+
 test("returns no recommendation when every possible core window contains an unsuitable day",()=>{
  const windows=buildFiveDayWindows(makeAssessment([]),dates);
  assert.deepEqual(pickRecommendedFiveDayWindows(windows,3),[]);
