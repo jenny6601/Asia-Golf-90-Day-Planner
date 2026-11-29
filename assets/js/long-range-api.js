@@ -163,7 +163,16 @@ async function loadStaticEra5Region(course,fetchImpl){
    const region=dataset.regions?.[regionId];
    if(!region||region.id!==regionId||region.status!=="complete"||region.daily?.length!==365)throw new Error("ERA5 氣候基準缺少有效分區："+regionId);
    if(!region.daily.every((row,i)=>row.dayOfYear===i+1))throw new Error("ERA5 氣候基準日期序列錯誤："+regionId);
-   return {dataset,region};
+   const snowResponse=await fetchImpl(new URL("../../public/data/long-range/era5-1991-2020-snow-normals.json",import.meta.url));
+   let snowRegion=null;
+   if(snowResponse.ok){
+    const snowDataset=await snowResponse.json();
+    if(snowDataset?.regionCount===80&&snowDataset?.referencePeriod==="1991-2020"){
+     const candidate=snowDataset.regions?.[regionId];
+     if(candidate?.id===regionId&&candidate.status==="complete"&&candidate.daily?.length===365&&candidate.daily.every((row,i)=>row.dayOfYear===i+1))snowRegion=candidate;
+    }
+   }
+   return {dataset,region,snowRegion};
   })();
   cache.set(regionId,request);
   request.catch(()=>{if(cache.get(regionId)===request)cache.delete(regionId)});
@@ -185,9 +194,13 @@ const staticEra5DaysForDate=(region,date)=>{
  return Array.from({length:365},(_,i)=>region.daily[i]).filter(row=>historicalCircularDistance(row.dayOfYear,target)<=15);
 };
 async function staticEra5Monthly(course,fetchImpl){
- const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
- const monthly=Array.from({length:12},(_,i)=>({month:i+1,years:30,rain:0,rainDays:0,lowValues:[],highValues:[],maxDailyRain:null,validRain:false}));
- for(const row of region.daily){
+ const {dataset,region,snowRegion}=await loadStaticEra5Region(course,fetchImpl);
+ const monthly=Array.from({length:12},(_,i)=>({month:i+1,years:30,rain:0,rainDays:0,snowfallCm:0,snowfallDays:0,lowValues:[],highValues:[],maxDailyRain:null,validRain:false,validSnow:false}));
+ for(let index=0;index<region.daily.length;index++){
+  const row=region.daily[index];
+  const snow=snowRegion?.daily?.[index];
+  if(Number.isFinite(snow?.snowfallMeanCm)){monthly[new Date(Date.UTC(2001,0,row.dayOfYear-1)).getUTCMonth()].snowfallCm+=snow.snowfallMeanCm;monthly[new Date(Date.UTC(2001,0,row.dayOfYear-1)).getUTCMonth()].validSnow=true}
+  if(Number.isFinite(snow?.snowfallDayFrequency)){monthly[new Date(Date.UTC(2001,0,row.dayOfYear-1)).getUTCMonth()].snowfallDays+=snow.snowfallDayFrequency/100;monthly[new Date(Date.UTC(2001,0,row.dayOfYear-1)).getUTCMonth()].validSnow=true}
   const date=new Date(Date.UTC(2001,0,row.dayOfYear-1));
   const bucket=monthly[date.getUTCMonth()];
   if(Number.isFinite(row.rainMean)){bucket.rain+=row.rainMean;bucket.rainDays+=Number.isFinite(row.rainFrequency)?row.rainFrequency/100:0;bucket.validRain=true}
@@ -199,7 +212,7 @@ async function staticEra5Monthly(course,fetchImpl){
   month:b.month,years:30,rain:b.validRain?b.rain:null,rainDays:b.validRain?b.rainDays:null,
   low:historicalMean(b.lowValues),high:historicalMean(b.highValues),
   avgDailyRain:b.validRain?b.rain/new Date(Date.UTC(2001,b.month,0)).getUTCDate():null,
-  maxDailyRain:b.maxDailyRain
+  maxDailyRain:b.maxDailyRain,snowfallCm:b.validSnow?b.snowfallCm:null,snowfallDays:b.validSnow?b.snowfallDays:null
  }))};
 }
 async function staticEra5WeekNormals(course,dates,fetchImpl){
