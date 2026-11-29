@@ -46,6 +46,7 @@ jobs:
           cp -a /tmp/asia-app-package/full-app/. asia-eight-country/
           cp asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
           cp asia-app-source/assets/js/long-range-api.js asia-eight-country/assets/js/long-range-api.js
+          cp asia-app-source/assets/css/style.css asia-eight-country/assets/css/style.css
           node --check asia-eight-country/assets/js/app.js
           node --check asia-eight-country/assets/js/long-range-api.js
           test -s asia-eight-country/index.html
