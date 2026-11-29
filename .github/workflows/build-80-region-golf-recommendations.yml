@@ -51,7 +51,7 @@ jobs:
           run-id: ${{ env.SOURCE_RUN_ID }}
 
       - name: Verify recommendation engine tests
-        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js tests/recommendation-climate-audit.test.mjs tests/merge-climate-guidance.test.mjs
+        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js tests/recommendation-climate-audit.test.mjs tests/merge-climate-guidance.test.mjs tests/cold-penalty-sensitivity.test.mjs
 
       - name: Build monthly Top 3 for each subregion
         run: node scripts/build_asia_80_region_golf_recommendations.mjs
@@ -85,6 +85,17 @@ jobs:
 
       - name: Merge climate guidance into monthly Top 3 report
         run: node scripts/merge_asia_80_region_climate_guidance.mjs
+
+      - name: Run cold-penalty sensitivity analysis
+        run: node scripts/audit_asia_80_region_cold_penalty_sensitivity.mjs
+
+      - name: Upload cold-penalty sensitivity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-cold-penalty-sensitivity
+          path: artifacts/asia-80-region-cold-penalty-sensitivity.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload combined monthly Top 3 and climate guidance
         uses: actions/upload-artifact@v4
