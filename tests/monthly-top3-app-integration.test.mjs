@@ -22,7 +22,7 @@ function dataset(){
 }
 test("App facade returns selected region/month Top 3 from loaded data",async()=>{
  resetMonthlyTop3DatasetCache();const d=dataset();let calls=0;
- const model=await getAppMonthlyTop3Selection({countryCode:"JP",subregionId:"JP-OKI",month:"2026-12",
+ const model=await getAppMonthlyTop3Selection({countryCode:"JP",subregionId:"JP-OKI",month:"2027-01",
   subregion:{id:"JP-OKI",countryCode:"JP",label:"沖繩"},
   fetchImpl:async()=>{calls++;return {ok:true,json:async()=>d}}});
  assert.equal(model.regionLabel,"沖繩");
@@ -35,7 +35,7 @@ test("App facade returns null for an unselected or missing region/month",async()
  resetMonthlyTop3DatasetCache();const d=dataset();
  const fetchImpl=async()=>({ok:true,json:async()=>d});
  assert.equal(await getAppMonthlyTop3Selection({fetchImpl}),null);
- assert.equal(await getAppMonthlyTop3Selection({countryCode:"JP",subregionId:"JP-OKI",month:"2027-03",fetchImpl}),null);
+ assert.equal(await getAppMonthlyTop3Selection({countryCode:"JP",subregionId:"JP-OKI",month:"2028-03",fetchImpl}),null);
 });
 
 test("App facade exposes all 12 months for a selected subregion",async()=>{
