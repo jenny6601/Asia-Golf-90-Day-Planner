@@ -49,7 +49,7 @@ export function buildScoreSaturationAudit(dataset){
   schemaVersion:1,audit:"ASIA_80_REGION_TOP3_SCORE_SATURATION",
   purpose:"Detect score-floor saturation and rank tie risk in the existing heuristic; no score recalibration is applied.",
   valid:all.length===240&&Object.values(countryRows).reduce((s,x)=>s+x.recommendations,0)===720,
-  totals:{regions:80,regionMonthBuckets:all.length,recommendations:720,zeroScoreRecommendations,zeroScorePct:round(100*zeroRecommendations/720),allZeroBuckets:allZero.length,identicalScoreBuckets:identical.length},
+  totals:{regions:80,regionMonthBuckets:all.length,recommendations:720,zeroScoreRecommendations:zeroRecommendations,zeroScorePct:round(100*zeroRecommendations/720),allZeroBuckets:allZero.length,identicalScoreBuckets:identical.length},
   interpretation:{
    allZero:"All three candidate scores reached the zero floor; their rank order may be driven by tie-break rules rather than meaningful score separation.",
    identical:"All three scores are effectively tied (<0.05 point spread); inspect the underlying rain and model evidence before interpreting rank.",
