@@ -145,7 +145,7 @@ async function staticEra5Monthly(course,fetchImpl){
  const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
  const monthly=Array.from({length:12},(_,i)=>({month:i+1,years:30,rain:0,rainDays:0,lowValues:[],highValues:[],maxDailyRain:null,validRain:false}));
  for(const row of region.daily){
-  const date=new Date(Date.UTC(2001,0,row.dayOfYear));
+  const date=new Date(Date.UTC(2001,0,row.dayOfYear-1));
   const bucket=monthly[date.getUTCMonth()];
   if(Number.isFinite(row.rainMean)){bucket.rain+=row.rainMean;bucket.rainDays+=Number.isFinite(row.rainFrequency)?row.rainFrequency/100:0;bucket.validRain=true}
   if(Number.isFinite(row.lowMean))bucket.lowValues.push(row.lowMean);
@@ -163,17 +163,17 @@ async function staticEra5WeekNormals(course,dates,fetchImpl){
  const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
  return {course,startYear:1991,endYear:2020,referencePeriod:"1991-2020",windowDays:31,source:"stored-80-region-era5-normals",provider:dataset.provider,model:dataset.model,days:dates.map(date=>{
   const rows=staticEra5DaysForDate(region,date);
-  const rain=staticMean(rows,"rainMean","sampleDaysRain"),high=staticMean(rows,"highMean","sampleDaysHigh"),low=staticMean(rows,"lowMean","sampleDaysLow");
-  const rainFrequency=staticMean(rows,"rainFrequency","sampleDaysRain");
-  const p10=staticMean(rows,"rainP10","sampleDaysRain"),p50=staticMean(rows,"rainP50","sampleDaysRain"),p90=staticMean(rows,"rainP90","sampleDaysRain");
+  const rain=staticMean(rows,"rainMean","sampleDays.rain"),high=staticMean(rows,"highMean","sampleDays.high"),low=staticMean(rows,"lowMean","sampleDays.low");
+  const rainFrequency=staticMean(rows,"rainFrequency","sampleDays.rain");
+  const p10=staticMean(rows,"rainP10","sampleDays.rain"),p50=staticMean(rows,"rainP50","sampleDays.rain"),p90=staticMean(rows,"rainP90","sampleDays.rain");
   const rainYears=Math.min(...rows.map(x=>x.rainSampleYears).filter(Number.isFinite));
   const tempYears=Math.min(...rows.map(x=>x.temperatureSampleYears).filter(Number.isFinite));
-  const rainSamples=Math.round(staticMean(rows,"sampleDaysRain"));
-  const tempSamples=Math.round(Math.min(staticMean(rows,"sampleDaysHigh"),staticMean(rows,"sampleDaysLow")));
+  const rainSamples=Math.round(staticMean(rows,"sampleDays.rain"));
+  const tempSamples=Math.round(Math.min(staticMean(rows,"sampleDays.high"),staticMean(rows,"sampleDays.low")));
   return {date,sampleYears:Math.min(rainYears,tempYears),rainSampleYears:rainYears,temperatureSampleYears:tempYears,
    feelsLikeSampleYears:0,sampleDays:{rain:rainSamples,temperature:tempSamples,feelsLike:0},
    rainFrequency,rainMean:rain,rainMin:p10,rainMax:p90,rainP10:p10,rainP50:p50,rainP90:p90,rainStd:null,
-   highMean:high,lowMean:low,highStd:null,lowStd:null,highMax:staticMean(rows,"highP90","sampleDaysHigh"),lowMin:staticMean(rows,"lowP10","sampleDaysLow"),
+   highMean:high,lowMean:low,highStd:null,lowStd:null,highMax:staticMean(rows,"highP90","sampleDays.high"),lowMin:staticMean(rows,"lowP10","sampleDays.low"),
    humidityMean:null,windMean:null,windMax:null,feelsLikeMinMeanC:null,feelsLikeMaxMeanC:null,
    feelsLikeMinP10C:null,feelsLikeMinP90C:null,feelsLikeMaxP10C:null,feelsLikeMaxP90C:null,
    feelsLikeMethod:"未包含於已發布 80 區常態檔；不以缺值推算體感溫度",
