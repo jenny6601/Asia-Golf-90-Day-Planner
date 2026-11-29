@@ -1,0 +1,38 @@
+name: Monthly Top 3 App data contract tests
+
+on:
+  push:
+    branches:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful recommendation build Run ID"
+        required: true
+        default: "46270332513"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  app-data-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run strict monthly Top 3 data contract tests
+        run: node --test tests/monthly-top3-recommendations.test.js
+      - name: Download final monthly Top 3 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-80-region-monthly-top3-final
+          path: artifacts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+      - name: Validate real 80-region artifact against App registry and representative courses
+        run: node scripts/validate_asia_80_region_monthly_top3_app_contract.mjs
