@@ -35,7 +35,7 @@ test("Japan/Korea snapshot retains snow fields and missing values as null", () =
   assert.equal(record.quality.snowRuleApplies, true);
   assert.equal(record.providerIssueTime, null);
   const december = record.monthlyAssessment.find(month => month.month === "2026-12");
-  assert.equal(december.dailyGrades[0].grade, 3);
+  assert.equal(december.dailyGrades.find(day => day.date === "2026-12-17").grade, 3);
   assert.ok(december.summary.expectedDays > december.summary.validDays);
   assert.equal(december.summary.label, "資料不足");
 });
@@ -46,7 +46,7 @@ test("other six countries do not include snowfall fields or snow-based historica
   assert.equal("snow_depth_mean" in record.forecast.daily.fields, false);
   assert.equal(record.historicalClimateReference.days[0].snowfallMeanCm, null);
   assert.equal(record.quality.snowRuleApplies, false);
-  assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades[0].grade, 1);
+  assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades.find(day => day.date === "2026-12-17").grade, 1);
 });
 
 test("snapshot keeps seasonal estimate separate from daily forecast and history", () => {
