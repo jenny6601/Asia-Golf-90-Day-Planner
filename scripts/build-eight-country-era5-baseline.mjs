@@ -15,12 +15,18 @@ const [courses,registry]=await Promise.all([
   fs.readFile(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8").then(JSON.parse)
 ]);
 const byCourse=new Map(courses.map(course=>[course.id,course]));
+const EXPECTED_COUNTRIES=["JP","KR","CN","VN","TH","MY","SG","ID"];
+const actualCountries=registry.countries.map(country=>country.countryCode).sort();
+if(registry.countries.length!==8||JSON.stringify(actualCountries)!==JSON.stringify([...EXPECTED_COUNTRIES].sort()))
+  throw new Error("Expected exactly the eight supported Asia Golf countries");
 const regions=registry.countries.flatMap(country=>(country.subregions||[]).map(region=>{
   const course=byCourse.get(region.representativeCourseId);
   if(!course||!Number.isFinite(region.candidateCoordinates?.latitude)||!Number.isFinite(region.candidateCoordinates?.longitude)||!region.candidateCoordinates?.timezone)throw new Error("Invalid representative point: "+region.id);
   return {id:region.id,countryCode:country.countryCode,label:region.label||region.subregion,latitude:region.candidateCoordinates.latitude,longitude:region.candidateCoordinates.longitude,timezone:region.candidateCoordinates.timezone};
 }));
 if(regions.length!==80||new Set(regions.map(x=>x.id)).size!==80)throw new Error("Expected exactly 80 unique regional points");
+if(regions.some(region=>!EXPECTED_COUNTRIES.includes(region.countryCode)))
+  throw new Error("ERA5 regions contain a country outside the eight-country scope");
 
 const START="1991-01-01",END="2020-12-31";
 const DAILY="temperature_2m_max,temperature_2m_min,dew_point_2m_mean,relative_humidity_2m_mean,wind_speed_10m_mean,precipitation_sum";
