@@ -1,8 +1,6 @@
 name: Monthly Top 3 App data contract tests
 
 on:
-  push:
-    branches:
   workflow_dispatch:
     inputs:
       source_run_id:
