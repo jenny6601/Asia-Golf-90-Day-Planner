@@ -20,8 +20,7 @@ The initial date engine is a deterministic planning component. It creates rollin
 
 ## Forecast horizon policy
 - Days 1-16: daily/hourly forecast data, subject to provider coverage.
-- Days 17-18: transition period; accept weekly trend signals only, with no daily rainfall estimate.
-- Days 19-45: extended-range weekly trends and anomalies combined with the 1991-2020 ERA5 daily climate baseline; estimates are not deterministic daily forecasts.
+- Days 17-45: extended-range weekly trends and anomalies combined with the 1991-2020 ERA5 daily climate baseline; estimates are not deterministic daily forecasts.
 - Days 46-90: monthly seasonal signals combined with the ERA5 climate baseline; no fabricated daily rain probability.
 
 ## Development principles
