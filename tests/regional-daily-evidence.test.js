@@ -42,13 +42,13 @@ test("does not substitute historical climate when short-range forecast is missin
   assert.equal(row.quality.hasDailyForecast, false);
 });
 
-test("transition band exposes weekly trend only", () => {
+test("D17-D45 extended range exposes weekly trend only", () => {
   const row = buildRegionalDailyEvidence({
     ...base,
     date: "2026-12-14",
     weeklyTrend: { precipitationEfi: 0.5, wetAnomalyChance: 65 }
   });
-  assert.equal(row.forecastMaturity.band, "D17-D18");
+  assert.equal(row.forecastMaturity.band, "D17-D45");
   assert.equal(row.evidence.dailyForecast, null);
   assert.deepEqual(row.evidence.weeklyTrend, { precipitationEfi: 0.5, wetAnomalyChance: 65 });
   assert.equal(row.weatherMetrics.rainProbabilityPct, null);
@@ -62,7 +62,7 @@ test("long-range records keep wet-day frequency distinct from daily rain probabi
     seasonalOutlook: { rainChanceEstimate: 48, rainEstimate: 2.2, highEstimate: 19, lowEstimate: 12, confidenceScore: 42, confidence: "偏低" },
     historical: { rainFrequency: 40, rainMean: 1.8, highMean: 18, lowMean: 11, sampleYears: 24 }
   });
-  assert.equal(row.forecastMaturity.band, "D19-D46");
+  assert.equal(row.forecastMaturity.band, "D17-D45");
   assert.equal(row.weatherMetrics.rainProbabilityPct, null);
   assert.equal(row.weatherMetrics.wetDayFrequencyEstimatePct, 48);
   assert.match(row.weatherMetrics.wetDayFrequencyMeaning, /不是該日降雨機率/);
@@ -72,13 +72,13 @@ test("long-range records keep wet-day frequency distinct from daily rain probabi
   assert.equal(row.decisionPolicy.rankingInputEligible, false);
 });
 
-test("D47-D90 remains a climate outlook and preserves null metrics", () => {
+test("D46-D90 remains a climate outlook and preserves null metrics", () => {
   const row = buildRegionalDailyEvidence({
     ...base,
     date: "2027-02-10",
     historical: { rainFrequency: 32, sampleYears: 28 }
   });
-  assert.equal(row.forecastMaturity.band, "D47-D90");
+  assert.equal(row.forecastMaturity.band, "D46-D90");
   assert.equal(row.weatherMetrics.wetDayFrequencyEstimatePct, 32);
   assert.equal(row.weatherMetrics.rainfallAmountEstimateMm, null);
   assert.equal(row.weatherMetrics.temperatureHighC, null);
