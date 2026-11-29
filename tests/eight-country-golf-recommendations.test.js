@@ -4,11 +4,8 @@ import { buildEightCountryGolfRecommendations } from "../assets/js/eight-country
 
 const counts={JP:37,KR:6,CN:7,VN:6,TH:7,MY:8,SG:1,ID:8};
 function makeRegion(code,index){
- const today="2026-11-28";
- const start=new Date(today+"T12:00:00Z");
- const dates=[];
+ const today="2026-11-28",start=new Date(today+"T12:00:00Z"),dates=[];
  for(let i=16;i<90;i++){const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);dates.push(d.toISOString().slice(0,10));}
- const historical=dates.map(date=>({date,rainFrequencyPct:20+(index%4)*3,meanDailyRainMm:1+(index%3)*0.3}));
  const periods=[
   {startDate:dates[0],endDate:dates[28],periodType:"weekly",modelFamily:"ECMWF EC46",tendency:"偏乾訊號",historical:{rainFrequencyPct:20+(index%4)*3,meanDailyRainMm:1.2}},
   {startDate:dates[29],endDate:dates[73],periodType:"monthly",modelFamily:"ECMWF SEAS5",tendency:"偏乾訊號",historical:{rainFrequencyPct:24,meanDailyRainMm:1.5}}
@@ -19,27 +16,29 @@ function makeRegion(code,index){
  ]};
 }
 function fixture(){return Object.entries(counts).flatMap(([code,count])=>Array.from({length:count},(_,i)=>makeRegion(code,i)));}
-test("ranks all 80 regions and creates country/global shortlists",()=>{
+test("ranks all 80 regions independently with monthly Top 3",()=>{
  const result=buildEightCountryGolfRecommendations(fixture());
- assert.equal(result.totalRegions,80);
- assert.deepEqual(result.countryCounts,counts);
- assert.equal(result.byCountry.JP.recommendations.length,3);
- assert.equal(result.globalTopWindows.length,10);
- assert.equal(result.itineraryPolicy.golfDays,3);
- assert.equal(result.summary.insufficientEvidenceRegions,0);
+ assert.equal(result.totalRegions,80);assert.deepEqual(result.countryCounts,counts);
+ assert.equal(result.summary.regionsWithRecommendations,80);
+ assert.ok(result.summary.totalMonthlyRecommendations>0);
+ for(const region of result.regions){
+  assert.ok(region.monthlyRecommendations.length>0);
+  for(const month of region.monthlyRecommendations){
+   assert.ok(month.recommendations.length<=3);
+   assert.ok(month.recommendations.every(row=>row.startDate.slice(0,7)===month.month));
+  }
+ }
+ assert.equal(Object.hasOwn(result,"globalTopWindows"),false);
+ assert.equal(Object.hasOwn(result,"byCountry"),false);
 });
 test("rejects missing regions and country distribution errors",()=>{
- const rows=fixture().slice(1);
- assert.throws(()=>buildEightCountryGolfRecommendations(rows),/exactly 80/);
+ assert.throws(()=>buildEightCountryGolfRecommendations(fixture().slice(1)),/exactly 80/);
 });
-test("keeps country shortlist windows regionally traceable",()=>{
+test("keeps every monthly recommendation traceable to its own region and country",()=>{
  const result=buildEightCountryGolfRecommendations(fixture());
- for(const [code,group] of Object.entries(result.byCountry)){
-  for(const row of group.recommendations){
-   assert.equal(row.countryCode,code);
-   assert.equal(row.travelDays,5);
-   assert.equal(row.nights,4);
-   assert.equal(row.golfDates.length,3);
-  }
+ for(const region of result.regions)for(const month of region.monthlyRecommendations)for(const row of month.recommendations){
+  assert.equal(region.countryCode,row.countryCode);
+  assert.equal(region.subregionId,row.subregionId);
+  assert.equal(row.travelDays,5);assert.equal(row.nights,4);assert.equal(row.golfDates.length,3);
  }
 });
