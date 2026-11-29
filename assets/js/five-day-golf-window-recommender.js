@@ -32,7 +32,7 @@ function rainPenalty(day){
  if(finite(meanRain)){penalty+=clamp(meanRain/10*100,0,100)*0.35;parts+=0.35;}
  return parts?{value:penalty/parts,coverage:parts}:null;
 }
-function assessGolfDay(region,date){
+function assessGolfDay(region,date,{coldPenaltyModerate=10,coldPenaltySevere=20}={}){
  const period=periodForDate(region.outlook?.periods||[],date);
  const daily=dailySignalFor(region.dailySignals,date);
  const historicalDay=(region.historicalDays||[]).find(row=>row.date===date)||null;
@@ -53,7 +53,7 @@ function assessGolfDay(region,date){
  const historicalMeanLowC=finite(historicalDay?.lowMean)?historicalDay.lowMean:null;
  // Golf suitability is assessed for daytime play. Use historical daytime high
  // as a modest secondary penalty; overnight low is context only.
- const daytimeColdPenalty=historicalMeanHighC===null?0:historicalMeanHighC<5?20:historicalMeanHighC<10?10:0;
+ const daytimeColdPenalty=historicalMeanHighC===null?0:historicalMeanHighC<5?coldPenaltySevere:historicalMeanHighC<10?coldPenaltyModerate:0;
  const base=historicalPenalty===null?null:clamp(100-historicalPenalty-modelAdjustment-daytimeColdPenalty,0,100);
  return {
   date,leadDay:leadDay(date,region.today),periodType:period?.periodType||null,
@@ -101,7 +101,7 @@ function summarizeWindow(days){
  * @param {object} region one row from asia-80-region-d17-d90-outlook.json
  * @param {object} options optional {topN=3, minLeadDay=17, maxLeadDay=90}
  */
-export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=90}={}){
+export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=90,coldPenaltyModerate=10,coldPenaltySevere=20}={}){
  if(!region||typeof region.today!=="string"||!region.outlook)throw new TypeError("region must include today and outlook");
  if(!Number.isInteger(topN)||topN<1)throw new TypeError("topN must be a positive integer");
  const periods=region.outlook.periods||[];
@@ -109,7 +109,7 @@ export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=9
  for(let start=minLeadDay;start<=maxLeadDay-4;start++){
   const dates=Array.from({length:5},(_,i)=>addDays(region.today,start+i-1));
   const golfDates=dates.slice(1,4);
-  const days=golfDates.map(date=>assessGolfDay(region,date));
+  const days=golfDates.map(date=>assessGolfDay(region,date,{coldPenaltyModerate,coldPenaltySevere}));
   const summary=summarizeWindow(days);
   const covered=days.filter(day=>day.historicalEvidence||day.modelEvidence).length;
   windows.push({
