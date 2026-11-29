@@ -18,14 +18,14 @@ test("D01-D16 and App UI remain explicitly unchanged", () => {
 });
 
 test("long-range horizons use weekly ECMWF and monthly C3S signals", () => {
-  const d19 = spec.horizons.find(x => x.id === "D19_D46");
-  const d47 = spec.horizons.find(x => x.id === "D47_D90");
-  assert.deepEqual(d19.leadDays, [19,46]);
+  const d19 = spec.horizons.find(x => x.id === "D19_D45");
+  const d46 = spec.horizons.find(x => x.id === "D46_D90");
+  assert.deepEqual(d19.leadDays, [19,45]);
   assert.equal(d19.primarySource, "ECMWF_IFS_SUBSEASONAL");
   assert.equal(d19.temporalResolution, "weekly");
-  assert.deepEqual(d47.leadDays, [47,90]);
-  assert.equal(d47.primarySource, "C3S_SEASONAL_MULTI_SYSTEM");
-  assert.equal(d47.temporalResolution, "monthly and seasonal aggregates");
+  assert.deepEqual(d46.leadDays, [46,90]);
+  assert.equal(d46.primarySource, "C3S_SEASONAL_MULTI_SYSTEM");
+  assert.equal(d46.temporalResolution, "monthly and seasonal aggregates");
 });
 
 test("D17-D18 are a daily-estimate transition band, not a trend-only gap", () => {
