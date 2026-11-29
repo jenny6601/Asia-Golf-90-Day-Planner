@@ -67,11 +67,12 @@ try{
   const monthSelect=page.locator(".monthly-top3-month-select");
   await monthSelect.selectOption(monthOptions[0]);
   await page.waitForFunction(()=>document.querySelectorAll(".monthly-top3-app-card").length===3,{timeout:12000});
-  await monthSelect.selectOption(monthOptions[11]);
+  const lastMonthIndex=monthOptions.length-1;
+  await monthSelect.selectOption(monthOptions[lastMonthIndex]);
   await page.waitForFunction((month)=> {
    const cards=[...document.querySelectorAll(".monthly-top3-app-card strong")];
    return cards.length===3&&cards.every(card=>card.innerText.includes(month));
-  },monthOptions[11],{timeout:12000});
+  },monthOptions[lastMonthIndex],{timeout:12000});
   const cards=await page.locator(".monthly-top3-app-card").count();
   const panelText=await page.locator(".monthly-top3-app-panel").innerText();
   if(cards!==3||!panelText.includes("TOP 1")||!panelText.includes("TOP 2")||!panelText.includes("TOP 3"))
