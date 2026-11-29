@@ -49,7 +49,8 @@ function signalFor(weekly, index) {
  * @param {string} today local YYYY-MM-DD at the representative point
  */
 export function buildWeeklySeasonalOutlook(seasonalPayload, historicalDays = [], today) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(today || "")) throw new TypeError("today must be YYYY-MM-DD");
+  const parsedToday = new Date((today || "") + "T00:00:00Z");
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(today || "") || !Number.isFinite(parsedToday.getTime()) || parsedToday.toISOString().slice(0, 10) !== today) throw new TypeError("today must be a valid YYYY-MM-DD date");
   const weekly = seasonalPayload?.weekly;
   if (!Array.isArray(weekly?.time) || !weekly.time.length) return [];
   const history = new Map((historicalDays || []).map(row => [row.date, row]));
