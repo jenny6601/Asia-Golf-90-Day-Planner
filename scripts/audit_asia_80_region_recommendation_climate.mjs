@@ -36,10 +36,12 @@ export function buildRecommendationClimateAudit(source, recommendations) {
           if (rainFrequencyPct >= 80 && meanDailyRainMm >= 8) flags.push("very_high_historical_rain_risk");
           else if (rainFrequencyPct >= 65 && meanDailyRainMm >= 5) flags.push("high_historical_rain_risk");
         }
-        if (finite(meanHighC) && (meanHighC < 5 || (finite(meanLowC) && meanLowC < -3))) {
-          flags.push("severe_cold_season_caution");
-        } else if (finite(meanHighC) && (meanHighC < 10 || (finite(meanLowC) && meanLowC < 0))) {
-          flags.push("cold_season_caution");
+        // Golf is played in daytime. Daily minimum is retained for context,
+        // but must not independently trigger a cold-playability flag.
+        if (finite(meanHighC) && meanHighC < 5) {
+          flags.push("severe_daytime_cold_caution");
+        } else if (finite(meanHighC) && meanHighC < 10) {
+          flags.push("daytime_cold_caution");
         }
         rows.push({
           countryCode: region.countryCode,
@@ -68,7 +70,7 @@ export function buildRecommendationClimateAudit(source, recommendations) {
     item.windows++;
     if (row.climateScreen === "caution") item.cautionWindows++;
     if (row.flags.some(flag => flag.includes("rain_risk"))) item.highRainWindows++;
-    if (row.flags.some(flag => flag.includes("cold_season"))) item.coldWindows++;
+    if (row.flags.some(flag => flag.includes("daytime_cold"))) item.coldWindows++;
   }
   const flagged = rows.filter(row => row.climateScreen === "caution").length;
   return {
@@ -78,8 +80,9 @@ export function buildRecommendationClimateAudit(source, recommendations) {
     thresholds: {
       veryHighRain: "rain frequency >=80% AND mean daily rainfall >=8 mm",
       highRain: "rain frequency >=65% AND mean daily rainfall >=5 mm",
-      severeCold: "mean daily high <5C OR mean daily low <-3C",
-      cold: "mean daily high <10C OR mean daily low <0C",
+      severeDaytimeCold: "mean daily high <5C",
+      daytimeCold: "mean daily high <10C",
+      note: "Daily minimum temperature is reported as context only; it does not independently trigger a daytime golf caution."
       note: "Screening thresholds are transparent review flags, not calibrated playable-weather probabilities. Flags do not automatically remove Top 3 candidates."
     },
     totalRegions: recommendations.totalRegions,
