@@ -21,7 +21,7 @@ function periodForDate(periods,date){
  return periods.find(period=>period.startDate<=date&&period.endDate>=date)||null;
 }
 function dailySignalFor(signals,date){
- return (Array.isArray(signals)?signals:[]).find(signal=>signal.date===date&&signal.available===true)||null;
+ return (Array.isArray(signals)?signals:[]).find(signal=>signal.date===date&&(signal.available===true||signal.safetyEvidence))||null;
 }
 function rainPenalty(day){
  const historical=day.historical;
