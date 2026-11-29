@@ -1,5 +1,5 @@
 name: Seasonal API Full 80-Region Coverage Audit
-# Manual and audit-branch-only execution; no production deployment.
+# Manual and audit-branch-only execution; no production deployment. Completion gate checks all 80 regions.
 
 on:
   workflow_dispatch:
