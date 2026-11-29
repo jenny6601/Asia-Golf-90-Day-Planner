@@ -33,9 +33,9 @@ jobs:
         env:
           VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
           FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
-          ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca
+          ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca,open_meteo
         run: python scripts/collect_asia_short_range_sources.py config/global/courses.json /tmp/asia-short-range-sources
-      - name: Upload private comparison artifact
+      - name: Compare all three providers on matched local hours\n        run: python scripts/compare_asia_short_range_sources.py /tmp/asia-short-range-sources\n      - name: Upload private comparison artifact
         uses: actions/upload-artifact@v4
         with:
           name: asia-80-region-vc-foreca-private-audit
