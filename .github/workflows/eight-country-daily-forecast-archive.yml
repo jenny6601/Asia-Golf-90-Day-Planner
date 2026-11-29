@@ -1,0 +1,43 @@
+name: Eight-Country Daily Forecast Archive
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 20 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eight-country-daily-forecast-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run archive unit tests
+        run: npm test
+      - name: Collect eight-country daily and seasonal forecasts
+        run: node scripts/archive-eight-country-daily-forecasts.mjs
+      - name: Commit daily forecast snapshot
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/eight-country-forecast-snapshots/
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "Archive eight-country daily forecast snapshot"
+            git push origin asia-eight-country-shared-engine
+          fi
