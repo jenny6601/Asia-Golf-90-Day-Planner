@@ -36,6 +36,15 @@ function assessGolfDay(region,date,{coldPenaltyModerate=10,coldPenaltySevere=20}
  const period=periodForDate(region.outlook?.periods||[],date);
  const daily=dailySignalFor(region.dailySignals,date);
  const historicalDay=(region.historicalDays||[]).find(row=>row.date===date)||null;
+ const safety=dailySignalFor(region.safetySignals,date);
+ const safetyEvidence=safety?.safetyEvidence;
+ const lowTemp=safety?.fields?.temperature_2m_min;
+ const weatherCode=safety?.fields?.weather_code;
+ const snowRisk=region.countryCode==="JP"||region.countryCode==="KR"
+  ?(safety?.snow?.snowRisk===true||[71,73,75,77,85,86].includes(Number(weatherCode))):false;
+ const safetyAvailable=safetyEvidence?.dailySafetyAvailable===true&&finite(lowTemp);
+ const coldRisk=safetyAvailable&&lowTemp<=0;
+ const safetyVeto=safetyAvailable&&(coldRisk||snowRisk);
  const historical=historicalDay?{rainFrequencyPct:finite(historicalDay.rainFrequency)?historicalDay.rainFrequency: null,meanDailyRainMm:historicalDay.rainMean}:period?.historical||null;
  const penalty=rainPenalty({historical});
  let modelAdjustment=0,modelEvidence=false,modelLabel="季節訊號不足";
@@ -57,6 +66,8 @@ function assessGolfDay(region,date,{coldPenaltyModerate=10,coldPenaltySevere=20}
  const base=historicalPenalty===null?null:clamp(100-historicalPenalty-modelAdjustment-daytimeColdPenalty,0,100);
  return {
   date,leadDay:leadDay(date,region.today),periodType:period?.periodType||null,
+  safetyEvidenceAvailable:safetyAvailable,minimumTemperatureC:finite(lowTemp)?lowTemp:null,
+  coldRisk,snowRisk,safetyVeto,safetyVetoReason:!safetyAvailable?"安全資料不足":coldRisk?"最低溫≤0°C":snowRisk?"日本／韓國降雪訊號":null,
   periodStartDate:period?.startDate||null,periodEndDate:period?.endDate||null,
   modelFamily:daily?.model||period?.modelFamily||null,
   historicalWetFrequencyPct:finite(historical?.rainFrequencyPct)?historical.rainFrequencyPct:null,
@@ -111,16 +122,20 @@ export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=9
   const golfDates=dates.slice(1,4);
   const days=golfDates.map(date=>assessGolfDay(region,date,{coldPenaltyModerate,coldPenaltySevere}));
   const summary=summarizeWindow(days);
+  const safetyComplete=days.length===3&&days.every(day=>day.safetyEvidenceAvailable);
+  const safetyVeto=days.some(day=>day.safetyVeto);
   const covered=days.filter(day=>day.historicalEvidence||day.modelEvidence).length;
   windows.push({
    startDate:dates[0],endDate:dates[4],
    departureLeadDay:start,returnLeadDay:start+4,
    golfDates,travelDays:5,nights:4,golfDays:3,
-   days,coverageDays:covered,
+   days,coverageDays:covered,safetyComplete,safetyVeto,
+   safetyVetoReasons:[...new Set(days.map(day=>day.safetyVetoReason).filter(Boolean))],
    ...summary
   });
  }
- const eligible=windows.filter(window=>window.planningScore!==null&&window.confidence!=="不足");
+ const eligible=windows.filter(window=>window.planningScore!==null&&window.confidence!=="不足"&&
+  window.days.length===3&&window.days.every(day=>day.safetyEvidenceAvailable&&!day.safetyVeto));
  eligible.sort((a,b)=>(b.planningScore-a.planningScore)||(b.coverageDays-a.coverageDays)||(a.departureLeadDay-b.departureLeadDay));
  const monthBuckets=new Map();
  for(const candidate of eligible){
@@ -147,9 +162,11 @@ export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=9
   countryCode:region.countryCode,subregionId:region.subregionId,today:region.today,
   policy:"For each departure calendar month, rank up to three non-overlapping five-day/four-night windows; golf days are days 2-4; no daily probabilities fabricated",
   candidatesEvaluated:windows.length,eligibleWindows:eligible.length,
+  excludedForSafetyVeto:windows.filter(window=>window.safetyVeto).length,
+  skippedForMissingSafetyEvidence:windows.filter(window=>!window.safetyComplete).length,
   recommendedMonths,totalRecommendations,
   status:totalRecommendations?"ranked":"insufficient_evidence",
   monthlyRecommendations,
-  limitations:["Top 3 are ranked independently within each departure month and each subregion.","Planning score is a relative heuristic, not a probability of playable weather.","Historical daytime high below 10C receives a 10-point penalty; below 5C receives a 20-point penalty. Overnight minimum is context only.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","Only D44-D45 EC46 native daily precipitation is treated as a daily model value.","A month without sufficient evidence is not ranked."]
+  limitations:["Top 3 are ranked independently within each departure month and each subregion.","Planning score is a relative heuristic, not a probability of playable weather.","Every golf day (travel days 2-4) requires daily safety evidence; missing evidence skips the entire five-day window.","Minimum temperature <=0°C vetoes the entire five-day window.","Any snowfall signal in Japan or Korea vetoes the entire five-day window; snowfall amount and snow depth are not used.","Historical daytime high below 10C receives a 10-point penalty; below 5C receives a 20-point penalty.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","A month without sufficient evidence is not ranked."]
  };
 }
