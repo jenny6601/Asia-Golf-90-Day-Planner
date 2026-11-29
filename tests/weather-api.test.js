@@ -49,3 +49,15 @@ test("course forecast requests daily weather condition and apparent temperature 
  assert.match(requested.searchParams.get("daily"),/apparent_temperature_max/);
  assert.equal(result.courses[0].daily.weather_code[0],1);
 });
+
+test("snowfall fields are requested only for Japan and Korea courses",async()=>{
+ for(const countryCode of ["JP","KR","TH"]){
+  let daily;
+  await fetchCourseForecast([{id:"test",name:"Test",countryCode,latitude:1,longitude:1,timezone:"Asia/Tokyo"}],async url=>{
+   daily=new URL(url).searchParams.get("daily");
+   return {ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:1,longitude:1,daily:{time:["2026-12-01"],snowfall_sum:[0],snow_depth_mean:[0]},hourly:{time:["2026-12-01T06:00"]}})};
+  });
+  assert.equal(daily.includes("snowfall_sum"),countryCode==="JP"||countryCode==="KR");
+  assert.equal(daily.includes("snow_depth_mean"),countryCode==="JP"||countryCode==="KR");
+ }
+});
