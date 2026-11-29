@@ -1,0 +1,44 @@
+name: Asia 80-region VC and Foreca private audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate the 80 regional representative points
+        run: |
+          python - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          p = Path("scripts/collect_asia_short_range_sources.py")
+          spec = importlib.util.spec_from_file_location("collector", p)
+          mod = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          points = mod.load_representative_points("config/global/courses.json")
+          print({"regions": len(points), "countries": sorted({x["country_code"] for x in points})})
+          PY
+      - name: Collect Visual Crossing and Foreca forecasts
+        env:
+          VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
+          FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
+          ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca
+        run: python scripts/collect_asia_short_range_sources.py config/global/courses.json /tmp/asia-short-range-sources
+      - name: Upload private comparison artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-vc-foreca-private-audit
+          path: /tmp/asia-short-range-sources/
+          retention-days: 3
+          if-no-files-found: error
