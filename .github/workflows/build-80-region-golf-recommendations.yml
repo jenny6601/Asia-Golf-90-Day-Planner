@@ -51,7 +51,7 @@ jobs:
           run-id: ${{ env.SOURCE_RUN_ID }}
 
       - name: Verify recommendation engine tests
-        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js
+        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js tests/recommendation-climate-audit.test.mjs
 
       - name: Build monthly Top 3 for each subregion
         run: node scripts/build_asia_80_region_golf_recommendations.mjs
@@ -79,6 +79,17 @@ jobs:
           }
           console.log(JSON.stringify({ totalRegions: report.totalRegions, summary: report.summary, countryCounts: report.countryCounts }));
           NODE
+
+      - name: Run read-only regional climate plausibility audit
+        run: node scripts/audit_asia_80_region_recommendation_climate.mjs
+
+      - name: Upload climate plausibility audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-recommendation-climate-audit
+          path: artifacts/asia-80-region-recommendation-climate-audit.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Upload monthly regional recommendation report
         uses: actions/upload-artifact@v4
