@@ -1,0 +1,42 @@
+name: Build 80-Region ERA5 Snowfall Climate Baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase1-station-independent-multisource]
+    paths:
+      - "scripts/build-eight-country-era5-snow-baseline.mjs"
+      - ".github/workflows/build-eight-country-era5-snow-baseline.yml"
+      - "config/global/weather-subregions.json"
+      - "config/global/courses.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: era5-snow-baseline
+  cancel-in-progress: false
+
+jobs:
+  build-snow-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configure checkpoint commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Build or resume 80-region ERA5 snowfall normals
+        run: node scripts/build-eight-country-era5-snow-baseline.mjs
+      - name: Commit final validated snowfall dataset
+        run: |
+          git add public/data/long-range/era5-1991-2020-snow-normals.json
+          git diff --cached --quiet || git commit -m "Publish 80-region ERA5 snowfall climate normals"
+          git push origin phase1-station-independent-multisource
