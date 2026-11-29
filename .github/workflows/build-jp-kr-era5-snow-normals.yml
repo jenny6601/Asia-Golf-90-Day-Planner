@@ -1,0 +1,44 @@
+name: Build JP-KR ERA5 Historical Snowfall Normals
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jp-kr-era5-snowfall-data
+  cancel-in-progress: false
+
+jobs:
+  download-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout data pipeline branch
+        uses: actions/checkout@v4
+        with:
+          ref: jp-kr-era5-snowfall-data-pipeline
+          fetch-depth: 0
+      - name: Checkout eight-country regional registry
+        uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+          path: app-source
+          sparse-checkout: config/global/weather-subregions.json
+          sparse-checkout-cone-mode: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Download ERA5 snowfall and save checkpoints every 10 regions
+        run: node scripts/build-jp-kr-era5-snow-normals.mjs --registry app-source/config/global/weather-subregions.json
+      - name: Upload validated data and checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jp-kr-era5-snowfall-1991-2020
+          path: |
+            public/data/long-range/era5-1991-2020-snow-normals.json
+            data/checkpoints/era5-snowfall/
+          if-no-files-found: warn
