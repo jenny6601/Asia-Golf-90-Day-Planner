@@ -18,6 +18,14 @@ test("46-90 day windows use monthly anomaly ratios, not daily rain probability",
  assert.equal(r.tendencyRank,3);
  assert.equal(r.rounds[0].rounds,undefined);
 });
+test("D45 uses weekly EFI and D46 switches to monthly anomaly",()=>{
+ const p=points(.9,-30);
+ const d45=evaluateLongRangeTripWindow({tripStart:"2027-01-06",referenceDate:"2026-11-23",points:p});
+ const d46=evaluateLongRangeTripWindow({tripStart:"2027-01-07",referenceDate:"2026-11-23",points:p});
+ assert.equal(d45.rounds[0].regional[0].signal.efi,.9);
+ assert.equal(d46.rounds[0].regional[0].signal.period,"2027-01-01");
+ assert.equal(d46.rounds[0].regional[0].signal.anomalyMm,-30);
+});
 test("worst regional wet signal is retained instead of averaged away",()=>{
  const p=points(-.1,0);p[0].weekly.precipitation_efi=[.9,.9];
  const r=evaluateLongRangeTripWindow({tripStart:"2026-12-15",referenceDate:"2026-11-23",points:p});
