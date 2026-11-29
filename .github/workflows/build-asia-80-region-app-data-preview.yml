@@ -58,11 +58,15 @@ jobs:
       - name: Verify App integration source syntax
         run: |
           node --check assets/js/app.js
-      - name: Package App integration source for review
+      - name: Assemble full App integration preview with generated Top 3 data
         run: |
-          mkdir -p app-data-preview/app-source
-          cp assets/js/app.js app-data-preview/app-source/app.js
-          cp assets/css/style.css app-data-preview/app-source/style.css
+          mkdir -p app-data-preview/full-app
+          cp index.html app-data-preview/full-app/
+          cp -r assets app-data-preview/full-app/
+          cp -r config app-data-preview/full-app/
+          mkdir -p app-data-preview/full-app/public/data/long-range
+          cp public/data/long-range/era5-1991-2020-normals.json app-data-preview/full-app/public/data/long-range/
+          cp artifacts/asia-80-region-monthly-top3-display-policy.json app-data-preview/full-app/public/data/
       - name: Verify standalone preview package structure
         run: |
           test -s app-data-preview/index.html
