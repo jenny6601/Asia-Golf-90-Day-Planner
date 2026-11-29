@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: phase1-station-independent-multisource
-          path: /tmp/asia-app-source
+          path: asia-app-source
       - name: Add eight-country App without replacing existing root
         run: |
           test -s /tmp/asia-app-package/full-app/index.html
@@ -43,7 +43,7 @@ jobs:
           rm -rf asia-eight-country
           mkdir -p asia-eight-country
           cp -a /tmp/asia-app-package/full-app/. asia-eight-country/
-          cp /tmp/asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
+          cp asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
           node --check asia-eight-country/assets/js/app.js
           test -s asia-eight-country/index.html
           test -s asia-eight-country/assets/js/app.js
