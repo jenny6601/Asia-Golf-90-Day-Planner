@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// D47-D90 source-availability probe for all 80 regional representative points.
 import fs from "node:fs/promises";
 const ROOT=new URL("../",import.meta.url),REGISTRY_URL=new URL("config/global/weather-subregions.json",ROOT),ENDPOINT="https://seasonal-api.open-meteo.com/v1/seasonal";
 const COUNTS={JP:37,KR:6,CN:7,VN:6,TH:7,MY:8,SG:1,ID:8},SNOW_COUNTRIES=new Set(["JP","KR"]),SNOW_CODES=new Set([71,73,75,77,85,86]),DAILY_FIELDS=["weather_code","temperature_2m_min","temperature_2m_max"];
