@@ -34,6 +34,8 @@ test("flags cold windows without changing or suppressing recommendations", () =>
   assert.equal(report.cautionWindows, 1);
   assert.ok(report.rows[0].flags.includes("severe_daytime_cold_caution"));
   assert.equal(report.rows[0].historicalCoverageDays, 3);
+  assert.equal(report.monthlyRegionBuckets, 1);
+  assert.equal(report.monthlyRegions[0].reviewStatus, "all_recommendations_flagged");
 });
 test("flags very wet tropical climate using both frequency and rainfall amount", () => {
   const wetSource = structuredClone(source);
