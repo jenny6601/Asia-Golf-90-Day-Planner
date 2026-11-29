@@ -1,4 +1,5 @@
 name: Seasonal API Full 80-Region Coverage Audit
+# Manual and audit-branch-only execution; no production deployment.
 
 on:
   workflow_dispatch:
