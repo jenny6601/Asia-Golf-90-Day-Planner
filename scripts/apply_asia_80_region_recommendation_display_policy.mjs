@@ -70,7 +70,8 @@ export function applyRecommendationDisplayPolicy(dataset){
   for(const [code,count] of Object.entries(EXPECTED))
     assert(countryCounts[code]===count,"Country coverage mismatch: "+code);
   assert(buckets===240 && items===720,"Incomplete policy coverage");
-  assert(JSON.stringify(monthStatusCounts)===JSON.stringify(dataset.qualityStatusCounts),
+  assert(Object.keys(monthStatusCounts).every(key=>monthStatusCounts[key]===dataset.qualityStatusCounts?.[key]) &&
+    Object.keys(dataset.qualityStatusCounts||{}).every(key=>monthStatusCounts[key]===dataset.qualityStatusCounts[key]),
     "Monthly policy status counts do not match source quality status counts");
   return {
     ...dataset,
