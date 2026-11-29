@@ -19,7 +19,7 @@ test("builds every daily estimate from D17 through D90 with explicit horizon ban
  assert.equal(rows[29].band,"D46–D90");
  assert.equal(rows[30].band,"D46–D90");
  assert.equal(rows.at(-1).lead,90);
- assert.equal(rows.at(-1).band,"D61–D90");
+ assert.equal(rows.at(-1).band,"D46–D90");
  assert.equal(rows[0].rainProbability,null);
 });
 
@@ -39,7 +39,7 @@ test("D17-D45 weekly seasonal signals adjust historical rain frequency and tempe
  assert.notEqual(row.confidence,"高");
 });
 
-test("missing historical observations stay missing instead of becoming dry weather",()=>{
+test("D46-D90 uses monthly signals and excludes weekly signals",()=>{\n const payload={weekly:{time:["2026-12-14"],precipitation_efi:[0.9],precipitation_anomaly_gt0:[90],precipitation_mean:[9],precipitation_anomaly:[4],temperature_2m_anomaly:[2]},monthly:{time:["2027-01-01"],precipitation_mean:[120],precipitation_anomaly:[-20],temperature_2m_anomaly:[-1],wind_speed_10m_mean:[3]}};\n const row=buildDailyClimateOutlook(payload,[history("2027-01-11")],today,90).find(x=>x.date==="2027-01-11");\n assert.equal(row.lead,46);\n assert.equal(row.band,"D46–D90");\n assert.equal(row.seasonal.precipitationEfi,null);\n assert.equal(row.seasonal.temperatureAnomaly,-1);\n assert.ok(row.highEstimate<24);\n});\n\ntest("missing historical observations stay missing instead of becoming dry weather",()=>{
  const [row]=buildDailyClimateOutlook({},[],today,90);
  assert.equal(row.highEstimate,null);
  assert.equal(row.lowEstimate,null);
