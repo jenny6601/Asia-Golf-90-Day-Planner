@@ -69,7 +69,7 @@ test("seasonal API rejects time axes with invalid or unsorted dates",async()=>{
  const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
  const mock=async()=>({ok:true,json:async()=>({
   weekly:{time:["2026-12-14","2026-12-07"],precipitation_efi:[0.7,0.2]},
-  monthly:{time:["2027-01-01"],precipitation_anomaly:[2]}
+  monthly:{time:["2027-01-01"],precipitation_anomaly:[null]}
  })});
  await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
 });
