@@ -1,0 +1,45 @@
+name: Build Japan-Korea ERA5 Snowfall Normals
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jp-kr-era5-snow-normals
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: build-jp-kr-era5-snow-normals
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build and validate 43-region ERA5 snowfall normals
+        run: node scripts/build-jp-kr-era5-snow-normals.mjs
+      - name: Upload data and checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jp-kr-era5-snow-normals-and-checkpoints
+          path: |
+            public/data/long-range/era5-1991-2020-snow-normals.json
+            tmp/snow-normals-checkpoints/
+          if-no-files-found: warn
+      - name: Commit validated dataset
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/long-range/era5-1991-2020-snow-normals.json
+          git diff --cached --quiet || git commit -m 'Add validated JP-KR ERA5 snowfall normals'
+          git push origin HEAD:build-jp-kr-era5-snow-normals
