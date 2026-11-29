@@ -13,7 +13,18 @@ export function buildRegionalLongRangeOutlook(seasonalPayload, historicalDays = 
     ...weekly.map(period => ({ ...period, horizon: "D17-D45", periodType: "weekly", modelFamily: "ECMWF EC46" })),
     ...monthly.map(period => ({ ...period, horizon: "D46-D90", periodType: "monthly", modelFamily: "ECMWF SEAS5" }))
   ].sort((a, b) => a.leadStart - b.leadStart);
-  const covered = new Set();\n  let overlappingDays = 0;\n  for (const period of periods) {\n    for (let date = period.startDate; date <= period.endDate; ) {\n      if (covered.has(date)) overlappingDays++;\n      covered.add(date);\n      const d = new Date(date + "T12:00:00Z");\n      d.setUTCDate(d.getUTCDate() + 1);\n      date = d.toISOString().slice(0, 10);\n    }\n  }\n  const coveredDays = covered.size;
+  const covered = new Set();
+  let overlappingDays = 0;
+  for (const period of periods) {
+    for (let date = period.startDate; date <= period.endDate; ) {
+      if (covered.has(date)) overlappingDays++;
+      covered.add(date);
+      const d = new Date(date + "T12:00:00Z");
+      d.setUTCDate(d.getUTCDate() + 1);
+      date = d.toISOString().slice(0, 10);
+    }
+  }
+  const coveredDays = covered.size;
   const expectedDays = 74;
   const byHorizon = {
     D17_D45: {
@@ -37,7 +48,8 @@ export function buildRegionalLongRangeOutlook(seasonalPayload, historicalDays = 
       expectedDays,
       representedDays: coveredDays,
       missingDays: Math.max(0, expectedDays - coveredDays),
-      complete: coveredDays === expectedDays && overlappingDays === 0,\n      overlappingDays,
+      complete: coveredDays === expectedDays && overlappingDays === 0,
+      overlappingDays,
       byHorizon
     }
   };
