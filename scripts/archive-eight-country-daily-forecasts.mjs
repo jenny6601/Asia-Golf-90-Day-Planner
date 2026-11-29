@@ -3,8 +3,9 @@ import { fetchCourseForecast } from "../assets/js/weather-api.js";
 import { fetchCourseSeasonalForecast, fetchCourseHistoricalWeekNormals } from "../assets/js/long-range-api.js";
 import { buildDailyClimateOutlook } from "../assets/js/daily-climate-outlook.js";
 import { buildEightCountrySnapshotRecord } from "../assets/js/eight-country-snapshot.js";
+import { isOkinawaLiveValidationExcluded } from "../assets/js/forecast-snapshot-schema.js";
 
-const branchDate = new Date().toISOString().slice(0, 10);
+const branchDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const countryOrder = ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"];
 const addDays = (date, count) => new Date(Date.parse(date + "T12:00:00Z") + count * 86400000).toISOString().slice(0, 10);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -59,12 +60,19 @@ for (let index = 0; index < regions.length; index++) {
   const point = region.candidateCoordinates;
   const timezone = point?.timezone || baseCourse?.timezone || null;
   const asOfLocalDate = timezone ? localDate(timezone) : null;
-  if (asOfLocalDate) referenceDates.push(asOfLocalDate);
+  const excludedByScope = isOkinawaLiveValidationExcluded(region);
+  if (asOfLocalDate && !excludedByScope) referenceDates.push(asOfLocalDate);
   const resultRecord = {
     countryCode: region.countryCode, subregionId: region.id,
     subregionName: region.label || region.subregion || region.id,
-    asOfLocalDate, status: "failed", errors: [], snapshot: null
+    asOfLocalDate, status: "failed", errors: [], snapshot: null,
+    scopeStatus: excludedByScope ? "excluded-okinawa-live-validation" : "included"
   };
+  if (excludedByScope) {
+    resultRecord.status = "excluded-by-scope";
+    records.push(resultRecord);
+    continue;
+  }
   try {
     if (!baseCourse || !finite(point?.latitude) || !finite(point?.longitude) || !timezone) {
       throw new Error("Missing representative course, coordinates, or IANA timezone");
@@ -128,19 +136,21 @@ for (let index = 0; index < regions.length; index++) {
   await pause(350);
 }
 
-const complete = records.filter(row => row.status === "complete").length;
-const partial = records.filter(row => row.status === "partial").length;
-const failed = records.filter(row => row.status === "failed").length;
+const includedRecords = records.filter(row => row.scopeStatus === "included");
+const excludedOkinawa = records.filter(row => row.scopeStatus === "excluded-okinawa-live-validation").length;
+const complete = includedRecords.filter(row => row.status === "complete").length;
+const partial = includedRecords.filter(row => row.status === "partial").length;
+const failed = includedRecords.filter(row => row.status === "failed").length;
 const report = {
   schemaVersion: 1,
   archiveType: "asia-golf-climate-eight-country-daily-forecast-snapshot",
   runDateUtc: branchDate,
   generatedAt: new Date().toISOString(),
   localDateRange: referenceDates.length ? { earliest: referenceDates.sort()[0], latest: referenceDates.at(-1) } : null,
-  scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length },
+  scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length, liveValidationSubregions: includedRecords.length, excludedOkinawaSubregions: excludedOkinawa },
   method: "One representative point per subregion. Each regional record stores normalized D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snow metrics; other six countries do not apply snow rules. Missing values remain null.",
-  counts: { complete, partial, failed, total: records.length },
-  allRegionsComplete: complete === 80,
+  counts: { complete, partial, failed, excludedByScope: excludedOkinawa, total: records.length },
+  allRegionsComplete: complete === includedRecords.length,
   records
 };
 
@@ -153,4 +163,4 @@ console.log(JSON.stringify({
   generatedAt: report.generatedAt, counts: report.counts,
   allRegionsComplete: report.allRegionsComplete
 }, null, 2));
-if (records.length !== 80 || failed > 0) process.exitCode = 1;
+if (records.length !== 80 || excludedOkinawa !== 6 || failed > 0) process.exitCode = 1;
