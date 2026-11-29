@@ -84,3 +84,19 @@ test("counts a shared weekly tendency as one period-level signal, not three inde
  assert.equal(rec.confidence,"中等");
 });
 
+test("applies a daytime cold penalty to golf-window ranking, but not for overnight low alone",()=>{
+ const makeWithHigh=(high,low=-2)=>{
+  const region=makeRegion();region.historicalDays=[];
+  for(let offset=16;offset<90;offset++){
+   const d=new Date(region.today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+offset);
+   region.historicalDays.push({date:d.toISOString().slice(0,10),rainFrequency:20,rainMean:1.2,highMean:high,lowMean:low});
+  }
+  return region;
+ };
+ const cold=rankFiveDayGolfWindows(makeWithHigh(3),{minLeadDay:20,maxLeadDay:24}).monthlyRecommendations[0].recommendations[0];
+ const mild=rankFiveDayGolfWindows(makeWithHigh(12,-5),{minLeadDay:20,maxLeadDay:24}).monthlyRecommendations[0].recommendations[0];
+ assert.ok(cold.days.every(day=>day.daytimeColdPenalty===20));
+ assert.ok(mild.days.every(day=>day.daytimeColdPenalty===0));
+ assert.ok(cold.planningScore<mild.planningScore);
+ assert.ok(mild.days.every(day=>day.historicalMeanLowC===-5));
+});
