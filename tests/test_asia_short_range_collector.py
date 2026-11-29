@@ -88,6 +88,32 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         self.assertIn("tz=Asia%2FTokyo", seen[0][0])
         self.assertEqual(seen[0][1]["Authorization"], "Bearer secret")
 
+    def test_open_meteo_normalizes_hourly_forecast_fields(self):
+        point = fixture_points()[0]
+        times = [f"2026-12-{1 + i // 24:02d}T{i % 24:02d}:00" for i in range(120)]
+        payload = {
+            "timezone": "Asia/Tokyo", "latitude": point["latitude"],
+            "longitude": point["longitude"],
+            "hourly": {
+                "time": times,
+                "temperature_2m": [21] * 120,
+                "apparent_temperature": [20] * 120,
+                "relative_humidity_2m": [65] * 120,
+                "precipitation_probability": [30] * 120,
+                "precipitation": [0.2] * 120,
+                "wind_speed_10m": [8] * 120,
+                "wind_gusts_10m": [12] * 120,
+                "cloud_cover": [40] * 120,
+                "weather_code": [2] * 120,
+            },
+        }
+        result = MODULE.fetch_open_meteo(point, request=lambda url: payload)
+        self.assertEqual(result["timezone"], "Asia/Tokyo")
+        self.assertEqual(result["hour_count"], 120)
+        self.assertEqual(result["hourly"][0]["time_local"], times[0][:16])
+        self.assertEqual(result["hourly"][0]["temperature_c"], 21)
+        self.assertEqual(result["hourly"][0]["precipitation_probability_pct"], 30)
+
     def test_provider_collection_preserves_region_coverage(self):
         points = fixture_points()
         report = MODULE.collect(points, "test-provider", "secret",
