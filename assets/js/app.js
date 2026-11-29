@@ -172,13 +172,14 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
  });
  rows.forEach(r=>{
   const chance=Number.isFinite(r.prob)?r.prob:100,amount=Number.isFinite(r.rain)?r.rain:0;
-  if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)){r.playabilityStatus="資料不足";return}
+  const freezingRisk=Number.isFinite(r.low)&&r.low<=0;
+  if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!freezingRisk){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
   const snowRelevant=["JP","KR"].includes(course.countryCode);
   // Open-Meteo units: snowfall_sum is cm; snow_depth_mean is metres.
   const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>0)||(Number.isFinite(r.snowDepth)&&r.snowDepth>0)||(Number.isFinite(r.snowFrequency)&&r.snowFrequency>0));
-  const adjustedGrade=snowRisk?3:grade;
+  const adjustedGrade=snowRisk||freezingRisk?3:grade;
   r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
@@ -798,22 +799,24 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const isForecast=lead>=0&&lead<16&&actual.length>0;
   // Resolve each metric independently: a partially populated source must not
   // block a valid value from the next-best source.
-  const actualChance=mean(actual,"prob"),actualAmount=mean(actual,"rain"),actualHigh=mean(actual,"high");
-  const seasonalChance=mean(seasonal,"rainChanceEstimate"),seasonalAmount=mean(seasonal,"rainEstimate"),seasonalHigh=mean(seasonal,"highEstimate");
-  const historicalChance=mean(historical,"rainFrequency"),historicalAmount=mean(historical,"rainMean"),historicalHigh=mean(historical,"highMean");
+  const actualChance=mean(actual,"prob"),actualAmount=mean(actual,"rain"),actualHigh=mean(actual,"high"),actualLow=mean(actual,"low");
+  const seasonalChance=mean(seasonal,"rainChanceEstimate"),seasonalAmount=mean(seasonal,"rainEstimate"),seasonalHigh=mean(seasonal,"highEstimate"),seasonalLow=mean(seasonal,"lowEstimate");
+  const historicalChance=mean(historical,"rainFrequency"),historicalAmount=mean(historical,"rainMean"),historicalHigh=mean(historical,"highMean"),historicalLow=mean(historical,"lowMean");
   const rainChance=firstAvailableMetric(actualChance,seasonalChance,historicalChance);
   const rainAmount=firstAvailableMetric(actualAmount,seasonalAmount,historicalAmount);
   const highTemp=firstAvailableMetric(actualHigh,seasonalHigh,historicalHigh);
+  const lowTemp=firstAvailableMetric(actualLow,seasonalLow,historicalLow);
+  const freezingRisk=Number.isFinite(lowTemp)&&lowTemp<=0;
   const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
   // Historical frequency is a climatological caution signal, not a daily forecast.
   const snowRisk=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>0)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>0)||(Number.isFinite(historicalSnowFrequency)&&historicalSnowFrequency>0));
-  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk)return {date,valid:false};
+  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk&&!freezingRisk)return {date,valid:false};
   const baseClassification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
-  if(!baseClassification&&!snowRisk)return {date,valid:false};
+  if(!baseClassification&&!snowRisk&&!freezingRisk)return {date,valid:false};
   const baseGrade=baseClassification?.grade??0;
-  const grade=snowRisk?3:baseGrade;
+  const grade=snowRisk||freezingRisk?3:baseGrade;
   const classification={grade,status:grade===3?"不適":grade===2?"可打":"適打",playable:grade<=1};
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
