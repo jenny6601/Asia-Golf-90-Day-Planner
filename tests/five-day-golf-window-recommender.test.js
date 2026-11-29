@@ -50,3 +50,20 @@ test("limits the last valid five-day trip to D86-D90",()=>{
  assert.equal(result.candidatesEvaluated,1);
  assert.equal(rows[0].departureLeadDay,86);assert.equal(rows[0].returnLeadDay,90);
 });
+
+test("keeps ERA5 rain frequency in percent and does not treat neutral seasonal tendency as directional evidence",()=>{
+ const region=makeRegion();
+ region.outlook.periods=region.outlook.periods.map(period=>({...period,tendency:"接近季節基準／訊號不明顯"}));
+ region.historicalDays=[];
+ for(let offset=16;offset<90;offset++){
+  const d=new Date(region.today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+offset);
+  region.historicalDays.push({date:d.toISOString().slice(0,10),rainFrequency:42,rainMean:2.5});
+ }
+ const result=rankFiveDayGolfWindows(region,{minLeadDay:17,maxLeadDay:21});
+ const first=result.monthlyRecommendations[0].recommendations[0];
+ assert.equal(first.days[0].historicalWetFrequencyPct,42);
+ assert.ok(first.days.every(day=>day.historicalWetFrequencyPct===42));
+ assert.ok(first.days.every(day=>day.modelEvidence===false));
+ assert.equal(first.confidence,"有限");
+ assert.ok(first.planningScore>40&&first.planningScore<80);
+});
