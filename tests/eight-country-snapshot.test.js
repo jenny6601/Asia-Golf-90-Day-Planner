@@ -34,7 +34,10 @@ test("Japan/Korea snapshot retains snow fields and missing values as null", () =
   assert.deepEqual(record.forecast.daily.fields.precipitation_probability_max, [10, null]);
   assert.equal(record.quality.snowRuleApplies, true);
   assert.equal(record.providerIssueTime, null);
-  assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades[0].grade, 3);
+  const december = record.monthlyAssessment.find(month => month.month === "2026-12");
+  assert.equal(december.dailyGrades[0].grade, 3);
+  assert.ok(december.summary.expectedDays > december.summary.validDays);
+  assert.equal(december.summary.label, "資料不足");
 });
 
 test("other six countries do not include snowfall fields or snow-based historical metrics", () => {
