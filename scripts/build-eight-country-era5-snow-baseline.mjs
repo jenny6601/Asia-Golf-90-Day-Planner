@@ -12,15 +12,15 @@ const [courses,registry]=await Promise.all([
  fs.readFile(new URL("../config/global/courses.json",import.meta.url),"utf8").then(JSON.parse),
  fs.readFile(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8").then(JSON.parse)
 ]);
-const allowed=["JP","KR","CN","VN","TH","MY","SG","ID"];
-if(registry.countries.length!==8||registry.countries.map(x=>x.countryCode).sort().join(",")!==[...allowed].sort().join(","))throw Error("Expected exactly eight supported countries");
+const allowed=["JP","KR"];
+if(!allowed.every(code=>registry.countries.some(x=>x.countryCode===code)))throw Error("Japan and Korea region definitions are required");
 const byCourse=new Map(courses.map(x=>[x.id,x]));
 const regions=registry.countries.flatMap(c=>c.subregions.map(r=>{
  const p=r.candidateCoordinates,course=byCourse.get(r.representativeCourseId);
  if(!course||!Number.isFinite(p?.latitude)||!Number.isFinite(p?.longitude)||!p?.timezone)throw Error("Invalid region coordinates "+r.id);
  return {id:r.id,countryCode:c.countryCode,label:r.label||r.subregion,latitude:p.latitude,longitude:p.longitude,timezone:p.timezone};
-}));
-if(regions.length!==80||new Set(regions.map(x=>x.id)).size!==80)throw Error("Expected 80 unique regions");
+})).filter(x=>allowed.includes(x.countryCode));
+if(regions.length!==43||new Set(regions.map(x=>x.id)).size!==43)throw Error("Expected 43 unique Japan-Korea regions");
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const dayNo=s=>{if(s.slice(5,10)==="02-29")return null;return Math.floor((Date.UTC(2001,+s.slice(5,7)-1,+s.slice(8,10))-Date.UTC(2001,0,1))/86400000)+1};
 const dist=(a,b)=>Math.min(Math.abs(a-b),365-Math.abs(a-b));
@@ -89,9 +89,9 @@ for(let offset=0;offset<regions.length;offset+=BATCH){
  for(const region of built)done[region.id]=region;
  await save(index,built);
 }
-if(Object.keys(done).length!==80)throw Error("Final snow region count mismatch");
-const output={schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",referencePeriod:"1991-2020",generatedAt:new Date().toISOString(),snowfallDayThresholdCm:0.1,regionCount:80,regions:done};
+if(Object.keys(done).length!==43)throw Error("Final Japan-Korea snow region count mismatch");
+const output={schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",referencePeriod:"1991-2020",generatedAt:new Date().toISOString(),snowfallDayThresholdCm:0.1,regionCount:43,regions:done};
 await fs.mkdir(DATA,{recursive:true});const tmp=new URL(OUT.href+".tmp");await fs.writeFile(tmp,JSON.stringify(output));await fs.rename(tmp,OUT);
 const check=JSON.parse(await fs.readFile(OUT,"utf8"));
-if(check.regionCount!==80||Object.keys(check.regions).length!==80||regions.some(r=>check.regions[r.id]?.daily?.length!==365))throw Error("Final 80-region snowfall dataset failed validation");
-console.log("SUCCESS: ERA5 1991-2020 snowfall normals validated for 80 regions × 365 days");
+if(check.regionCount!==43||Object.keys(check.regions).length!==43||regions.some(r=>check.regions[r.id]?.daily?.length!==365))throw Error("Final Japan-Korea snowfall dataset failed validation");
+console.log("SUCCESS: ERA5 1991-2020 snowfall normals validated for 43 Japan-Korea regions × 365 days");
