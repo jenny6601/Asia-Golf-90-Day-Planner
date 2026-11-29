@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {assessEnvironmentalUnsuitability} from "../assets/js/playability-rules.js";
+import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability} from "../assets/js/playability-rules.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "../assets/js/recommendation-windows.js";
 
 const countries=["JP","KR","CN","VN","TH","MY","SG","ID"];
@@ -78,4 +78,22 @@ test("snowfall excludes core days only in Japan and Korea, not the other six cou
   if(["JP","KR"].includes(countryCode))assert.equal(recommended.length,0,countryCode+" snow day must be excluded");
   else assert.equal(recommended.length,1,countryCode+" must not apply snow override");
  }
+});
+
+test("historical snowfall normals are context only and never trigger a daily snow override",()=>{
+ for(const countryCode of ["JP","KR"]){
+  const result=assessDailyEnvironmentalUnsuitability({countryCode,lowTemp:4,snowfall:2.4,snowDepth:0.8,weatherCodes:[71],actualForecast:false});
+  assert.deepEqual(result,{freezingRisk:false,snowRisk:false,unsuitable:false},countryCode);
+ }
+});
+test("actual daily snow forecast remains a hard override in Japan and Korea",()=>{
+ for(const countryCode of ["JP","KR"]){
+  const result=assessDailyEnvironmentalUnsuitability({countryCode,lowTemp:4,snowfall:0.1,snowDepth:0,weatherCodes:[71],actualForecast:true});
+  assert.equal(result.snowRisk,true,countryCode);
+  assert.equal(result.unsuitable,true,countryCode);
+ }
+});
+test("freezing threshold remains active even when daily snowfall is climatological only",()=>{
+ const result=assessDailyEnvironmentalUnsuitability({countryCode:"KR",lowTemp:0,snowfall:1.2,actualForecast:false});
+ assert.deepEqual(result,{freezingRisk:true,snowRisk:false,unsuitable:true});
 });
