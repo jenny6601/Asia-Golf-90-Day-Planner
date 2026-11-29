@@ -6,7 +6,8 @@ const DAILY_FIELDS = [
   "precipitation_probability_max",
   "precipitation_sum",
   "temperature_2m_min",
-  "temperature_2m_max"
+  "temperature_2m_max",
+  "weather_code"
 ];
 const SNOW_FIELDS = ["snowfall_sum", "snow_depth_mean"];
 const WEEKLY_FIELDS = [
@@ -121,8 +122,7 @@ export function buildEightCountrySnapshotRecord({
     const environmentalRisk = assessEnvironmentalUnsuitability({
       countryCode,
       lowTemp: daily.fields.temperature_2m_min[i],
-      snowfall: daily.fields.snowfall_sum?.[i],
-      snowDepth: daily.fields.snow_depth_mean?.[i]
+      weatherCodes: [daily.fields.weather_code[i]]
     });
     if (environmentalRisk.unsuitable) classification = { grade: 3, status: "不適", playable: false };
     if (classification) addMonthDay(date, classification);
