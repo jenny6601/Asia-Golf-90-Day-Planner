@@ -31,6 +31,11 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: 46280540422
+      - name: Checkout latest eight-country application source
+        uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+          path: /tmp/asia-app-source
       - name: Add eight-country App without replacing existing root
         run: |
           test -s /tmp/asia-app-package/full-app/index.html
@@ -38,6 +43,8 @@ jobs:
           rm -rf asia-eight-country
           mkdir -p asia-eight-country
           cp -a /tmp/asia-app-package/full-app/. asia-eight-country/
+          cp /tmp/asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
+          node --check asia-eight-country/assets/js/app.js
           test -s asia-eight-country/index.html
           test -s asia-eight-country/assets/js/app.js
           test -s asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
