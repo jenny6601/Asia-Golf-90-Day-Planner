@@ -19,6 +19,7 @@ jobs:
   download-and-validate:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    # Bounded API requests; resumable checkpoints are committed after every 10 regions.
     steps:
       - name: Checkout data pipeline branch
         uses: actions/checkout@v4
