@@ -1,0 +1,27 @@
+name: D17-D90 integrated source integrity tests
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "scripts/validate_asia_80_region_d17_d90_integrity.mjs"
+      - "tests/validate-asia-80-region-d17-d90-integrity.test.mjs"
+      - ".github/workflows/d17-d90-integrity-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test integrated D17-D90 source integrity
+        run: node --test tests/validate-asia-80-region-d17-d90-integrity.test.mjs
