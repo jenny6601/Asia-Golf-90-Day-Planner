@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "phase": "phase1-station-independent-multisource",
+  "status": "engineering-policy-only-not-production-activated",
+  "scope": {
+    "countries": [
+      "JP",
+      "KR",
+      "CN",
+      "VN",
+      "TH",
+      "MY",
+      "SG",
+      "ID"
+    ],
+    "subregions": 80,
+    "representativePointsPerSubregion": 1,
+    "okinawaIsSeparate": true,
+    "appUiChangesAllowed": false,
+    "appInteractionChangesAllowed": false,
+    "productionDeploymentAllowed": false
+  },
+  "historicalBaseline": {
+    "sourceId": "ERA5_DAILY_NORMALS_1991_2020",
+    "dataset": "ERA5 reanalysis",
+    "path": "public/data/long-range/era5-1991-2020-normals.json",
+    "referencePeriod": "1991-2020",
+    "coverage": "80 subregions x 365 day-of-year records",
+    "role": "regional daily climatological prior",
+    "stationDependency": false,
+    "missingValues": "remain null; never zero-fill"
+  },
+  "horizons": [
+    {
+      "id": "D01_D07",
+      "leadDays": [
+        1,
+        7
+      ],
+      "primary": "existing Open-Meteo Forecast API",
+      "comparison": [
+        "Visual Crossing Timeline API",
+        "Foreca Point Forecast API"
+      ],
+      "sourcePolicy": "Use only fresh, time-aligned provider records. Keep source-level values and disagreement visible to the internal audit. Do not change existing display or weights until paired verification supports fusion.",
+      "vcMaxLeadDays": 15,
+      "forecaHourlyMaxLeadDays": 7,
+      "forecaDailyMaxLeadDays": 14
+    },
+    {
+      "id": "D08_D14",
+      "leadDays": [
+        8,
+        14
+      ],
+      "primary": "existing Open-Meteo Forecast API",
+      "comparison": [
+        "Visual Crossing Timeline API",
+        "Foreca Point Forecast API"
+      ],
+      "sourcePolicy": "Visual Crossing may contribute within its returned horizon; Foreca daily data may contribute only through its returned horizon. Missing provider dates remain missing.",
+      "vcMaxLeadDays": 15,
+      "forecaHourlyMaxLeadDays": 7,
+      "forecaDailyMaxLeadDays": 14
+    },
+    {
+      "id": "D15_D16",
+      "leadDays": [
+        15,
+        16
+      ],
+      "primary": "existing Open-Meteo Forecast API",
+      "comparison": [
+        "Visual Crossing Timeline API"
+      ],
+      "sourcePolicy": "Foreca is out of range. Visual Crossing is usable only if its actual response contains the date; do not extend provider coverage.",
+      "vcMaxLeadDays": 15,
+      "forecaHourlyMaxLeadDays": 0,
+      "forecaDailyMaxLeadDays": 0
+    },
+    {
+      "id": "D17_D45",
+      "leadDays": [
+        17,
+        45
+      ],
+      "primary": "ECMWF EC46 weekly seasonal signal plus ERA5 daily climatology",
+      "comparison": [],
+      "sourcePolicy": "Weekly anomalies condition regional estimates. Never present weekly aggregates as deterministic daily forecasts or calibrated daily rain probabilities."
+    },
+    {
+      "id": "D46_D90",
+      "leadDays": [
+        46,
+        90
+      ],
+      "primary": "ECMWF SEAS5 monthly seasonal signal plus ERA5 daily climatology",
+      "comparison": [],
+      "sourcePolicy": "Monthly anomalies condition regional estimates. Never present monthly aggregates as deterministic daily forecasts or calibrated daily rain probabilities."
+    }
+  ],
+  "providers": [
+    {
+      "sourceId": "OPEN_METEO_FORECAST",
+      "status": "integrated-in-asia-app",
+      "role": "D01-D16 baseline forecast",
+      "credentialPolicy": "No secret embedded in browser code."
+    },
+    {
+      "sourceId": "OPEN_METEO_SEASONAL_ECMWF_SEAMLESS",
+      "status": "live-coverage-audited",
+      "role": "EC46 weekly D17-D45 and SEAS5 monthly D46-D90",
+      "latestAudit": {
+        "runId": 46227738323,
+        "regions": 80,
+        "successfulRequests": 80,
+        "failedRequests": 0,
+        "weeklyWindowCoveragePerRegion": 0.8,
+        "monthlyWindowCoveragePerRegion": 1
+      },
+      "qualification": "API availability and coverage only; not forecast skill verification."
+    },
+    {
+      "sourceId": "VISUAL_CROSSING",
+      "status": "adapter-exists-in-taiwan-pwa-not-yet-integrated-in-asia-app",
+      "role": "independent short-range comparison up to 15 days",
+      "credentialPolicy": "VISUAL_CROSSING_API_KEY must remain a server-side GitHub Actions secret; never expose in browser."
+    },
+    {
+      "sourceId": "FORECA",
+      "status": "pilot-adapter-exists-in-taiwan-pwa-not-yet-integrated-in-asia-app",
+      "role": "independent short-range comparison; hourly up to 7 days and daily up to 14 days",
+      "credentialPolicy": "FORECA_API_KEY must remain server-side. Existing pilot keeps raw output as a private workflow artifact until licence permits broader distribution; do not publish raw Foreca data to a public cache or browser before licence clearance."
+    }
+  ],
+  "fusionPolicy": {
+    "initialMode": "parallel-comparison-not-weighted-automatic-fusion",
+    "requiredFields": [
+      "validLocalTime",
+      "temperature",
+      "precipitationAmount",
+      "precipitationProbabilityWhenProvided",
+      "sourceId",
+      "providerIssuedAt",
+      "validTime",
+      "leadDay",
+      "units",
+      "qualityFlags"
+    ],
+    "timeAlignment": "Normalize to each representative point's IANA local time and reconcile provider-specific precipitation accumulation windows before comparison.",
+    "missingData": "Never replace missing values with zero or carry a provider beyond its native horizon.",
+    "weighting": "Only activate source weights after paired forecast-versus-observation verification with adequate samples; until then retain existing app logic and report source spread separately.",
+    "confidence": "Keep data coverage, inter-provider agreement, and forecast skill as separate dimensions."
+  },
+  "activationGates": [
+    "80-region ERA5 normals file passes schema, completeness, and sample-count checks.",
+    "ECMWF seasonal weekly/monthly coverage is checked per region and missing periods are handled explicitly.",
+    "VC and Foreca short-range adapters are implemented for the 80 representative points without exposing credentials.",
+    "Foreca redistribution/licence conditions are cleared before any public cache or browser delivery.",
+    "All source timestamps and precipitation accumulation periods are aligned before comparison.",
+    "No numeric D17-D90 daily rain probability or confidence upgrade without date-level hindcast calibration.",
+    "Existing App UI, interaction flow, and D01-D16 display remain unchanged.",
+    "Full automated tests pass; no production branch push or deployment without separate approval."
+  ],
+  "futureOptionalWork": [
+    "Independent station observations and national station archives may be reintroduced later for external validation; they are not a Phase 1 activation dependency."
+  ]
+}
