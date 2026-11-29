@@ -63,6 +63,11 @@ jobs:
           test -s app-data-preview/assets/js/monthly-top3-data-loader.js
           test -s app-data-preview/assets/js/monthly-top3-display-adapter.js
           node --check app-data-preview/preview.js
+      - name: Run real browser smoke test across all eight countries
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/browser_test_asia_80_region_top3_preview.mjs
       - name: Upload App data integration preview
         uses: actions/upload-artifact@v4
         with:
