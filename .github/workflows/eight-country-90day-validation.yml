@@ -3,7 +3,7 @@ name: Eight-Country 90-Day and Monthly Validation
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 19 * * 0"
+    - cron: "30 19 * * *"
   push:
     branches: [asia-eight-country-shared-engine]
     paths:
@@ -18,7 +18,7 @@ on:
       - ".github/workflows/eight-country-90day-validation.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: eight-country-90day-validation
@@ -39,10 +39,28 @@ jobs:
         run: npm test
       - name: Validate all eight countries and 80 regional points
         run: node scripts/validate-eight-country-90day.mjs
+      - name: Commit complete daily forecast snapshot
+        if: always()
+        run: |
+          if [ -f "data/eight-country-forecast-snapshots/$(date -u +%Y-%m-%d).json" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/eight-country-forecast-snapshots/
+            if git diff --cached --quiet; then
+              echo "No new daily forecast snapshot to commit."
+            else
+              git commit -m "Archive eight-country daily forecast snapshot"
+              git push origin HEAD:asia-eight-country-shared-engine
+            fi
+          else
+            echo "No complete 80-subregion snapshot; nothing will be published."
+          fi
       - name: Upload eight-country validation report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eight-country-90day-validation
-          path: artifacts/eight-country-validation/
+          path: |
+            artifacts/eight-country-validation/
+            data/eight-country-forecast-snapshots/
           if-no-files-found: warn
