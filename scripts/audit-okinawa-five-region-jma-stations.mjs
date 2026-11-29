@@ -86,7 +86,8 @@ const regionResults=REGIONS.map(r=>{
   return {regionId:r.id,label:r.label,representativePoint:{latitude:r.latitude,longitude:r.longitude},assignments:assignment};
 });
 const metadataPass=metadata.every(x=>x.metadataFound&&x.metadataMatch);
-const blockPass=stationResults.every(x=>x.successfulBlocks===56);\nconst rowPass=stationResults.every(x=>x.returnedHourlyRows>=150);
+const blockPass=stationResults.every(x=>x.successfulBlocks===56);
+const rowPass=stationResults.every(x=>x.returnedHourlyRows>=150);
 const report={
   schemaVersion:1,auditType:"okinawa-five-region-jma-station-metadata-and-live-coverage",
   source:"Japan Meteorological Agency AMeDAS official station table and point-data feed",
