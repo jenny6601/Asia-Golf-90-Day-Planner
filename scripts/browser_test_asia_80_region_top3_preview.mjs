@@ -6,7 +6,8 @@ import path from "node:path";
 const root=path.resolve("app-data-preview");
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".css":"text/css; charset=utf-8"};
 const server=http.createServer((req,res)=>{
- const pathname=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+ let pathname=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+ if(pathname==="/")pathname="/index.html";
  const file=path.resolve(root,"."+pathname);
  if(!file.startsWith(root+path.sep)&&file!==path.join(root,"index.html")){res.writeHead(403);return res.end("Forbidden")}
  fs.readFile(file,(err,body)=>{if(err){res.writeHead(404);return res.end("Not found: "+pathname)}
@@ -24,7 +25,7 @@ try{
   const text=document.querySelector("#status")?.textContent||"";
   return text.includes("資料載入成功")||text.includes("載入失敗");
  },{timeout:15000}).catch(()=>{});
- const initialStatus=await page.locator("#status").innerText();
+ const initialStatus=await page.locator("#status").innerText({timeout:5000});
  if(!initialStatus.includes("資料載入成功"))
   throw new Error("Preview did not finish loading. Status: "+initialStatus+"; browser errors: "+errors.join(" | "));
  const countries=["JP","KR","CN","VN","TH","MY","SG","ID"];
