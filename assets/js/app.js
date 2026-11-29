@@ -176,7 +176,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
   const snowRelevant=["JP","KR"].includes(course.countryCode);
-  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=1));
+  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=0.01));
   const activeSnow=snowRelevant&&Number.isFinite(r.snowfall)&&r.snowfall>0;
   const adjustedGrade=snowRisk?3:activeSnow?Math.max(grade,2):grade;
   r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
@@ -819,7 +819,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
-  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,source};
+  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRelevant&&(activeSnow||historicalSnowRisk),source};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
  monthlyDailyAssessmentForWeeks=assessmentDays;
