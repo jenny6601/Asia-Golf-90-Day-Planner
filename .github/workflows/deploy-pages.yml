@@ -36,6 +36,7 @@ jobs:
         with:
           ref: phase1-station-independent-multisource
           path: asia-app-source
+      # Include D17-D90 temperature fallback fix from the validated application source.
       - name: Add eight-country App without replacing existing root
         run: |
           test -s /tmp/asia-app-package/full-app/index.html
