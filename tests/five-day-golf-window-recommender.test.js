@@ -36,6 +36,8 @@ test("uses native EC46 daily rain only on D44-D45 and does not fabricate daily f
  assert.equal(d44.ec46DailyRainMm,0.2);assert.equal(d45.ec46DailyRainMm,0.1);
  assert.equal(d44.modelFamily,"ECMWF EC46");
  assert.ok(days.filter(x=>x.leadDay!==44&&x.leadDay!==45).every(x=>x.ec46DailyRainMm===null));
+ const nativeWindow=result.monthlyRecommendations.flatMap(x=>x.recommendations).find(x=>x.days.some(day=>day.leadDay===44)&&x.days.some(day=>day.leadDay===45));
+ assert.equal(nativeWindow.confidence,"較完整");
 });
 test("does not rank months when historical and seasonal evidence are absent",()=>{
  const region=makeRegion();region.outlook.periods=[];
@@ -66,4 +68,17 @@ test("keeps ERA5 rain frequency in percent and does not treat neutral seasonal t
  assert.ok(first.days.every(day=>day.modelEvidence===false));
  assert.equal(first.confidence,"有限");
  assert.ok(first.planningScore>40&&first.planningScore<80);
+});
+
+test("counts a shared weekly tendency as one period-level signal, not three independent daily forecasts",()=>{
+ const region=makeRegion();
+ region.historicalDays=[];
+ for(let offset=16;offset<90;offset++){
+  const d=new Date(region.today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+offset);
+  region.historicalDays.push({date:d.toISOString().slice(0,10),rainFrequency:42,rainMean:2.5});
+ }
+ const result=rankFiveDayGolfWindows(region,{minLeadDay:20,maxLeadDay:24});
+ const rec=result.monthlyRecommendations.flatMap(x=>x.recommendations)[0];
+ assert.equal(rec.modelEvidenceDays,3);
+ assert.equal(rec.confidence,"中等");
 });
