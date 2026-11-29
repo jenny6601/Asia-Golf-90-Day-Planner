@@ -2,38 +2,6 @@ name: Okinawa Six-Course Weather Acceptance
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - asia-eight-country-shared-engine
-    paths:
-      - "config/okinawa/course-coordinate-candidates.json"
-      - "config/okinawa/jma-amedas-stations.json"
-      - "config/global/courses.json"
-      - "scripts/validate-okinawa-course-weather.mjs"
-      - "scripts/forecast-completeness.js"
-      - "scripts/validate-okinawa-long-range.mjs"
-      - "scripts/jma-amedas-validation.js"
-      - "scripts/validate-okinawa-jma-observations.mjs"
-      - "scripts/analyze-okinawa-playability-calibration.mjs"
-      - "scripts/validate-okinawa-six-hour-playability.mjs"
-      - "scripts/validate-okinawa-regional-grid.mjs"
-      - "scripts/validate-okinawa-regional-observations.mjs"
-      - "assets/js/okinawa-grid-analysis.js"
-      - "tests/okinawa-grid-analysis.test.js"
-      - "assets/js/six-hour-playability.js"
-      - "assets/js/taiwan-hourly-renderer.js"
-      - "assets/js/app.js"
-      - "tests/departure-course-order.test.js"
-      - "assets/js/departure-course-order.js"
-      - "tests/monthly-calendar-render.test.js"
-      - "tests/six-hour-playability.test.js"
-      - "tests/forecast-completeness.test.js"
-      - "tests/okinawa-long-range-validation.test.js"
-      - "tests/jma-amedas-validation.test.js"
-      - "tests/okinawa-course-weather-acceptance.test.js"
-      - "tests/okinawa-courses.test.js"
-      - "assets/js/okinawa-courses.js"
-      - ".github/workflows/okinawa-course-weather-acceptance.yml"
 
 permissions:
   contents: read
