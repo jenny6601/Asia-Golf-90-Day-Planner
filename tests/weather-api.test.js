@@ -61,3 +61,25 @@ test("snowfall fields are requested only for Japan and Korea courses",async()=>{
   assert.equal(daily.includes("snow_depth_mean"),countryCode==="JP"||countryCode==="KR");
  }
 });
+
+
+test("Japan and Korea course forecasts preserve real snowfall and snow-depth values",async()=>{
+ for(const countryCode of ["JP","KR"]){
+  const daily={time:["2026-12-01","2026-12-02"],weather_code:[71,3],snowfall_sum:[2.4,0],snow_depth_mean:[1.2,0]};
+  const result=await fetchCourseForecast([{id:"snow-test",name:"Snow Test",countryCode,latitude:35,longitude:139,timezone:"Asia/Tokyo"}],async()=>({
+   ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:35,longitude:139,daily,hourly:{time:["2026-12-01T06:00"]}})
+  }));
+  assert.deepEqual(result.courses[0].daily.snowfall_sum,[2.4,0]);
+  assert.deepEqual(result.courses[0].daily.snow_depth_mean,[1.2,0]);
+  assert.deepEqual(result.courses[0].daily.weather_code,[71,3]);
+ }
+});
+
+test("missing snowfall fields remain missing and are not fabricated as zero",async()=>{
+ const result=await fetchCourseForecast([{id:"missing-snow",name:"Missing Snow",countryCode:"JP",latitude:35,longitude:139,timezone:"Asia/Tokyo"}],async()=>({
+  ok:true,json:async()=>({timezone:"Asia/Tokyo",latitude:35,longitude:139,daily:{time:["2026-12-01"],weather_code:[3]},hourly:{time:["2026-12-01T06:00"]}})
+ }));
+ const daily=result.courses[0].daily;
+ assert.equal(daily.snowfall_sum,undefined);
+ assert.equal(daily.snow_depth_mean,undefined);
+});
