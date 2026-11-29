@@ -22,3 +22,15 @@ export function assessDailyEnvironmentalUnsuitability({countryCode,lowTemp,weath
   weatherCodes:actualForecast?weatherCodes:[]
  });
 }
+
+/**
+ * A day cannot be labelled playable when a required environmental safety
+ * input is missing. Japan/Korea additionally require an actual forecast
+ * weather code so an unknown snow signal is never treated as no snow.
+ */
+export function hasRequiredEnvironmentalSafetyData({countryCode,lowTemp,weatherCodes,actualForecast=false}={}){
+ if(!Number.isFinite(lowTemp))return false;
+ if(!actualForecast||!SNOW_COUNTRIES.has(countryCode))return true;
+ const codes=Array.isArray(weatherCodes)?weatherCodes:[weatherCodes];
+ return codes.some(code=>code!==null&&code!==undefined&&code!==""&&Number.isFinite(Number(code)));
+}
