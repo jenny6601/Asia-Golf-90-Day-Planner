@@ -25,19 +25,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run archive unit tests
+      - name: Run unit tests
         run: npm test
       - name: Collect eight-country daily and seasonal forecasts
         run: node scripts/archive-eight-country-daily-forecasts.mjs
-      - name: Commit daily forecast snapshot
-        if: always()
+      - name: Commit complete daily forecast snapshot
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p data/eight-country-forecast-snapshots\n          git add data/eight-country-forecast-snapshots/
+          git add data/eight-country-forecast-snapshots/
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
           else
             git commit -m "Archive eight-country daily forecast snapshot"
             git push origin asia-eight-country-shared-engine
           fi
+      - name: Upload snapshot for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eight-country-daily-forecast-snapshot
+          path: data/eight-country-forecast-snapshots/
+          if-no-files-found: warn
+          retention-days: 90
