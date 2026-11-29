@@ -19,24 +19,28 @@ test("Top 1-3 prioritize five-day windows with three consecutive eligible core p
  assert.ok(top.every(x=>x.recommendationType==="符合核心條件"));
 });
 
-test("fallback candidates are selected only when fewer than three qualifying windows exist",()=>{
+test("no unsuitable core day is ever returned as a recommended trip",()=>{
  const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-09","2026-12-10"];
  const windows=buildFiveDayWindows(makeAssessment(eligible),dates);
  const top=pickRecommendedFiveDayWindows(windows,3);
- assert.equal(top.length,3);
- assert.equal(top[0].qualifies,true);
- assert.ok(top.slice(1).every(x=>!x.qualifies));
- assert.ok(top.slice(1).every(x=>x.recommendationType==="接近條件（替代推薦）"));
- assert.ok(top.slice(1).every(x=>x.explanation.includes("中間連續3天有")));
+ assert.equal(top.length,1);
+ assert.ok(top.every(x=>x.qualifies&&x.coreEligible===3));
+ assert.ok(top.every(x=>x.coreDays.every(day=>["適打","可打"].includes(day.status))));
 });
 
-test("fallback ranks the candidate with the most eligible core days first",()=>{
- const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-09","2026-12-10","2026-12-17"];
- const windows=buildFiveDayWindows(makeAssessment(eligible),dates);
- const top=pickRecommendedFiveDayWindows(windows,3);
- const fallbacks=top.filter(x=>!x.qualifies);
- assert.ok(fallbacks.length>0);
- assert.equal(fallbacks[0].coreEligible,2);
+test("returns no recommendation when every possible core window contains an unsuitable day",()=>{
+ const windows=buildFiveDayWindows(makeAssessment([]),dates);
+ assert.deepEqual(pickRecommendedFiveDayWindows(windows,3),[]);
+});
+
+test("unsuitable travel-day weather does not invalidate three suitable core golf days",()=>{
+ const assessment=makeAssessment(["2026-12-02","2026-12-03","2026-12-04"]);
+ assessment.find(x=>x.date==="2026-12-01").status="不適";
+ assessment.find(x=>x.date==="2026-12-05").status="不適";
+ const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(assessment,dates),3);
+ assert.equal(top.length,1);
+ assert.equal(top[0].qualifies,true);
+ assert.equal(top[0].coreEligible,3);
 });
 
 test("incomplete daily data is excluded instead of being interpolated",()=>{
