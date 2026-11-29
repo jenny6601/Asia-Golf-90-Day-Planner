@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+import fs from "node:fs/promises";
+
+/**
+ * Read-only climate plausibility audit for the 80-region monthly Top 3 report.
+ * Flags are screening cues based on ERA5 1991-2020 daily climatology, not
+ * operational weather warnings and not calibrated probabilities.
+ */
+const finite = Number.isFinite;
+const mean = values => values.length ? values.reduce((a,b)=>a+b,0)/values.length : null;
+const round = value => finite(value) ? Number(value.toFixed(1)) : null;
+
+export function buildRecommendationClimateAudit(source, recommendations) {
+  if (source?.expectedRegions !== 80 || source?.successfulRegions !== 80 || source?.failedRegions !== 0) {
+    throw new Error("Source must contain 80 successful regional outlooks");
+  }
+  if (recommendations?.totalRegions !== 80 || !Array.isArray(recommendations.regions)) {
+    throw new Error("Recommendation report must contain 80 regions");
+  }
+  const sourceById = new Map(source.regions.map(region => [region.subregionId, region]));
+  const rows = [];
+  for (const region of recommendations.regions) {
+    const sourceRegion = sourceById.get(region.subregionId);
+    if (!sourceRegion) throw new Error("Missing source region: " + region.subregionId);
+    const historyByDate = new Map((sourceRegion.historicalDays || []).map(day => [day.date, day]));
+    for (const month of region.monthlyRecommendations || []) {
+      for (const recommendation of month.recommendations || []) {
+        const days = recommendation.golfDates.map(date => historyByDate.get(date)).filter(Boolean);
+        const rainFrequencyPct = mean(days.map(day => day.rainFrequency).filter(finite));
+        const meanDailyRainMm = mean(days.map(day => day.rainMean).filter(finite));
+        const meanHighC = mean(days.map(day => day.highMean).filter(finite));
+        const meanLowC = mean(days.map(day => day.lowMean).filter(finite));
+        const flags = [];
+        if (days.length < 3) flags.push("historical_coverage_incomplete");
+        if (finite(rainFrequencyPct) && finite(meanDailyRainMm)) {
+          if (rainFrequencyPct >= 80 && meanDailyRainMm >= 8) flags.push("very_high_historical_rain_risk");
+          else if (rainFrequencyPct >= 65 && meanDailyRainMm >= 5) flags.push("high_historical_rain_risk");
+        }
+        if (finite(meanHighC) && (meanHighC < 5 || (finite(meanLowC) && meanLowC < -3))) {
+          flags.push("severe_cold_season_caution");
+        } else if (finite(meanHighC) && (meanHighC < 10 || (finite(meanLowC) && meanLowC < 0))) {
+          flags.push("cold_season_caution");
+        }
+        rows.push({
+          countryCode: region.countryCode,
+          subregionId: region.subregionId,
+          departureMonth: month.month,
+          rank: recommendation.rank,
+          startDate: recommendation.startDate,
+          endDate: recommendation.endDate,
+          golfDates: recommendation.golfDates,
+          confidence: recommendation.confidence,
+          planningScore: recommendation.planningScore,
+          historicalCoverageDays: days.length,
+          historicalRainFrequencyPct: round(rainFrequencyPct),
+          historicalMeanDailyRainMm: round(meanDailyRainMm),
+          historicalMeanHighC: round(meanHighC),
+          historicalMeanLowC: round(meanLowC),
+          flags,
+          climateScreen: flags.length ? "caution" : "no_major_flag"
+        });
+      }
+    }
+  }
+  const byCountry = {};
+  for (const row of rows) {
+    const item = byCountry[row.countryCode] ||= { windows: 0, cautionWindows: 0, highRainWindows: 0, coldWindows: 0 };
+    item.windows++;
+    if (row.climateScreen === "caution") item.cautionWindows++;
+    if (row.flags.some(flag => flag.includes("rain_risk"))) item.highRainWindows++;
+    if (row.flags.some(flag => flag.includes("cold_season"))) item.coldWindows++;
+  }
+  const flagged = rows.filter(row => row.climateScreen === "caution").length;
+  return {
+    schemaVersion: 1,
+    audit: "ERA5_1991_2020_RECOMMENDATION_CLIMATE_PLAUSIBILITY",
+    purpose: "Read-only screening of recommended golf windows against same-calendar historical climate",
+    thresholds: {
+      veryHighRain: "rain frequency >=80% AND mean daily rainfall >=8 mm",
+      highRain: "rain frequency >=65% AND mean daily rainfall >=5 mm",
+      severeCold: "mean daily high <5C OR mean daily low <-3C",
+      cold: "mean daily high <10C OR mean daily low <0C",
+      note: "Screening thresholds are transparent review flags, not calibrated playable-weather probabilities. Flags do not automatically remove Top 3 candidates."
+    },
+    totalRegions: recommendations.totalRegions,
+    totalWindows: rows.length,
+    cautionWindows: flagged,
+    noMajorFlagWindows: rows.length - flagged,
+    byCountry,
+    rows
+  };
+}
+
+const sourcePath = process.argv[2] || "artifacts/asia-80-region-d17-d90-outlook.json";
+const recommendationPath = process.argv[3] || "artifacts/asia-80-region-golf-recommendations.json";
+const outputPath = process.argv[4] || "artifacts/asia-80-region-recommendation-climate-audit.json";
+const source = JSON.parse(await fs.readFile(sourcePath, "utf8"));
+const recommendations = JSON.parse(await fs.readFile(recommendationPath, "utf8"));
+const report = buildRecommendationClimateAudit(source, recommendations);
+await fs.writeFile(outputPath, JSON.stringify(report, null, 2));
+console.log(JSON.stringify({
+  totalRegions: report.totalRegions,
+  totalWindows: report.totalWindows,
+  cautionWindows: report.cautionWindows,
+  noMajorFlagWindows: report.noMajorFlagWindows,
+  byCountry: report.byCountry
+}));
