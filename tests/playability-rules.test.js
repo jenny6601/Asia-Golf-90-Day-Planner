@@ -15,12 +15,22 @@ test("minimum temperature at or below zero is unsuitable in all eight countries"
  }
 });
 
-test("actual snowfall, snow cover, and snow weather codes are unsuitable in Japan and Korea",()=>{
+test("any forecast snow weather code is unsuitable in Japan and Korea regardless of amount or depth",()=>{
  for(const countryCode of ["JP","KR"]){
-  for(const input of [{snowfall:0.01},{snowDepth:0.01},{weatherCodes:[71]},{weatherCodes:[85]}]){
-   const result=assessEnvironmentalUnsuitability({countryCode,...input});
-   assert.equal(result.snowRisk,true,countryCode+" "+JSON.stringify(input));
-   assert.equal(result.unsuitable,true,countryCode+" "+JSON.stringify(input));
+  for(const weatherCodes of [[71],[73],[75],[77],[85],[86],["71"]]){
+   const result=assessEnvironmentalUnsuitability({countryCode,lowTemp:4,weatherCodes,snowfall:0,snowDepth:0});
+   assert.equal(result.snowRisk,true,countryCode+" "+JSON.stringify(weatherCodes));
+   assert.equal(result.unsuitable,true,countryCode+" "+JSON.stringify(weatherCodes));
+  }
+ }
+});
+
+test("snowfall amount or snow depth alone never triggers the snow override",()=>{
+ for(const countryCode of ["JP","KR"]){
+  for(const input of [{snowfall:0.01},{snowDepth:0.01},{snowfall:10,snowDepth:5}]){
+   const result=assessEnvironmentalUnsuitability({countryCode,lowTemp:4,...input,weatherCodes:[0]});
+   assert.equal(result.snowRisk,false,countryCode+" "+JSON.stringify(input));
+   assert.equal(result.unsuitable,false,countryCode+" "+JSON.stringify(input));
   }
  }
 });
@@ -88,7 +98,7 @@ test("historical snowfall normals are context only and never trigger a daily sno
 });
 test("actual daily snow forecast remains a hard override in Japan and Korea",()=>{
  for(const countryCode of ["JP","KR"]){
-  const result=assessDailyEnvironmentalUnsuitability({countryCode,lowTemp:4,snowfall:0.1,snowDepth:0,weatherCodes:[71],actualForecast:true});
+  const result=assessDailyEnvironmentalUnsuitability({countryCode,lowTemp:4,snowfall:0,snowDepth:0,weatherCodes:[71],actualForecast:true});
   assert.equal(result.snowRisk,true,countryCode);
   assert.equal(result.unsuitable,true,countryCode);
  }
