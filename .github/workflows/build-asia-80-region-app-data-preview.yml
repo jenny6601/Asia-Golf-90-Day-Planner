@@ -54,7 +54,7 @@ jobs:
           cp assets/js/monthly-top3-data-loader.js app-data-preview/assets/js/
           cp assets/js/monthly-top3-display-adapter.js app-data-preview/assets/js/
           cp assets/js/monthly-top3-recommendations.js app-data-preview/assets/js/
-          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('app-data-preview/data/asia-80-region-monthly-top3-display-policy.json','utf8')); const a=JSON.parse(fs.readFileSync('app-data-preview/asia-80-region-app-selection-read-audit.json','utf8')); fs.writeFileSync('app-data-preview/manifest.json',JSON.stringify({product:'Asia Golf 90 App data integration preview',regions:d.totalRegions,monthlyBuckets:d.monthlyRegionBuckets,recommendations:d.totalRecommendations,selectionAudit:a.valid?'passed':'failed',productionDeployment:false,uiChanged:false},null,2));"
+          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('app-data-preview/data/asia-80-region-monthly-top3-display-policy.json','utf8')); const a=JSON.parse(fs.readFileSync('app-data-preview/asia-80-region-app-selection-read-audit.json','utf8')); fs.writeFileSync('app-data-preview/manifest.json',JSON.stringify({product:'Asia Golf 90 App data integration preview',regions:d.totalRegions,monthlyBuckets:d.monthlyRegionBuckets,recommendations:d.totalRecommendations,selectionAudit:a.valid?'passed':'failed',integratedAppIncluded:true,top3DataPath:'full-app/public/data/asia-80-region-monthly-top3-display-policy.json',productionDeployment:false,uiChanged:false},null,2));"
       - name: Verify App integration source syntax
         run: |
           node --check assets/js/app.js
@@ -76,7 +76,13 @@ jobs:
           test -s app-data-preview/assets/js/monthly-top3-data-loader.js
           test -s app-data-preview/assets/js/monthly-top3-display-adapter.js
           test -s app-data-preview/assets/js/monthly-top3-recommendations.js
+          test -s app-data-preview/full-app/index.html
+          test -s app-data-preview/full-app/assets/js/app.js
+          test -s app-data-preview/full-app/assets/css/style.css
+          test -s app-data-preview/full-app/config/global/weather-subregions.json
+          test -s app-data-preview/full-app/public/data/asia-80-region-monthly-top3-display-policy.json
           node --check app-data-preview/preview.js
+          node --check app-data-preview/full-app/assets/js/app.js
       - name: Run real browser smoke test across all eight countries
         run: |
           npm install --no-save playwright
