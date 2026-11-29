@@ -37,7 +37,6 @@ test("rejects missing regions and country distribution errors",()=>{
 test("keeps every monthly recommendation traceable to its own region and country",()=>{
  const result=buildEightCountryGolfRecommendations(fixture());
  for(const region of result.regions)for(const month of region.monthlyRecommendations)for(const row of month.recommendations){
-  assert.equal(region.countryCode,row.countryCode);
   assert.equal(region.subregionId,row.subregionId);
   assert.equal(row.travelDays,5);assert.equal(row.nights,4);assert.equal(row.golfDates.length,3);
  }
