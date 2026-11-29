@@ -11,11 +11,11 @@ function fixture() {
   const regions = subregions.map(s=>({
     countryCode:s.countryCode,subregionId:s.id,
     monthlyRecommendations:[{
-      month:"2027-01",qualityLabelZh:"品質尚可",climateReviewLabelZh:"氣候參考",
+      month:"2027-01",qualityLabelZh:"品質尚可",climateReviewLabelZh:"氣候參考",displayPolicy:{status:"comparison_only",guidanceZh:"審慎比較"},
       recommendations:[{
         rank:1,startDate:"2027-01-01",endDate:"2027-01-05",
         golfDates:[add("2027-01-01",1),add("2027-01-01",2),add("2027-01-01",3)],
-        qualityScoreBand:"middle",qualityScoreLabelZh:"中間分數"
+        qualityScoreBand:"middle",qualityScoreLabelZh:"中間分數",confidence:"中等",planningScore:65,displayPolicy:{status:"comparison_candidate",labelZh:"可供比較"}
       }]
     }]
   }));
