@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Private short-range VC/Foreca audit for the 80 Asia regional representative points.
+
+Raw provider payloads are written only to a local workflow artifact. Nothing is
+published to a public cache. Credentials are read from environment variables.
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+VC_BASE = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/"
+FORECA_BASE = "https://weatherapi.foreca.net/api/v1/forecast"
+VC_ELEMENTS = ",".join([
+    "datetime", "temp", "feelslike", "humidity", "precip", "precipprob",
+    "windspeed", "windgust", "winddir", "cloudcover", "uvindex", "conditions", "icon"
+])
+
+
+def load_representative_points(path: str | Path) -> list[dict]:
+    courses = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(courses, list):
+        raise ValueError("Course registry must be a JSON array")
+    points = []
+    seen = set()
+    for course in courses:
+        if course.get("regionalRepresentative") is not True:
+            continue
+        subregion = course.get("regionalSubregionId") or course.get("subregionId")
+        point = course.get("regionalClimatePoint") or {}
+        lat, lon = point.get("latitude"), point.get("longitude")
+        timezone_name = course.get("regionalClimateTimezone") or course.get("timezone")
+        if not subregion or subregion in seen:
+            raise ValueError(f"Missing or duplicate representative subregion: {subregion}")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            raise ValueError(f"Invalid representative coordinates: {subregion}")
+        if not timezone_name:
+            raise ValueError(f"Missing IANA timezone: {subregion}")
+        ZoneInfo(timezone_name)
+        if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+            raise ValueError(f"Coordinates out of range: {subregion}")
+        seen.add(subregion)
+        points.append({
+            "subregion_id": subregion,
+            "country_code": course.get("countryCode"),
+            "representative_course_id": course.get("id"),
+            "name": course.get("name"),
+            "latitude": float(lat),
+            "longitude": float(lon),
+            "timezone": timezone_name,
+        })
+    if len(points) != 80:
+        raise ValueError(f"Expected exactly 80 representative points, found {len(points)}")
+    countries = {p["country_code"] for p in points}
+    if countries != {"JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"}:
+        raise ValueError(f"Unexpected eight-country coverage: {sorted(countries)}")
+    return sorted(points, key=lambda p: p["subregion_id"])
+
+
+def request_json(url: str, headers: dict | None = None, timeout: int = 60, retries: int = 3) -> dict:
+    last_error = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Asia-Golf-Climate-Short-Range-Audit/1.0",
+            "Accept": "application/json",
+            **(headers or {}),
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # Do not include the request URL: it may contain a provider credential.
+            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            last_error = RuntimeError(f"HTTP {exc.code}: {detail}")
+            if exc.code not in (429, 500, 502, 503, 504):
+                break
+            retry_after = exc.headers.get("Retry-After", "")
+            delay = min(int(retry_after), 30) if retry_after.isdigit() else 2 ** attempt
+        except Exception as exc:
+            last_error = exc
+            delay = 2 ** attempt
+        if attempt + 1 < retries:
+            time.sleep(delay)
+    raise RuntimeError(str(last_error))
+
+
+def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> dict:
+    location = f'{point["latitude"]:.5f},{point["longitude"]:.5f}'
+    params = {
+        "unitGroup": "metric", "include": "hours", "elements": VC_ELEMENTS,
+        "contentType": "json", "key": api_key,
+    }
+    url = VC_BASE + urllib.parse.quote(location, safe=",") + "?" + urllib.parse.urlencode(params)
+    payload = request(url)
+    days = payload.get("days") or []
+    normalized = []
+    for day in days:
+        date = day.get("datetime")
+        if not date:
+            continue
+        hours = []
+        for hour in day.get("hours") or []:
+            clock = str(hour.get("datetime") or "")
+            if not clock:
+                continue
+            hours.append({
+                "time_local": f"{date}T{clock[:5]}",
+                "temperature_c": hour.get("temp"),
+                "feels_like_c": hour.get("feelslike"),
+                "precipitation_mm": hour.get("precip"),
+                "precipitation_probability_pct": hour.get("precipprob"),
+                "humidity_pct": hour.get("humidity"),
+                "wind_speed_kmh": hour.get("windspeed"),
+                "wind_gust_kmh": hour.get("windgust"),
+                "cloud_cover_pct": hour.get("cloudcover"),
+                "condition": hour.get("conditions"),
+                "icon": hour.get("icon"),
+            })
+        normalized.append({"date_local": date, "hours": hours})
+    count = sum(len(day["hours"]) for day in normalized)
+    if len(normalized) < 7 or count < 100:
+        raise ValueError(f"VC coverage insufficient: {len(normalized)} dates / {count} hourly rows")
+    return {
+        "source_id": "VISUAL_CROSSING", "subregion_id": point["subregion_id"],
+        "timezone": payload.get("timezone") or point["timezone"],
+        "resolved_address": payload.get("resolvedAddress"),
+        "date_count": len(normalized), "hour_count": count, "days": normalized,
+    }
+
+
+def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
+    # Foreca coordinate path order is longitude,latitude.
+    location = f'{point["longitude"]:.5f},{point["latitude"]:.5f}'
+    headers = {"Authorization": f"Bearer {api_key}"}
+
+    def get(endpoint: str, periods: int) -> dict:
+        query = urllib.parse.urlencode({
+            "periods": periods, "tz": point["timezone"], "tempunit": "C",
+            "windunit": "KMH", "dataset": "full", "rounding": 0,
+        })
+        return request(f"{FORECA_BASE}/{endpoint}/{location}?{query}", headers=headers)
+
+    hourly_doc = get("hourly", 169)
+    daily_doc = get("daily", 15)
+    hourly = hourly_doc.get("forecast") or []
+    daily = daily_doc.get("forecast") or []
+    if len(hourly) < 48 or len(daily) < 7:
+        raise ValueError(f"Foreca coverage insufficient: {len(hourly)} hourly / {len(daily)} daily rows")
+    return {
+        "source_id": "FORECA", "subregion_id": point["subregion_id"],
+        "timezone": point["timezone"], "hourly_count": len(hourly),
+        "daily_count": len(daily), "hourly": hourly, "daily": daily,
+    }
+
+
+def collect(points: list[dict], provider: str, api_key: str, fetcher) -> dict:
+    results, errors = {}, []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fetcher, point, api_key): point for point in points}
+        for future in concurrent.futures.as_completed(futures):
+            point = futures[future]
+            try:
+                results[point["subregion_id"]] = future.result()
+            except Exception as exc:
+                errors.append({"subregion_id": point["subregion_id"], "error": str(exc)})
+    return {
+        "schema_version": 1, "provider": provider,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "scope": "eight-countries-80-regional-representative-points",
+        "expected_regions": 80, "successful_regions": len(results),
+        "failed_regions": len(errors), "regions": results, "errors": sorted(errors, key=lambda x:x["subregion_id"]),
+    }
+
+
+def main() -> None:
+    registry = sys.argv[1] if len(sys.argv) > 1 else "config/global/courses.json"
+    output = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/asia-short-range-sources")
+    providers = os.getenv("ASIA_SHORT_RANGE_PROVIDERS", "visual_crossing,foreca").split(",")
+    points = load_representative_points(registry)
+    output.mkdir(parents=True, exist_ok=True)
+    summaries = []
+    for provider in providers:
+        provider = provider.strip().lower()
+        if provider == "visual_crossing":
+            key = os.getenv("VISUAL_CROSSING_API_KEY", "").strip()
+            if not key:
+                raise SystemExit("VISUAL_CROSSING_API_KEY secret is required")
+            report = collect(points, "Visual Crossing Timeline API", key, fetch_visual_crossing)
+            filename = "visual-crossing-80-regions.json"
+        elif provider == "foreca":
+            key = os.getenv("FORECA_API_KEY", "").strip()
+            if not key:
+                raise SystemExit("FORECA_API_KEY secret is required")
+            report = collect(points, "Foreca Point Forecasts API", key, fetch_foreca)
+            filename = "foreca-80-regions-private.json"
+        else:
+            raise SystemExit(f"Unsupported provider: {provider}")
+        (output / filename).write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        summary = {k: report[k] for k in ("provider", "expected_regions", "successful_regions", "failed_regions", "generated_at")}
+        summaries.append(summary)
+        print(json.dumps(summary, ensure_ascii=False))
+        if report["successful_regions"] != 80:
+            raise SystemExit(f"{provider} incomplete; do not consume partial provider coverage")
+    (output / "summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
