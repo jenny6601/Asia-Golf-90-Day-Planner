@@ -6,7 +6,7 @@ import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCou
 import {buildDailyClimateOutlook} from "./daily-climate-outlook.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendation-windows.js";
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
-import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability} from "./playability-rules.js";
+import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
 const $=id=>document.getElementById(id),S={};
@@ -831,6 +831,10 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const highTemp=firstAvailableMetric(actualHigh,seasonalHigh,historicalHigh);
   const lowTemp=firstAvailableMetric(actualLow,seasonalLow,historicalLow);
   const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
+  // Never substitute historical minimum temperature or a missing snow code
+  // for a partially populated actual forecast day.
+  if(isForecast&&!hasRequiredEnvironmentalSafetyData({countryCode:sampleCourses[0]?.countryCode,lowTemp:actualLow,weatherCodes:actual.map(x=>x.code),actualForecast:true}))return {date,valid:false};
+  if(!isForecast&&!hasRequiredEnvironmentalSafetyData({countryCode:sampleCourses[0]?.countryCode,lowTemp,actualForecast:false}))return {date,valid:false};
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
   // Historical frequency is a climatological caution signal, not a daily forecast.
