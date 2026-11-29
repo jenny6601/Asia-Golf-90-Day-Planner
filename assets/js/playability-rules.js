@@ -1,8 +1,13 @@
 // Shared daily safety overrides for all eight supported countries.
+// Snow is a hard override only for Japan and Korea; climatological frequency
+// is context, not evidence that a particular day will have snow.
 const SNOW_COUNTRIES=new Set(["JP","KR"]);
-const positive=(value)=>Number.isFinite(value)&&value>0;
-export function assessEnvironmentalUnsuitability({countryCode,lowTemp,snowfall,snowDepth,snowFrequency}={}){
+const positive=value=>Number.isFinite(value)&&value>0;
+const SNOW_WEATHER_CODES=new Set([71,73,75,77,85,86]);
+export function assessEnvironmentalUnsuitability({countryCode,lowTemp,snowfall,snowDepth,weatherCodes}={}){
  const freezingRisk=Number.isFinite(lowTemp)&&lowTemp<=0;
- const snowRisk=SNOW_COUNTRIES.has(countryCode)&&(positive(snowfall)||positive(snowDepth)||positive(snowFrequency));
+ const codes=Array.isArray(weatherCodes)?weatherCodes:[weatherCodes];
+ const snowCodeRisk=codes.some(code=>SNOW_WEATHER_CODES.has(code));
+ const snowRisk=SNOW_COUNTRIES.has(countryCode)&&(positive(snowfall)||positive(snowDepth)||snowCodeRisk);
  return {freezingRisk,snowRisk,unsuitable:freezingRisk||snowRisk};
 }
