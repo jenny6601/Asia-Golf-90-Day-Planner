@@ -8,8 +8,12 @@ on:
     branches: [asia-eight-country-shared-engine]
     paths:
       - "assets/js/forecast-snapshot-schema.js"
+      - "assets/js/eight-country-snapshot.js"
+      - "assets/js/playability-rules.js"
       - "scripts/archive-eight-country-daily-forecasts.mjs"
       - "tests/forecast-snapshot-schema.test.js"
+      - "tests/eight-country-snapshot.test.js"
+      - "tests/playability-rules.test.js"
       - ".github/workflows/eight-country-daily-forecast-archive.yml"
 
 permissions:
