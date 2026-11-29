@@ -51,7 +51,7 @@ jobs:
           run-id: ${{ env.SOURCE_RUN_ID }}
 
       - name: Verify recommendation engine tests
-        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js tests/recommendation-climate-audit.test.mjs tests/merge-climate-guidance.test.mjs tests/cold-penalty-sensitivity.test.mjs tests/recommendation-quality-audit.test.mjs
+        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js tests/recommendation-climate-audit.test.mjs tests/merge-climate-guidance.test.mjs tests/cold-penalty-sensitivity.test.mjs tests/recommendation-quality-audit.test.mjs tests/merge-recommendation-quality.test.mjs
 
       - name: Build monthly Top 3 for each subregion
         run: node scripts/build_asia_80_region_golf_recommendations.mjs
@@ -94,6 +94,17 @@ jobs:
         with:
           name: asia-80-region-recommendation-quality-audit
           path: artifacts/asia-80-region-recommendation-quality-audit.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Merge monthly quality labels into final Top 3 data
+        run: node scripts/merge_asia_80_region_recommendation_quality.mjs
+
+      - name: Upload final monthly Top 3 with climate and quality labels
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-monthly-top3-final
+          path: artifacts/asia-80-region-monthly-top3-final.json
           if-no-files-found: error
           retention-days: 7
 
