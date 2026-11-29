@@ -36,6 +36,8 @@ test("flags cold windows without changing or suppressing recommendations", () =>
   assert.equal(report.rows[0].historicalCoverageDays, 3);
   assert.equal(report.monthlyRegionBuckets, 1);
   assert.equal(report.monthlyRegions[0].reviewStatus, "all_recommendations_flagged");
+  assert.equal(report.monthlyRegions[0].reviewLabelZh, "三個推薦時段均有氣候風險");
+  assert.ok(report.monthlyRegions[0].userGuidanceZh.includes("其他月份"));
 });
 test("flags very wet tropical climate using both frequency and rainfall amount", () => {
   const wetSource = structuredClone(source);
