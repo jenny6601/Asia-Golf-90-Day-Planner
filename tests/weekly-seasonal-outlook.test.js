@@ -28,7 +28,7 @@ test("builds weekly D17-D45 summaries and never emits daily rain probabilities",
   assert.equal(result[0].tendency, "偏濕訊號");
   assert.equal(result[2].tendency, "偏乾訊號");
   assert.equal(result[1].tendency, "接近季節基準／訊號不明顯");
-  assert.equal(result[0].historical.rainFrequencyPct, 41);
+  assert.equal(result[0].historical.rainFrequencyPct, 40.9);
   assert.equal(result[0].historical.highMeanC, 25);
   assert.equal("rainProbability" in result[0], false);
   assert.match(result[0].interpretation, /不是逐日天氣預報/);
