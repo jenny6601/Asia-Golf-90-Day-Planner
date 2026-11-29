@@ -18,7 +18,7 @@ const browser=await chromium.launch({headless:true});
 const page=await browser.newPage();
 const errors=[];
 page.on("pageerror",e=>errors.push(e.message));
-page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text())});
+page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("net::ERR_FAILED"))errors.push(msg.text())});
 // External weather calls are intentionally blocked: this test isolates local App wiring and Top 3 data loading.
 await page.route("**/*",route=>{
  const url=new URL(route.request().url());
