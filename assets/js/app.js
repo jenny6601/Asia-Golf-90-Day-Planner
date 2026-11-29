@@ -792,7 +792,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // Aggregate the complete month into a practical golf-planning assessment.
  const dailyAssessment=dates.map(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
-  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i]}}).filter(Boolean);
+  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
   const seasonal=seasonalDailyRows.filter(x=>x.date===date),historical=historicalNormals.map(n=>n.days?.find(x=>x.date===date)).filter(Boolean);
   const mean=(arr,key)=>{const v=arr.map(x=>x?.[key]).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   const isForecast=lead>=0&&lead<16&&actual.length>0;
@@ -804,9 +804,18 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const rainChance=firstAvailableMetric(actualChance,seasonalChance,historicalChance);
   const rainAmount=firstAvailableMetric(actualAmount,seasonalAmount,historicalAmount);
   const highTemp=firstAvailableMetric(actualHigh,seasonalHigh,historicalHigh);
-  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount))return {date,valid:false};
-  const classification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
-  if(!classification)return {date,valid:false};
+  const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
+  const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
+  const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
+  const activeSnow=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>0)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>=0.01));
+  const snowRisk=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>=3)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>=0.01));
+  const historicalSnowRisk=snowRelevant&&Number.isFinite(historicalSnowFrequency)&&historicalSnowFrequency>0;
+  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!activeSnow&&!historicalSnowRisk)return {date,valid:false};
+  const baseClassification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
+  if(!baseClassification&&!activeSnow&&!historicalSnowRisk)return {date,valid:false};
+  const baseGrade=baseClassification?.grade??0;
+  const grade=snowRisk?3:(activeSnow||historicalSnowRisk)?Math.max(baseGrade,2):baseGrade;
+  const classification={grade,status:grade===3?"不適":grade===2?"可打":"適打",playable:grade<=1};
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
