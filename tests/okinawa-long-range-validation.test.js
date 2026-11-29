@@ -24,14 +24,11 @@ test("six Okinawa GPS points each produce a complete D17-D90 estimate timeline",
   assert.ok(rows.every(x=>x.rainProbability===null),course.id);
  }
 });
-test("D17-D18 transition and D19-D46/D47-D90 retain distinct daily estimate bands",()=>{
+test("D17-D45 uses weekly signals and D46-D90 uses monthly signals",()=>{
  const rows=buildDailyClimateOutlook(makeSeasonal(),makeHistory(),today,90);
- assert.ok(rows.filter(x=>x.lead>=19&&x.lead<=46).every(x=>x.seasonal.weeklyDate!==null));
- assert.ok(rows.filter(x=>x.lead>=47).every(x=>Number.isFinite(x.seasonal.precipitationAnomaly)));
- assert.ok(rows.filter(x=>x.lead<=18).every(x=>x.band==="D17–D18"));
- assert.ok(rows.filter(x=>x.lead>=19&&x.lead<=46).every(x=>x.band==="D19–D46"));
- assert.ok(rows.filter(x=>x.lead>=47&&x.lead<=60).every(x=>x.band==="D47–D60"));
- assert.ok(rows.filter(x=>x.lead>=61).every(x=>x.band==="D61–D90"));
+ assert.ok(rows.filter(x=>x.lead>=17&&x.lead<=45).every(x=>x.band==="D17–D45"&&x.seasonal.weeklyDate!==null));
+ assert.ok(rows.filter(x=>x.lead>=46).every(x=>x.band==="D46–D90"&&x.seasonal.weeklyDate===null));
+ assert.ok(rows.filter(x=>x.lead>=46).every(x=>Number.isFinite(x.seasonal.precipitationAnomaly)));
 });
 test("missing historical daily baseline never gets filled with invented numeric weather",()=>{
  const rows=buildDailyClimateOutlook(makeSeasonal(),[],today,90);
