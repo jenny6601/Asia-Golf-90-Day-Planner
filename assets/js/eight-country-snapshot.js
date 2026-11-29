@@ -1,5 +1,5 @@
 import { classifyMonthlyDay, summarizeMonthlyWeather } from "./monthly-weather-summary.js";
-import { assessEnvironmentalUnsuitability } from "./playability-rules.js";
+import { assessEnvironmentalUnsuitability, hasRequiredEnvironmentalSafetyData } from "./playability-rules.js";
 
 export const EIGHT_COUNTRY_SNAPSHOT_SCHEMA_VERSION = 1;
 const DAILY_FIELDS = [
@@ -114,6 +114,12 @@ export function buildEightCountrySnapshotRecord({
   };
   for (let i = 0; i < daily.time.length; i++) {
     const date = daily.time[i];
+    if (!hasRequiredEnvironmentalSafetyData({
+      countryCode,
+      lowTemp: daily.fields.temperature_2m_min[i],
+      weatherCodes: [daily.fields.weather_code[i]],
+      actualForecast: true
+    })) continue;
     let classification = classifyMonthlyDay({
       rainFrequency: daily.fields.precipitation_probability_max[i],
       rainAmount: daily.fields.precipitation_sum[i],
@@ -128,6 +134,7 @@ export function buildEightCountrySnapshotRecord({
     if (classification) addMonthDay(date, classification);
   }
   for (const row of outlookRows) {
+    if (!hasRequiredEnvironmentalSafetyData({ countryCode, lowTemp: row.lowEstimate, actualForecast: false })) continue;
     let classification = classifyMonthlyDay({
       rainFrequency: row.rainChanceEstimate,
       rainAmount: row.rainEstimate,
