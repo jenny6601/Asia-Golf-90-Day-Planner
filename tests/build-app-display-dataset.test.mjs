@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {buildAppDisplayDataset} from "../scripts/build_asia_80_region_app_display_dataset.mjs";
+const counts={JP:37,KR:6,CN:7,VN:6,TH:7,MY:8,SG:1,ID:8};
+function fixture(){
+ const countries=[],regions=[];let i=0;
+ for(const [code,n] of Object.entries(counts)){const subregions=[];for(let j=0;j<n;j++){const id=code+"-"+j;subregions.push({id,label:id});const months=j===0?[{month:"2026-12",status:"ranked",candidatesEvaluated:4,eligibleWindows:1,recommendations:[{startDate:"2026-12-01",endDate:"2026-12-05",golfDates:["2026-12-02","2026-12-03","2026-12-04"],travelDays:5,nights:4,golfDays:3,confidence:"中等",days:[2,3,4].map(d=>({date:"2026-12-0"+d,safetyEvidenceAvailable:true,safetyVeto:false,minimumTemperatureC:3,snowRisk:false}))}]}]:[];
+ regions.push({countryCode:code,subregionId:id,status:months.length?"ranked":"insufficient_evidence",excludedForSafetyVeto:0,skippedForMissingSafetyEvidence:0,monthlyRecommendations:months});i++}countries.push({countryCode:code,subregions})}
+ return {raw:{totalRegions:80,engine:"test",summary:{totalMonthlyRecommendations:1},regions},registry:{countries}};
+}
+test("creates 240 explicit region-month rows without inventing recommendations",()=>{
+ const {raw,registry}=fixture(),out=buildAppDisplayDataset(raw,registry);
+ assert.equal(out.totalRegions,80);assert.equal(out.monthlyRegionBuckets,240);assert.equal(out.totalRecommendations,1);
+ assert.equal(out.regions[0].monthlyRecommendations.length,3);
+ assert.equal(out.regions[0].monthlyRecommendations[0].recommendations.length,1);
+ assert.equal(out.regions[0].monthlyRecommendations[1].recommendations.length,0);
+});
+test("rejects unsafe golf-day evidence",()=>{
+ const {raw,registry}=fixture();raw.regions[0].monthlyRecommendations[0].recommendations[0].days[0].minimumTemperatureC=0;
+ assert.throws(()=>buildAppDisplayDataset(raw,registry),/安全證據/);
+});
