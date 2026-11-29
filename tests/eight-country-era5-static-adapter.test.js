@@ -42,7 +42,7 @@ test("80-region ERA5 static normals power historical weekly and monthly adapters
  assert.equal(monthly.monthly[0].rain,62);
  assert.equal(monthly.monthly[0].rainDays,15.5);
  assert.equal(monthly.monthly[0].high,25);
- assert.ok(Math.abs(monthly.monthly[0].snowfallCm-6.2)<1e-9);
+ assert.ok(Math.abs(monthly.monthly[0].snowfallCm-6.2)<1e-9,JSON.stringify(monthly.monthly[0]));
  assert.ok(Math.abs(monthly.monthly[0].snowfallDays-3.1)<1e-9);
  assert.equal(weekly.source,"stored-80-region-era5-normals");
  assert.equal(weekly.days[0].rainMean,2);
