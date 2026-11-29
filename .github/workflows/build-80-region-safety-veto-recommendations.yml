@@ -6,6 +6,7 @@ on:
       - phase1-station-independent-multisource
     paths:
       - .github/workflows/build-80-region-safety-veto-recommendations.yml
+      - scripts/build_asia_80_region_d17_d90.mjs
 permissions:
   contents: read
 jobs:
