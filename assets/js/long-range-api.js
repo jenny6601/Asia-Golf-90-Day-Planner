@@ -108,7 +108,80 @@ async function loadHistoricalDailyArchive(course,fetchImpl,now){
  * Rain day threshold: daily precipitation >= 1.0 mm.
  * Maximum daily rainfall: maximum single-day total across the baseline years.
  */
-export async function fetchCourseHistoricalMonthlyClimate(course, fetchImpl=fetch, now=new Date()){
+const staticEra5Cache=new WeakMap();
+async function loadStaticEra5Region(course,fetchImpl){
+ const regionId=course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId;
+ if(!regionId)return null;
+ let cache=staticEra5Cache.get(fetchImpl);
+ if(!cache){cache=new Map();staticEra5Cache.set(fetchImpl,cache)}
+ if(!cache.has(regionId)){
+  const request=(async()=>{
+   const url=new URL("../../public/data/long-range/era5-1991-2020-normals.json",import.meta.url);
+   const response=await fetchImpl(url);
+   if(!response.ok)throw new Error("80 區 ERA5 氣候基準讀取失敗："+response.status);
+   const dataset=await response.json();
+   if(dataset?.regionCount!==80||dataset?.referencePeriod!=="1991-2020")throw new Error("80 區 ERA5 氣候基準版本或區域數不符");
+   const region=dataset.regions?.[regionId];
+   if(!region||region.id!==regionId||region.status!=="complete"||region.daily?.length!==365)throw new Error("ERA5 氣候基準缺少有效分區："+regionId);
+   if(!region.daily.every((row,i)=>row.dayOfYear===i+1))throw new Error("ERA5 氣候基準日期序列錯誤："+regionId);
+   return {dataset,region};
+  })();
+  cache.set(regionId,request);
+  request.catch(()=>{if(cache.get(regionId)===request)cache.delete(regionId)});
+ }
+ return cache.get(regionId);
+}
+const staticMean=(rows,key,weightKey)=>{
+ const valid=rows.filter(x=>Number.isFinite(x[key]));
+ if(!valid.length)return null;
+ const weights=valid.map(x=>Number.isFinite(x[weightKey])&&x[weightKey]>0?x[weightKey]:1);
+ return valid.reduce((sum,x,i)=>sum+x[key]*weights[i],0)/weights.reduce((a,b)=>a+b,0);
+};
+const staticEra5DaysForDate=(region,date)=>{
+ const target=historicalDayNumber(date);
+ return Array.from({length:365},(_,i)=>region.daily[i]).filter(row=>historicalCircularDistance(row.dayOfYear,target)<=15);
+};
+async function staticEra5Monthly(course,fetchImpl){
+ const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
+ const monthly=Array.from({length:12},(_,i)=>({month:i+1,years:30,rain:0,rainDays:0,lowValues:[],highValues:[],maxDailyRain:null,validRain:false}));
+ for(const row of region.daily){
+  const date=new Date(Date.UTC(2001,0,row.dayOfYear));
+  const bucket=monthly[date.getUTCMonth()];
+  if(Number.isFinite(row.rainMean)){bucket.rain+=row.rainMean;bucket.rainDays+=Number.isFinite(row.rainFrequency)?row.rainFrequency/100:0;bucket.validRain=true}
+  if(Number.isFinite(row.lowMean))bucket.lowValues.push(row.lowMean);
+  if(Number.isFinite(row.highMean))bucket.highValues.push(row.highMean);
+  if(Number.isFinite(row.rainP90))bucket.maxDailyRain=Math.max(bucket.maxDailyRain??0,row.rainP90);
+ }
+ return {course,provider:dataset.provider,model:dataset.model,startYear:1991,endYear:2020,referencePeriod:"1991-2020",rainDayThresholdMm:1,source:"stored-80-region-era5-normals",monthly:monthly.map(b=>({
+  month:b.month,years:30,rain:b.validRain?b.rain:null,rainDays:b.validRain?b.rainDays:null,
+  low:historicalMean(b.lowValues),high:historicalMean(b.highValues),
+  avgDailyRain:b.validRain?b.rain/new Date(Date.UTC(2001,b.month,0)).getUTCDate():null,
+  maxDailyRain:b.maxDailyRain
+ }))};
+}
+async function staticEra5WeekNormals(course,dates,fetchImpl){
+ const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
+ return {course,startYear:1991,endYear:2020,referencePeriod:"1991-2020",windowDays:31,source:"stored-80-region-era5-normals",provider:dataset.provider,model:dataset.model,days:dates.map(date=>{
+  const rows=staticEra5DaysForDate(region,date);
+  const rain=staticMean(rows,"rainMean","sampleDaysRain"),high=staticMean(rows,"highMean","sampleDaysHigh"),low=staticMean(rows,"lowMean","sampleDaysLow");
+  const rainFrequency=staticMean(rows,"rainFrequency","sampleDaysRain");
+  const p10=staticMean(rows,"rainP10","sampleDaysRain"),p50=staticMean(rows,"rainP50","sampleDaysRain"),p90=staticMean(rows,"rainP90","sampleDaysRain");
+  const rainYears=Math.min(...rows.map(x=>x.rainSampleYears).filter(Number.isFinite));
+  const tempYears=Math.min(...rows.map(x=>x.temperatureSampleYears).filter(Number.isFinite));
+  const rainSamples=Math.round(staticMean(rows,"sampleDaysRain"));
+  const tempSamples=Math.round(Math.min(staticMean(rows,"sampleDaysHigh"),staticMean(rows,"sampleDaysLow")));
+  return {date,sampleYears:Math.min(rainYears,tempYears),rainSampleYears:rainYears,temperatureSampleYears:tempYears,
+   feelsLikeSampleYears:0,sampleDays:{rain:rainSamples,temperature:tempSamples,feelsLike:0},
+   rainFrequency,rainMean:rain,rainMin:p10,rainMax:p90,rainP10:p10,rainP50:p50,rainP90:p90,rainStd:null,
+   highMean:high,lowMean:low,highStd:null,lowStd:null,highMax:staticMean(rows,"highP90","sampleDaysHigh"),lowMin:staticMean(rows,"lowP10","sampleDaysLow"),
+   humidityMean:null,windMean:null,windMax:null,feelsLikeMinMeanC:null,feelsLikeMaxMeanC:null,
+   feelsLikeMinP10C:null,feelsLikeMinP90C:null,feelsLikeMaxP10C:null,feelsLikeMaxP90C:null,
+   feelsLikeMethod:"未包含於已發布 80 區常態檔；不以缺值推算體感溫度",
+   qualityFlags:["stored 80-region ERA5 1991-2020 daily normals","31-day window aggregates daily climatological quantiles; not pooled raw daily samples","dewpoint and wind fields unavailable in published normals"]
+  };
+ })};
+}
+export async function fetchCourseHistoricalMonthlyClimate(course, fetchImpl=fetch, now=new Date()){\n if(course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId)return staticEra5Monthly(course,fetchImpl);
  if(!course)throw new TypeError("球場資料不足，無法讀取歷史氣候");
  historicalLocation(course);
  const {daily,startYear,endYear}=await loadHistoricalDailyArchive(course,fetchImpl,now);
@@ -184,7 +257,7 @@ const historicalCircularDistance=(a,b)=>{
  * Historical 31-day rolling climate normals around each target calendar date.
  * The App combines these historical baselines with weekly/monthly seasonal signals.
  */
-export async function fetchCourseHistoricalWeekNormals(course,dates,fetchImpl=fetch,now=new Date()){
+export async function fetchCourseHistoricalWeekNormals(course,dates,fetchImpl=fetch,now=new Date()){\n if(course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId)return staticEra5WeekNormals(course,dates,fetchImpl);
  if(!course)throw new TypeError("球場資料不足");
  historicalLocation(course);
  const {daily,startYear,endYear}=await loadHistoricalDailyArchive(course,fetchImpl,now);
