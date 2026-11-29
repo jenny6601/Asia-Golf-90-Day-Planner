@@ -162,6 +162,49 @@ def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
     }
 
 
+
+def fetch_open_meteo(point: dict, request=request_json) -> dict:
+    params = urllib.parse.urlencode({
+        "latitude": point["latitude"], "longitude": point["longitude"],
+        "hourly": ",".join([
+            "temperature_2m", "apparent_temperature", "relative_humidity_2m",
+            "precipitation_probability", "precipitation", "wind_speed_10m",
+            "wind_gusts_10m", "cloud_cover", "weather_code"
+        ]),
+        "forecast_days": 16, "timezone": point["timezone"],
+        "wind_speed_unit": "kmh", "precipitation_unit": "mm",
+        "temperature_unit": "celsius"
+    })
+    payload = request("https://api.open-meteo.com/v1/forecast?" + params)
+    hourly = payload.get("hourly") or {}
+    times = hourly.get("time") or []
+    if len(times) < 100:
+        raise ValueError(f"Open-Meteo coverage insufficient: {len(times)} hourly rows")
+    rows = []
+    for i, stamp in enumerate(times):
+        def val(key):
+            values = hourly.get(key) or []
+            return values[i] if i < len(values) else None
+        rows.append({
+            "time_local": str(stamp)[:16],
+            "temperature_c": val("temperature_2m"),
+            "feels_like_c": val("apparent_temperature"),
+            "precipitation_mm": val("precipitation"),
+            "precipitation_probability_pct": val("precipitation_probability"),
+            "humidity_pct": val("relative_humidity_2m"),
+            "wind_speed_kmh": val("wind_speed_10m"),
+            "wind_gust_kmh": val("wind_gusts_10m"),
+            "cloud_cover_pct": val("cloud_cover"),
+            "weather_code": val("weather_code")
+        })
+    return {
+        "source_id": "OPEN_METEO", "subregion_id": point["subregion_id"],
+        "timezone": payload.get("timezone") or point["timezone"],
+        "latitude": payload.get("latitude"), "longitude": payload.get("longitude"),
+        "hour_count": len(rows), "hourly": rows
+    }
+
+
 def collect(points: list[dict], provider: str, api_key: str, fetcher) -> dict:
     results, errors = {}, []
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -202,6 +245,9 @@ def main() -> None:
                 raise SystemExit("FORECA_API_KEY secret is required")
             report = collect(points, "Foreca Point Forecasts API", key, fetch_foreca)
             filename = "foreca-80-regions-private.json"
+        elif provider == "open_meteo":
+            report = collect(points, "Open-Meteo Forecast API", "", fetch_open_meteo)
+            filename = "open-meteo-80-regions.json"
         else:
             raise SystemExit(f"Unsupported provider: {provider}")
         (output / filename).write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
