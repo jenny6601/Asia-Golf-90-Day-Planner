@@ -222,8 +222,8 @@ async function staticEra5WeekNormals(course,dates,fetchImpl){
  return {course,startYear:1991,endYear:2020,referencePeriod:"1991-2020",windowDays:31,source:"stored-80-region-era5-normals",provider:dataset.provider,model:dataset.model,days:dates.map(date=>{
   const rows=staticEra5DaysForDate(region,date);
   const snowRows=snowRegion?staticEra5DaysForDate(snowRegion,date):[];
-  const snowfallMeanCm=staticMean(snowRows,"snowfallMeanCm","sampleDays.snowfall");
-  const snowfallDayFrequency=staticMean(snowRows,"snowfallDayFrequency","sampleDays.snowfall");
+  const snowfallMeanCm=staticMean(snowRows,"snowfallMeanCm");
+  const snowfallDayFrequency=staticMean(snowRows,"snowfallDayFrequency");
   const rain=staticMean(rows,"rainMean","sampleDays.rain"),high=staticMean(rows,"highMean","sampleDays.high"),low=staticMean(rows,"lowMean","sampleDays.low");
   const rainFrequency=staticMean(rows,"rainFrequency","sampleDays.rain");
   const p10=staticMean(rows,"rainP10","sampleDays.rain"),p50=staticMean(rows,"rainP50","sampleDays.rain"),p90=staticMean(rows,"rainP90","sampleDays.rain");
