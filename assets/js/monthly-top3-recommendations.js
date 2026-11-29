@@ -58,6 +58,9 @@ export function validateMonthlyTop3AppContract(dataset, subregions) {
       monthlyBuckets++;
       assert(typeof month.qualityLabelZh === "string" && month.qualityLabelZh.length > 0,
         "Missing quality label: " + key + " " + month.month);
+      assert(month.displayPolicy && typeof month.displayPolicy.status === "string" &&
+        typeof month.displayPolicy.guidanceZh === "string",
+        "Missing monthly display policy: " + key + " " + month.month);
       assert(typeof month.climateReviewLabelZh === "string" && month.climateReviewLabelZh.length > 0,
         "Missing climate label: " + key + " " + month.month);
       assert(Array.isArray(month.recommendations) && month.recommendations.length <= 3,
@@ -75,9 +78,11 @@ export function validateMonthlyTop3AppContract(dataset, subregions) {
           item.golfDates[1] === addDays(item.startDate, 2) &&
           item.golfDates[2] === addDays(item.startDate, 3),
           "Golf dates must be travel days 2-4: " + key + " " + month.month);
-        assert(typeof item.qualityScoreBand === "string" &&
-          typeof item.qualityScoreLabelZh === "string",
-          "Missing recommendation quality annotation: " + key + " " + month.month);
+        assert(item.displayPolicy && typeof item.displayPolicy.status === "string" &&
+          typeof item.displayPolicy.labelZh === "string",
+          "Missing recommendation display policy: " + key + " " + month.month);
+        assert(typeof item.confidence === "string" && Number.isFinite(item.planningScore),
+          "Missing source confidence or planning score: " + key + " " + month.month);
         recommendations++;
       }
     }
