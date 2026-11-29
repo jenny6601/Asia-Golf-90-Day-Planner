@@ -1,3 +1,4 @@
+// D17-D90 calendar uses estimated high/low temperature fields from daily climate outlook.
 import {mountValidationPanel} from "./validation-panel.js";
 import {fetchAsiaGolfDirectory} from "./course-catalog.js";
 import {formatCourseDate} from "./course-time.js";
