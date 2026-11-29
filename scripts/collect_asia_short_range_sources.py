@@ -163,7 +163,7 @@ def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
 
 
 
-def fetch_open_meteo(point: dict, request=request_json) -> dict:
+def fetch_open_meteo(point: dict, api_key: str = "", request=request_json) -> dict:
     params = urllib.parse.urlencode({
         "latitude": point["latitude"], "longitude": point["longitude"],
         "hourly": ",".join([
