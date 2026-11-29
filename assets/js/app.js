@@ -69,9 +69,11 @@ function metricGrid(host,items){const grid=node("div",undefined,"results");for(c
 function createWeatherIcon(code, historical=false, probability=null){
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.setAttribute("viewBox","0 0 64 64");svg.setAttribute("role","img");
- const rain=historical?Number.isFinite(probability)&&probability>=30:
-  Number.isFinite(code)&&((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95);
+ const snow=!historical&&[71,73,75,77,85,86].includes(code);
+ const rain=!snow&&(historical?Number.isFinite(probability)&&probability>=30:
+  Number.isFinite(code)&&((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95));
  const thunder=!historical&&Number.isFinite(code)&&code>=95;
+ if(snow)svg.setAttribute("aria-label","降雪");
  const sunny=!historical&&Number.isFinite(code)&&code===0;
  const partly=!historical&&Number.isFinite(code)&&(code===1||code===2);
  const cloud=!historical&&Number.isFinite(code)&&code===3;
@@ -87,8 +89,14 @@ function createWeatherIcon(code, historical=false, probability=null){
  if(rain){
   for(const [x,y] of [[21,51],[32,53],[43,51]])add("path",{d:`M${x} ${y-4} Q${x-5} ${y+2} ${x} ${y+5} Q${x+5} ${y+2} ${x} ${y-4} Z`,fill:"#49c8ff",stroke:"#1689d0","stroke-width":1});
  }
+ if(snow){
+  for(const [x,y] of [[21,52],[32,55],[43,52]]){
+   add("circle",{cx:x,cy:y,r:2.2,fill:"#dff8ff",stroke:"#1689d0","stroke-width":.9});
+   for(let a=0;a<3;a++){const angle=a*Math.PI/3,dx=4.2*Math.cos(angle),dy=4.2*Math.sin(angle);add("line",{x1:x-dx,y1:y-dy,x2:x+dx,y2:y+dy,stroke:"#dff8ff","stroke-width":1.8,"stroke-linecap":"round"});}
+  }
+ }
  if(thunder)add("path",{d:"M34 39 L25 52 L33 51 L29 61 L43 45 L35 46 Z",fill:"#ffd22e",stroke:"#e89b00","stroke-width":1});
- if(!sunny&&!partly&&!cloud&&!rain&&!thunder)add("path",{d:"M10 43 C5 42 6 34 12 32 C13 24 23 21 29 26 C34 16 49 21 50 31 C59 31 60 42 53 45 Z",fill:"#f7fbff",stroke:"#829bb1","stroke-width":2.4});
+ if(!sunny&&!partly&&!cloud&&!rain&&!snow&&!thunder)add("path",{d:"M10 43 C5 42 6 34 12 32 C13 24 23 21 29 26 C34 16 49 21 50 31 C59 31 60 42 53 45 Z",fill:"#f7fbff",stroke:"#829bb1","stroke-width":2.4});
  return svg;
 }
 function renderSevenDayVisual(host,rows,historical=false,onSelectDate=null){
@@ -108,7 +116,7 @@ function renderSevenDayVisual(host,rows,historical=false,onSelectDate=null){
    [{key:"high",color:"#ef6b54"},{key:"low",color:"#3198dc"},{key:"feel",color:"#d49b22"}].filter(s=>pageRows.some(r=>Number.isFinite(r[s.key]))).forEach(s=>{const pts=pageRows.map((r,i)=>Number.isFinite(r[s.key])?[x(i),y(r[s.key])]:null);const valid=pts.filter(Boolean);if(valid.length>1){const p=document.createElementNS(svg.namespaceURI,"polyline");p.setAttribute("points",valid.map(p=>p.join(",")).join(" "));p.setAttribute("fill","none");p.setAttribute("stroke",s.color);p.setAttribute("stroke-width","3.5");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p)}pts.forEach((p,i)=>{if(!p)return;const dot=document.createElementNS(svg.namespaceURI,"circle");dot.setAttribute("cx",p[0]);dot.setAttribute("cy",p[1]);dot.setAttribute("r","4.5");dot.setAttribute("fill",s.color);svg.append(dot);const tx=document.createElementNS(svg.namespaceURI,"text");tx.setAttribute("x",p[0]);tx.setAttribute("y",p[1]+(s.key==="high"?-22:s.key==="low"?26:(Number.isFinite(pageRows[i].high)&&Number.isFinite(pageRows[i].low)&&pageRows[i].feel>=pageRows[i].high?-54:Number.isFinite(pageRows[i].low)&&pageRows[i].feel<pageRows[i].low?58:-12)));tx.setAttribute("text-anchor","middle");tx.setAttribute("font-size","30");tx.setAttribute("font-weight","800");tx.setAttribute("fill",s.color);tx.textContent=pageRows[i][s.key].toFixed(0)+"°";svg.append(tx)})});
   }
   graph.append(svg);const legend=node("div",undefined,"seven-day-legend");legend.append(node("span",historical?"● 歷史平均最高溫":"● 最高溫","legend-high"),node("span",historical?"● 歷史平均最低溫":"● 最低溫","legend-low"));if(!historical)legend.append(node("span","● 體感溫度","legend-feel"));graph.append(legend);strip.append(graph);
-  pageRows.forEach(r=>{const wd=new Date(r.date+"T12:00:00Z").getUTCDay(),weekend=[0,6].includes(wd),clickable=!!onSelectDate&&r.clickable===true;const w=node("div",undefined,"taiwan-seven-cell"+(clickable?" seven-day-hourly-cell":""));if(clickable){w.dataset.hourlyDate=r.date;w.setAttribute("role","button");w.tabIndex=0;w.setAttribute("aria-label",r.date+" 天氣狀況，點選查看逐時天氣");w.title="點選此天氣狀況查看逐時天氣"}const code=Number.isFinite(r.code)?r.code:null;const isHistorical=!r.actual;const label=isHistorical?(!Number.isFinite(r.prob)?"歷史資料不足":r.prob>=60?"歷史常有雨":r.prob>=30?"歷史偶有雨":"歷史較少雨"):(r.label||"資料不足");w.append(createWeatherIcon(code,isHistorical,r.prob),node("strong",label));if(r.playabilityStatus){const statusClass=r.playabilityStatus==="適打"?"monthly-status-good":r.playabilityStatus==="可打"?"monthly-status-watch":r.playabilityStatus==="不適"?"monthly-status-bad":"monthly-status-unknown";w.append(node("small",r.playabilityStatus,"monthly-day-playability "+statusClass))}if(clickable)w.addEventListener("click",()=>onSelectDate(r.date));weather.append(w);const rr=node("div",undefined,"taiwan-seven-cell"+(clickable?" seven-day-hourly-cell":""));if(clickable){rr.dataset.hourlyDate=r.date;rr.setAttribute("role","button");rr.tabIndex=0;rr.setAttribute("aria-label",r.date+" 降雨資料，點選查看逐時天氣");rr.title="點選此日期資料查看逐時天氣"}rr.append(node("small",isHistorical?"歷史降雨頻率":"降雨機率"),node("strong",Number.isFinite(r.prob)?r.prob.toFixed(0)+"%":"—","taiwan-rain-prob"),node("small",isHistorical?"歷史日均雨量":"累積雨量"),node("strong",Number.isFinite(r.rain)?r.rain.toFixed(1)+" mm":"—","taiwan-rain-mm"));if(clickable)rr.addEventListener("click",()=>onSelectDate(r.date));rain.append(rr)});
+  pageRows.forEach(r=>{const wd=new Date(r.date+"T12:00:00Z").getUTCDay(),weekend=[0,6].includes(wd),clickable=!!onSelectDate&&r.clickable===true;const w=node("div",undefined,"taiwan-seven-cell"+(clickable?" seven-day-hourly-cell":""));if(clickable){w.dataset.hourlyDate=r.date;w.setAttribute("role","button");w.tabIndex=0;w.setAttribute("aria-label",r.date+" 天氣狀況，點選查看逐時天氣");w.title="點選此天氣狀況查看逐時天氣"}const code=Number.isFinite(r.code)?r.code:null;const isHistorical=!r.actual;const label=isHistorical?(!Number.isFinite(r.prob)?"歷史資料不足":r.prob>=60?"歷史常有雨":r.prob>=30?"歷史偶有雨":"歷史較少雨"):(code!==null&&[71,73,75,77,85,86].includes(code)?"降雪":r.label||"資料不足");w.append(createWeatherIcon(code,isHistorical,r.prob),node("strong",label));if(r.playabilityStatus){const statusClass=r.playabilityStatus==="適打"?"monthly-status-good":r.playabilityStatus==="可打"?"monthly-status-watch":r.playabilityStatus==="不適"?"monthly-status-bad":"monthly-status-unknown";w.append(node("small",r.playabilityStatus,"monthly-day-playability "+statusClass))}if(clickable)w.addEventListener("click",()=>onSelectDate(r.date));weather.append(w);const rr=node("div",undefined,"taiwan-seven-cell"+(clickable?" seven-day-hourly-cell":""));if(clickable){rr.dataset.hourlyDate=r.date;rr.setAttribute("role","button");rr.tabIndex=0;rr.setAttribute("aria-label",r.date+" 降雨資料，點選查看逐時天氣");rr.title="點選此日期資料查看逐時天氣"}rr.append(node("small",isHistorical?"歷史降雨頻率":"降雨機率"),node("strong",Number.isFinite(r.prob)?r.prob.toFixed(0)+"%":"—","taiwan-rain-prob"),node("small",isHistorical?"歷史日均雨量":"累積雨量"),node("strong",Number.isFinite(r.rain)?r.rain.toFixed(1)+" mm":"—","taiwan-rain-mm"));if(clickable)rr.addEventListener("click",()=>onSelectDate(r.date));rain.append(rr)});
   strip.append(weather,rain);const sectionPage=node("section",undefined,"selected-week-five-page");sectionPage.append(node("h4","七天摘要｜"+pageRows[0].date+" ～ "+pageRows[pageRows.length-1].date,"selected-week-page-title"),strip);
   pages.append(sectionPage);
  };
