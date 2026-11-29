@@ -62,3 +62,21 @@ test("a distinct near-match fallback is preferred over a second overlapping qual
  assert.equal(top[1].coreEligible,2);
  assert.ok((Date.parse(top[1].start+"T12:00:00Z")-Date.parse(top[0].start+"T12:00:00Z"))/86400000>=5);
 });
+
+test("a complete 90-day planning horizon produces exactly 86 rolling five-day trips",()=>{
+ const start=new Date("2026-11-29T12:00:00Z");
+ const dates=Array.from({length:90},(_,i)=>{
+  const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);
+ });
+ const assessment=dates.map(date=>({date,valid:true,grade:1,chance:25,amount:0.8,status:"適打"}));
+ const windows=buildFiveDayWindows(assessment,dates);
+ assert.equal(windows.length,86);
+ assert.equal(windows[0].start,dates[0]);
+ assert.equal(windows.at(-1).end,dates.at(-1));
+ assert.ok(windows.every(x=>x.days.length===5&&x.coreDays.length===3));
+ assert.ok(windows.every(x=>x.coreDays[0].date===x.days[1].date&&x.coreDays[2].date===x.days[3].date));
+ const top=pickRecommendedFiveDayWindows(windows,3);
+ assert.equal(top.length,3);
+ assert.ok(top.every(x=>x.qualifies));
+ assert.ok(top.every((x,i)=>i===0||(Date.parse(x.start+"T12:00:00Z")-Date.parse(top[i-1].start+"T12:00:00Z"))/86400000>=5));
+});
