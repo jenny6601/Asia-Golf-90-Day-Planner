@@ -25,7 +25,7 @@ Visual Crossing and Foreca are short-range sources. They must not be extrapolate
 
 The 80-region seasonal API audit (GitHub Actions run 46227738323) returned 80/80 successful requests, 0 failures and 80/80 usable regions. For the audited D17–D45 window, all 80 regions had 4 of 5 expected weekly periods with numeric coverage (80%). For D46–D90, all 80 regions had 2 of 2 expected monthly periods (100%). This demonstrates API availability and data coverage, not forecast accuracy or calibrated skill.
 
-The Asia app currently contains Open-Meteo short-range and seasonal adapters, ERA5 80-region static-normal loading, and the daily climate outlook / five-day recommendation modules. The Asia app does not yet contain Visual Crossing or Foreca adapters. Existing pilot collectors are in the separate Taiwan Golf Weather PWA repository and are not drop-in Asia integrations because they use Taiwan's 57-course registry and Asia-specific credentials/licensing must be handled separately.
+The Asia app currently contains Open-Meteo short-range and seasonal adapters, ERA5 80-region static-normal loading, and the daily climate outlook / five-day recommendation modules. The Asia app does not yet contain Visual Crossing or Foreca adapters. Asia now has its own private 80-region VC/Foreca collector (`scripts/collect_asia_short_range_sources.py`) that reads the 80 approved representative points from `config/global/courses.json`; it does not reuse Taiwan's 57-course registry. The collector has unit tests and a manual-only private workflow. Live provider retrieval is still pending the required repository secrets and a deliberate workflow run.
 
 ## VC and Foreca handling
 
@@ -51,7 +51,7 @@ The initial implementation stage is parallel comparison, not unverified automati
 
 1. Validate the static ERA5 80-region normals file and each region's sample coverage.
 2. Recheck weekly and monthly ECMWF data coverage per region; preserve missing periods.
-3. Build Asia-specific VC and Foreca short-range collectors for the 80 regional representative points.
+3. Run the Asia-specific VC and Foreca short-range collectors for the 80 regional representative points after confirming both provider secrets are configured.
 4. Keep secrets server-side and resolve Foreca redistribution/licensing before public delivery.
 5. Align local timestamps and precipitation accumulation periods across sources.
 6. Run automated tests for missing fields, stale caches, duplicate timestamps, unit conversion and horizon cutoffs.
