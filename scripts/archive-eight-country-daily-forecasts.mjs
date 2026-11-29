@@ -144,7 +144,8 @@ const failed = includedRecords.filter(row => row.status === "failed").length;
 const report = {
   schemaVersion: 1,
   archiveType: "asia-golf-climate-eight-country-daily-forecast-snapshot",
-  runDateUtc: branchDate,
+  runDateTaipei: branchDate,
+  runDateTimezone: "Asia/Taipei",
   generatedAt: new Date().toISOString(),
   localDateRange: referenceDates.length ? { earliest: referenceDates.sort()[0], latest: referenceDates.at(-1) } : null,
   scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length, liveValidationSubregions: includedRecords.length, excludedOkinawaSubregions: excludedOkinawa },
