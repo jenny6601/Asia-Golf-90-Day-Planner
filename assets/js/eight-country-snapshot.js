@@ -1,4 +1,5 @@
 import { classifyMonthlyDay, summarizeMonthlyWeather } from "./monthly-weather-summary.js";
+import { assessEnvironmentalUnsuitability } from "./playability-rules.js";
 
 export const EIGHT_COUNTRY_SNAPSHOT_SCHEMA_VERSION = 1;
 const DAILY_FIELDS = [
@@ -89,7 +90,9 @@ export function buildEightCountrySnapshotRecord({
     rainChanceEstimate: finite(row.rainChanceEstimate) ? row.rainChanceEstimate : null,
     sourceType: row.sourceType,
     historicalRainSampleYears: row.historical?.rainSampleYears ?? null,
-    historicalTemperatureSampleYears: row.historical?.temperatureSampleYears ?? null
+    historicalTemperatureSampleYears: row.historical?.temperatureSampleYears ?? null,
+    historicalSnowfallMeanCm: finite(row.historical?.snowfallMeanCm) ? row.historical.snowfallMeanCm : null,
+    historicalSnowfallDayFrequency: finite(row.historical?.snowfallDayFrequency) ? row.historical.snowfallDayFrequency : null
   }));
 
   const months = new Map();
@@ -100,19 +103,33 @@ export function buildEightCountrySnapshotRecord({
   };
   for (let i = 0; i < daily.time.length; i++) {
     const date = daily.time[i];
-    const classification = classifyMonthlyDay({
+    let classification = classifyMonthlyDay({
       rainFrequency: daily.fields.precipitation_probability_max[i],
       rainAmount: daily.fields.precipitation_sum[i],
       highTemp: daily.fields.temperature_2m_max[i]
     });
+    const environmentalRisk = assessEnvironmentalUnsuitability({
+      countryCode,
+      lowTemp: daily.fields.temperature_2m_min[i],
+      snowfall: daily.fields.snowfall_sum?.[i],
+      snowDepth: daily.fields.snow_depth_mean?.[i]
+    });
+    if (environmentalRisk.unsuitable) classification = { grade: 3, status: "不適", playable: false };
     if (classification) addMonthDay(date, classification);
   }
   for (const row of outlookRows) {
-    const classification = classifyMonthlyDay({
+    let classification = classifyMonthlyDay({
       rainFrequency: row.rainChanceEstimate,
       rainAmount: row.rainEstimate,
       highTemp: row.highEstimate
     });
+    const environmentalRisk = assessEnvironmentalUnsuitability({
+      countryCode,
+      lowTemp: row.lowEstimate,
+      snowfall: row.historicalSnowfallMeanCm,
+      snowFrequency: row.historicalSnowfallDayFrequency
+    });
+    if (environmentalRisk.unsuitable) classification = { grade: 3, status: "不適", playable: false };
     if (classification) addMonthDay(row.date, classification);
   }
   const monthlyAssessment = [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, days]) => {
