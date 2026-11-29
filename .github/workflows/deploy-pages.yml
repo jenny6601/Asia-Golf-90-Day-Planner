@@ -3,9 +3,12 @@ name: Deploy Preview to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -18,11 +21,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout stable main site
         uses: actions/checkout@v4
+      - name: Download validated eight-country App package
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-90-app-data-integration-preview
+          path: /tmp/asia-app-package
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46280540422
+      - name: Add eight-country App without replacing existing root
+        run: |
+          test -s /tmp/asia-app-package/full-app/index.html
+          test -s /tmp/asia-app-package/full-app/public/data/asia-80-region-monthly-top3-display-policy.json
+          rm -rf asia-eight-country
+          mkdir -p asia-eight-country
+          cp -a /tmp/asia-app-package/full-app/. asia-eight-country/
+          test -s asia-eight-country/index.html
+          test -s asia-eight-country/assets/js/app.js
+          test -s asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload static site
+      - name: Upload stable site plus eight-country App
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
