@@ -8,13 +8,14 @@ const STATIONS = [
   { id:"91166", name:"Miyagijima", type:"C", latitude:26.3633333, longitude:127.9716667, elevationM:100, elements:["precipitation","temperature","wind","sunshine"] },
   { id:"91241", name:"Itokazu", type:"C", latitude:26.1533333, longitude:127.765, elevationM:186, elements:["precipitation","temperature","wind","sunshine"] },
   { id:"93041", name:"Miyakojima", type:"A", latitude:24+47.6/60, longitude:125+16.7/60, elevationM:39, elements:["precipitation","temperature","wind"] },
+  { id:"93051", name:"Gusukube", type:null, latitude:24+44.6/60, longitude:125+24.6/60, elevationM:55, elements:["precipitation"] },
   { id:"94101", name:"Ohara", type:"C", latitude:24+15.9/60, longitude:123+52.3/60, elevationM:33, elements:["precipitation","temperature","wind","sunshine","humidity"] }
 ];
 const REGIONS = [
   { id:"JP-OKI-MAIN-NORTH", label:"沖繩本島北部", latitude:26.524228, longitude:127.939192, precipitation:["91107"], temperature:["91107"] },
   { id:"JP-OKI-MAIN-CENTRAL", label:"沖繩本島中部", latitude:26.455335, longitude:127.820344, precipitation:["91121"], temperature:["91166"] },
   { id:"JP-OKI-MAIN-SOUTH", label:"沖繩本島南部", latitude:26.113785, longitude:127.739021, precipitation:["91241"], temperature:["91241"] },
-  { id:"JP-OKI-OUTER-ISLANDS", label:"宮古島球場群", latitude:24.734437, longitude:125.437101, precipitation:["93041"], temperature:["93041"] },
+  { id:"JP-OKI-OUTER-ISLANDS", label:"宮古島球場群", latitude:24.734437, longitude:125.437101, precipitation:["93051"], temperature:["93041"] },
   { id:"JP-OKI-YAEYAMA", label:"八重山／小濱島球場群", latitude:24.346608, longitude:123.980576, precipitation:["94101"], temperature:["94101"] }
 ];
 const rad = x => x * Math.PI / 180;
@@ -51,7 +52,7 @@ const metadata=STATIONS.map(s=>{
   const lat=x.lat[0]+x.lat[1]/60, lon=x.lon[0]+x.lon[1]/60;
   return {...s,metadataFound:true,official:{type:x.type,elements:x.elems,latitude:lat,longitude:lon,elevationM:x.alt},
     coordinateDeltaM:Math.round(distanceKm(s,{latitude:lat,longitude:lon})*1000),
-    metadataMatch:x.type===s.type&&Math.abs(lat-s.latitude)<0.001&&Math.abs(lon-s.longitude)<0.001&&Number(x.alt)===s.elevationM};
+    metadataMatch:(!s.type||x.type===s.type)&&Math.abs(lat-s.latitude)<0.001&&Math.abs(lon-s.longitude)<0.001&&Number(x.alt)===s.elevationM};
 });
 const jobs=STATIONS.flatMap(station=>dates.flatMap(date=>Array.from({length:8},(_,i)=>({station,date,hour:i*3}))));
 const blocks=await mapLimit(jobs,8,async job=>{
@@ -85,7 +86,7 @@ const regionResults=REGIONS.map(r=>{
   return {regionId:r.id,label:r.label,representativePoint:{latitude:r.latitude,longitude:r.longitude},assignments:assignment};
 });
 const metadataPass=metadata.every(x=>x.metadataFound&&x.metadataMatch);
-const blockPass=stationResults.every(x=>x.successfulBlocks===56);
+const blockPass=stationResults.every(x=>x.successfulBlocks===56);\nconst rowPass=stationResults.every(x=>x.returnedHourlyRows>=150);
 const report={
   schemaVersion:1,auditType:"okinawa-five-region-jma-station-metadata-and-live-coverage",
   source:"Japan Meteorological Agency AMeDAS official station table and point-data feed",
@@ -94,7 +95,7 @@ const report={
   scope:"Five Okinawa subregions; station assignments are regional proxies, not course sensors.",
   summary:{regionCount:REGIONS.length,stationCount:STATIONS.length,expectedBlocks:jobs.length,successfulBlocks:blocks.filter(x=>x.ok).length,
     failedBlocks:blocks.filter(x=>!x.ok).length,metadataMatchedStations:metadata.filter(x=>x.metadataMatch).length,
-    metadataPass,blockPass,allRequiredChecksPass:metadataPass&&blockPass},
+    metadataPass,blockPass,rowPass,minimumHourlyRows:150,stationsWithMinimumHourlyRows:stationResults.filter(x=>x.returnedHourlyRows>=150).length,allRequiredChecksPass:metadataPass&&blockPass&&rowPass},
   regions:regionResults,stations:stationResults,
   limitations:["This is a current seven-day feed availability and station-metadata check, not the 1991-2020 historical daily ObsDL audit.",
     "The JMA AMeDAS point JSON feed is an undocumented website endpoint and may change.",
