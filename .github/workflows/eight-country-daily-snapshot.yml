@@ -46,7 +46,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: eight-country-daily-snapshot-\${{ github.run_id }}
+          name: eight-country-daily-snapshot-${{ github.run_id }}
           path: artifacts/eight-country-snapshots/
           if-no-files-found: warn
           retention-days: 90
@@ -65,7 +65,7 @@ jobs:
       - name: Mark collection result
         if: always()
         run: |
-          if [ "\${{ steps.collect.outcome }}" != "success" ]; then
+          if [ "${{ steps.collect.outcome }}" != "success" ]; then
             echo "One or more regional snapshot completeness gates failed."
             exit 1
           fi
