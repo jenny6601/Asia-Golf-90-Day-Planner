@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyLeadDay, buildMaturityEvidence } from "../assets/js/forecast-maturity.js";
 
-test("lead-day boundaries follow the 1-16, 17-18, 19-45 and 46-90 policy", () => {
+test("lead-day boundaries follow the 1-16, 17-45 and 46-90 policy", () => {
   assert.equal(classifyLeadDay(0).band, "D01-D16");
   assert.equal(classifyLeadDay(15).band, "D01-D16");
-  assert.equal(classifyLeadDay(16).band, "D17-D18");
-  assert.equal(classifyLeadDay(17).band, "D17-D18");
-  assert.equal(classifyLeadDay(18).band, "D19-D46");
-  assert.equal(classifyLeadDay(44).band, "D19-D45");
+  assert.equal(classifyLeadDay(16).band, "D17-D45");
+  assert.equal(classifyLeadDay(17).band, "D17-D45");
+  assert.equal(classifyLeadDay(18).band, "D17-D45");
+  assert.equal(classifyLeadDay(44).band, "D17-D45");
   assert.equal(classifyLeadDay(45).band, "D46-D90");
   assert.equal(classifyLeadDay(89).band, "D46-D90");
   assert.equal(classifyLeadDay(90).band, "OUT-OF-RANGE");
@@ -38,14 +38,16 @@ test("short-range daily forecast keeps forecast values and field coverage", () =
   assert.equal(result.historicalReference, null);
 });
 
-test("transition days expose weekly trend only and no daily rain score", () => {
+test("D17-D45 uses the extended-range climate estimate and keeps rain probability unclaimed", () => {
   const result = buildMaturityEvidence({
     date: "2027-01-18", today: "2027-01-01",
-    weeklyTrend: { precipitationEfi: 0.4, wetAnomalyChance: 55 }
+    seasonalOutlook: { rainChanceEstimate: 55, rainEstimate: 2, highEstimate: 23, lowEstimate: 16 },
+    historical: { rainFrequency: 40, rainMean: 1.5, highMean: 22, lowMean: 15, sampleYears: 30 }
   });
-  assert.equal(result.maturity, "transition-weekly-signal-only");
-  assert.equal(result.status, "trend-only");
-  assert.equal(result.weatherEvidence, null);
+  assert.equal(result.band, "D17-D45");
+  assert.equal(result.status, "climate-estimate-only");
+  assert.equal(result.weatherEvidence.rainProbabilityPct, null);
+  assert.equal(result.weatherEvidence.wetDayFrequencyEstimatePct, 55);
   assert.equal(result.rankingInputEligible, false);
 });
 
@@ -56,7 +58,7 @@ test("long-range outlook does not label adjusted wet-day frequency as rain proba
       highEstimate: 21, lowEstimate: 14, confidence: "偏低" },
     historical: { rainFrequency: 42, rainMean: 1.9, highMean: 20, lowMean: 13, sampleYears: 10 }
   });
-  assert.equal(result.band, "D19-D45");
+  assert.equal(result.band, "D17-D45");
   assert.equal(result.sourceType, "seasonal-plus-historical-climate-estimate");
   assert.equal(result.weatherEvidence.rainProbabilityPct, null);
   assert.equal(result.weatherEvidence.wetDayFrequencyEstimatePct, 48);
