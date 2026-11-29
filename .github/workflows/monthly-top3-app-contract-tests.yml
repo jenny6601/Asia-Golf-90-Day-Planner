@@ -14,6 +14,10 @@ on:
       - "tests/monthly-top3-display-adapter.test.mjs"
       - "tests/monthly-top3-app-integration.test.mjs"
       - "tests/monthly-top3-app-screen-wiring.test.mjs"
+      - "tests/monthly-top3-preview-page.test.mjs"
+      - "preview/app-data-preview/**"
+      - "public/data/asia-80-region-monthly-top3-display-policy.json"
+      - "config/global/weather-subregions.json"
       - ".github/workflows/monthly-top3-app-contract-tests.yml"
 
 permissions:
