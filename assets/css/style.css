@@ -1515,3 +1515,29 @@ nav.monthly-jump-nav button.monthly-jump-button:active{
 .monthly-top3-app-meta{display:flex;flex-wrap:wrap;gap:6px}
 .monthly-top3-app-meta span{display:inline-block;padding:3px 8px;border:1px solid #9eb8a8;border-radius:20px;font-size:.82rem;color:#234b3c!important}
 .monthly-top3-app-card .risk-summary{color:#234b3c!important;background:#edf6ef!important}
+
+/* Last-resort global contrast override: monthly Top 3 is rendered inside the monthly suitability section. */
+.monthly-suitability-section .monthly-top3-app-panel,
+.monthly-suitability-section .monthly-top3-app-panel *{
+ color:#173f35!important;
+}
+.monthly-suitability-section .monthly-top3-app-panel{
+ background:#f2f8f4!important;border:1px solid #cbded2!important;
+}
+.monthly-suitability-section .monthly-top3-app-panel h3,
+.monthly-suitability-section .monthly-top3-app-panel .monthly-top3-app-card>strong{
+ color:#145b43!important;
+}
+.monthly-suitability-section .monthly-top3-app-panel .monthly-top3-app-card{
+ background:#fff!important;border:1px solid #cbded2!important;
+}
+.monthly-suitability-section .monthly-top3-app-panel .monthly-analysis-note,
+.monthly-suitability-section .monthly-top3-app-panel .monthly-source-note{
+ color:#426457!important;
+}
+.monthly-suitability-section .monthly-top3-app-panel select{
+ background:#fff!important;color:#173f35!important;border:1px solid #9eb8a8!important;
+}
+.monthly-suitability-section .monthly-top3-app-panel .risk-summary{
+ background:#edf6ef!important;color:#234b3c!important;
+}
