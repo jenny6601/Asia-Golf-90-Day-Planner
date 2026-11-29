@@ -46,26 +46,20 @@ test("Japan and Korea monthly adapters load and calculate the 43-region snowfall
  }
 });
 
-test("six non-snow countries do not request or expose snowfall baseline",async()=>{
- for(const id of allRegions.filter(x=>!["JP","KR"].includes(x.countryCode)).map(x=>x.id)){
+test("all 37 non-snow regions do not request or expose snowfall baseline",async()=>{
+ const nonSnowRegions=allRegions.filter(x=>!["JP","KR"].includes(x.countryCode));
+ assert.equal(nonSnowRegions.length,37);
+ for(const {id,countryCode} of nonSnowRegions){
   let calls=0;
   const fetchImpl=async url=>{
    calls++;
-   assert.ok(!new URL(url).pathname.endsWith("snow-normals.json"),"non-JP/KR must not request snowfall");
+   assert.ok(!new URL(url).pathname.endsWith("snow-normals.json"),countryCode+" "+id+" must not request snowfall");
    return {ok:true,json:async()=>baselineDataset()};
   };
-  if(id===allRegions.find(x=>x.countryCode==="CN").id){
-   const monthly=await fetchCourseHistoricalMonthlyClimate(course(id),fetchImpl);
-   assert.equal(calls,1);
-   assert.equal(monthly.monthly[0].snowfallCm,null);
-   assert.equal(monthly.monthly[0].snowfallDays,null);
-  }else{
-   // The routing contract is country-prefix based; exercise it without requiring a published region fixture.
-   const regionalCourse=course(id);
-   const result=await fetchCourseHistoricalMonthlyClimate(regionalCourse,fetchImpl).catch(error=>error);
-   assert.ok(result instanceof Error,"unknown region should fail closed");
-   assert.equal(calls,1);
-  }
+  const monthly=await fetchCourseHistoricalMonthlyClimate(course(id),fetchImpl);
+  assert.equal(calls,1,countryCode+" "+id+" should load only the base ERA5 dataset");
+  assert.equal(monthly.monthly[0].snowfallCm,null,countryCode+" "+id+" must not expose snowfall");
+  assert.equal(monthly.monthly[0].snowfallDays,null,countryCode+" "+id+" must not expose snowfall days");
  }
 });
 
