@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private short-range VC/Foreca audit for the 80 Asia regional representative points.
+"""Private short-range Open-Meteo/VC/Foreca audit for the 80 Asia regional representative points.
 
 Raw provider payloads are written only to a local workflow artifact. Nothing is
 published to a public cache. Credentials are read from environment variables.
@@ -227,7 +227,7 @@ def collect(points: list[dict], provider: str, api_key: str, fetcher) -> dict:
 def main() -> None:
     registry = sys.argv[1] if len(sys.argv) > 1 else "config/global/courses.json"
     output = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/asia-short-range-sources")
-    providers = os.getenv("ASIA_SHORT_RANGE_PROVIDERS", "visual_crossing,foreca").split(",")
+    providers = os.getenv("ASIA_SHORT_RANGE_PROVIDERS", "visual_crossing,foreca,open_meteo").split(",")
     points = load_representative_points(registry)
     output.mkdir(parents=True, exist_ok=True)
     summaries = []
