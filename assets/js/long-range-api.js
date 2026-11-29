@@ -181,7 +181,8 @@ async function staticEra5WeekNormals(course,dates,fetchImpl){
   };
  })};
 }
-export async function fetchCourseHistoricalMonthlyClimate(course, fetchImpl=fetch, now=new Date()){\n if(course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId)return staticEra5Monthly(course,fetchImpl);
+export async function fetchCourseHistoricalMonthlyClimate(course, fetchImpl=fetch, now=new Date()){
+ if(course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId)return staticEra5Monthly(course,fetchImpl);
  if(!course)throw new TypeError("球場資料不足，無法讀取歷史氣候");
  historicalLocation(course);
  const {daily,startYear,endYear}=await loadHistoricalDailyArchive(course,fetchImpl,now);
@@ -257,7 +258,8 @@ const historicalCircularDistance=(a,b)=>{
  * Historical 31-day rolling climate normals around each target calendar date.
  * The App combines these historical baselines with weekly/monthly seasonal signals.
  */
-export async function fetchCourseHistoricalWeekNormals(course,dates,fetchImpl=fetch,now=new Date()){\n if(course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId)return staticEra5WeekNormals(course,dates,fetchImpl);
+export async function fetchCourseHistoricalWeekNormals(course,dates,fetchImpl=fetch,now=new Date()){
+ if(course?.regionalClimate?.subregionId||course?.regionalSubregionId||course?.subregionId)return staticEra5WeekNormals(course,dates,fetchImpl);
  if(!course)throw new TypeError("球場資料不足");
  historicalLocation(course);
  const {daily,startYear,endYear}=await loadHistoricalDailyArchive(course,fetchImpl,now);
