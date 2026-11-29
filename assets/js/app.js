@@ -152,7 +152,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
    catch(e){report.append(node("p","季節模式逐日資料暫時無法取得："+e.message,"risk-summary"))}
   }
  }
- const wxLabel=c=>!Number.isFinite(c)?"歷史氣候參考":c===0?"晴朗":c<=2?"晴時多雲":c===3?"陰天":c>=51&&c<=57?"毛毛雨":c>=61&&c<=67?"降雨":c>=80&&c<=82?"陣雨":c>=95?"雷雨":"多雲";
+ const wxLabel=c=>!Number.isFinite(c)?"歷史氣候參考":[71,73,75,77,85,86].includes(c)?"降雪":c===0?"晴朗":c<=2?"晴時多雲":c===3?"陰天":c>=51&&c<=57?"毛毛雨":c>=61&&c<=67?"降雨":c>=80&&c<=82?"陣雨":c>=95?"雷雨":"多雲";
  const mean=(values)=>{const v=values.filter(Number.isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
  const mode=(values)=>{const v=values.filter(Number.isFinite);if(!v.length)return null;const counts=new Map();v.forEach(x=>counts.set(x,(counts.get(x)||0)+1));return [...counts.entries()].sort((x,y)=>y[1]-x[1])[0][0]};
  const modeText=(values)=>{const v=values.filter(x=>typeof x==="string"&&x.length);if(!v.length)return null;const counts=new Map();v.forEach(x=>counts.set(x,(counts.get(x)||0)+1));return [...counts.entries()].sort((x,y)=>y[1]-x[1])[0][0]};
@@ -1117,8 +1117,8 @@ async function renderSelectedWeekReport(group,week,records,month,cachedForecasts
  const courses=(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).slice(0,3);
  const report=section(host,(dates.some(date=>leadFor(date)>=0&&leadFor(date)<16)?"七天逐日天氣預報｜":"歷史同期七天天氣參考｜")+week.start+" ～ "+add(week.start,6));
  const median=values=>{const a=values.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2};
- const wxLabel=code=>{if(!Number.isFinite(code))return "資料不足";if(code===0)return "晴朗";if(code<=2)return "晴時多雲";if(code===3)return "陰天";if(code>=51&&code<=57)return "毛毛雨";if(code>=61&&code<=67)return "降雨";if(code>=80&&code<=82)return "陣雨";if(code>=95)return "雷雨";return "多雲"};
- const wxIcon=code=>!Number.isFinite(code)?"—":code===0?"☀️":code<=2?"🌤️":code===3?"☁️":code>=51&&code<=67?"🌧️":code>=80&&code<=82?"🌦️":code>=95?"⛈️":"☁️";
+ const wxLabel=code=>{if(!Number.isFinite(code))return "資料不足";if([71,73,75,77,85,86].includes(code))return "降雪";if(code===0)return "晴朗";if(code<=2)return "晴時多雲";if(code===3)return "陰天";if(code>=51&&code<=57)return "毛毛雨";if(code>=61&&code<=67)return "降雨";if(code>=80&&code<=82)return "陣雨";if(code>=95)return "雷雨";return "多雲"};
+ const wxIcon=code=>!Number.isFinite(code)?"—":[71,73,75,77,85,86].includes(code)?"❄️":code===0?"☀️":code<=2?"🌤️":code===3?"☁️":code>=51&&code<=67?"🌧️":code>=80&&code<=82?"🌦️":code>=95?"⛈️":"☁️";
  let forecasts=Array.isArray(cachedForecasts)?cachedForecasts:[];
  const hasNearTermDate=dates.some(date=>leadFor(date)>=0&&leadFor(date)<16);
  if(hasNearTermDate&&courses.length&&!forecasts.length){
