@@ -88,6 +88,7 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node scripts/browser_test_asia_80_region_top3_preview.mjs
+          node scripts/browser_test_asia_80_region_full_app_top3.mjs
       - name: Upload App data integration preview
         uses: actions/upload-artifact@v4
         with:
