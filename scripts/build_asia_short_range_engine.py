@@ -9,6 +9,8 @@ from __future__ import annotations
 import json, math, sys
 from datetime import date
 from pathlib import Path
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 SOURCE_FILES = {
     "VISUAL_CROSSING": "visual-crossing-80-regions.json",
@@ -75,7 +77,8 @@ def build(root):
         all_times=sorted(set().union(*(set(m) for m in maps.values())))
         hours=[]
         for t in all_times:
-            lead=(date.fromisoformat(t[:10])-date.today()).days+1
+            local_today=datetime.now(ZoneInfo(tz)).date()
+            lead=(date.fromisoformat(t[:10])-local_today).days+1
             if lead<1 or lead>16: continue
             sources={}
             for s,m in maps.items():
@@ -94,7 +97,7 @@ def build(root):
     return {
       "schema_version":1,
       "engine":"asia-short-range-source-preserving-v1",
-      "generated_at_utc":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+      "generated_at_utc":datetime.now(timezone.utc).isoformat(),
       "scope":{"countries":sorted(EXPECTED),"subregions":len(output_regions),"lead_days":[1,16]},
       "policy":{"mode":"parallel-source-preservation","weighted_fusion":False,"missing_values":"null; never zero-filled","timezone":"exact local wall-clock alignment","agreement":"min/max/spread only; not forecast skill"},
       "sources":{s:{"generated_at":d.get("generated_at"),"successful_regions":d.get("successful_regions")} for s,d in docs.items()},
