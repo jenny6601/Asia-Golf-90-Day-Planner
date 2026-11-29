@@ -1,10 +1,11 @@
 import fs from "node:fs/promises";
 import { fetchCourseForecast } from "../assets/js/weather-api.js";
 import { fetchCourseSeasonalForecast } from "../assets/js/long-range-api.js";
+import { buildRegionalForecastSnapshot } from "../assets/js/forecast-snapshot-schema.js";
 
-const root = new URL("../", import.meta.url);
-const branchDate = new Date().toISOString().slice(0, 10);
 const countryOrder = ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"];
+const retrievedAt = new Date().toISOString();
+const branchDate = retrievedAt.slice(0, 10);
 const DAILY_FIELDS = [
   "time", "weather_code", "precipitation_sum", "precipitation_probability_max",
   "temperature_2m_min", "temperature_2m_max", "apparent_temperature_min",
@@ -25,23 +26,25 @@ const localDate = timezone => new Intl.DateTimeFormat("en-CA", {
   timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
 const pickFields = (source, fields) => Object.fromEntries(
-  fields.filter(key => key === "time" ? Array.isArray(source?.[key]) : Array.isArray(source?.[key]))
-    .map(key => [key, source[key]])
+  fields.filter(key => Array.isArray(source?.[key])).map(key => [key, source[key]])
 );
 const fetchWithRetry = async (url, options = {}) => {
   let lastError;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(45000) });
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(60000) });
       if (response.ok) return response;
-      if (response.status !== 429 && response.status < 500) {
-        throw new Error("HTTP " + response.status);
-      }
-      lastError = new Error("HTTP " + response.status);
+      const retryable = response.status === 429 || response.status >= 500;
+      const body = await response.json().catch(() => ({}));
+      lastError = new Error("HTTP " + response.status + " " + (body.reason || body.error || ""));
+      if (!retryable) throw lastError;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      await pause(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 1500 * (attempt + 1));
     } catch (error) {
       lastError = error;
+      if (attempt === 3 || /HTTP 4\\d\\d/.test(String(error))) break;
+      await pause(1200 * (attempt + 1));
     }
-    if (attempt < 2) await pause(1200 * (attempt + 1));
   }
   throw lastError || new Error("Upstream request failed");
 };
@@ -56,7 +59,6 @@ const regions = registry.countries.flatMap(country =>
   (country.subregions || []).map(subregion => ({ ...subregion, countryCode: country.countryCode, countryNameZh: country.countryNameZh }))
 ).sort((a, b) => countryOrder.indexOf(a.countryCode) - countryOrder.indexOf(b.countryCode)
   || a.id.localeCompare(b.id));
-
 if (countries.length !== 8 || regions.length !== 80) {
   throw new Error("Expected exactly eight countries and 80 regional representative points");
 }
@@ -76,13 +78,16 @@ for (let index = 0; index < regions.length; index++) {
     localDate: coords?.timezone ? localDate(coords.timezone) : null,
     forecast: null,
     seasonal: null,
+    forecastStatus: "failed",
+    seasonalStatus: "failed",
     status: "failed",
     errors: []
   };
 
   try {
-    if (!baseCourse || !finite(coords?.latitude) || !finite(coords?.longitude) || !coords?.timezone) {
-      throw new Error("Missing representative course, coordinates, or IANA timezone");
+    if (!baseCourse || baseCourse.countryCode !== region.countryCode || baseCourse.subregionId !== region.id
+      || !finite(coords?.latitude) || !finite(coords?.longitude) || !coords?.timezone) {
+      throw new Error("Missing/mismatched representative course, coordinates, or IANA timezone");
     }
     const course = {
       ...baseCourse,
@@ -103,31 +108,35 @@ for (let index = 0; index < regions.length; index++) {
 
     if (forecastResult.status === "fulfilled") {
       const result = forecastResult.value.courses?.[0];
-      const daily = result?.daily;
-      if (!Array.isArray(daily?.time) || daily.time.length < 1) {
+      if (!result?.daily?.time?.length) {
         record.errors.push("Daily forecast returned no valid dates");
       } else {
-        const dailyData = pickFields(daily, DAILY_FIELDS);
-        const required = ["precipitation_sum", "precipitation_probability_max", "temperature_2m_min", "temperature_2m_max"];
-        const hasRequiredFields = required.every(key => Array.isArray(dailyData[key]) && dailyData[key].length === dailyData.time.length);
-        if (!hasRequiredFields) record.errors.push("One or more required daily forecast fields are incomplete");
+        const normalized = buildRegionalForecastSnapshot({
+          subregion: region.id,
+          countryCode: region.countryCode,
+          countryNameZh: region.countryNameZh,
+          label: region.label || region.subregion || region.id,
+          representativeCourseId: course.id,
+          representativeCourseName: course.name,
+          timezone: coords.timezone,
+          representativePoint: { latitude: coords.latitude, longitude: coords.longitude },
+          retrievedAt: result.fetchedAt || forecastResult.value.fetchedAt || retrievedAt,
+          payload: { daily: result.daily, timezone: result.timezone }
+        });
+        if (normalized.forecast.validDates.length !== 16) {
+          record.errors.push("Daily forecast returned " + normalized.forecast.validDates.length + " days; expected 16");
+        }
         record.forecast = {
-          provider: forecastResult.value.provider,
-          fetchedAt: result.fetchedAt,
-          model: result.model || null,
-          timezone: result.timezone,
-          latitude: result.latitude,
-          longitude: result.longitude,
-          elevation: result.elevation ?? null,
-          units: {
-            precipitation: "mm",
-            temperature: "°C",
-            snowfall: "cm",
-            snowDepth: "m"
+          ...normalized,
+          providerGrid: {
+            latitude: finite(result.latitude) ? result.latitude : null,
+            longitude: finite(result.longitude) ? result.longitude : null,
+            elevation: finite(result.elevation) ? result.elevation : null
           },
-          daily: dailyData,
-          snowfallRequested: region.countryCode === "JP" || region.countryCode === "KR"
+          fetchedAt: result.fetchedAt || forecastResult.value.fetchedAt,
+          coordinateAudit: result.coordinateAudit || null
         };
+        record.forecastStatus = normalized.forecast.validDates.length === 16 ? "complete" : "partial";
       }
     } else {
       record.errors.push("Daily forecast: " + String(forecastResult.reason?.message || forecastResult.reason));
@@ -135,25 +144,31 @@ for (let index = 0; index < regions.length; index++) {
 
     if (seasonalResult.status === "fulfilled") {
       const result = seasonalResult.value;
-      record.seasonal = {
-        provider: result.provider,
-        model: result.model,
-        fetchedAt: result.fetchedAt,
-        timezone: result.timezone,
-        weeklyUnits: result.weeklyUnits || null,
-        monthlyUnits: result.monthlyUnits || null,
-        quality: result.seasonalQuality || null,
-        weekly: pickFields(result.weekly, WEEKLY_FIELDS),
-        monthly: pickFields(result.monthly, MONTHLY_FIELDS)
-      };
-      if (!record.seasonal.weekly?.time?.length && !record.seasonal.monthly?.time?.length) {
+      const weekly = pickFields(result.weekly, WEEKLY_FIELDS);
+      const monthly = pickFields(result.monthly, MONTHLY_FIELDS);
+      if (!weekly.time?.length && !monthly.time?.length) {
         record.errors.push("Seasonal API returned no weekly or monthly valid-time periods");
+      } else {
+        record.seasonal = {
+          provider: result.provider,
+          model: result.model,
+          fetchedAt: result.fetchedAt,
+          timezone: result.timezone,
+          weeklyUnits: result.weeklyUnits || null,
+          monthlyUnits: result.monthlyUnits || null,
+          quality: result.seasonalQuality || null,
+          weekly,
+          monthly,
+          semantics: "Weekly/monthly anomaly context only; not deterministic daily precipitation probabilities."
+        };
+        record.seasonalStatus = "complete";
       }
     } else {
       record.errors.push("Seasonal outlook: " + String(seasonalResult.reason?.message || seasonalResult.reason));
     }
 
-    record.status = record.forecast && record.seasonal && record.errors.length === 0 ? "complete" : "partial";
+    record.status = record.forecastStatus === "complete" && record.seasonalStatus === "complete"
+      ? "complete" : record.forecastStatus === "complete" ? "daily-complete-seasonal-partial" : "partial";
   } catch (error) {
     record.errors.push(String(error?.message || error));
   }
@@ -164,18 +179,35 @@ for (let index = 0; index < regions.length; index++) {
   await pause(350);
 }
 
-const complete = records.filter(row => row.status === "complete").length;
-const partial = records.filter(row => row.status === "partial").length;
-const failed = records.filter(row => row.status === "failed").length;
+const dailyComplete = records.filter(row => row.forecastStatus === "complete").length;
+const seasonalComplete = records.filter(row => row.seasonalStatus === "complete").length;
+const fullyComplete = records.filter(row => row.status === "complete").length;
+const failedDaily = records.filter(row => row.forecastStatus !== "complete");
+const countrySummary = countryOrder.map(code => {
+  const rows = records.filter(row => row.countryCode === code);
+  return {
+    countryCode: code,
+    countryNameZh: rows[0]?.countryNameZh || code,
+    expected: regions.filter(row => row.countryCode === code).length,
+    dailyComplete: rows.filter(row => row.forecastStatus === "complete").length,
+    seasonalComplete: rows.filter(row => row.seasonalStatus === "complete").length
+  };
+});
 const report = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   archiveType: "asia-golf-climate-eight-country-daily-forecast-snapshot",
   runDateUtc: branchDate,
-  generatedAt: new Date().toISOString(),
+  generatedAt: retrievedAt,
+  issueTime: null,
+  issueTimeNote: "Provider model initialization time is not exposed by the current API response; generatedAt/retrievedAt must not be relabelled as issueTime.",
   scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length },
-  method: "One representative climate point per subregion. Store raw D01-D16 daily forecasts and weekly/monthly seasonal valid-time signals. No hourly payloads, no imputation, and no forecast probabilities are derived from seasonal anomalies.",
-  counts: { complete, partial, failed, total: records.length },
-  allRegionsComplete: complete === 80,
+  method: "One representative climate point per subregion. Store raw D01-D16 daily forecasts and weekly/monthly seasonal valid-time signals. Snow fields are requested and retained only for Japan and South Korea. No hourly payloads, no imputation, and no daily rain probability is derived from seasonal anomalies.",
+  counts: { dailyComplete, seasonalComplete, fullyComplete, partial: records.filter(row => row.status !== "complete").length, total: records.length },
+  allDailyForecastsComplete: dailyComplete === 80,
+  allSeasonalSignalsComplete: seasonalComplete === 80,
+  allRegionsComplete: fullyComplete === 80,
+  countrySummary,
+  errors: failedDaily.map(row => ({ subregionId: row.subregionId, countryCode: row.countryCode, errors: row.errors })),
   records
 };
 
@@ -187,6 +219,8 @@ console.log(JSON.stringify({
   output: "data/eight-country-forecast-snapshots/" + branchDate + ".json",
   generatedAt: report.generatedAt,
   counts: report.counts,
-  allRegionsComplete: report.allRegionsComplete
+  allDailyForecastsComplete: report.allDailyForecastsComplete,
+  allSeasonalSignalsComplete: report.allSeasonalSignalsComplete,
+  countrySummary
 }, null, 2));
-if (records.length !== 80 || complete + partial + failed !== 80) process.exitCode = 1;
+if (records.length !== 80 || dailyComplete !== 80) process.exitCode = 1;
