@@ -11,7 +11,8 @@ function makeRegion(code,index){
   {startDate:dates[29],endDate:dates[73],periodType:"monthly",modelFamily:"ECMWF SEAS5",tendency:"偏乾訊號",historical:{rainFrequencyPct:24,meanDailyRainMm:1.5}}
  ];
  const historicalDays=dates.map((date,i)=>({date,rainFrequency:(((i+index)*13)%31)/31,rainMean:(((i+index)*7)%23)/2}));
- return {countryCode:code,subregionId:code+"-"+index,today,outlook:{periods},historicalDays,dailySignals:[
+ const safetySignals=dates.map(date=>({date,fields:{temperature_2m_min:12,weather_code:2},snow:{snowRisk:false},safetyEvidence:{minimumTemperatureAvailable:true,snowEvidenceAvailable:true,dailySafetyAvailable:true}}));
+ return {countryCode:code,subregionId:code+"-"+index,today,outlook:{periods},historicalDays,safetySignals,dailySignals:[
   {date:dates[27],leadDay:44,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.2}},
   {date:dates[28],leadDay:45,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.1}}
  ]};
