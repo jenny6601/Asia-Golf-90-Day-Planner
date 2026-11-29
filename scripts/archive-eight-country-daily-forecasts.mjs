@@ -5,7 +5,7 @@ import { buildRegionalForecastSnapshot } from "../assets/js/forecast-snapshot-sc
 
 const countryOrder = ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"];
 const retrievedAt = new Date().toISOString();
-const branchDate = retrievedAt.slice(0, 10);
+const branchDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(retrievedAt));
 const DAILY_FIELDS = [
   "time", "weather_code", "precipitation_sum", "precipitation_probability_max",
   "temperature_2m_min", "temperature_2m_max", "apparent_temperature_min",
@@ -81,8 +81,20 @@ for (let index = 0; index < regions.length; index++) {
     forecastStatus: "failed",
     seasonalStatus: "failed",
     status: "failed",
+    scopeStatus: "included",
     errors: []
   };
+
+  // Okinawa live verification was explicitly paused; retain its six regional
+  // registry rows but do not call forecast or seasonal APIs for them.
+  if (region.region === "沖繩" || String(region.id).startsWith("JP-OKI-")) {
+    record.scopeStatus = "excluded-okinawa-live-validation";
+    record.forecastStatus = "excluded-by-scope";
+    record.seasonalStatus = "excluded-by-scope";
+    record.status = "excluded-by-scope";
+    records.push(record);
+    continue;
+  }
 
   try {
     if (!baseCourse || baseCourse.countryCode !== region.countryCode || baseCourse.subregionId !== region.id
@@ -146,8 +158,8 @@ for (let index = 0; index < regions.length; index++) {
       const result = seasonalResult.value;
       const weekly = pickFields(result.weekly, WEEKLY_FIELDS);
       const monthly = pickFields(result.monthly, MONTHLY_FIELDS);
-      if (!weekly.time?.length && !monthly.time?.length) {
-        record.errors.push("Seasonal API returned no weekly or monthly valid-time periods");
+      if (!weekly.time?.length || !monthly.time?.length) {
+        record.errors.push("Seasonal API must provide both weekly (D17-D45) and monthly (D46-D90) valid-time periods");
       } else {
         record.seasonal = {
           provider: result.provider,
@@ -179,16 +191,20 @@ for (let index = 0; index < regions.length; index++) {
   await pause(350);
 }
 
-const dailyComplete = records.filter(row => row.forecastStatus === "complete").length;
-const seasonalComplete = records.filter(row => row.seasonalStatus === "complete").length;
-const fullyComplete = records.filter(row => row.status === "complete").length;
-const failedDaily = records.filter(row => row.forecastStatus !== "complete");
+const includedRecords = records.filter(row => row.scopeStatus === "included");
+const excludedOkinawa = records.filter(row => row.scopeStatus === "excluded-okinawa-live-validation").length;
+const dailyComplete = includedRecords.filter(row => row.forecastStatus === "complete").length;
+const seasonalComplete = includedRecords.filter(row => row.seasonalStatus === "complete").length;
+const fullyComplete = includedRecords.filter(row => row.status === "complete").length;
+const failedDaily = includedRecords.filter(row => row.forecastStatus !== "complete");
 const countrySummary = countryOrder.map(code => {
   const rows = records.filter(row => row.countryCode === code);
   return {
     countryCode: code,
     countryNameZh: rows[0]?.countryNameZh || code,
     expected: regions.filter(row => row.countryCode === code).length,
+    excludedByScope: rows.filter(row => row.scopeStatus !== "included").length,
+    liveValidationExpected: rows.filter(row => row.scopeStatus === "included").length,
     dailyComplete: rows.filter(row => row.forecastStatus === "complete").length,
     seasonalComplete: rows.filter(row => row.seasonalStatus === "complete").length
   };
@@ -200,12 +216,12 @@ const report = {
   generatedAt: retrievedAt,
   issueTime: null,
   issueTimeNote: "Provider model initialization time is not exposed by the current API response; generatedAt/retrievedAt must not be relabelled as issueTime.",
-  scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length },
+  scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length, liveValidationSubregions: includedRecords.length, excludedOkinawaSubregions: excludedOkinawa },
   method: "One representative climate point per subregion. Store raw D01-D16 daily forecasts and weekly/monthly seasonal valid-time signals. Snow fields are requested and retained only for Japan and South Korea. No hourly payloads, no imputation, and no daily rain probability is derived from seasonal anomalies.",
-  counts: { dailyComplete, seasonalComplete, fullyComplete, partial: records.filter(row => row.status !== "complete").length, total: records.length },
-  allDailyForecastsComplete: dailyComplete === 80,
-  allSeasonalSignalsComplete: seasonalComplete === 80,
-  allRegionsComplete: fullyComplete === 80,
+  counts: { dailyComplete, seasonalComplete, fullyComplete, partial: includedRecords.filter(row => row.status !== "complete").length, excludedByScope: excludedOkinawa, total: records.length },
+  allDailyForecastsComplete: dailyComplete === includedRecords.length,
+  allSeasonalSignalsComplete: seasonalComplete === includedRecords.length,
+  allRegionsComplete: fullyComplete === includedRecords.length,
   countrySummary,
   errors: failedDaily.map(row => ({ subregionId: row.subregionId, countryCode: row.countryCode, errors: row.errors })),
   records
@@ -223,4 +239,4 @@ console.log(JSON.stringify({
   allSeasonalSignalsComplete: report.allSeasonalSignalsComplete,
   countrySummary
 }, null, 2));
-if (records.length !== 80 || dailyComplete !== 80) process.exitCode = 1;
+if (records.length !== 80 || excludedOkinawa !== 6 || dailyComplete !== includedRecords.length) process.exitCode = 1;
