@@ -122,7 +122,7 @@ for (let index = 0; index < regions.length; index++) {
       resultRecord.snapshot = snapshot;
       const requiredForecast = [
         "precipitation_probability_max", "precipitation_sum",
-        "temperature_2m_min", "temperature_2m_max",
+        "temperature_2m_min", "temperature_2m_max", "weather_code",
         ...(region.countryCode === "JP" || region.countryCode === "KR" ? ["snowfall_sum"] : [])
       ];
       // Open-Meteo commonly returns a partial final forecast day. Require the
