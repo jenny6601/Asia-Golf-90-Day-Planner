@@ -11,3 +11,18 @@ export function assessEnvironmentalUnsuitability({countryCode,lowTemp,snowfall,s
  const snowRisk=SNOW_COUNTRIES.has(countryCode)&&(positive(snowfall)||positive(snowDepth)||snowCodeRisk);
  return {freezingRisk,snowRisk,unsuitable:freezingRisk||snowRisk};
 }
+
+/**
+ * Daily forecast snow signals are actionable; climatological snow normals are
+ * not evidence of snowfall on a particular date. Temperature safety applies
+ * to both forecast and long-range daily estimates.
+ */
+export function assessDailyEnvironmentalUnsuitability({countryCode,lowTemp,snowfall,snowDepth,weatherCodes,actualForecast=false}={}){
+ return assessEnvironmentalUnsuitability({
+  countryCode,
+  lowTemp,
+  snowfall:actualForecast?snowfall:null,
+  snowDepth:actualForecast?snowDepth:null,
+  weatherCodes:actualForecast?weatherCodes:[]
+ });
+}
