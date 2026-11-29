@@ -30,3 +30,5 @@ test("existing HTML shell and UI entry point remain unchanged by the Top 3 modul
  assert.match(html,/assets\/js\/app\.js/);
  assert.doesNotMatch(html,/monthly-top3-app-integration/);
 });
+
+// Regression guard: the existing App shell remains the owner of screen navigation.
