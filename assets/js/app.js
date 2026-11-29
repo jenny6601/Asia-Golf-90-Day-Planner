@@ -168,7 +168,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const high=monthlyContext?mean(histRows.map(x=>x.highMean)):h?.highMean;
   const low=monthlyContext?mean(histRows.map(x=>x.lowMean)):h?.lowMean;
   const rain=monthlyContext?mean(histRows.map(x=>x.rainMean)):h?.rainMean;
-  return {date,actual:false,seasonal:false,code:null,high,low,feel:null,prob:rainFrequency,rain,rainKind:"historical-frequency",label:!Number.isFinite(rainFrequency)?"歷史資料不足":rainFrequency>=60?"歷史常有雨":rainFrequency>=30?"歷史偶有雨":"歷史較少雨"};
+  return {date,actual:false,seasonal:false,code:null,high,low,feel:null,prob:rainFrequency,rain,snowfall:monthlyContext?mean(histRows.map(x=>x.snowfallMeanCm)):h?.snowfallMeanCm,snowFrequency:monthlyContext?mean(histRows.map(x=>x.snowfallDayFrequency)):h?.snowfallDayFrequency,rainKind:"historical-frequency",label:!Number.isFinite(rainFrequency)?"歷史資料不足":rainFrequency>=60?"歷史常有雨":rainFrequency>=30?"歷史偶有雨":"歷史較少雨"};
  });
  rows.forEach(r=>{
   const chance=Number.isFinite(r.prob)?r.prob:100,amount=Number.isFinite(r.rain)?r.rain:0;
@@ -177,9 +177,8 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const tooHot=Number.isFinite(r.high)&&r.high>33;
   const snowRelevant=["JP","KR"].includes(course.countryCode);
   // Open-Meteo units: snowfall_sum is cm; snow_depth_mean is metres.
-  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>=3)||(Number.isFinite(r.snowDepth)&&r.snowDepth>=0.01));
-  const activeSnow=snowRelevant&&Number.isFinite(r.snowfall)&&r.snowfall>0;
-  const adjustedGrade=snowRisk?3:activeSnow?Math.max(grade,2):grade;
+  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>0)||(Number.isFinite(r.snowDepth)&&r.snowDepth>0)||(Number.isFinite(r.snowFrequency)&&r.snowFrequency>0));
+  const adjustedGrade=snowRisk?3:grade;
   r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
@@ -809,19 +808,17 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
   // Historical frequency is a climatological caution signal, not a daily forecast.
-  const activeSnow=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>0)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>=0.01));
-  const snowRisk=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>=3)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>=0.01));
-  const historicalSnowRisk=snowRelevant&&Number.isFinite(historicalSnowFrequency)&&historicalSnowFrequency>0;
-  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!activeSnow&&!historicalSnowRisk)return {date,valid:false};
+  const snowRisk=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>0)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>0)||(Number.isFinite(historicalSnowFrequency)&&historicalSnowFrequency>0));
+  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk)return {date,valid:false};
   const baseClassification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
-  if(!baseClassification&&!activeSnow&&!historicalSnowRisk)return {date,valid:false};
+  if(!baseClassification&&!snowRisk)return {date,valid:false};
   const baseGrade=baseClassification?.grade??0;
-  const grade=snowRisk?3:(activeSnow||historicalSnowRisk)?Math.max(baseGrade,2):baseGrade;
+  const grade=snowRisk?3:baseGrade;
   const classification={grade,status:grade===3?"不適":grade===2?"可打":"適打",playable:grade<=1};
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
-  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRelevant&&(activeSnow||historicalSnowRisk),source};
+  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRisk,source};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
  monthlyDailyAssessmentForWeeks=assessmentDays;
