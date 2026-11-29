@@ -1,0 +1,28 @@
+name: Live 80-region D17-D90 seasonal outlook build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch 80-region seasonal signals and expand ERA5 normals
+        run: node scripts/build_asia_80_region_d17_d90.mjs
+      - name: Upload private-run result
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-d17-d90-outlook
+          path: artifacts/asia-80-region-d17-d90-outlook.json
+          if-no-files-found: error
+          retention-days: 3
