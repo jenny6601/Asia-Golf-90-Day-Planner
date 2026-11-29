@@ -67,6 +67,7 @@ test("keeps ERA5 rain frequency in percent and does not treat neutral seasonal t
  assert.ok(first.days.every(day=>day.historicalWetFrequencyPct===42));
  assert.ok(first.days.every(day=>day.modelEvidence===false));
  assert.equal(first.confidence,"有限");
+ assert.equal(result.monthlyRecommendations[0].status,"limited_evidence");
  assert.ok(first.planningScore>40&&first.planningScore<80);
 });
 
@@ -82,3 +83,4 @@ test("counts a shared weekly tendency as one period-level signal, not three inde
  assert.equal(rec.modelEvidenceDays,3);
  assert.equal(rec.confidence,"中等");
 });
+
