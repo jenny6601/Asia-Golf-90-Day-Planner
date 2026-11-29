@@ -1,0 +1,129 @@
+/**
+ * Five-day / four-night golf travel-window ranking.
+ *
+ * Ranks regional windows using available long-range evidence only:
+ * - EC46 weekly tendency summaries (D17-D45)
+ * - Native EC46 daily precipitation on D44-D45, when present
+ * - SEAS5 monthly tendency summaries (D46-D90)
+ * - ERA5 same-season historical wet-day frequency and mean daily rainfall
+ *
+ * This is a transparent planning heuristic, not a calibrated weather probability
+ * and not a day-by-day deterministic forecast. The three golf days are days 2-4
+ * of each five-day travel window.
+ */
+const finite = Number.isFinite;
+const clamp = (value,min,max)=>Math.min(max,Math.max(min,value));
+const addDays=(date,days)=>{const d=new Date(date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);};
+const leadDay=(date,today)=>Math.round((Date.parse(date+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/86400000)+1;
+const round=(value,digits=1)=>finite(value)?Number(value.toFixed(digits)):null;
+
+function periodForDate(periods,date){
+ return periods.find(period=>period.startDate<=date&&period.endDate>=date)||null;
+}
+function dailySignalFor(signals,date){
+ return (Array.isArray(signals)?signals:[]).find(signal=>signal.date===date&&signal.available===true)||null;
+}
+function rainPenalty(day){
+ const historical=day.historical;
+ const frequency=historical?.rainFrequencyPct;
+ const meanRain=historical?.meanDailyRainMm;
+ let penalty=0,parts=0;
+ if(finite(frequency)){penalty+=clamp(frequency,0,100)*0.65;parts+=0.65;}
+ if(finite(meanRain)){penalty+=clamp(meanRain/10*100,0,100)*0.35;parts+=0.35;}
+ return parts?{value:penalty/parts,coverage:parts}:null;
+}
+function assessGolfDay(region,date){
+ const period=periodForDate(region.outlook?.periods||[],date);
+ const daily=dailySignalFor(region.dailySignals,date);
+ const historical=period?.historical||null;
+ const penalty=rainPenalty({historical});
+ let modelAdjustment=0,modelEvidence=false,modelLabel="季節訊號不足";
+ if(daily){
+  const amount=daily.fields?.precipitation_sum;
+  if(finite(amount)){modelAdjustment=amount>=10?22:amount>=5?14:amount>=1?7:0;modelEvidence=true;modelLabel=amount>=10?"EC46 日資料偏濕":amount>=1?"EC46 日資料有降雨":"EC46 日資料降雨較少";}
+ } else if(period?.tendency){
+  modelEvidence=true;
+  if(period.tendency==="偏濕訊號")modelAdjustment=18;
+  else if(period.tendency==="偏乾訊號")modelAdjustment=-8;
+  modelLabel=period.tendency;
+ }
+ const historicalPenalty=penalty?.value??null;
+ const base=historicalPenalty===null?null:clamp(100-historicalPenalty-modelAdjustment,0,100);
+ return {
+  date,leadDay:leadDay(date,region.today),periodType:period?.periodType||null,
+  modelFamily:daily?.model||period?.modelFamily||null,
+  historicalWetFrequencyPct:finite(historical?.rainFrequencyPct)?historical.rainFrequencyPct:null,
+  historicalMeanDailyRainMm:finite(historical?.meanDailyRainMm)?historical.meanDailyRainMm:null,
+  ec46DailyRainMm:finite(daily?.fields?.precipitation_sum)?daily.fields.precipitation_sum:null,
+  modelTendency:modelLabel,
+  planningScore:round(base,1),
+  historicalEvidence:penalty!==null,
+  modelEvidence
+ };
+}
+function confidenceFor(days){
+ const historical=days.filter(day=>day.historicalEvidence).length;
+ const model=days.filter(day=>day.modelEvidence).length;
+ if(historical===3&&model===3)return "較完整";
+ if(historical>=2&&model>=2)return "中等";
+ if(historical>=2||model>=2)return "有限";
+ return "不足";
+}
+function summarizeWindow(days){
+ const scores=days.map(day=>day.planningScore).filter(finite);
+ const rain=days.map(day=>day.ec46DailyRainMm).filter(finite);
+ const wet=days.filter(day=>day.modelTendency.includes("偏濕")||day.modelTendency.includes("有降雨")).length;
+ return {
+  planningScore:scores.length===3?round(scores.reduce((a,b)=>a+b,0)/3,1):null,
+  historicalEvidenceDays:days.filter(day=>day.historicalEvidence).length,
+  modelEvidenceDays:days.filter(day=>day.modelEvidence).length,
+  observedEC46DailyRainDays:rain.length,
+  ec46RainTotalMm:rain.length?round(rain.reduce((a,b)=>a+b,0),1):null,
+  modelWetSignalDays:wet,
+  confidence:confidenceFor(days)
+ };
+}
+
+/**
+ * @param {object} region one row from asia-80-region-d17-d90-outlook.json
+ * @param {object} options optional {topN=3, minLeadDay=17, maxLeadDay=90}
+ */
+export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=90}={}){
+ if(!region||typeof region.today!=="string"||!region.outlook)throw new TypeError("region must include today and outlook");
+ if(!Number.isInteger(topN)||topN<1)throw new TypeError("topN must be a positive integer");
+ const periods=region.outlook.periods||[];
+ const windows=[];
+ for(let start=minLeadDay;start<=maxLeadDay-4;start++){
+  const dates=Array.from({length:5},(_,i)=>addDays(region.today,start+i-1));
+  const golfDates=dates.slice(1,4);
+  const days=golfDates.map(date=>assessGolfDay(region,date));
+  const summary=summarizeWindow(days);
+  const covered=days.filter(day=>day.historicalEvidence||day.modelEvidence).length;
+  windows.push({
+   startDate:dates[0],endDate:dates[4],
+   departureLeadDay:start,returnLeadDay:start+4,
+   golfDates,travelDays:5,nights:4,golfDays:3,
+   days,coverageDays:covered,
+   ...summary
+  });
+ }
+ const eligible=windows.filter(window=>window.planningScore!==null&&window.confidence!=="不足");
+ eligible.sort((a,b)=>(b.planningScore-a.planningScore)|| (b.coverageDays-a.coverageDays)|| (a.departureLeadDay-b.departureLeadDay));
+ const selected=[];
+ for(const candidate of eligible){
+  // Avoid presenting near-identical overlapping date windows as separate choices.
+  if(selected.every(item=>Math.abs(item.departureLeadDay-candidate.departureLeadDay)>=5)){
+   selected.push({...candidate,rank:selected.length+1});
+   if(selected.length>=topN)break;
+  }
+ }
+ return {
+  schemaVersion:1,engine:"FIVE_DAY_FOUR_NIGHT_THREE_GOLF_DAY_HEURISTIC",
+  countryCode:region.countryCode,subregionId:region.subregionId,today:region.today,
+  policy:"Five consecutive travel days; golf on days 2-4; rank by historical rain climatology and available seasonal tendency; no daily probabilities fabricated",
+  candidatesEvaluated:windows.length,eligibleWindows:eligible.length,
+  status:selected.length===topN?"ranked":selected.length?"limited_evidence":"insufficient_evidence",
+  recommendations:selected,
+  limitations:["Planning score is a relative heuristic, not a probability of playable weather.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","Only D44-D45 EC46 native daily precipitation is treated as a daily model value.","A window without sufficient evidence is not ranked."]
+ };
+}
