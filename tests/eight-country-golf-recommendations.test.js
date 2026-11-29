@@ -10,7 +10,7 @@ function makeRegion(code,index){
   {startDate:dates[0],endDate:dates[28],periodType:"weekly",modelFamily:"ECMWF EC46",tendency:"偏乾訊號",historical:{rainFrequencyPct:20+(index%4)*3,meanDailyRainMm:1.2}},
   {startDate:dates[29],endDate:dates[73],periodType:"monthly",modelFamily:"ECMWF SEAS5",tendency:"偏乾訊號",historical:{rainFrequencyPct:24,meanDailyRainMm:1.5}}
  ];
- const historicalDays=dates.map((date,i)=>({date,rainFrequency:((i+index)%5)*0.08,rainMean:((i+index)%5)*0.7}));
+ const historicalDays=dates.map((date,i)=>({date,rainFrequency:((i+index)%7)*0.11,rainMean:((i+index)%7)*1.1}));
  return {countryCode:code,subregionId:code+"-"+index,today,outlook:{periods},historicalDays,dailySignals:[
   {date:dates[27],leadDay:44,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.2}},
   {date:dates[28],leadDay:45,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.1}}
