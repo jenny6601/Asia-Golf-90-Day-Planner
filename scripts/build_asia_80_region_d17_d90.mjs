@@ -12,13 +12,14 @@ const COUNTRIES=new Set(["JP","KR","CN","VN","TH","MY","SG","ID"]);
 const finite=Number.isFinite;
 function localDate(tz){return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
 function doy(date){const m=+date.slice(5,7),d=+date.slice(8,10);return m===2&&d===29?59.5:Math.floor((Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/86400000)+1;}
-function weighted(rows,key,wkey){const valid=rows.filter(r=>finite(r[key]));if(!valid.length)return null;let s=0,w=0;for(const r of valid){const n=finite(r.sampleDays?.[wkey])&&r.sampleDays[wkey]>0?r.sampleDays[wkey]:1;s+=r[key]*n;w+=n;}return s/w;}
+function at(row,path){return path.split(".").reduce((v,k)=>v?.[k],row);}
+function weighted(rows,key,wkey){const valid=rows.filter(r=>finite(at(r,key)));if(!valid.length)return null;let s=0,w=0;for(const r of valid){const raw=at(r,wkey),n=finite(raw)&&raw>0?raw:1;s+=at(r,key)*n;w+=n;}return s/w;}
 function expandEra5(region,today){
  if(!region||region.status!=="complete"||!Array.isArray(region.daily)||region.daily.length!==365)throw Error("ERA5 region missing/incomplete");
  for(let i=0;i<365;i++)if(region.daily[i].dayOfYear!==i+1)throw Error("ERA5 dayOfYear sequence invalid");
  const out=[];for(let lead=17;lead<=90;lead++){const d=new Date(today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+lead-1);const date=d.toISOString().slice(0,10),target=doy(date);
  const rows=region.daily.filter(r=>{const x=Math.abs(r.dayOfYear-target);return Math.min(x,365-x)<=15;});
- out.push({date,sampleYears:Math.min(...rows.map(x=>x.rainSampleYears).filter(finite),...rows.map(x=>x.temperatureSampleYears).filter(finite)),rainSampleYears:Math.min(...rows.map(x=>x.rainSampleYears).filter(finite)),temperatureSampleYears:Math.min(...rows.map(x=>x.temperatureSampleYears).filter(finite)),rainFrequency:weighted(rows,"rainFrequency","rain"),rainMean:weighted(rows,"rainMean","rain"),rainP10:weighted(rows,"rainP10","rain"),rainP50:weighted(rows,"rainP50","rain"),rainP90:weighted(rows,"rainP90","rain"),highMean:weighted(rows,"highMean","high"),lowMean:weighted(rows,"lowMean","low"),sampleDays:{rain:weighted(rows,"sampleDaysRain","rain"),high:weighted(rows,"sampleDaysHigh","high"),low:weighted(rows,"sampleDaysLow","low")}});
+ out.push({date,sampleYears:Math.min(...rows.map(x=>x.rainSampleYears).filter(finite),...rows.map(x=>x.temperatureSampleYears).filter(finite)),rainSampleYears:Math.min(...rows.map(x=>x.rainSampleYears).filter(finite)),temperatureSampleYears:Math.min(...rows.map(x=>x.temperatureSampleYears).filter(finite)),rainFrequency:weighted(rows,"rainFrequency","sampleDays.rain"),rainMean:weighted(rows,"rainMean","sampleDays.rain"),rainP10:weighted(rows,"rainP10","sampleDays.rain"),rainP50:weighted(rows,"rainP50","sampleDays.rain"),rainP90:weighted(rows,"rainP90","sampleDays.rain"),highMean:weighted(rows,"highMean","sampleDays.high"),lowMean:weighted(rows,"lowMean","sampleDays.low"),sampleDays:{rain:weighted(rows,"sampleDays.rain","sampleDays.rain"),high:weighted(rows,"sampleDays.high","sampleDays.high"),low:weighted(rows,"sampleDays.low","sampleDays.low")}});
  }return out;
 }
 async function getJson(params){const res=await fetch(ENDPOINT+"?"+new URLSearchParams(params));if(!res.ok)throw Error("Seasonal API HTTP "+res.status);return res.json();}
