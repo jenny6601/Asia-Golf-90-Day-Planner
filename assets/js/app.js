@@ -712,6 +712,34 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // When the seasonal endpoint omits a field, show the available historical
  // analogue explicitly rather than presenting every seasonal tile as "資料不足".
  const historicalMeanTemp=Number.isFinite(high)&&Number.isFinite(low)?(high+low)/2:null;
+ // Use ERA5 snowfall reanalysis when available; never infer snowfall from rainfall.
+ const snowRegionId=group.courses?.[0]?.regionalClimate?.subregionId||group.courses?.[0]?.regionalSubregionId||group.courses?.[0]?.subregionId||"";
+ const snowApplicable=/^(JP|KR)-/.test(snowRegionId);
+ const historicalSnowfallCm=avg(hist,"snowfallCm"),historicalSnowfallDays=avg(hist,"snowfallDays");
+ const hasSnowData=Number.isFinite(historicalSnowfallCm)&&Number.isFinite(historicalSnowfallDays);
+ const snowClimateLabel=hasSnowData?
+  (historicalSnowfallDays>=5?"歷史常見降雪月份":
+   historicalSnowfallDays>=1?"歷史偶有降雪":
+   historicalMeanTemp<=2?"歷史降雪少見，仍需留意低溫":"歷史降雪極少"):
+  "ERA5 降雪資料尚未載入";
+ const snowClimateDetail=hasSnowData?
+  "依 ERA5 1991–2020 再分析資料統計；降雪日定義為每日降雪量至少 0.1 cm。此為氣候常態，不代表指定日期預報或球場積雪深度。":
+  "目前未取得此分區 ERA5 歷史降雪資料；不以降雨量或氣溫推估代替實際降雪統計。";
+ const stats=node("div",undefined,"monthly-analysis-stats"),statItems=[
+  [Number.isFinite(seasonRain)?"季節模式月均降雨":"歷史月平均降雨（季節模式未提供）",Number.isFinite(seasonRain)?seasonRain:historicalRain," mm"],
+  ["季節模式降雨距平",rainAnomaly," mm"],
+  [Number.isFinite(seasonTemp)?"季節模式月均氣溫":"歷史月均溫估計（高低溫平均）",Number.isFinite(seasonTemp)?seasonTemp:historicalMeanTemp," °C"],
+  ["季節模式氣溫距平",tempAnomaly," °C"],
+  ["季節模式平均風速（歷史資料未擷取）",wind," m/s"],
+  ["季節模式雲量（歷史資料未擷取）",cloud," %"],
+  ["歷史月平均最高溫",high," °C"],["歷史月平均最低溫",low," °C"],
+  ["歷史月降雨量",historicalRain," mm"],["歷史月降雨日數（≥1 mm）",rainDays," 日"],
+  ["歷史月平均日雨量",dailyRain," mm／日"],["歷史月最高單日雨量",maxRain," mm"]
+ ];
+ if(snowApplicable)statItems.push(["ERA5 歷史月累計降雪量",historicalSnowfallCm," cm"],["ERA5 歷史降雪日數（≥0.1 cm）",historicalSnowfallDays," 日"]);
+ for(const [label,value,unit] of statItems){const item=node("article",undefined,"monthly-analysis-stat");const shown=Number.isFinite(value)?value.toFixed(1)+unit:(label.includes("距平")?"無歷史距平可替代":label.startsWith("ERA5 歷史")?"此分區尚無降雪資料":"此資料來源未提供");item.append(node("small",label),node("strong",shown));stats.append(item)}
+ if(snowApplicable)title.append(node("p","❄️ "+snowClimateLabel+"："+snowClimateDetail,"monthly-source-note"));
+ title.append(stats);
  const stats=node("div",undefined,"monthly-analysis-stats"),statItems=[
   [Number.isFinite(seasonRain)?"季節模式月均降雨":"歷史月平均降雨（季節模式未提供）",Number.isFinite(seasonRain)?seasonRain:historicalRain," mm"],
   ["季節模式降雨距平",rainAnomaly," mm"],
