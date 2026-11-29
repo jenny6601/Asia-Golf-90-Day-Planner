@@ -2,7 +2,7 @@ import {mountValidationPanel} from "./validation-panel.js";
 import {fetchAsiaGolfDirectory} from "./course-catalog.js";
 import {formatCourseDate} from "./course-time.js";
 import {fetchCourseForecast} from "./weather-api.js";
-import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCourseHistoricalWeekNormals} from "./long-range-api.js?v=era5-history-1991-2020-r6";
+import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCourseHistoricalWeekNormals} from "./long-range-api.js?v=era5-static-80-region-r7";
 import {buildDailyClimateOutlook} from "./daily-climate-outlook.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendation-windows.js";
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
