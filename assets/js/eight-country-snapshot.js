@@ -100,10 +100,16 @@ export function buildEightCountrySnapshotRecord({
   });
 
   const months = new Map();
+  for (let offset = 0; offset < 90; offset++) {
+    const date = new Date(Date.parse(asOfLocalDate + "T12:00:00Z") + offset * 86400000).toISOString().slice(0, 10);
+    const month = date.slice(0, 7);
+    if (!months.has(month)) months.set(month, { expectedDates: [], days: [] });
+    months.get(month).expectedDates.push(date);
+  }
   const addMonthDay = (date, classification) => {
     const month = date.slice(0, 7);
-    if (!months.has(month)) months.set(month, []);
-    months.get(month).push({ date, grade: classification.grade, status: classification.status });
+    if (!months.has(month)) months.set(month, { expectedDates: [], days: [] });
+    months.get(month).days.push({ date, grade: classification.grade, status: classification.status });
   };
   for (let i = 0; i < daily.time.length; i++) {
     const date = daily.time[i];
@@ -136,12 +142,12 @@ export function buildEightCountrySnapshotRecord({
     if (environmentalRisk.unsuitable) classification = { grade: 3, status: "不適", playable: false };
     if (classification) addMonthDay(row.date, classification);
   }
-  const monthlyAssessment = [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, days]) => {
-    const summary = summarizeMonthlyWeather(days, asOfLocalDate, days.map(day => day.date));
+  const monthlyAssessment = [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, bucket]) => {
+    const summary = summarizeMonthlyWeather(bucket.days, asOfLocalDate, bucket.expectedDates);
     return {
       month,
       summary: { label: summary.label, counts: summary.counts, validDays: summary.validDays, expectedDays: summary.expectedDays, coverage: summary.coverage },
-      dailyGrades: days
+      dailyGrades: bucket.days
     };
   });
 
