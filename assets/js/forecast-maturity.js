@@ -79,6 +79,19 @@ export function buildMaturityEvidence({ date, today, forecastDaily = null, weekl
   const hist = historical && typeof historical === "object" ? historical : null;
   const hasOutlook = !!outlook && Object.values(outlook).some(value => finite(value));
   const hasHistory = !!hist && Object.values(hist).some(value => finite(value));
+  const trend = weeklyTrend && typeof weeklyTrend === "object" && Object.values(weeklyTrend).some(value => finite(value)) ? weeklyTrend : null;
+  if (!hasOutlook && !hasHistory && trend && maturity.band === "D17-D45") {
+    return {
+      date, ...maturity,
+      sourceType: "weekly-trend-only",
+      status: "trend-only",
+      weatherEvidence: null,
+      weeklyTrend: trend,
+      confidence: null,
+      historicalReference: null,
+      rankingInputEligible: false
+    };
+  }
   const sourceType = hasOutlook && hasHistory ? "seasonal-plus-historical-climate-estimate" :
     hasOutlook ? "seasonal-signal-without-daily-baseline" :
     hasHistory ? "historical-climate-reference-only" : "insufficient-long-range-data";
