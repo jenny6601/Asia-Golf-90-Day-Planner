@@ -131,11 +131,15 @@ async function loadStaticEra5Region(course,fetchImpl){
  }
  return cache.get(regionId);
 }
+const nestedValue=(object,path)=>path.split(".").reduce((value,key)=>value?.[key],object);
 const staticMean=(rows,key,weightKey)=>{
- const valid=rows.filter(x=>Number.isFinite(x[key]));
+ const valid=rows.filter(x=>Number.isFinite(nestedValue(x,key)));
  if(!valid.length)return null;
- const weights=valid.map(x=>Number.isFinite(x[weightKey])&&x[weightKey]>0?x[weightKey]:1);
- return valid.reduce((sum,x,i)=>sum+x[key]*weights[i],0)/weights.reduce((a,b)=>a+b,0);
+ const weights=valid.map(x=>{
+  const weight=weightKey?nestedValue(x,weightKey):null;
+  return Number.isFinite(weight)&&weight>0?weight:1;
+ });
+ return valid.reduce((sum,x,i)=>sum+nestedValue(x,key)*weights[i],0)/weights.reduce((a,b)=>a+b,0);
 };
 const staticEra5DaysForDate=(region,date)=>{
  const target=historicalDayNumber(date);
