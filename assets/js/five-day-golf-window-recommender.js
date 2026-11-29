@@ -108,22 +108,33 @@ export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=9
   });
  }
  const eligible=windows.filter(window=>window.planningScore!==null&&window.confidence!=="不足");
- eligible.sort((a,b)=>(b.planningScore-a.planningScore)|| (b.coverageDays-a.coverageDays)|| (a.departureLeadDay-b.departureLeadDay));
- const selected=[];
+ eligible.sort((a,b)=>(b.planningScore-a.planningScore)||(b.coverageDays-a.coverageDays)||(a.departureLeadDay-b.departureLeadDay));
+ const monthBuckets=new Map();
  for(const candidate of eligible){
-  // Avoid presenting near-identical overlapping date windows as separate choices.
-  if(selected.every(item=>Math.abs(item.departureLeadDay-candidate.departureLeadDay)>=5)){
-   selected.push({...candidate,rank:selected.length+1});
-   if(selected.length>=topN)break;
-  }
+  const month=candidate.startDate.slice(0,7);
+  if(!monthBuckets.has(month))monthBuckets.set(month,[]);
+  monthBuckets.get(month).push(candidate);
  }
+ const monthlyRecommendations=[...monthBuckets.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([month,candidates])=>{
+  const selected=[];
+  for(const candidate of candidates){
+   if(selected.every(item=>Math.abs(item.departureLeadDay-candidate.departureLeadDay)>=5)){
+    selected.push({...candidate,rank:selected.length+1});
+    if(selected.length>=topN)break;
+   }
+  }
+  return {month,candidatesEvaluated:windows.filter(window=>window.startDate.slice(0,7)===month).length,eligibleWindows:candidates.length,status:selected.length===topN?"ranked":selected.length?"limited_evidence":"insufficient_evidence",recommendations:selected};
+ });
+ const recommendedMonths=monthlyRecommendations.filter(item=>item.recommendations.length>0).length;
+ const totalRecommendations=monthlyRecommendations.reduce((sum,item)=>sum+item.recommendations.length,0);
  return {
-  schemaVersion:1,engine:"FIVE_DAY_FOUR_NIGHT_THREE_GOLF_DAY_HEURISTIC",
+  schemaVersion:2,engine:"FIVE_DAY_FOUR_NIGHT_THREE_GOLF_DAY_MONTHLY_RANKER",
   countryCode:region.countryCode,subregionId:region.subregionId,today:region.today,
-  policy:"Five consecutive travel days; golf on days 2-4; rank by historical rain climatology and available seasonal tendency; no daily probabilities fabricated",
+  policy:"For each departure calendar month, rank up to three non-overlapping five-day/four-night windows; golf days are days 2-4; no daily probabilities fabricated",
   candidatesEvaluated:windows.length,eligibleWindows:eligible.length,
-  status:selected.length===topN?"ranked":selected.length?"limited_evidence":"insufficient_evidence",
-  recommendations:selected,
-  limitations:["Planning score is a relative heuristic, not a probability of playable weather.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","Only D44-D45 EC46 native daily precipitation is treated as a daily model value.","A window without sufficient evidence is not ranked."]
+  recommendedMonths,totalRecommendations,
+  status:totalRecommendations?"ranked":"insufficient_evidence",
+  monthlyRecommendations,
+  limitations:["Top 3 are ranked independently within each departure month and each subregion.","Planning score is a relative heuristic, not a probability of playable weather.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","Only D44-D45 EC46 native daily precipitation is treated as a daily model value.","A month without sufficient evidence is not ranked."]
  };
 }
