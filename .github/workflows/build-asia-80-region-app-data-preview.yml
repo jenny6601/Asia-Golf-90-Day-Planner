@@ -46,6 +46,13 @@ jobs:
           mkdir -p app-data-preview/data
           cp artifacts/asia-80-region-monthly-top3-display-policy.json app-data-preview/data/asia-80-region-monthly-top3-display-policy.json
           cp artifacts/asia-80-region-app-selection-read-audit.json app-data-preview/asia-80-region-app-selection-read-audit.json
+          cp config/global/weather-subregions.json app-data-preview/weather-subregions.json
+          cp preview/app-data-preview/index.html app-data-preview/index.html
+          cp preview/app-data-preview/preview.js app-data-preview/preview.js
+          mkdir -p app-data-preview/assets/js
+          cp assets/js/monthly-top3-app-integration.js app-data-preview/assets/js/
+          cp assets/js/monthly-top3-data-loader.js app-data-preview/assets/js/
+          cp assets/js/monthly-top3-display-adapter.js app-data-preview/assets/js/
           node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('app-data-preview/data/asia-80-region-monthly-top3-display-policy.json','utf8')); const a=JSON.parse(fs.readFileSync('app-data-preview/asia-80-region-app-selection-read-audit.json','utf8')); fs.writeFileSync('app-data-preview/manifest.json',JSON.stringify({product:'Asia Golf 90 App data integration preview',regions:d.totalRegions,monthlyBuckets:d.monthlyRegionBuckets,recommendations:d.totalRecommendations,selectionAudit:a.valid?'passed':'failed',productionDeployment:false,uiChanged:false},null,2));"
       - name: Upload App data integration preview
         uses: actions/upload-artifact@v4
