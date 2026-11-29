@@ -1,0 +1,32 @@
+name: 80-region seasonal D47-D90 daily safety field probe
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - scripts/probe_asia_80_region_seasonal_d47_d90_safety.mjs
+      - .github/workflows/asia-80-region-seasonal-d47-d90-safety-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Probe 80 regions for D47-D90 daily Tmin and JP-KR snowfall fields
+        run: node scripts/probe_asia_80_region_seasonal_d47_d90_safety.mjs
+      - name: Upload D47-D90 seasonal safety field report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-seasonal-d47-d90-safety-probe
+          path: artifacts/asia-80-region-seasonal-d47-d90-safety-probe.json
+          if-no-files-found: error
+          retention-days: 7
