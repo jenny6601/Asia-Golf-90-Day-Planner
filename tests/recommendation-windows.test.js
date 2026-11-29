@@ -33,6 +33,15 @@ test("returns no recommendation when every possible core window contains an unsu
  assert.deepEqual(pickRecommendedFiveDayWindows(windows,3),[]);
 });
 
+test("explicit unsuitable status overrides a contradictory playable flag",()=>{
+ const assessment=makeAssessment(["2026-12-02","2026-12-03","2026-12-04"]);
+ const conflicting=assessment.find(x=>x.date==="2026-12-03");
+ conflicting.status="不適";
+ conflicting.playable=true;
+ const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(assessment,dates),3);
+ assert.equal(top.length,0);
+});
+
 test("unsuitable travel-day weather does not invalidate three suitable core golf days",()=>{
  const assessment=makeAssessment(["2026-12-02","2026-12-03","2026-12-04"]);
  assessment.find(x=>x.date==="2026-12-01").status="不適";
