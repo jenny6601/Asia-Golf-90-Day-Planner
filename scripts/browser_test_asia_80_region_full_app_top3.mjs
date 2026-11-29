@@ -56,14 +56,14 @@ try{
   await page.locator(".monthly-analysis-open").first().click();
   await page.waitForSelector(".monthly-top3-app-panel",{timeout:12000});
   await page.waitForSelector(".monthly-top3-month-select",{state:"visible",timeout:12000});
-  await page.waitForFunction(()=>{const select=document.querySelector(".monthly-top3-month-select");return !!select&&select.options.length===12;},undefined,{timeout:12000}).catch(async error=>{
+  await page.waitForFunction(()=>{const select=document.querySelector(".monthly-top3-month-select");return !!select&&select.options.length===3;},undefined,{timeout:12000}).catch(async error=>{
    const diagnostic=await page.locator(".monthly-top3-app-panel").innerText().catch(()=>"(panel missing)");
-   throw new Error("Month selector did not load 12 options for "+target.id+
+   throw new Error("Month selector did not load 3 forecast-horizon months for "+target.id+
     "; panel="+diagnostic+"; dataResponses="+JSON.stringify(dataResponses)+
     "; consoleErrors="+JSON.stringify(errors)+"; cause="+error.message);
   });
   const monthOptions=await page.locator(".monthly-top3-month-select option").evaluateAll(nodes=>nodes.map(n=>n.value));
-  if(monthOptions.length!==12)throw new Error(`Expected 12 selectable Top 3 months for ${target.id}; got ${monthOptions.length}`);
+  if(monthOptions.length!==3)throw new Error(`Expected 3 selectable months in the current 90-day horizon for ${target.id}; got ${monthOptions.length}`);
   const monthSelect=page.locator(".monthly-top3-month-select");
   await monthSelect.selectOption(monthOptions[0]);
   await page.waitForFunction(()=>document.querySelectorAll(".monthly-top3-app-card").length===3,{timeout:12000});
