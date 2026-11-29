@@ -67,6 +67,7 @@ export function buildEightCountrySnapshotRecord({
   const daily = normalizeSection(forecastDaily, dailyFields);
   const weekly = normalizeSection(seasonal?.weekly, WEEKLY_FIELDS);
   const monthly = normalizeSection(seasonal?.monthly, MONTHLY_FIELDS);
+  const historicalByDate = new Map((historicalDays || []).map(row => [row.date, row]));
   const history = (historicalDays || []).map(row => ({
     date: row.date,
     sampleYears: finite(row.sampleYears) ? row.sampleYears : null,
@@ -82,18 +83,21 @@ export function buildEightCountrySnapshotRecord({
     snowfallDayFrequency: countryCode === "JP" || countryCode === "KR"
       ? (finite(row.snowfallDayFrequency) ? row.snowfallDayFrequency : null) : null
   }));
-  const outlookRows = (outlook || []).map(row => ({
+  const outlookRows = (outlook || []).map(row => {
+    const historicalRow = historicalByDate.get(row.date) || row.historical || {};
+    return {
     date: row.date, lead: row.lead, band: row.band,
     highEstimate: finite(row.highEstimate) ? row.highEstimate : null,
     lowEstimate: finite(row.lowEstimate) ? row.lowEstimate : null,
     rainEstimate: finite(row.rainEstimate) ? row.rainEstimate : null,
     rainChanceEstimate: finite(row.rainChanceEstimate) ? row.rainChanceEstimate : null,
     sourceType: row.sourceType,
-    historicalRainSampleYears: row.historical?.rainSampleYears ?? null,
-    historicalTemperatureSampleYears: row.historical?.temperatureSampleYears ?? null,
-    historicalSnowfallMeanCm: finite(row.historical?.snowfallMeanCm) ? row.historical.snowfallMeanCm : null,
-    historicalSnowfallDayFrequency: finite(row.historical?.snowfallDayFrequency) ? row.historical.snowfallDayFrequency : null
-  }));
+    historicalRainSampleYears: historicalRow.rainSampleYears ?? null,
+    historicalTemperatureSampleYears: historicalRow.temperatureSampleYears ?? null,
+    historicalSnowfallMeanCm: finite(historicalRow.snowfallMeanCm) ? historicalRow.snowfallMeanCm : null,
+    historicalSnowfallDayFrequency: finite(historicalRow.snowfallDayFrequency) ? historicalRow.snowfallDayFrequency : null
+  };
+  });
 
   const months = new Map();
   const addMonthDay = (date, classification) => {
