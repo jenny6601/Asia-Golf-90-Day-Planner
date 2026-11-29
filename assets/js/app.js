@@ -6,6 +6,7 @@ import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCou
 import {buildDailyClimateOutlook} from "./daily-climate-outlook.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendation-windows.js";
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
+import {assessEnvironmentalUnsuitability} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
 const $=id=>document.getElementById(id),S={};
@@ -172,14 +173,11 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
  });
  rows.forEach(r=>{
   const chance=Number.isFinite(r.prob)?r.prob:100,amount=Number.isFinite(r.rain)?r.rain:0;
-  const freezingRisk=Number.isFinite(r.low)&&r.low<=0;
-  if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!freezingRisk){r.playabilityStatus="資料不足";return}
+  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,snowFrequency:r.snowFrequency});
+  if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!environmentalRisk.unsuitable){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
-  const snowRelevant=["JP","KR"].includes(course.countryCode);
-  // Open-Meteo units: snowfall_sum is cm; snow_depth_mean is metres.
-  const snowRisk=snowRelevant&&((Number.isFinite(r.snowfall)&&r.snowfall>0)||(Number.isFinite(r.snowDepth)&&r.snowDepth>0)||(Number.isFinite(r.snowFrequency)&&r.snowFrequency>0));
-  const adjustedGrade=snowRisk||freezingRisk?3:grade;
+  const adjustedGrade=environmentalRisk.unsuitable?3:grade;
   r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
@@ -806,12 +804,13 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const rainAmount=firstAvailableMetric(actualAmount,seasonalAmount,historicalAmount);
   const highTemp=firstAvailableMetric(actualHigh,seasonalHigh,historicalHigh);
   const lowTemp=firstAvailableMetric(actualLow,seasonalLow,historicalLow);
-  const freezingRisk=Number.isFinite(lowTemp)&&lowTemp<=0;
   const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
   // Historical frequency is a climatological caution signal, not a daily forecast.
-  const snowRisk=snowRelevant&&((Number.isFinite(actualSnowfall)&&actualSnowfall>0)||(Number.isFinite(actualSnowDepth)&&actualSnowDepth>0)||(Number.isFinite(historicalSnowFrequency)&&historicalSnowFrequency>0));
+  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:sampleCourses[0]?.countryCode,lowTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,snowFrequency:historicalSnowFrequency});
+  const freezingRisk=environmentalRisk.freezingRisk;
+  const snowRisk=environmentalRisk.snowRisk;
   if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk&&!freezingRisk)return {date,valid:false};
   const baseClassification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
   if(!baseClassification&&!snowRisk&&!freezingRisk)return {date,valid:false};
