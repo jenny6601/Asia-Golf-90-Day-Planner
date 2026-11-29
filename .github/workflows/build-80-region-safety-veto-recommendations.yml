@@ -8,6 +8,12 @@ on:
       - .github/workflows/build-80-region-safety-veto-recommendations.yml
       - scripts/build_asia_80_region_d17_d90.mjs
       - scripts/build_asia_80_region_app_display_dataset.mjs
+      - scripts/smoke_test_asia_80_region_app_runtime.mjs
+      - assets/js/monthly-top3-recommendations.js
+      - assets/js/monthly-top3-data-loader.js
+      - assets/js/monthly-top3-display-adapter.js
+      - assets/js/monthly-top3-app-integration.js
+      - scripts/validate_asia_80_region_monthly_top3_app_contract.mjs
       - tests/build-app-display-dataset.test.mjs
 permissions:
   contents: read
@@ -61,6 +67,10 @@ jobs:
           NODE
       - name: Convert recommendations to App display contract without filling missing slots
         run: node scripts/build_asia_80_region_app_display_dataset.mjs
+      - name: Validate 80-region data against App directory and representative courses
+        run: node scripts/validate_asia_80_region_monthly_top3_app_contract.mjs artifacts/asia-80-region-monthly-top3-display-policy.json
+      - name: Exercise App loader and display adapter against real generated data
+        run: node scripts/smoke_test_asia_80_region_app_runtime.mjs
       - name: Upload integrated recommendation and safety audit artifacts
         if: always()
         uses: actions/upload-artifact@v4
