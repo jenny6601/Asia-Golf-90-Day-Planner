@@ -45,7 +45,9 @@ jobs:
           mkdir -p asia-eight-country
           cp -a /tmp/asia-app-package/full-app/. asia-eight-country/
           cp asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
+          cp asia-app-source/assets/js/long-range-api.js asia-eight-country/assets/js/long-range-api.js
           node --check asia-eight-country/assets/js/app.js
+          node --check asia-eight-country/assets/js/long-range-api.js
           test -s asia-eight-country/index.html
           test -s asia-eight-country/assets/js/app.js
           test -s asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
