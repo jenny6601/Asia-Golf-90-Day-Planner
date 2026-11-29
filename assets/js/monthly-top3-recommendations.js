@@ -1,12 +1,12 @@
 const EXPECTED_COUNTS = Object.freeze({ JP:37, KR:6, CN:7, VN:6, TH:7, MY:8, SG:1, ID:8 });
-const MONTH_RE = /^\\d{4}-(0[1-9]|1[0-2])$/;
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const DAY_MS = 86400000;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 function validDate(value) {
-  return typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     Number.isFinite(Date.parse(value + "T00:00:00Z"));
 }
 function dayOffset(start, end) {
