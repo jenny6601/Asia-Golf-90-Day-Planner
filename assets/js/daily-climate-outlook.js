@@ -155,7 +155,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const lead = day - 1;
     const date = addDays(today, lead);
     const h = history.get(date) || {};
-    const w = lead <= 45 ? weeklySignal(weekly, date) : null;
+    const w = lead <= 44 ? weeklySignal(weekly, date) : null;
     const m = monthlySignal(monthly, date);
     const samples = finite(h.sampleYears) ? h.sampleYears : 0;
     const rainSamples = finite(h.rainSampleYears) ? h.rainSampleYears : samples;
