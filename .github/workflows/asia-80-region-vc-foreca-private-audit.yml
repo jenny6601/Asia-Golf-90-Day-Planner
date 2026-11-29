@@ -39,6 +39,8 @@ jobs:
         run: python scripts/collect_asia_short_range_sources.py config/global/courses.json /tmp/asia-short-range-sources
       - name: Compare all three providers on matched local hours
         run: python scripts/compare_asia_short_range_sources.py /tmp/asia-short-range-sources
+      - name: Build source-preserving D01-D16 forecast model
+        run: python scripts/build_asia_short_range_engine.py /tmp/asia-short-range-sources
       - name: Upload private comparison artifact
         uses: actions/upload-artifact@v4
         with:
