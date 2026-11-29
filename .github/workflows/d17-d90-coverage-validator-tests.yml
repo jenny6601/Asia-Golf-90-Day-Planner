@@ -1,0 +1,28 @@
+name: D17-D90 coverage validator tests
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "scripts/validate_asia_80_region_d17_d90.mjs"
+      - "tests/validate-asia-80-region-d17-d90.test.mjs"
+      - "docs/D17-D90-SEASONAL-SIGNAL-COVERAGE.md"
+      - ".github/workflows/d17-d90-coverage-validator-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run D17-D90 coverage validator tests
+        run: node --test tests/validate-asia-80-region-d17-d90.test.mjs
