@@ -155,7 +155,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const lead = day - 1;
     const date = addDays(today, lead);
     const h = history.get(date) || {};
-    const w = weeklySignal(weekly, date);
+    const w = lead <= 45 ? weeklySignal(weekly, date) : null;
     const m = monthlySignal(monthly, date);
     const samples = finite(h.sampleYears) ? h.sampleYears : 0;
     const rainSamples = finite(h.rainSampleYears) ? h.rainSampleYears : samples;
@@ -201,7 +201,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       feelsLike: finite(feelsLikeMin) && finite(feelsLikeMax) ? "historical-apparent-temperature-plus-seasonal-temperature-adjustment" : "missing"
     };
     output.push({
-      date, lead: day, band: day <= 18 ? "D17–D18" : day <= 46 ? "D19–D46" : day <= 60 ? "D47–D60" : "D61–D90",
+      date, lead: day, band: day <= 45 ? "D17–D45" : "D46–D90",
       highEstimate: finite(high) ? Math.round(high * 10) / 10 : null,
       lowEstimate: finite(low) ? Math.round(low * 10) / 10 : null,
       feelsLikeMinEstimateC: finite(feelsLikeMin) ? Math.round(feelsLikeMin * 10) / 10 : null,
