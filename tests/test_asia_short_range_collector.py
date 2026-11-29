@@ -56,14 +56,17 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         point = fixture_courses()[0]
         payload = {
             "timezone": "Asia/Tokyo", "resolvedAddress": "Japan",
-            "days": [{"datetime": "2026-12-01", "hours": [
-                {"datetime": "10:00:00", "temp": 22, "precip": 1.2, "precipprob": 40}
-                for _ in range(100)
-            ]}]
+            "days": [
+                {"datetime": "2026-12-%02d" % day, "hours": [
+                    {"datetime": "%02d:00:00" % hour, "temp": 22, "precip": 1.2, "precipprob": 40}
+                    for hour in range(24)
+                ]}
+                for day in range(1, 8)
+            ]
         }
         result = MODULE.fetch_visual_crossing(point, "secret", request=lambda url: payload)
         self.assertEqual(result["timezone"], "Asia/Tokyo")
-        self.assertEqual(result["hour_count"], 100)
+        self.assertEqual(result["hour_count"], 168)
         self.assertEqual(result["days"][0]["hours"][0]["temperature_c"], 22)
         self.assertEqual(result["days"][0]["hours"][0]["precipitation_probability_pct"], 40)
 
@@ -81,11 +84,11 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         self.assertIn("tz=Asia%2FTokyo", seen[0][0])
         self.assertEqual(seen[0][1]["Authorization"], "Bearer secret")
 
-    def test_provider_collection_refuses_partial_success(self):
-        points = fixture_courses()[:3]
+    def test_provider_collection_preserves_region_coverage(self):
+        points = fixture_courses()
         report = MODULE.collect(points, "test-provider", "secret",
                                 lambda point, key: {"subregion_id": point["subregion_id"]})
-        self.assertEqual(report["successful_regions"], 3)
+        self.assertEqual(report["successful_regions"], 80)
         self.assertEqual(report["failed_regions"], 0)
         self.assertEqual(report["expected_regions"], 80)
 
