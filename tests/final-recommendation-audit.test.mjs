@@ -32,7 +32,10 @@ test("audits all 80 regions, 240 buckets and 720 non-overlapping trips",()=>{
 });
 test("rejects overlapping five-day windows",()=>{
  const data=fixture();
- data.regions[0].monthlyRecommendations[0].recommendations[1].startDate="2026-12-04";
+ const second=data.regions[0].monthlyRecommendations[0].recommendations[1];
+ second.startDate="2026-12-04";
+ second.endDate="2026-12-08";
+ second.golfDates=["2026-12-05","2026-12-06","2026-12-07"];
  assert.throws(()=>auditFinalRecommendations(data),/overlap/);
 });
 test("rejects a month whose quality status hides three high-risk choices",()=>{
