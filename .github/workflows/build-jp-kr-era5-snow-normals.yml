@@ -1,6 +1,11 @@
 name: Build JP-KR ERA5 Historical Snowfall Normals
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-jp-kr-era5-snow-normals.yml"
+      - "scripts/build-jp-kr-era5-snow-normals.mjs"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +23,7 @@ jobs:
       - name: Checkout data pipeline branch
         uses: actions/checkout@v4
         with:
-          ref: jp-kr-era5-snowfall-data-pipeline
+          ref: main
           fetch-depth: 0
       - name: Checkout eight-country regional registry
         uses: actions/checkout@v4
