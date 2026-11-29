@@ -1123,9 +1123,9 @@ button.monthly-calendar-day:active{transform:scale(.98);box-shadow:0 0 0 2px rgb
 .monthly-playability-header strong{font-size:clamp(1.18rem,3.5vw,1.85rem);font-weight:950;line-height:1.2;letter-spacing:.01em}
 .monthly-playability-header span{flex:0 0 auto;font-size:clamp(.9rem,2.6vw,1.2rem);font-weight:850;text-align:right;line-height:1.35}
 @media(max-width:520px){
- .monthly-playability-header{gap:8px;padding:12px 13px}
+ .monthly-playability-header{flex-direction:column;align-items:flex-start;gap:5px;padding:12px 13px}
  .monthly-playability-header strong{font-size:clamp(1.12rem,4.3vw,1.55rem)}
- .monthly-playability-header span{font-size:clamp(.82rem,3vw,1.05rem)}
+ .monthly-playability-header span{width:100%;flex:0 1 auto;text-align:left;overflow-wrap:anywhere;font-size:clamp(.82rem,3vw,1.05rem)}
 }
 
 
@@ -1480,11 +1480,15 @@ nav.monthly-jump-nav button.monthly-jump-button:active{
 }
 
 /* Monthly regional Top 3 recommendation panel; additive styles only. */
-.monthly-top3-app-panel{margin:14px 0;padding:14px;border:1px solid var(--border-color,#344353);border-radius:12px;background:var(--panel-bg,#131d28)}
-.monthly-top3-app-panel h3{margin:0 0 8px;font-size:1rem}
+.monthly-top3-app-panel{margin:14px 0;padding:14px;border:1px solid #cbded2;border-radius:12px;background:#f2f8f4!important;color:#173f35!important}
+.monthly-top3-app-panel h3{margin:0 0 8px;font-size:1rem;color:#145b43!important}
+.monthly-top3-app-panel p,.monthly-top3-app-panel label,.monthly-top3-app-panel strong,.monthly-top3-app-panel span{color:#234b3c!important}
+.monthly-top3-app-panel .monthly-source-note,.monthly-top3-app-panel .monthly-analysis-note{color:#426457!important}
+.monthly-top3-app-panel select{background:#fff!important;color:#173f35!important;border:1px solid #9eb8a8!important}
 .monthly-top3-app-list{display:grid;gap:10px}
-.monthly-top3-app-card{padding:12px;border:1px solid var(--border-color,#344353);border-radius:10px;background:var(--card-bg,rgba(255,255,255,.025))}
-.monthly-top3-app-card>strong{display:block;margin-bottom:6px}
-.monthly-top3-app-card p{margin:6px 0}
+.monthly-top3-app-card{padding:12px;border:1px solid #cbded2;border-radius:10px;background:#fff!important;color:#173f35!important}
+.monthly-top3-app-card>strong{display:block;margin-bottom:6px;color:#145b43!important}
+.monthly-top3-app-card p{margin:6px 0;color:#234b3c!important}
 .monthly-top3-app-meta{display:flex;flex-wrap:wrap;gap:6px}
-.monthly-top3-app-meta span{display:inline-block;padding:3px 8px;border:1px solid var(--border-color,#526477);border-radius:20px;font-size:.82rem}
+.monthly-top3-app-meta span{display:inline-block;padding:3px 8px;border:1px solid #9eb8a8;border-radius:20px;font-size:.82rem;color:#234b3c!important}
+.monthly-top3-app-card .risk-summary{color:#234b3c!important;background:#edf6ef!important}
