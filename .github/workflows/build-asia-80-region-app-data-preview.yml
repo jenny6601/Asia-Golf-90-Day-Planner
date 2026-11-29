@@ -54,6 +54,15 @@ jobs:
           cp assets/js/monthly-top3-data-loader.js app-data-preview/assets/js/
           cp assets/js/monthly-top3-display-adapter.js app-data-preview/assets/js/
           node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('app-data-preview/data/asia-80-region-monthly-top3-display-policy.json','utf8')); const a=JSON.parse(fs.readFileSync('app-data-preview/asia-80-region-app-selection-read-audit.json','utf8')); fs.writeFileSync('app-data-preview/manifest.json',JSON.stringify({product:'Asia Golf 90 App data integration preview',regions:d.totalRegions,monthlyBuckets:d.monthlyRegionBuckets,recommendations:d.totalRecommendations,selectionAudit:a.valid?'passed':'failed',productionDeployment:false,uiChanged:false},null,2));"
+      - name: Verify standalone preview package structure
+        run: |
+          test -s app-data-preview/index.html
+          test -s app-data-preview/preview.js
+          test -s app-data-preview/weather-subregions.json
+          test -s app-data-preview/assets/js/monthly-top3-app-integration.js
+          test -s app-data-preview/assets/js/monthly-top3-data-loader.js
+          test -s app-data-preview/assets/js/monthly-top3-display-adapter.js
+          node --check app-data-preview/preview.js
       - name: Upload App data integration preview
         uses: actions/upload-artifact@v4
         with:
