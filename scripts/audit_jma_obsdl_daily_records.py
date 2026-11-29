@@ -152,13 +152,23 @@ def audit_station(station_id, parsed):
         "stationApproved": False, "weatherIngestionEnabled": False
     }
 
+def read_obsdl_csv(path):
+    raw = Path(path).read_bytes()
+    for encoding in ("utf-8-sig", "cp932"):
+        try:
+            return parse_obsdl_csv(raw.decode(encoding))
+        except UnicodeDecodeError:
+            continue
+    raise ValueError(f"Cannot decode JMA ObsDL CSV as UTF-8 or CP932: {path}")
+
+
 def build_report(input_dir):
     rows = []
     for path in sorted(Path(input_dir).glob("*.csv")):
         station_id = path.stem
         if not station_id.isdigit():
             raise ValueError(f"JMA input filename must be <numeric station id>.csv: {path.name}")
-        parsed = parse_obsdl_csv(path.read_text(encoding="utf-8-sig"))
+        parsed = read_obsdl_csv(path)
         rows.append(audit_station(station_id, parsed))
     if not rows:
         raise ValueError(f"No JMA daily CSV files found in {input_dir}")
