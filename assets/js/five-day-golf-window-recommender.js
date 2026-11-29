@@ -128,7 +128,9 @@ export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=9
     if(selected.length>=topN)break;
    }
   }
-  return {month,candidatesEvaluated:windows.filter(window=>window.startDate.slice(0,7)===month).length,eligibleWindows:candidates.length,status:selected.length===topN?"ranked":selected.length?"limited_evidence":"insufficient_evidence",recommendations:selected};
+  const hasLimitedEvidence=selected.some(item=>item.confidence==="有限");
+  const status=!selected.length?"insufficient_evidence":(selected.length<topN||hasLimitedEvidence)?"limited_evidence":"ranked";
+  return {month,candidatesEvaluated:windows.filter(window=>window.startDate.slice(0,7)===month).length,eligibleWindows:candidates.length,status,recommendations:selected};
  });
  const recommendedMonths=monthlyRecommendations.filter(item=>item.recommendations.length>0).length;
  const totalRecommendations=monthlyRecommendations.reduce((sum,item)=>sum+item.recommendations.length,0);
