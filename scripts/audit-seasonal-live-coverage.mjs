@@ -61,23 +61,47 @@ function monthEnd(isoDate) {
   return new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
 }
 
+function monthStartsInWindow(startDate, endDate) {
+  const starts = [];
+  let cursor = `${startDate.slice(0, 7)}-01`;
+  while (cursor <= endDate) {
+    if (monthEnd(cursor) >= startDate) starts.push(cursor);
+    const [year, month] = cursor.slice(0, 7).split("-").map(Number);
+    cursor = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
+  }
+  return starts;
+}
+
 function sectionAudit(section, allowedFields, startDate, endDate, periodKind) {
   if (!section || !Array.isArray(section.time) || section.time.length === 0) {
-    return { valid: false, reason: "missing-time-axis", periodCount: 0, fields: {} };
+    return { valid: false, reason: "missing-time-axis", periodCount: 0, expectedWindowPeriods: 0, fields: {} };
   }
 
   const times = section.time.map(value => String(value).slice(0, 10));
   const datesValid = times.every(validIsoDate);
   const sorted = times.every((value, index) => index === 0 || value > times[index - 1]);
-  if (!datesValid || !sorted) {
-    return { valid: false, reason: "invalid-or-unsorted-time-axis", periodCount: 0, fields: {} };
+  const cadenceValid = periodKind === "weekly"
+    ? times.every((value, index) => index === 0 || value === addDays(times[index - 1], 7))
+    : times.every((value, index) => index === 0 || value === monthStartsInWindow(times[index - 1], times[index]).slice(-1)[0]);
+  if (!datesValid || !sorted || !cadenceValid) {
+    return {
+      valid: false,
+      reason: "invalid-unsorted-or-gapped-time-axis",
+      periodCount: 0,
+      expectedWindowPeriods: 0,
+      firstDate: times[0] || null,
+      lastDate: times[times.length - 1] || null,
+      fields: {}
+    };
   }
 
   const overlapping = times.map((start, index) => {
     const end = periodKind === "weekly" ? addDays(start, 6) : monthEnd(start);
     return start <= endDate && end >= startDate ? index : -1;
   }).filter(index => index >= 0);
-
+  const expectedDates = periodKind === "weekly"
+    ? overlapping.map(index => times[index])
+    : monthStartsInWindow(startDate, endDate);
   const fields = {};
   for (const key of allowedFields) {
     const values = section[key];
@@ -92,7 +116,8 @@ function sectionAudit(section, allowedFields, startDate, endDate, periodKind) {
       present: shapeValid,
       totalNumericValues: numericCount,
       windowNumericValues: windowNumericCount,
-      windowPeriods: overlapping.length
+      windowPeriods: overlapping.length,
+      windowCoverage: overlapping.length ? Number((windowNumericCount / overlapping.length).toFixed(3)) : 0
     };
   }
 
@@ -105,8 +130,12 @@ function sectionAudit(section, allowedFields, startDate, endDate, periodKind) {
     reason: usableFields.length ? null : "no-usable-numeric-signal-in-window",
     firstDate: times[0],
     lastDate: times[times.length - 1],
+    periodDates: times,
+    overlappingPeriodDates: overlapping.map(index => times[index]),
+    expectedPeriodDates: expectedDates,
     totalPeriods: times.length,
     periodCount: overlapping.length,
+    expectedWindowPeriods: expectedDates.length,
     usableFields,
     fields
   };
@@ -171,7 +200,7 @@ async function fetchPoint(point, today) {
     longitude: String(point.longitude),
     weekly: WEEKLY_FIELDS.join(","),
     monthly: MONTHLY_FIELDS.join(","),
-    forecast_days: "90",
+    forecast_days: "120",
     timezone: point.timezone,
     temperature_unit: "celsius",
     wind_speed_unit: "ms",
@@ -200,7 +229,14 @@ async function fetchPoint(point, today) {
     fetchedAt: new Date().toISOString(),
     weeklyD17D45: weekly,
     monthlyD46D90: monthly,
-    coverageStatus: weekly.periodCount >= 3 && monthly.periodCount >= 1 && weekly.valid && monthly.valid
+    coverageStatus: weekly.periodCount >= 3 &&
+      weekly.fields.precipitation_mean?.windowCoverage >= 0.8 &&
+      weekly.fields.temperature_2m_anomaly?.windowCoverage >= 0.8 &&
+      monthly.periodCount === monthly.expectedWindowPeriods &&
+      monthly.expectedWindowPeriods >= 2 &&
+      (monthly.fields.precipitation_mean?.windowCoverage === 1 ||
+       monthly.fields.precipitation_anomaly?.windowCoverage === 1) &&
+      monthly.fields.temperature_2m_anomaly?.windowCoverage === 1
       ? "usable-weekly-and-monthly-signals"
       : "partial-or-insufficient-seasonal-coverage"
   };
