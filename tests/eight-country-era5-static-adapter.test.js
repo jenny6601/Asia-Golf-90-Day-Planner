@@ -35,8 +35,9 @@ test("80-region ERA5 static normals power historical weekly and monthly adapters
  const course={id:"okinawa-test",subregionId:"JP-OKI-MAIN-SOUTH",regionalClimate:{subregionId:"JP-OKI-MAIN-SOUTH",representativePoint:{latitude:26.1,longitude:127.7},timezone:"Asia/Tokyo"}};
  const monthly=await fetchCourseHistoricalMonthlyClimate(course,fetchImpl);
  const weekly=await fetchCourseHistoricalWeekNormals(course,["2027-01-15"],fetchImpl);
- assert.equal(calls,1,"static 80-region JSON should be fetched once and cached");
- assert.match(requested.pathname,/public\/data\/long-range\/era5-1991-2020-normals\.json$/);
+ assert.equal(calls,2,"temperature/rain and snowfall datasets should each be fetched once");
+ assert.ok(requested.some(path=>/era5-1991-2020-normals\.json$/.test(path)));
+ assert.ok(requested.some(path=>/era5-1991-2020-snow-normals\.json$/.test(path)));
  assert.equal(monthly.source,"stored-80-region-era5-normals");
  assert.equal(monthly.monthly[0].rain,62);
  assert.equal(monthly.monthly[0].rainDays,15.5);
