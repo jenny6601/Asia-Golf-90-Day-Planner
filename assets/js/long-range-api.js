@@ -26,7 +26,7 @@ const MONTHLY_SIGNAL_FIELDS=["precipitation_mean","precipitation_anomaly","tempe
 function validateSeasonalSection(section,kind){
  if(!section||!Array.isArray(section.time)||!section.time.length)return {data:null,validCount:0,fieldCount:0,reason:"missing-time"};
  const times=section.time.map(value=>String(value).slice(0,10));
- const validDate=times.every(value=>/^\\d{4}-\\d{2}-\\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+"T00:00:00Z")));
+ const validDate=times.every(value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+"T00:00:00Z")));
  const sorted=times.every((value,index)=>index===0||value>times[index-1]);
  if(!validDate||!sorted)return {data:null,validCount:0,fieldCount:0,reason:"invalid-time-axis"};
  const allowed=kind==="weekly"?WEEKLY_SIGNAL_FIELDS:MONTHLY_SIGNAL_FIELDS;
