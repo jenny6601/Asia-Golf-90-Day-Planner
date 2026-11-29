@@ -216,11 +216,20 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
      const thunder=codes.some(c=>c>=95),rainCode=codes.some(c=>c>=51&&c<=82);
      const wet=thunder||(maxProb!==null&&maxProb>=60)||(totalRain!==null&&totalRain>=3);
      const caution=(maxProb!==null&&maxProb>=30)||(totalRain!==null&&totalRain>=1)||rainCode;
-     status=wet?"較不適合":caution?"可打但需留意":"較適合打球";
-     const windowLabel=String(teeHour).padStart(2,"0")+":00–"+String(teeHour+6).padStart(2,"0")+":00";
-     reason=indices.length
-      ? `開球後六小時（${windowLabel}）：最高降雨機率 ${maxProb!==null?maxProb.toFixed(0)+"%":"資料不足"}，累積預報雨量 ${totalRain!==null?totalRain.toFixed(1)+" mm":"資料不足"}，氣溫 ${minTemp!==null&&maxTemp!==null?minTemp.toFixed(0)+"–"+maxTemp.toFixed(0)+"°C":"資料不足"}。`
-      : `開球後六小時（${windowLabel}）逐時資料不足，暫無法判斷適打性。`;
+     const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,weatherCodes:[r.code,...codes]});
+     if(environmentalRisk.unsuitable){
+      status="不適打";
+      const safetyReasons=[];
+      if(environmentalRisk.freezingRisk)safetyReasons.push("當日最低溫 "+(Number.isFinite(r.low)?r.low.toFixed(1)+"°C":"≤0°C"));
+      if(environmentalRisk.snowRisk)safetyReasons.push("降雪／積雪訊號");
+      reason="安全限制優先："+safetyReasons.join("、")+"；此日期不列為適打核心日。";
+     }else{
+      status=wet?"較不適合":caution?"可打但需留意":"較適合打球";
+      const windowLabel=String(teeHour).padStart(2,"0")+":00–"+String(teeHour+6).padStart(2,"0")+":00";
+      reason=indices.length
+       ? `開球後六小時（${windowLabel}）：最高降雨機率 ${maxProb!==null?maxProb.toFixed(0)+"%":"資料不足"}，累積預報雨量 ${totalRain!==null?totalRain.toFixed(1)+" mm":"資料不足"}，氣溫 ${minTemp!==null&&maxTemp!==null?minTemp.toFixed(0)+"–"+maxTemp.toFixed(0)+"°C":"資料不足"}。`
+       : `開球後六小時（${windowLabel}）逐時資料不足，暫無法判斷適打性。`;
+     }
     }
     const item=node("article",undefined,"departure-suitability-item");
     item.append(node("strong",`第 ${idx+2} 天｜${r.date}｜${status}`),node("p",reason));suitability.append(item);
