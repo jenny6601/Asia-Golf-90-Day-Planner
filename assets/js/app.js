@@ -561,7 +561,11 @@ function appendMonthlyTop3Panel(container,group,month){
   const initial=months.includes(month)?month:months[0];
   monthSelect.value=initial;
   renderSelection(initial);
- }).catch(()=>{
+ }).catch(error=>{
+  console.error("[Monthly Top 3] month list load failed",{
+   countryCode:args.countryCode,subregionId:args.subregionId,url:args.url,
+   message:error?.message||String(error)
+  });
   body.replaceChildren(node("p","推薦月份目錄暫時無法載入；原有月分析不受影響。","monthly-analysis-note"));
  });
  monthSelect.addEventListener("change",()=>renderSelection(monthSelect.value));
