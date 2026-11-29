@@ -35,6 +35,8 @@ jobs:
           run-id: ${{ inputs.source_run_id }}
       - name: Apply non-destructive display policy
         run: node scripts/apply_asia_80_region_recommendation_display_policy.mjs
+      - name: Test App selection adapter
+        run: node --test tests/monthly-top3-display-adapter.test.mjs
       - name: Upload display-policy validation artifact
         uses: actions/upload-artifact@v4
         with:
