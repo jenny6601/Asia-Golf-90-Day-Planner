@@ -1,20 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {fetchCourseHistoricalMonthlyClimate,fetchCourseHistoricalWeekNormals} from "../assets/js/long-range-api.js";
 
+const registry=JSON.parse(readFileSync(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8"));
+const allRegions=registry.countries.flatMap(country=>(country.subregions||[]).map(region=>({id:region.id,countryCode:country.countryCode})));
 function baselineDataset(){
  const daily=Array.from({length:365},(_,i)=>({
   dayOfYear:i+1,sampleDays:{rain:900,high:900,low:900},rainSampleYears:30,temperatureSampleYears:30,
   rainFrequency:50,rainMean:2,rainP10:0,rainP50:1,rainP90:5,
   highMean:25,lowMean:15,highP90:29,lowP10:10
  }));
- const region=(id,countryCode)=>({id,countryCode,status:"complete",daily});
+ const regions=Object.fromEntries(allRegions.map(({id,countryCode})=>[id,{id,countryCode,status:"complete",daily}]));
  return {schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
-  referencePeriod:"1991-2020",regionCount:80,regions:{
-   "JP-OKI-MAIN-SOUTH":region("JP-OKI-MAIN-SOUTH","JP"),
-   "KR-SEOUL":region("KR-SEOUL","KR"),
-   "CN-EAST":region("CN-EAST","CN")
-  }};
+  referencePeriod:"1991-2020",regionCount:80,regions};
 }
 function snowRegion(id){
  const daily=Array.from({length:365},(_,i)=>({
@@ -23,10 +22,7 @@ function snowRegion(id){
  }));
  return {id,status:"complete",daily};
 }
-function snowDataset(regions={
- "JP-OKI-MAIN-SOUTH":snowRegion("JP-OKI-MAIN-SOUTH"),
- "KR-SEOUL":snowRegion("KR-SEOUL")
-}){
+function snowDataset(regions=Object.fromEntries(allRegions.filter(x=>["JP","KR"].includes(x.countryCode)).map(({id})=>[id,snowRegion(id)]))){
  return {schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
   referencePeriod:"1991-2020",regionCount:43,regions};
 }
@@ -51,14 +47,14 @@ test("Japan and Korea monthly adapters load and calculate the 43-region snowfall
 });
 
 test("six non-snow countries do not request or expose snowfall baseline",async()=>{
- for(const id of ["CN-EAST","VN-NORTH","TH-NORTH","MY-CENTRAL","SG-MAIN","ID-JAVA"]){
+ for(const id of allRegions.filter(x=>!["JP","KR"].includes(x.countryCode)).map(x=>x.id)){
   let calls=0;
   const fetchImpl=async url=>{
    calls++;
    assert.ok(!new URL(url).pathname.endsWith("snow-normals.json"),"non-JP/KR must not request snowfall");
    return {ok:true,json:async()=>baselineDataset()};
   };
-  if(id==="CN-EAST"){
+  if(id===allRegions.find(x=>x.countryCode==="CN").id){
    const monthly=await fetchCourseHistoricalMonthlyClimate(course(id),fetchImpl);
    assert.equal(calls,1);
    assert.equal(monthly.monthly[0].snowfallCm,null);
