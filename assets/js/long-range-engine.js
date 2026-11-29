@@ -1,6 +1,6 @@
 /**
  * Coarse 17-90 day trip-window screening.
- * Uses weekly EFI (17-46d) and monthly precipitation anomaly (47-90d).
+ * Uses weekly EFI (17-45d) and monthly precipitation anomaly (46-90d).
  * Outputs ordinal tendency classes only; never daily rain probabilities or precise risk scores.
  */
 const DAY=86400000;
@@ -28,7 +28,7 @@ function classifyMonthly(series,date){
  return {rank,label:rank===3?"顯著偏濕":rank===2?"偏濕":rank===0?"偏乾":"接近基準",period:series.time[idx],anomalyMm:anomaly,anomalyRatio:Math.round(ratio*100)};
 }
 function signalForPoint(point,date,daysFromRef){
- if(daysFromRef<=46)return classifyWeekly(point.weekly,date);
+ if(daysFromRef<=45)return classifyWeekly(point.weekly,date);
  return classifyMonthly(point.monthly,date);
 }
 const labelFor=rank=>rank===0?"偏乾趨勢":rank===1?"接近基準":rank===2?"偏濕趨勢":"顯著偏濕趨勢";
