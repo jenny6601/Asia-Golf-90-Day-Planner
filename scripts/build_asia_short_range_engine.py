@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Build a source-preserving short-range forecast model for 80 Asian subregions.
+
+This is a normalized comparison layer, not a weighted forecast fusion. It keeps
+provider values separate and emits agreement diagnostics only where at least
+two providers share the same local hour.
+"""
+from __future__ import annotations
+import json, math, sys
+from datetime import date
+from pathlib import Path
+
+SOURCE_FILES = {
+    "VISUAL_CROSSING": "visual-crossing-80-regions.json",
+    "FORECA": "foreca-80-regions-private.json",
+    "OPEN_METEO": "open-meteo-80-regions.json",
+}
+FIELDS = {
+    "temperature_c": ("temperature_c", "temperature", "temperature_c"),
+    "feels_like_c": ("feels_like_c", "feelsLikeTemp", "feels_like_c"),
+    "precipitation_probability_pct": ("precipitation_probability_pct", "precipProb", "precipitation_probability_pct"),
+    "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct"),
+    "wind_speed_kmh": ("wind_speed_kmh", "windSpeed", "wind_speed_kmh"),
+    "wind_gust_kmh": ("wind_gust_kmh", "windGust", "wind_gust_kmh"),
+    "cloud_cover_pct": ("cloud_cover_pct", "cloudCover", "cloud_cover_pct"),
+}
+INDEX = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
+EXPECTED = {"JP","KR","CN","VN","TH","MY","SG","ID"}
+
+def finite(x):
+    return isinstance(x, (int,float)) and math.isfinite(x)
+
+def load_doc(root, source, filename):
+    doc=json.loads((root/filename).read_text(encoding="utf-8"))
+    if doc.get("expected_regions") != 80 or doc.get("successful_regions") != 80 or doc.get("failed_regions") != 0 or len(doc.get("regions",{})) != 80:
+        raise ValueError(f"{filename}: incomplete 80-region coverage")
+    return doc
+
+def stamp(value):
+    s=str(value or "").strip().replace(" ","T",1)
+    return s[:16] if len(s)>=16 else None
+
+def rows_for(region, source):
+    if source=="VISUAL_CROSSING":
+        return [r for day in region.get("days",[]) for r in day.get("hours",[])]
+    return region.get("hourly",[])
+
+def local_hour_map(region, source):
+    out={}
+    for row in rows_for(region,source):
+        t=stamp(row.get("time_local") or row.get("time"))
+        if t: out[t]=row
+    return out
+
+def field_value(row, source, metric):
+    key=FIELDS[metric][INDEX[source]]
+    value=row.get(key)
+    return value if finite(value) else None
+
+def build(root):
+    root=Path(root)
+    docs={s:load_doc(root,s,f) for s,f in SOURCE_FILES.items()}
+    region_ids=set(docs["OPEN_METEO"]["regions"])
+    if any(set(d["regions"])!=region_ids for d in docs.values()):
+        raise ValueError("Provider region registries do not match")
+    output_regions=[]
+    for region_id in sorted(region_ids):
+        source_docs={s:d["regions"][region_id] for s,d in docs.items()}
+        timezones={x.get("timezone") for x in source_docs.values() if x.get("timezone")}
+        if len(timezones)!=1:
+            output_regions.append({"subregion_id":region_id,"status":"timezone-mismatch","timezones":sorted(timezones),"hours":[]})
+            continue
+        tz=next(iter(timezones))
+        maps={s:local_hour_map(source_docs[s],s) for s in SOURCE_FILES}
+        all_times=sorted(set().union(*(set(m) for m in maps.values())))
+        hours=[]
+        for t in all_times:
+            lead=(date.fromisoformat(t[:10])-date.today()).days+1
+            if lead<1 or lead>16: continue
+            sources={}
+            for s,m in maps.items():
+                row=m.get(t)
+                if row is None: continue
+                sources[s]={metric:field_value(row,s,metric) for metric in FIELDS}
+            metric_spread={}
+            for metric in FIELDS:
+                values=[v[metric] for v in sources.values() if finite(v.get(metric))]
+                metric_spread[metric]={"source_count":len(values),"min":min(values) if values else None,"max":max(values) if values else None,"spread":round(max(values)-min(values),3) if len(values)>=2 else None}
+            hours.append({"valid_time_local":t,"lead_day":lead,"sources":sources,"agreement_diagnostics":metric_spread})
+        provider_coverage={}
+        for s,m in maps.items():
+            provider_coverage[s]={"hour_count":len(m),"first_hour":min(m) if m else None,"last_hour":max(m) if m else None,"usable":bool(m)}
+        output_regions.append({"subregion_id":region_id,"timezone":tz,"status":"ready" if hours else "no-common-horizon-data","provider_coverage":provider_coverage,"hours":hours})
+    return {
+      "schema_version":1,
+      "engine":"asia-short-range-source-preserving-v1",
+      "generated_at_utc":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+      "scope":{"countries":sorted(EXPECTED),"subregions":len(output_regions),"lead_days":[1,16]},
+      "policy":{"mode":"parallel-source-preservation","weighted_fusion":False,"missing_values":"null; never zero-filled","timezone":"exact local wall-clock alignment","agreement":"min/max/spread only; not forecast skill"},
+      "sources":{s:{"generated_at":d.get("generated_at"),"successful_regions":d.get("successful_regions")} for s,d in docs.items()},
+      "regions":output_regions
+    }
+
+def main(path):
+    root=Path(path)
+    result=build(root)
+    target=root/"asia-short-range-engine-v1.json"
+    target.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+    counts={k:sum(r["status"]==k for r in result["regions"]) for k in ("ready","timezone-mismatch","no-common-horizon-data")}
+    print(json.dumps({"output":str(target),"regions":len(result["regions"]),"statuses":counts,"weighted_fusion":False},ensure_ascii=False))
+    if len(result["regions"])!=80 or counts["timezone-mismatch"] or counts["no-common-horizon-data"]:
+        raise SystemExit("Short-range engine coverage gate failed")
+
+if __name__=="__main__":
+    main(sys.argv[1] if len(sys.argv)>1 else "/tmp/asia-short-range-sources")
