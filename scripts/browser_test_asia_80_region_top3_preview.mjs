@@ -20,7 +20,13 @@ page.on("pageerror",e=>errors.push(e.message));
 page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text())});
 try{
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
- await page.waitForFunction(()=>document.querySelector("#status")?.textContent.includes("資料載入成功"));
+ await page.waitForFunction(()=>{
+  const text=document.querySelector("#status")?.textContent||"";
+  return text.includes("資料載入成功")||text.includes("載入失敗");
+ },{timeout:15000}).catch(()=>{});
+ const initialStatus=await page.locator("#status").innerText();
+ if(!initialStatus.includes("資料載入成功"))
+  throw new Error("Preview did not finish loading. Status: "+initialStatus+"; browser errors: "+errors.join(" | "));
  const countries=["JP","KR","CN","VN","TH","MY","SG","ID"];
  const results=[];
  for(const code of countries){
