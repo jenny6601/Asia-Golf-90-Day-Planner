@@ -4,6 +4,13 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "30 20 * * *"
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "assets/js/forecast-snapshot-schema.js"
+      - "scripts/archive-eight-country-daily-forecasts.mjs"
+      - "tests/forecast-snapshot-schema.test.js"
+      - ".github/workflows/eight-country-daily-forecast-archive.yml"
 
 permissions:
   contents: write
