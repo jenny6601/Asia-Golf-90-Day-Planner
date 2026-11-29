@@ -787,8 +787,9 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount))return {date,valid:false};
   const classification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
   if(!classification)return {date,valid:false};
+  const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
-   Number.isFinite(seasonalChance)||Number.isFinite(seasonalAmount)||Number.isFinite(seasonalHigh)?"季節模式＋歷史估計":"歷史氣候參考";
+   hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
   return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,source};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
