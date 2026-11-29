@@ -7,7 +7,7 @@ const js=await fs.readFile("preview/app-data-preview/preview.js","utf8");
 const dataset=JSON.parse(await fs.readFile("public/data/asia-80-region-monthly-top3-display-policy.json","utf8"));
 const registry=JSON.parse(await fs.readFile("config/global/weather-subregions.json","utf8"));
 
-test("preview uses the research branch data, registry and shared App facade paths",()=>{
+test("preview uses the research branch data, registry and shared App facade paths",()=>{\n assert.ok(html.length>0);
  assert.match(html,/preview\.js/);
  assert.match(js,/\.\.\/\.\.\/assets\/js\/monthly-top3-app-integration\.js/);
  assert.match(js,/\.\.\/\.\.\/config\/global\/weather-subregions\.json/);
