@@ -32,7 +32,7 @@ test("flags cold windows without changing or suppressing recommendations", () =>
   const report = buildRecommendationClimateAudit(source, recommendations);
   assert.equal(report.totalWindows, 1);
   assert.equal(report.cautionWindows, 1);
-  assert.ok(report.rows[0].flags.includes("severe_cold_season_caution"));
+  assert.ok(report.rows[0].flags.includes("severe_daytime_cold_caution"));
   assert.equal(report.rows[0].historicalCoverageDays, 3);
 });
 test("flags very wet tropical climate using both frequency and rainfall amount", () => {
@@ -42,4 +42,12 @@ test("flags very wet tropical climate using both frequency and rainfall amount",
   });
   const report = buildRecommendationClimateAudit(wetSource, recommendations);
   assert.ok(report.rows[0].flags.includes("very_high_historical_rain_risk"));
+});
+
+test("overnight low alone does not flag daytime golf cold risk", () => {
+  const mildDay = structuredClone(source);
+  mildDay.regions[0].historicalDays.forEach(day => { day.highMean = 12; day.lowMean = -5; });
+  const report = buildRecommendationClimateAudit(mildDay, recommendations);
+  assert.equal(report.rows[0].flags.some(flag => flag.includes("daytime_cold")), false);
+  assert.equal(report.rows[0].historicalMeanLowC, -5);
 });
