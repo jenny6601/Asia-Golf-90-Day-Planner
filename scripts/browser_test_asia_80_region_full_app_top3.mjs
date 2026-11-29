@@ -23,8 +23,12 @@ const server=http.createServer((req,res)=>{
 await new Promise(resolve=>server.listen(4174,"127.0.0.1",resolve));
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage();
-const errors=[];
+const errors=[],dataResponses=[];
 page.on("pageerror",e=>errors.push(e.message));
+page.on("response",response=>{
+ if(response.url().includes("asia-80-region-monthly-top3-display-policy.json"))
+  dataResponses.push({url:response.url(),status:response.status()});
+});
 page.on("console",msg=>{if(msg.type()==="error"&&!msg.text().includes("net::ERR_FAILED"))errors.push(msg.text())});
 await page.route("**/*",route=>{
  const url=new URL(route.request().url());
@@ -52,7 +56,12 @@ try{
   await page.locator(".monthly-analysis-open").first().click();
   await page.waitForSelector(".monthly-top3-app-panel",{timeout:12000});
   await page.waitForSelector(".monthly-top3-month-select",{state:"visible",timeout:12000});
-  await page.waitForFunction(()=>{const select=document.querySelector(".monthly-top3-month-select");return !!select&&select.options.length===12;},{timeout:12000});
+  await page.waitForFunction(()=>{const select=document.querySelector(".monthly-top3-month-select");return !!select&&select.options.length===12;},undefined,{timeout:12000}).catch(async error=>{
+   const diagnostic=await page.locator(".monthly-top3-app-panel").innerText().catch(()=>"(panel missing)");
+   throw new Error("Month selector did not load 12 options for "+target.id+
+    "; panel="+diagnostic+"; dataResponses="+JSON.stringify(dataResponses)+
+    "; consoleErrors="+JSON.stringify(errors)+"; cause="+error.message);
+  });
   const monthOptions=await page.locator(".monthly-top3-month-select option").evaluateAll(nodes=>nodes.map(n=>n.value));
   if(monthOptions.length!==12)throw new Error(`Expected 12 selectable Top 3 months for ${target.id}; got ${monthOptions.length}`);
   const monthSelect=page.locator(".monthly-top3-month-select");
