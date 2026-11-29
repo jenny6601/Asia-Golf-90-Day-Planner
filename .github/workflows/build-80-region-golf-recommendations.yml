@@ -1,0 +1,89 @@
+name: Build 80-region monthly Top 3 golf recommendations
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful D17-D90 outlook workflow run ID"
+        required: true
+        type: string
+  workflow_run:
+    workflows:
+      - Live 80-region D17-D90 seasonal outlook build
+    types:
+      - completed
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  recommend:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout recommendation engine
+        uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Select source run
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "SOURCE_RUN_ID=${{ inputs.source_run_id }}" >> "$GITHUB_ENV"
+          else
+            echo "SOURCE_RUN_ID=${{ github.event.workflow_run.id }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download successful 80-region outlook artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-80-region-d17-d90-outlook
+          path: artifacts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+
+      - name: Verify recommendation engine tests
+        run: node --test tests/eight-country-golf-recommendations.test.js tests/five-day-golf-window-recommender.test.js
+
+      - name: Build monthly Top 3 for each subregion
+        run: node scripts/build_asia_80_region_golf_recommendations.mjs
+
+      - name: Validate real-data recommendation output
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const input = JSON.parse(fs.readFileSync("artifacts/asia-80-region-d17-d90-outlook.json", "utf8"));
+          const report = JSON.parse(fs.readFileSync("artifacts/asia-80-region-golf-recommendations.json", "utf8"));
+          const expected = { JP: 37, KR: 6, CN: 7, VN: 6, TH: 7, MY: 8, SG: 1, ID: 8 };
+          if (input.expectedRegions !== 80 || input.successfulRegions !== 80 || input.failedRegions !== 0) throw new Error("Source artifact is not 80/80 complete");
+          if (report.totalRegions !== 80) throw new Error("Recommendation output does not contain 80 regions");
+          for (const [code, count] of Object.entries(expected)) if (report.countryCounts?.[code] !== count) throw new Error(`Country count mismatch: ${code}`);
+          if (Object.hasOwn(report, "globalTopWindows") || Object.hasOwn(report, "byCountry")) throw new Error("Forbidden cross-country ranking output detected");
+          for (const region of report.regions) {
+            if (!region.subregionId || !Array.isArray(region.monthlyRecommendations)) throw new Error("Malformed regional recommendation row");
+            for (const month of region.monthlyRecommendations) {
+              if (month.recommendations.length > 3) throw new Error("Monthly Top 3 limit exceeded");
+              for (const item of month.recommendations) {
+                if (item.travelDays !== 5 || item.nights !== 4 || item.golfDates?.length !== 3) throw new Error("Invalid 5D4N / 3-golf-day itinerary");
+                if (item.golfDates[0] <= item.startDate || item.golfDates[2] >= item.endDate) throw new Error("Golf days must be travel days 2-4");
+              }
+            }
+          }
+          console.log(JSON.stringify({ totalRegions: report.totalRegions, summary: report.summary, countryCounts: report.countryCounts }));
+          NODE
+
+      - name: Upload monthly regional recommendation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-monthly-top3-recommendations
+          path: artifacts/asia-80-region-golf-recommendations.json
+          if-no-files-found: error
+          retention-days: 7
