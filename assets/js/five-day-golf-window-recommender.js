@@ -36,16 +36,16 @@ function assessGolfDay(region,date){
  const period=periodForDate(region.outlook?.periods||[],date);
  const daily=dailySignalFor(region.dailySignals,date);
  const historicalDay=(region.historicalDays||[]).find(row=>row.date===date)||null;
- const historical=historicalDay?{rainFrequencyPct:finite(historicalDay.rainFrequency)?historicalDay.rainFrequency*100: null,meanDailyRainMm:historicalDay.rainMean}:period?.historical||null;
+ const historical=historicalDay?{rainFrequencyPct:finite(historicalDay.rainFrequency)?historicalDay.rainFrequency: null,meanDailyRainMm:historicalDay.rainMean}:period?.historical||null;
  const penalty=rainPenalty({historical});
  let modelAdjustment=0,modelEvidence=false,modelLabel="季節訊號不足";
  if(daily){
   const amount=daily.fields?.precipitation_sum;
   if(finite(amount)){modelAdjustment=amount>=10?22:amount>=5?14:amount>=1?7:0;modelEvidence=true;modelLabel=amount>=10?"EC46 日資料偏濕":amount>=1?"EC46 日資料有降雨":"EC46 日資料降雨較少";}
  } else if(period?.tendency){
-  modelEvidence=true;
-  if(period.tendency==="偏濕訊號")modelAdjustment=18;
-  else if(period.tendency==="偏乾訊號")modelAdjustment=-8;
+  if(period.tendency==="偏濕訊號"){modelAdjustment=18;modelEvidence=true;}
+  else if(period.tendency==="偏乾訊號"){modelAdjustment=-8;modelEvidence=true;}
+  else {modelEvidence=false;}
   modelLabel=period.tendency;
  }
  const historicalPenalty=penalty?.value??null;
