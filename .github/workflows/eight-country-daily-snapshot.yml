@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: 22
       - name: Run snapshot schema tests
-        run: npm test
+        run: node --test tests/eight-country-snapshot.test.js
       - name: Collect 80 regional forecast snapshots
         id: collect
         continue-on-error: true
