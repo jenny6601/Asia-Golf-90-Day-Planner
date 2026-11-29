@@ -173,7 +173,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
  });
  rows.forEach(r=>{
   const chance=Number.isFinite(r.prob)?r.prob:100,amount=Number.isFinite(r.rain)?r.rain:0;
-  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,snowFrequency:r.snowFrequency});
+  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,weatherCodes:[r.code]});
   if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!environmentalRisk.unsuitable){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
@@ -1122,7 +1122,7 @@ async function renderSelectedWeekReport(group,week,records,month,cachedForecasts
   const codes=entries.map(x=>x.code).filter(Number.isFinite);
   const code=codes.length?codes.sort((a,b)=>codes.filter(x=>x===b).length-codes.filter(x=>x===a).length)[0]:null;
   const actual=entries.length>0;
-  return {date,actual,clickable:leadFor(date)>=0&&leadFor(date)<16,code,icon:wxIcon(code),label:actual?wxLabel(code):"歷史資料待補",rain:median(entries.map(x=>x.rain)),prob:median(entries.map(x=>x.prob)),low:median(entries.map(x=>x.low)),high:median(entries.map(x=>x.high)),feel:median(entries.map(x=>x.feel))};
+  return {date,actual,clickable:leadFor(date)>=0&&leadFor(date)<16,code,icon:wxIcon(code),label:actual?wxLabel(code):"歷史資料待補",rain:median(entries.map(x=>x.rain)),prob:median(entries.map(x=>x.prob)),low:median(entries.map(x=>x.low)),high:median(entries.map(x=>x.high)),feel:median(entries.map(x=>x.feel)),snowfall:median(entries.map(x=>x.snowfall)),snowDepth:median(entries.map(x=>x.snowDepth))};
  });
  const historicalDates=rows.filter(r=>!r.actual).map(r=>r.date);
  if(historicalDates.length&&courses.length){
