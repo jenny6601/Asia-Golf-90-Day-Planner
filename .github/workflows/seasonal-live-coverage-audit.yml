@@ -1,0 +1,43 @@
+name: Seasonal API 13-Point Live Coverage Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit-seasonal-live-coverage]
+    paths:
+      - "scripts/audit-seasonal-live-coverage.mjs"
+      - ".github/workflows/seasonal-live-coverage-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seasonal-live-coverage-audit
+  cancel-in-progress: false
+
+jobs:
+  live-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout audit-only branch
+        uses: actions/checkout@v4
+        with:
+          ref: audit-seasonal-live-coverage
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check audit script syntax
+        run: node --check scripts/audit-seasonal-live-coverage.mjs
+      - name: Run 13-point live seasonal API audit
+        env:
+          SEASONAL_AUDIT_TIMEOUT_MS: "60000"
+        run: node scripts/audit-seasonal-live-coverage.mjs
+      - name: Upload live audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-live-coverage-13-point
+          path: data/audits/seasonal-live-coverage-latest.json
+          if-no-files-found: warn
