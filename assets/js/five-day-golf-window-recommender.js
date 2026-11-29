@@ -52,6 +52,7 @@ function assessGolfDay(region,date){
  const base=historicalPenalty===null?null:clamp(100-historicalPenalty-modelAdjustment,0,100);
  return {
   date,leadDay:leadDay(date,region.today),periodType:period?.periodType||null,
+  periodStartDate:period?.startDate||null,periodEndDate:period?.endDate||null,
   modelFamily:daily?.model||period?.modelFamily||null,
   historicalWetFrequencyPct:finite(historical?.rainFrequencyPct)?historical.rainFrequencyPct:null,
   historicalMeanDailyRainMm:finite(historical?.meanDailyRainMm)?historical.meanDailyRainMm:null,
@@ -64,10 +65,13 @@ function assessGolfDay(region,date){
 }
 function confidenceFor(days){
  const historical=days.filter(day=>day.historicalEvidence).length;
- const model=days.filter(day=>day.modelEvidence).length;
- if(historical===3&&model===3)return "較完整";
- if(historical>=2&&model>=2)return "中等";
- if(historical>=2||model>=2)return "有限";
+ const modelPeriods=new Set(days.filter(day=>day.modelEvidence&&day.periodStartDate&&day.periodEndDate).map(day=>day.modelFamily+"|"+day.periodStartDate+"|"+day.periodEndDate)).size;
+ const nativeDaily=days.filter(day=>finite(day.ec46DailyRainMm)).length;
+ // A weekly/monthly tendency is one period-level signal, even when it spans
+ // all three golf days. It must not be counted as three independent forecasts.
+ if(historical===3&&nativeDaily>=2)return "較完整";
+ if(historical>=2&&modelPeriods>=1)return "中等";
+ if(historical>=2||modelPeriods>=1||nativeDaily>=1)return "有限";
  return "不足";
 }
 function summarizeWindow(days){
