@@ -1,4 +1,4 @@
-name: Asia 80-region VC and Foreca private audit
+name: Asia 80-region three-source private audit
 
 on:
   workflow_dispatch:
@@ -29,7 +29,7 @@ jobs:
           points = mod.load_representative_points("config/global/courses.json")
           print({"regions": len(points), "countries": sorted({x["country_code"] for x in points})})
           PY
-      - name: Collect Visual Crossing and Foreca forecasts
+      - name: Collect Visual Crossing, Foreca and Open-Meteo forecasts
         env:
           VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
           FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
@@ -40,7 +40,7 @@ jobs:
       - name: Upload private comparison artifact
         uses: actions/upload-artifact@v4
         with:
-          name: asia-80-region-vc-foreca-private-audit
+          name: asia-80-region-three-source-private-audit
           path: /tmp/asia-short-range-sources/
           retention-days: 3
           if-no-files-found: error
