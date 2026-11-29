@@ -26,7 +26,7 @@ await page.route("**/*",route=>{
  return route.abort();
 });
 try{
- await page.goto("http://127.0.0.1:4174/full-app/",{waitUntil:"domcontentloaded"});
+ await page.goto("http://127.0.0.1:4174/full-app/index.html",{waitUntil:"domcontentloaded"});
  await page.waitForSelector(".overview-tile",{timeout:15000});
  await page.locator(".overview-tile").filter({hasText:"日本"}).click();
  await page.waitForSelector(".region-choice:not(.subregion-choice)",{timeout:10000});
