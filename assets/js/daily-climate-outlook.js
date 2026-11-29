@@ -201,7 +201,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       feelsLike: finite(feelsLikeMin) && finite(feelsLikeMax) ? "historical-apparent-temperature-plus-seasonal-temperature-adjustment" : "missing"
     };
     output.push({
-      date, lead: day, band: day <= 18 ? "D17–D18" : day <= 45 ? "D19–D45" : "D46–D90",
+      date, lead: day, band: day <= 45 ? "D17–D45" : "D46–D90",
       highEstimate: finite(high) ? Math.round(high * 10) / 10 : null,
       lowEstimate: finite(low) ? Math.round(low * 10) / 10 : null,
       feelsLikeMinEstimateC: finite(feelsLikeMin) ? Math.round(feelsLikeMin * 10) / 10 : null,
