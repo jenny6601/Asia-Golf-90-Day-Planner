@@ -218,9 +218,12 @@ async function staticEra5Monthly(course,fetchImpl){
  }))};
 }
 async function staticEra5WeekNormals(course,dates,fetchImpl){
- const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
+ const {dataset,region,snowRegion}=await loadStaticEra5Region(course,fetchImpl);
  return {course,startYear:1991,endYear:2020,referencePeriod:"1991-2020",windowDays:31,source:"stored-80-region-era5-normals",provider:dataset.provider,model:dataset.model,days:dates.map(date=>{
   const rows=staticEra5DaysForDate(region,date);
+  const snowRows=snowRegion?staticEra5DaysForDate(snowRegion,date):[];
+  const snowfallMeanCm=staticMean(snowRows,"snowfallMeanCm","sampleDays.snowfall");
+  const snowfallDayFrequency=staticMean(snowRows,"snowfallDayFrequency","sampleDays.snowfall");
   const rain=staticMean(rows,"rainMean","sampleDays.rain"),high=staticMean(rows,"highMean","sampleDays.high"),low=staticMean(rows,"lowMean","sampleDays.low");
   const rainFrequency=staticMean(rows,"rainFrequency","sampleDays.rain");
   const p10=staticMean(rows,"rainP10","sampleDays.rain"),p50=staticMean(rows,"rainP50","sampleDays.rain"),p90=staticMean(rows,"rainP90","sampleDays.rain");
@@ -232,6 +235,7 @@ async function staticEra5WeekNormals(course,dates,fetchImpl){
    feelsLikeSampleYears:0,sampleDays:{rain:rainSamples,temperature:tempSamples,feelsLike:0},
    rainFrequency,rainMean:rain,rainMin:p10,rainMax:p90,rainP10:p10,rainP50:p50,rainP90:p90,rainStd:null,
    highMean:high,lowMean:low,highStd:null,lowStd:null,highMax:staticMean(rows,"highP90","sampleDays.high"),lowMin:staticMean(rows,"lowP10","sampleDays.low"),
+   snowfallMeanCm,snowfallDayFrequency,
    humidityMean:null,windMean:null,windMax:null,feelsLikeMinMeanC:null,feelsLikeMaxMeanC:null,
    feelsLikeMinP10C:null,feelsLikeMinP90C:null,feelsLikeMaxP10C:null,feelsLikeMaxP90C:null,
    feelsLikeMethod:"未包含於已發布 80 區常態檔；不以缺值推算體感溫度",
