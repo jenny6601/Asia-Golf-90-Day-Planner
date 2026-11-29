@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "status": "historical-daily-acquisition-batch-1-ready-awaiting-official-obsdl-csv",
+  "source": "Japan Meteorological Agency Past Weather Data Download (ObsDL)",
+  "sourceUrl": "https://www.data.jma.go.jp/risk/obsdl/",
+  "period": {
+    "start": "1991-01-01",
+    "end": "2020-12-31",
+    "calendarDays": 10958
+  },
+  "exportRequirements": {
+    "aggregation": "daily",
+    "elements": [
+      "daily precipitation total",
+      "daily maximum temperature",
+      "daily minimum temperature"
+    ],
+    "qualityOptions": [
+      "include values requiring caution and retain per-element quality information",
+      "include periods across observation-environment changes and retain homogeneity numbers",
+      "numeric CSV output"
+    ],
+    "fileRule": "One station per CSV, filename <stationId>.csv",
+    "inputDirectory": "data/observation-stations/input/okinawa-jma-daily/",
+    "requestPolicy": "Manual official portal exports; do not automate repeated ObsDL form requests or parallelize downloads."
+  },
+  "regionalPolicy": "One representative station per subregion for climate-level cross-check; stations are proxies, not on-course sensors.",
+  "stations": [
+    {
+      "stationId": "91107",
+      "name": "Nago",
+      "latitude": 26.5933333,
+      "longitude": 127.965,
+      "elevationM": 6,
+      "regionId": "JP-OKI-MAIN-NORTH",
+      "regionLabel": "沖繩本島北部",
+      "distanceToRepresentativeKm": 8.1,
+      "requiredElements": [
+        "PRCP",
+        "TMAX",
+        "TMIN"
+      ],
+      "primary": true
+    },
+    {
+      "stationId": "91166",
+      "name": "Miyagijima",
+      "latitude": 26.3633333,
+      "longitude": 127.9716667,
+      "elevationM": 100,
+      "regionId": "JP-OKI-MAIN-CENTRAL",
+      "regionLabel": "沖繩本島中部",
+      "distanceToRepresentativeKm": 18.21,
+      "requiredElements": [
+        "PRCP",
+        "TMAX",
+        "TMIN"
+      ],
+      "primary": true
+    },
+    {
+      "stationId": "91241",
+      "name": "Itokazu",
+      "latitude": 26.1533333,
+      "longitude": 127.765,
+      "elevationM": 186,
+      "regionId": "JP-OKI-MAIN-SOUTH",
+      "regionLabel": "沖繩本島南部",
+      "distanceToRepresentativeKm": 5.11,
+      "requiredElements": [
+        "PRCP",
+        "TMAX",
+        "TMIN"
+      ],
+      "primary": true
+    },
+    {
+      "stationId": "93041",
+      "name": "Miyakojima",
+      "latitude": 24.7933333,
+      "longitude": 125.2783333,
+      "elevationM": 39,
+      "regionId": "JP-OKI-OUTER-ISLANDS",
+      "regionLabel": "宮古島球場群",
+      "distanceToRepresentativeKm": 17.32,
+      "requiredElements": [
+        "PRCP",
+        "TMAX",
+        "TMIN"
+      ],
+      "primary": true
+    },
+    {
+      "stationId": "94101",
+      "name": "Ohara",
+      "latitude": 24.265,
+      "longitude": 123.8716667,
+      "elevationM": 33,
+      "regionId": "JP-OKI-YAEYAMA",
+      "regionLabel": "八重山／小濱島球場群",
+      "distanceToRepresentativeKm": 14.29,
+      "requiredElements": [
+        "PRCP",
+        "TMAX",
+        "TMIN"
+      ],
+      "primary": true
+    }
+  ],
+  "supplementaryRainGauge": {
+    "stationId": "93051",
+    "name": "Gusukube",
+    "regionId": "JP-OKI-OUTER-ISLANDS",
+    "role": "nearby rainfall cross-check only",
+    "distanceToRepresentativeKm": 2.91,
+    "requiredElements": [
+      "PRCP"
+    ],
+    "includedInPrimaryBatch": false,
+    "reason": "Rainfall-only station; separate from the primary PRCP/TMAX/TMIN station quality audit."
+  },
+  "approvalGate": {
+    "dailyCsvFilesReceived": 0,
+    "expectedPrimaryStations": 5,
+    "quality8CoverageAuditComplete": false,
+    "stationHistoryCrosscheckComplete": false,
+    "regionalRepresentativenessApproved": false,
+    "stationApproved": false,
+    "weatherIngestionEnabled": false
+  }
+}
