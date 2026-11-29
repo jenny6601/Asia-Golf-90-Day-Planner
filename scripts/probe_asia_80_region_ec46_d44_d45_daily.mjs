@@ -68,10 +68,10 @@ const prepared=await mapLimit(regions,4,async region=>{
   if(!Number.isFinite(point?.latitude)||!Number.isFinite(point?.longitude)) throw new Error("Representative coordinate missing");
   const timezone=point.timezone||"UTC";
   const today=localToday(timezone);
-  const dates=[addDays(today,43),addDays(today,44)];
   const payload=await fetchDaily(point,timezone);
   const daily=payload.daily||{};
   const times=Array.isArray(daily.time)?daily.time:[];
+  const dates=times.filter(date=>lead(date,today)>=17&&lead(date,today)<=46);
   const records=dates.map(date=>{
     const index=times.indexOf(date);
     const fields=Object.fromEntries(DAILY_FIELDS.map(key=>[key,index>=0&&finite(daily[key]?.[index])?daily[key][index]:null]));
@@ -94,25 +94,35 @@ const prepared=await mapLimit(regions,4,async region=>{
 });
 const failures=prepared.map((row,i)=>row?.error?{countryCode:regions[i].countryCode,subregionId:regions[i].id,error:row.error}:null).filter(Boolean);
 const valid=prepared.filter(row=>row&&!row.error);
-const summary={expectedRegions:80,successfulRegions:valid.length,failedRegions:failures.length};
-for(let index=0;index<2;index++){
-  const key=index===0?"D44":"D45";
-  const rows=valid.map(row=>row.records[index]);
-  summary[key]={
+const expectedDays=30;
+const summary={expectedRegions:80,successfulRegions:valid.length,failedRegions:failures.length,leadRange:"D17-D46"};
+const allRecords=valid.flatMap(region=>region.records.map(record=>({...record,countryCode:region.countryCode})));
+summary.coverage={
+  expectedRegionDays:80*expectedDays,
+  returnedRegionDays:allRecords.length,
+  temperatureMinAvailable:allRecords.filter(row=>row.safetyEvidence.minimumTemperatureAvailable).length,
+  dailySafetyAvailable:allRecords.filter(row=>row.safetyEvidence.dailySafetyAvailable).length,
+  jpKrExpectedRegionDays:43*expectedDays,
+  jpKrSnowEvidenceAvailable:allRecords.filter(row=>SNOW_COUNTRIES.has(row.countryCode)&&row.safetyEvidence.snowEvidenceAvailable).length
+};
+summary.byCountry=Object.fromEntries(Object.keys(COUNTS).map(code=>{
+  const rows=allRecords.filter(row=>row.countryCode===code);
+  return [code,{
+    expectedRegionDays:COUNTS[code]*expectedDays,
+    returnedRegionDays:rows.length,
     temperatureMinAvailable:rows.filter(row=>row.safetyEvidence.minimumTemperatureAvailable).length,
     dailySafetyAvailable:rows.filter(row=>row.safetyEvidence.dailySafetyAvailable).length,
-    jpKrSnowEvidenceAvailable:valid.filter(row=>SNOW_COUNTRIES.has(row.countryCode)).filter(row=>row.records[index].safetyEvidence.snowEvidenceAvailable).length,
-    jpKrExpected:43
-  };
-}
+    snowEvidenceAvailable:SNOW_COUNTRIES.has(code)?rows.filter(row=>row.safetyEvidence.snowEvidenceAvailable).length:null
+  }];
+}));
 const report={
   schemaVersion:2,generatedAt:new Date().toISOString(),
   provider:"Open-Meteo Seasonal Forecast API",model:"ECMWF EC46",
-  purpose:"80-region D44-D45 daily minimum-temperature and JP/KR snowfall-evidence availability probe; not a suitability recommendation",
+  purpose:"80-region D17-D46 daily minimum-temperature and JP/KR snowfall-evidence availability probe; not a suitability recommendation",
   dailyFields:DAILY_FIELDS,hourlyFields:["snowfall"],snowCountries:[...SNOW_COUNTRIES],
   snowWeatherCodes:[...SNOW_CODES],countryCounts:counts,summary,failures,regions:valid
 };
 await fs.mkdir("artifacts",{recursive:true});
 await fs.writeFile("artifacts/asia-80-region-ec46-d44-d45-daily-probe.json",JSON.stringify(report,null,2));
 console.log(JSON.stringify({summary,countryCounts:counts,failures}));
-if(failures.length||summary.D44.dailySafetyAvailable!==80||summary.D45.dailySafetyAvailable!==80) process.exitCode=1;
+if(failures.length||summary.coverage.returnedRegionDays!==80*expectedDays||summary.coverage.dailySafetyAvailable!==80*expectedDays) process.exitCode=1;
