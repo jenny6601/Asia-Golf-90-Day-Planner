@@ -6,7 +6,7 @@ import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCou
 import {buildDailyClimateOutlook} from "./daily-climate-outlook.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendation-windows.js";
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
-import {assessEnvironmentalUnsuitability} from "./playability-rules.js";
+import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
 const $=id=>document.getElementById(id),S={};
@@ -181,7 +181,8 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
  });
  rows.forEach(r=>{
   const chance=Number.isFinite(r.prob)?r.prob:100,amount=Number.isFinite(r.rain)?r.rain:0;
-  const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,weatherCodes:[r.code]});
+  const environmentalRisk=assessDailyEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,weatherCodes:[r.code],actualForecast:r.actual});
+  r.freezingRisk=environmentalRisk.freezingRisk;r.snowRisk=environmentalRisk.snowRisk;
   if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!environmentalRisk.unsuitable){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
@@ -204,9 +205,17 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
     const historicalDay=!r.actual;
     let status,reason;
     if(historicalDay){
-     const freq=r.prob,rain=r.rain;
-     status=Number.isFinite(freq)&&freq>=60||Number.isFinite(rain)&&rain>=5?"歷史上較不利":Number.isFinite(freq)&&freq>=30||Number.isFinite(rain)&&rain>=2?"歷史上需留意降雨":"歷史上相對較有利";
-     reason=`歷史降雨頻率 ${Number.isFinite(freq)?freq.toFixed(0)+"%":"資料不足"}，日均雨量 ${Number.isFinite(rain)?rain.toFixed(1)+" mm":"資料不足"}；此為氣候統計，不能判定當日實際適打情況。`;
+     if(r.freezingRisk||r.snowRisk){
+      status="不適打";
+      const safetyReasons=[];
+      if(r.freezingRisk)safetyReasons.push("日最低溫估計 "+(Number.isFinite(r.low)?r.low.toFixed(1)+"°C":"≤0°C"));
+      if(r.snowRisk)safetyReasons.push("降雪／積雪逐日預報訊號");
+      reason="安全限制優先："+safetyReasons.join("、")+"；長期資料屬趨勢估計，請於出發前再確認。";
+     }else{
+      const freq=r.prob,rain=r.rain;
+      status=Number.isFinite(freq)&&freq>=60||Number.isFinite(rain)&&rain>=5?"歷史上較不利":Number.isFinite(freq)&&freq>=30||Number.isFinite(rain)&&rain>=2?"歷史上需留意降雨":"歷史上相對較有利";
+      reason=`歷史降雨頻率 ${Number.isFinite(freq)?freq.toFixed(0)+"%":"資料不足"}，日均雨量 ${Number.isFinite(rain)?rain.toFixed(1)+" mm":"資料不足"}；此為氣候統計，不能判定當日實際適打情況。`;
+     }
     }else{
      const indices=(hourly?.time||[]).map((t,i)=>String(t).slice(0,10)===r.date&&Number(String(t).slice(11,13))>=teeHour&&Number(String(t).slice(11,13))<teeHour+6?i:-1).filter(i=>i>=0);
      const vals=key=>indices.map(i=>hourly?.[key]?.[i]).filter(v=>Number.isFinite(v));
