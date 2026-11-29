@@ -34,6 +34,7 @@ test("Japan/Korea snapshot retains snow fields and missing values as null", () =
   assert.deepEqual(record.forecast.daily.fields.precipitation_probability_max, [10, null]);
   assert.equal(record.quality.snowRuleApplies, true);
   assert.equal(record.providerIssueTime, null);
+  assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades[0].grade, 3);
 });
 
 test("other six countries do not include snowfall fields or snow-based historical metrics", () => {
@@ -42,6 +43,7 @@ test("other six countries do not include snowfall fields or snow-based historica
   assert.equal("snow_depth_mean" in record.forecast.daily.fields, false);
   assert.equal(record.historicalClimateReference.days[0].snowfallMeanCm, null);
   assert.equal(record.quality.snowRuleApplies, false);
+  assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades[0].grade, 1);
 });
 
 test("snapshot keeps seasonal estimate separate from daily forecast and history", () => {
