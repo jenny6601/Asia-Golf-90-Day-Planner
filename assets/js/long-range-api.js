@@ -20,6 +20,40 @@ const MONTHLY=[
  "temperature_2m_mean","temperature_2m_anomaly","temperature_min24h_2m_mean","temperature_max24h_2m_mean","cloud_cover_mean","cloud_cover_anomaly",
  "sunshine_duration_mean","sunshine_duration_anomaly"
 ].join(",");
+
+const WEEKLY_SIGNAL_FIELDS=["precipitation_mean","precipitation_anomaly","precipitation_efi","precipitation_anomaly_gt0","temperature_2m_anomaly","wind_speed_10m_mean"];
+const MONTHLY_SIGNAL_FIELDS=["precipitation_mean","precipitation_anomaly","temperature_2m_anomaly","wind_speed_10m_mean","cloud_cover_anomaly","sunshine_duration_anomaly"];
+function validateSeasonalSection(section,kind){
+ if(!section||!Array.isArray(section.time)||!section.time.length)return {data:null,validCount:0,fieldCount:0,reason:"missing-time"};
+ const times=section.time.map(value=>String(value).slice(0,10));
+ const validDate=times.every(value=>/^\\d{4}-\\d{2}-\\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+"T00:00:00Z")));
+ const sorted=times.every((value,index)=>index===0||value>times[index-1]);
+ if(!validDate||!sorted)return {data:null,validCount:0,fieldCount:0,reason:"invalid-time-axis"};
+ const allowed=kind==="weekly"?WEEKLY_SIGNAL_FIELDS:MONTHLY_SIGNAL_FIELDS;
+ const data={time:times};
+ const usable=[];
+ for(const key of allowed){
+  const values=section[key];
+  if(Array.isArray(values)&&values.length===times.length&&values.some(value=>typeof value==="number"&&Number.isFinite(value))){
+   data[key]=values;
+   usable.push(key);
+  }
+ }
+ if(!usable.length)return {data:null,validCount:0,fieldCount:0,reason:"no-numeric-signal"};
+ return {data,validCount:times.length,fieldCount:usable.length,reason:null};
+}
+function validateSeasonalPayload(payload){
+ const weekly=validateSeasonalSection(payload?.weekly,"weekly");
+ const monthly=validateSeasonalSection(payload?.monthly,"monthly");
+ if(!weekly.data&&!monthly.data)throw new Error("未回傳有效的週／月季節訊號");
+ return {
+  weekly:weekly.data,monthly:monthly.data,
+  quality:{
+   weekly:{valid:!!weekly.data,periods:weekly.validCount,signalFields:weekly.fieldCount,reason:weekly.reason},
+   monthly:{valid:!!monthly.data,periods:monthly.validCount,signalFields:monthly.fieldCount,reason:monthly.reason}
+  }
+ };
+}
 export async function fetchOkinawaLongRange(fetchImpl=fetch){
  const points=await Promise.all(OKINAWA_LONG_RANGE_POINTS.map(async point=>{
   const params=new URLSearchParams({
@@ -32,8 +66,9 @@ export async function fetchOkinawaLongRange(fetchImpl=fetch){
   const response=await fetchImpl(`${ENDPOINT}?${params}`);
   if(!response.ok)throw new Error(`${point.label} 長期展望 API HTTP ${response.status}`);
   const payload=await response.json();
-  if(!payload.weekly?.time?.length && !payload.monthly?.time?.length)throw new Error(`${point.label} 未回傳週/月展望資料`);
-  return {point,latitude:payload.latitude,longitude:payload.longitude,elevation:payload.elevation,timezone:payload.timezone,model:payload.model??"ECMWF seasonal seamless (EC46 + SEAS5)",fetchedAt:new Date().toISOString(),weeklyUnits:payload.weekly_units??null,monthlyUnits:payload.monthly_units??null,weekly:payload.weekly??null,monthly:payload.monthly??null,daily:payload.daily??null,hourly:payload.hourly??null};
+  let validated;
+  try{validated=validateSeasonalPayload(payload)}catch(error){throw new Error(`${point.label} ${error.message}`)}
+  return {point,latitude:payload.latitude,longitude:payload.longitude,elevation:payload.elevation,timezone:payload.timezone,model:payload.model??"ECMWF seasonal seamless (EC46 + SEAS5)",fetchedAt:new Date().toISOString(),weeklyUnits:payload.weekly_units??null,monthlyUnits:payload.monthly_units??null,weekly:validated.weekly,monthly:validated.monthly,seasonalQuality:validated.quality,daily:payload.daily??null,hourly:payload.hourly??null};
  }));
  return {provider:"Open-Meteo Seasonal Forecast API",model:"ECMWF seasonal seamless (EC46 + SEAS5)",fetchedAt:new Date().toISOString(),timezone:"Asia/Tokyo",points};
 }
@@ -55,8 +90,8 @@ export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
  const {latitude,longitude,timezone}=historicalLocation(course);
  const params=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),weekly:WEEKLY,monthly:MONTHLY,daily:DAILY,hourly:HOURLY,forecast_days:"90",timezone,wind_speed_unit:"ms",precipitation_unit:"mm",temperature_unit:"celsius",models:"ecmwf_seasonal_seamless"});
  const response=await fetchImpl(ENDPOINT+"?"+params);if(!response.ok)throw new Error("長期趨勢 API HTTP "+response.status);
- const payload=await response.json();if(!payload.weekly?.time?.length&&!payload.monthly?.time?.length)throw new Error("未回傳長期趨勢資料");
- return {course,provider:"Open-Meteo Seasonal Forecast API",model:payload.model??"ECMWF seasonal seamless",timezone:payload.timezone||timezone,fetchedAt:new Date().toISOString(),weekly:payload.weekly??null,monthly:payload.monthly??null,daily:payload.daily??null,hourly:payload.hourly??null};
+ const payload=await response.json();const validated=validateSeasonalPayload(payload);
+ return {course,provider:"Open-Meteo Seasonal Forecast API",model:payload.model??"ECMWF seasonal seamless",timezone:payload.timezone||timezone,fetchedAt:new Date().toISOString(),weekly:validated.weekly,monthly:validated.monthly,seasonalQuality:validated.quality,daily:payload.daily??null,hourly:payload.hourly??null};
 }
 
 // Resolve every course to its subregion's single approved representative point.
