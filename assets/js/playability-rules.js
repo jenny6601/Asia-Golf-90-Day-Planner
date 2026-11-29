@@ -1,28 +1,24 @@
 // Shared daily safety overrides for all eight supported countries.
-// Snow is a hard override only for Japan and Korea; climatological frequency
-// is context, not evidence that a particular day will have snow.
+// Snow is a hard override only for Japan and Korea, based solely on an
+// actual forecast snow weather code; snowfall amount and snow depth are ignored.
 const SNOW_COUNTRIES=new Set(["JP","KR"]);
-const positive=value=>Number.isFinite(value)&&value>0;
 const SNOW_WEATHER_CODES=new Set([71,73,75,77,85,86]);
-export function assessEnvironmentalUnsuitability({countryCode,lowTemp,snowfall,snowDepth,weatherCodes}={}){
+export function assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes}={}){
  const freezingRisk=Number.isFinite(lowTemp)&&lowTemp<=0;
  const codes=Array.isArray(weatherCodes)?weatherCodes:[weatherCodes];
- const snowCodeRisk=codes.some(code=>SNOW_WEATHER_CODES.has(code));
- const snowRisk=SNOW_COUNTRIES.has(countryCode)&&(positive(snowfall)||positive(snowDepth)||snowCodeRisk);
+ const snowRisk=SNOW_COUNTRIES.has(countryCode)&&codes.some(code=>SNOW_WEATHER_CODES.has(Number(code)));
  return {freezingRisk,snowRisk,unsuitable:freezingRisk||snowRisk};
 }
 
 /**
- * Daily forecast snow signals are actionable; climatological snow normals are
- * not evidence of snowfall on a particular date. Temperature safety applies
- * to both forecast and long-range daily estimates.
+ * Only actual daily forecast weather codes can trigger snow unsuitability.
+ * Historical/seasonal snowfall normals are context, not a daily forecast.
+ * Temperature safety applies to forecasts and long-range daily estimates.
  */
-export function assessDailyEnvironmentalUnsuitability({countryCode,lowTemp,snowfall,snowDepth,weatherCodes,actualForecast=false}={}){
+export function assessDailyEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes,actualForecast=false}={}){
  return assessEnvironmentalUnsuitability({
   countryCode,
   lowTemp,
-  snowfall:actualForecast?snowfall:null,
-  snowDepth:actualForecast?snowDepth:null,
   weatherCodes:actualForecast?weatherCodes:[]
  });
 }
