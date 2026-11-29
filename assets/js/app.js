@@ -782,6 +782,8 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  // analogue explicitly rather than presenting every seasonal tile as "資料不足".
  const historicalMeanTemp=Number.isFinite(high)&&Number.isFinite(low)?(high+low)/2:null;
  // Use ERA5 snowfall reanalysis when available; never infer snowfall from rainfall.
+ const snowRegionId=group.courses?.[0]?.regionalClimate?.subregionId||group.courses?.[0]?.regionalSubregionId||group.courses?.[0]?.subregionId||"";
+ const snowApplicable=/^(JP|KR)-/.test(snowRegionId);
  const historicalSnowfallCm=avg(hist,"snowfallCm"),historicalSnowfallDays=avg(hist,"snowfallDays");
  const hasSnowData=Number.isFinite(historicalSnowfallCm)&&Number.isFinite(historicalSnowfallDays);
  const snowClimateLabel=hasSnowData?
@@ -801,10 +803,11 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   ["季節模式雲量（歷史資料未擷取）",cloud," %"],
   ["歷史月平均最高溫",high," °C"],["歷史月平均最低溫",low," °C"],
   ["歷史月降雨量",historicalRain," mm"],["歷史月降雨日數（≥1 mm）",rainDays," 日"],
-  ["歷史月平均日雨量",dailyRain," mm／日"],["歷史月最高單日雨量",maxRain," mm"],["ERA5 歷史月累計降雪量",historicalSnowfallCm," cm"],["ERA5 歷史降雪日數（≥0.1 cm）",historicalSnowfallDays," 日"]
+  ["歷史月平均日雨量",dailyRain," mm／日"],["歷史月最高單日雨量",maxRain," mm"]
  ];
+ if(snowApplicable)statItems.push(["ERA5 歷史月累計降雪量",historicalSnowfallCm," cm"],["ERA5 歷史降雪日數（≥0.1 cm）",historicalSnowfallDays," 日"]);
  for(const [label,value,unit] of statItems){const item=node("article",undefined,"monthly-analysis-stat");const shown=Number.isFinite(value)?value.toFixed(1)+unit:(label.includes("距平")?"無歷史距平可替代":label.startsWith("ERA5 歷史")?"此分區尚無降雪資料":"此資料來源未提供");item.append(node("small",label),node("strong",shown));stats.append(item)}
- title.append(node("p","❄️ "+snowClimateLabel+"："+snowClimateDetail,"monthly-source-note"));
+ if(snowApplicable)title.append(node("p","❄️ "+snowClimateLabel+"："+snowClimateDetail,"monthly-source-note"));
  title.append(stats);
  const coverage=node("p","資料覆蓋：季節模式月資料 "+season.length+"/"+(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length+" 個球場；ERA5 歷史月統計 "+hist.length+"/"+(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length+" 個球場。季節模式缺值時以歷史統計作參考，不代表季節預報。","monthly-source-note");
  title.append(coverage);
