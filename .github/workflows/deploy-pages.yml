@@ -36,6 +36,12 @@ jobs:
         with:
           ref: phase1-station-independent-multisource
           path: asia-app-source
+      - name: Run eight-country application tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify playability safety rules
+        run: cd asia-app-source && npm test
       # Include D17-D90 temperature fallback fix from the validated application source.
       - name: Add eight-country App without replacing existing root
         run: |
@@ -45,14 +51,17 @@ jobs:
           mkdir -p asia-eight-country
           cp -a /tmp/asia-app-package/full-app/. asia-eight-country/
           cp asia-app-source/assets/js/app.js asia-eight-country/assets/js/app.js
+          cp asia-app-source/assets/js/playability-rules.js asia-eight-country/assets/js/playability-rules.js
           cp asia-app-source/assets/js/long-range-api.js asia-eight-country/assets/js/long-range-api.js
           cp asia-app-source/assets/css/style.css asia-eight-country/assets/css/style.css
           # Bust mobile browser caches so the repaired stylesheet and script are actually reloaded.
           sed -i 's/asia-golf-validation-subregion-registry-v4/asia-golf-contrast-snow-v5/g' asia-eight-country/index.html
           node --check asia-eight-country/assets/js/app.js
+          node --check asia-eight-country/assets/js/playability-rules.js
           node --check asia-eight-country/assets/js/long-range-api.js
           test -s asia-eight-country/index.html
           test -s asia-eight-country/assets/js/app.js
+          test -s asia-eight-country/assets/js/playability-rules.js
           test -s asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
