@@ -1,0 +1,28 @@
+name: Okinawa EC46 D44-D45 daily signal probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Probe four Okinawa regions using native EC46 daily fields
+        run: node scripts/probe_okinawa_ec46_d44_d45_daily.mjs
+      - name: Upload Okinawa probe report
+        uses: actions/upload-artifact@v4
+        with:
+          name: okinawa-ec46-d44-d45-daily-probe
+          path: artifacts/okinawa-ec46-d44-d45-daily-probe.json
+          if-no-files-found: error
+          retention-days: 3
