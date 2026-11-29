@@ -28,6 +28,7 @@ jobs:
           node --test tests/recommendation-display-policy.test.mjs
           node --test tests/monthly-top3-display-adapter.test.mjs
           node --test tests/monthly-top3-data-loader.test.mjs
+          node --test tests/monthly-top3-app-integration.test.mjs
       - name: Download source Top 3 data
         uses: actions/download-artifact@v4
         with:
