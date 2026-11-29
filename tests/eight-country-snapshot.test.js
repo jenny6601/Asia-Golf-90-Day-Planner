@@ -49,6 +49,28 @@ test("other six countries do not include snowfall fields or snow-based historica
   assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades.find(day => day.date === "2026-12-17").grade, 1);
 });
 
+test("a provider-partial D16 does not invalidate complete D01-D15 coverage", () => {
+  const time = Array.from({ length: 16 }, (_, index) =>
+    new Date(Date.UTC(2026, 10, 30 + index, 12)).toISOString().slice(0, 10));
+  const values = Array(16).fill(1);
+  const record = buildEightCountrySnapshotRecord({
+    ...base,
+    forecastDaily: {
+      time,
+      precipitation_probability_max: values,
+      precipitation_sum: [...values.slice(0, 15), null],
+      temperature_2m_min: values,
+      temperature_2m_max: values,
+      snowfall_sum: [...values.slice(0, 15), null],
+      snow_depth_mean: [...values.slice(0, 15), null]
+    }
+  });
+  assert.equal(record.quality.forecastFirst15DaysComplete, true);
+  assert.equal(record.quality.forecastDay16HasMissingValues, true);
+  assert.equal(record.quality.forecastDailyFieldsComplete, false);
+  assert.equal(record.forecast.daily.fields.precipitation_sum[15], null);
+});
+
 test("snapshot keeps seasonal estimate separate from daily forecast and history", () => {
   const record = buildEightCountrySnapshotRecord(base);
   assert.equal(record.longRangeEstimate.isDeterministicDailyForecast, false);
