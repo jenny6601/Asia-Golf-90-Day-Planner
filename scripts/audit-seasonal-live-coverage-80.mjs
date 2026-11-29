@@ -2,10 +2,10 @@
 /**
  * Read-only live coverage audit for the eight-country seasonal forecast engine.
  *
- * Samples one regional representative point per country, plus every Okinawa
- * subregion as a separate geography. It never changes App data or deployments.
+ * Audits all 80 eligible regional representative points across eight countries.
+ * It never changes App data or deployments.
  *
- * Run: node scripts/audit-seasonal-live-coverage.mjs
+ * Run: node scripts/audit-seasonal-live-coverage-80.mjs
  * Optional: SEASONAL_AUDIT_TIMEOUT_MS=60000 node scripts/audit-seasonal-live-coverage.mjs
  */
 import { readFile, mkdir, writeFile } from "node:fs/promises";
@@ -296,7 +296,7 @@ async function main() {
   console.log(`\nAudit report: ${path.relative(ROOT, OUTPUT_PATH)}`);
   console.log(`Summary: ${summary.successfulRequests}/${summary.auditedRegionCount} requests; ${summary.usableRegions} regions with both forecast windows usable.`);
 
-  if (summary.failedRequests > 0 || summary.usablePoints !== summary.sampledPointCount) {
+  if (summary.failedRequests > 0 || summary.usableRegions !== summary.auditedRegionCount) {
     process.exitCode = 1;
   }
 }
