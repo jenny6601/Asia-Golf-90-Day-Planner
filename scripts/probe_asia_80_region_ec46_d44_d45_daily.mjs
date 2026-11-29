@@ -5,7 +5,9 @@ const ROOT = new URL("../", import.meta.url);
 const REGISTRY_URL = new URL("config/global/weather-subregions.json", ROOT);
 const ENDPOINT = "https://seasonal-api.open-meteo.com/v1/seasonal";
 const COUNTS = { JP:37, KR:6, CN:7, VN:6, TH:7, MY:8, SG:1, ID:8 };
-const FIELDS = ["precipitation_sum","temperature_2m_max","temperature_2m_min"];
+const DAILY_FIELDS = ["weather_code","temperature_2m_min","temperature_2m_max"];
+const SNOW_COUNTRIES = new Set(["JP","KR"]);
+const SNOW_CODES = new Set([71,73,75,77,85,86]);
 const finite = value => typeof value === "number" && Number.isFinite(value);
 const addDays = (date,days) => {
   const d=new Date(date+"T12:00:00Z");
@@ -30,12 +32,26 @@ async function mapLimit(items,limit,fn) {
 async function fetchDaily(point,timezone) {
   const params=new URLSearchParams({
     latitude:String(point.latitude),longitude:String(point.longitude),
-    daily:FIELDS.join(","),forecast_days:"46",models:"ecmwf_ec46",
-    timezone,precipitation_unit:"mm",temperature_unit:"celsius"
+    daily:DAILY_FIELDS.join(","),hourly:"snowfall",forecast_days:"46",
+    models:"ecmwf_ec46",timezone,precipitation_unit:"mm",temperature_unit:"celsius"
   });
   const response=await fetch(ENDPOINT+"?"+params);
   if(!response.ok) throw new Error("Seasonal API HTTP "+response.status);
   return response.json();
+}
+function snowEvidenceForDate(payload,date) {
+  const times=Array.isArray(payload.hourly?.time)?payload.hourly.time:[];
+  const values=Array.isArray(payload.hourly?.snowfall)?payload.hourly.snowfall:[];
+  const indexes=[];
+  times.forEach((time,index)=>{if(String(time).slice(0,10)===date)indexes.push(index);});
+  const validValues=indexes.map(index=>values[index]).filter(finite);
+  const snowfallSum=validValues.length?validValues.reduce((sum,value)=>sum+value,0):null;
+  return {
+    hourlySnowfallSamples:validValues.length,
+    hourlySnowfallSumCm:snowfallSum,
+    snowfallObservedInForecast:finite(snowfallSum)&&snowfallSum>0,
+    hourlySnowfallAvailable:validValues.length>0
+  };
 }
 const registry=JSON.parse(await fs.readFile(REGISTRY_URL,"utf8"));
 const groups=registry.countries||[];
@@ -58,29 +74,45 @@ const prepared=await mapLimit(regions,4,async region=>{
   const times=Array.isArray(daily.time)?daily.time:[];
   const records=dates.map(date=>{
     const index=times.indexOf(date);
-    const fields=Object.fromEntries(FIELDS.map(key=>[key,index>=0&&finite(daily[key]?.[index])?daily[key][index]:null]));
-    return {date,leadDay:lead(date,today),available:Object.values(fields).some(finite),fields};
+    const fields=Object.fromEntries(DAILY_FIELDS.map(key=>[key,index>=0&&finite(daily[key]?.[index])?daily[key][index]:null]));
+    const snow=SNOW_COUNTRIES.has(region.countryCode)?snowEvidenceForDate(payload,date):null;
+    const weatherCodeSnow=SNOW_COUNTRIES.has(region.countryCode)&&SNOW_CODES.has(Number(fields.weather_code));
+    const dailySafetyAvailable=finite(fields.temperature_2m_min)&&(
+      !SNOW_COUNTRIES.has(region.countryCode)||
+      (snow?.hourlySnowfallAvailable&&fields.weather_code!==null)
+    );
+    return {
+      date,leadDay:lead(date,today),fields,
+      snow:snow?{...snow,weatherCodeSnow,snowRisk:snow.snowfallObservedInForecast||weatherCodeSnow}:null,
+      safetyEvidence:{minimumTemperatureAvailable:finite(fields.temperature_2m_min),snowEvidenceAvailable:!SNOW_COUNTRIES.has(region.countryCode)||(snow?.hourlySnowfallAvailable&&fields.weather_code!==null),dailySafetyAvailable}
+    };
   });
   return {
     countryCode:region.countryCode,subregionId:region.id,label:region.label||region.subregion||region.id,
-    today,timezone:payload.timezone||timezone,model:payload.model||"ecmwf_ec46",
-    records
+    today,timezone:payload.timezone||timezone,model:payload.model||"ecmwf_ec46",records
   };
 });
 const failures=prepared.map((row,i)=>row?.error?{countryCode:regions[i].countryCode,subregionId:regions[i].id,error:row.error}:null).filter(Boolean);
 const valid=prepared.filter(row=>row&&!row.error);
-const summary={
-  expectedRegions:80,successfulRegions:valid.length,failedRegions:failures.length,
-  D44:{available:valid.filter(row=>row.records[0]?.available).length,expected:80},
-  D45:{available:valid.filter(row=>row.records[1]?.available).length,expected:80}
-};
+const summary={expectedRegions:80,successfulRegions:valid.length,failedRegions:failures.length};
+for(let index=0;index<2;index++){
+  const key=index===0?"D44":"D45";
+  const rows=valid.map(row=>row.records[index]);
+  summary[key]={
+    temperatureMinAvailable:rows.filter(row=>row.safetyEvidence.minimumTemperatureAvailable).length,
+    dailySafetyAvailable:rows.filter(row=>row.safetyEvidence.dailySafetyAvailable).length,
+    jpKrSnowEvidenceAvailable:valid.filter(row=>SNOW_COUNTRIES.has(row.countryCode)).filter(row=>row.records[index].safetyEvidence.snowEvidenceAvailable).length,
+    jpKrExpected:43
+  };
+}
 const report={
-  schemaVersion:1,generatedAt:new Date().toISOString(),
+  schemaVersion:2,generatedAt:new Date().toISOString(),
   provider:"Open-Meteo Seasonal Forecast API",model:"ECMWF EC46",
-  purpose:"80-region native daily EC46 probe for D44-D45; kept separate from weekly EC46 and ERA5 normals",
-  fields:FIELDS,countryCounts:counts,summary,failures,regions:valid
+  purpose:"80-region D44-D45 daily minimum-temperature and JP/KR snowfall-evidence availability probe; not a suitability recommendation",
+  dailyFields:DAILY_FIELDS,hourlyFields:["snowfall"],snowCountries:[...SNOW_COUNTRIES],
+  snowWeatherCodes:[...SNOW_CODES],countryCounts:counts,summary,failures,regions:valid
 };
 await fs.mkdir("artifacts",{recursive:true});
 await fs.writeFile("artifacts/asia-80-region-ec46-d44-d45-daily-probe.json",JSON.stringify(report,null,2));
 console.log(JSON.stringify({summary,countryCounts:counts,failures}));
-if(failures.length||summary.D44.available!==80||summary.D45.available!==80) process.exitCode=1;
+if(failures.length||summary.D44.dailySafetyAvailable!==80||summary.D45.dailySafetyAvailable!==80) process.exitCode=1;
