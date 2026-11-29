@@ -29,6 +29,9 @@ const batchName=index=>"batch-"+String(index+1).padStart(2,"0")+".json";
 const partialName=(index,part)=>"batch-"+String(index+1).padStart(2,"0")+"-part-"+String(part+1).padStart(2,"0")+".json";
 const partialUrl=(index,part)=>new URL(partialName(index,part),CHECKPOINT_DIR);
 const partialPath=(index,part)=>CHECKPOINT_PATH+"/"+partialName(index,part);
+const regionPartialName=(index,regionIndex)=>"batch-"+String(index+1).padStart(2,"0")+"-region-"+String(regionIndex+1).padStart(2,"0")+".json";
+const regionPartialUrl=(index,regionIndex)=>new URL(regionPartialName(index,regionIndex),CHECKPOINT_DIR);
+const regionPartialPath=(index,regionIndex)=>CHECKPOINT_PATH+"/"+regionPartialName(index,regionIndex);
 const batchPath=index=>CHECKPOINT_PATH+"/"+batchName(index);
 const batchUrl=index=>new URL(batchName(index),CHECKPOINT_DIR);
 const finiteOrNull=value=>value===null||Number.isFinite(value);
@@ -108,6 +111,36 @@ async function savePartial(index,partIndex,part,partRegions){
     execFileSync("git",["commit","-m","Save ERA5 partial checkpoint "+(index+1)+"/8 group "+(partIndex+1)],{stdio:"inherit"});
     execFileSync("git",["push","origin",BRANCH],{stdio:"inherit"});
     console.log("Partial checkpoint committed to",BRANCH);
+  }
+}
+async function loadRegionPartial(index,regionIndex,region){
+  try{
+    const checkpoint=JSON.parse(await fs.readFile(regionPartialUrl(index,regionIndex),"utf8"));
+    if(checkpoint?.schemaVersion!==1||checkpoint?.referencePeriod!=="1991-2020"||
+       checkpoint?.batchIndex!==index||checkpoint?.regionIndex!==regionIndex||
+       checkpoint?.regionId!==region.id||!checkpoint.regions||Object.keys(checkpoint.regions).length!==1)
+      throw new Error("Single-region checkpoint metadata mismatch");
+    validateRegion(checkpoint.regions[region.id],region);
+    console.log("Validated saved single-region checkpoint:",regionPartialName(index,regionIndex));
+    return checkpoint;
+  }catch(error){
+    if(error.code!=="ENOENT")console.warn("Single-region checkpoint invalid; only this region will be downloaded again:",region.id,error.message);
+    return null;
+  }
+}
+async function saveRegionPartial(index,regionIndex,region,regionMap){
+  const checkpoint={schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",referencePeriod:"1991-2020",batchIndex:index,regionIndex,regionId:region.id,savedAt:new Date().toISOString(),regions:regionMap};
+  validateRegion(regionMap[region.id],region);
+  await fs.mkdir(CHECKPOINT_DIR,{recursive:true});
+  const temp=new URL(regionPartialName(index,regionIndex)+".tmp",CHECKPOINT_DIR);
+  await fs.writeFile(temp,JSON.stringify(checkpoint));
+  await fs.rename(temp,regionPartialUrl(index,regionIndex));
+  console.log("Single-region checkpoint saved and validated:",regionPartialName(index,regionIndex));
+  if(process.env.GITHUB_ACTIONS==="true"){
+    execFileSync("git",["add",regionPartialPath(index,regionIndex)],{stdio:"inherit"});
+    execFileSync("git",["commit","-m","Save ERA5 region checkpoint "+(index+1)+"/8 "+region.id],{stdio:"inherit"});
+    execFileSync("git",["push","origin",BRANCH],{stdio:"inherit"});
+    console.log("Single-region checkpoint committed to",BRANCH);
   }
 }
 async function saveCheckpoint(index,batch,batchRegions){
@@ -212,22 +245,33 @@ for(let offset=0;offset<regions.length;offset+=BATCH_SIZE){
   }
   console.log("Preparing ERA5 batch",index+1,"of 8:",batch.map(x=>x.id).join(", "));
   const batchRegions={};
-  for(let partOffset=0,partIndex=0;partOffset<batch.length;partOffset+=REQUEST_GROUP_SIZE,partIndex++){
-    const part=batch.slice(partOffset,partOffset+REQUEST_GROUP_SIZE);
-    const savedPart=await loadPartial(index,partIndex,part);
-    if(savedPart){
-      Object.assign(batchRegions,savedPart.regions);
-      console.log("Skipping completed ERA5 request group",partIndex+1,"of",Math.ceil(batch.length/REQUEST_GROUP_SIZE));
+  // Backward-compatible resume: keep valid two-region checkpoints already saved.
+  // If a legacy pair is missing, download and checkpoint each region independently.
+  for(let pairOffset=0,partIndex=0;pairOffset<batch.length;pairOffset+=2,partIndex++){
+    const pair=batch.slice(pairOffset,pairOffset+2);
+    const savedPair=await loadPartial(index,partIndex,pair);
+    if(savedPair){
+      Object.assign(batchRegions,savedPair.regions);
+      console.log("Skipping previously completed ERA5 pair checkpoint",partIndex+1,"of",Math.ceil(batch.length/2));
       continue;
     }
-    console.log("Downloading ERA5 request group",partIndex+1,"of",Math.ceil(batch.length/REQUEST_GROUP_SIZE),":",part.map(x=>x.id).join(", "));
-    const payloads=await fetchBatch(part);
-    const partRegions={};
-    for(let j=0;j<part.length;j++)partRegions[part[j].id]=buildRegion(part[j],payloads[j]?.daily);
-    await savePartial(index,partIndex,part,partRegions);
-    Object.assign(batchRegions,partRegions);
-    console.log("ERA5 regions durably checkpointed:",Object.keys(batchRegions).length,"/",batch.length,"in batch",index+1);
-    if(partOffset+REQUEST_GROUP_SIZE<batch.length)await sleep(3000);
+    for(let j=0;j<pair.length;j++){
+      const region=pair[j],regionIndex=pairOffset+j;
+      const savedRegion=await loadRegionPartial(index,regionIndex,region);
+      if(savedRegion){
+        Object.assign(batchRegions,savedRegion.regions);
+        console.log("Skipping previously completed single-region checkpoint:",region.id);
+        continue;
+      }
+      console.log("Downloading ERA5 region independently:",region.id,"(batchindex+1,"region",regionIndex+1,"of",batch.length+")");
+      const payloads=await fetchBatch([region]);
+      const regionResult=buildRegion(region,payloads[0]?.daily);
+      const regionMap={[region.id]:regionResult};
+      await saveRegionPartial(index,regionIndex,region,regionMap);
+      Object.assign(batchRegions,regionMap);
+      console.log("ERA5 region durably checkpointed:",region.id,"; batch progress",Object.keys(batchRegions).length,"/",batch.length);
+      if(regionIndex<batch.length-1)await sleep(3000);
+    }
   }
   if(Object.keys(batchRegions).length!==batch.length)throw new Error("ERA5 batch partial checkpoint merge failed: "+batchName(index));
   await saveCheckpoint(index,batch,batchRegions);
