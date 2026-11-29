@@ -5,6 +5,13 @@ import {fetchCourseHistoricalMonthlyClimate,fetchCourseHistoricalWeekNormals} fr
 
 const registry=JSON.parse(readFileSync(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8"));
 const allRegions=registry.countries.flatMap(country=>(country.subregions||[]).map(region=>({id:region.id,countryCode:country.countryCode})));
+const allSubregions=registry.countries.flatMap(country=>(country.subregions||[]).map(region=>({...region,countryCode:country.countryCode})));
+const publishedBaseline=JSON.parse(readFileSync(new URL("../public/data/long-range/era5-1991-2020-normals.json",import.meta.url),"utf8"));
+const publishedSnow=JSON.parse(readFileSync(new URL("../public/data/long-range/era5-1991-2020-snow-normals.json",import.meta.url),"utf8"));
+const publishedFetch=async url=>{
+ const path=new URL(url).pathname;
+ return {ok:true,json:async()=>path.endsWith("snow-normals.json")?publishedSnow:publishedBaseline};
+};
 function baselineDataset(){
  const daily=Array.from({length:365},(_,i)=>({
   dayOfYear:i+1,sampleDays:{rain:900,high:900,low:900},rainSampleYears:30,temperatureSampleYears:30,
@@ -110,4 +117,33 @@ test("unknown static subregion fails closed instead of silently using another re
  const unknown=course("XX-UNKNOWN");
  const fetchImpl=async()=>({ok:true,json:async()=>baselineDataset()});
  await assert.rejects(fetchCourseHistoricalWeekNormals(unknown,["2027-01-15"],fetchImpl),/缺少有效分區/);
+});
+
+
+test("all 80 published regional baselines load through monthly and weekly App adapters",async()=>{
+ assert.equal(publishedBaseline.regionCount,80);
+ assert.equal(publishedSnow.regionCount,43);
+ for(const region of allSubregions){
+  const point=region.candidateCoordinates;
+  const selected={id:region.representativeCourseId,subregionId:region.id,regionalClimate:{
+   subregionId:region.id,
+   representativePoint:{latitude:point.latitude,longitude:point.longitude},
+   timezone:point.timezone
+  }};
+  const monthly=await fetchCourseHistoricalMonthlyClimate(selected,publishedFetch);
+  assert.equal(monthly.source,"stored-80-region-era5-normals",region.id);
+  assert.equal(monthly.monthly.length,12,region.id);
+  assert.ok(monthly.monthly.every(x=>Number.isFinite(x.rain)&&Number.isFinite(x.high)&&Number.isFinite(x.low)),region.id+" monthly rain/temperature");
+  const weekly=await fetchCourseHistoricalWeekNormals(selected,["2027-01-15","2027-07-15"],publishedFetch);
+  assert.equal(weekly.source,"stored-80-region-era5-normals",region.id);
+  assert.equal(weekly.days.length,2,region.id);
+  assert.ok(weekly.days.every(x=>Number.isFinite(x.rainMean)&&Number.isFinite(x.rainFrequency)&&Number.isFinite(x.highMean)&&Number.isFinite(x.lowMean)&&x.sampleYears===30),region.id+" weekly normals");
+  if(["JP","KR"].includes(region.countryCode)){
+   assert.ok(monthly.monthly.every(x=>Number.isFinite(x.snowfallCm)&&Number.isFinite(x.snowfallDays)),region.id+" monthly snow");
+   assert.ok(weekly.days.every(x=>Number.isFinite(x.snowfallMeanCm)&&Number.isFinite(x.snowfallDayFrequency)),region.id+" weekly snow");
+  }else{
+   assert.ok(monthly.monthly.every(x=>x.snowfallCm===null&&x.snowfallDays===null),region.id+" no non-JP/KR monthly snow");
+   assert.ok(weekly.days.every(x=>x.snowfallMeanCm===null&&x.snowfallDayFrequency===null),region.id+" no non-JP/KR weekly snow");
+  }
+ }
 });
