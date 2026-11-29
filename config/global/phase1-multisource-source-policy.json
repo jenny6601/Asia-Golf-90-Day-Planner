@@ -122,13 +122,13 @@
     },
     {
       "sourceId": "VISUAL_CROSSING",
-      "status": "adapter-exists-in-taiwan-pwa-not-yet-integrated-in-asia-app",
+      "status": "asia-private-collector-implemented-live-credentials-and-run-pending",
       "role": "independent short-range comparison up to 15 days",
       "credentialPolicy": "VISUAL_CROSSING_API_KEY must remain a server-side GitHub Actions secret; never expose in browser."
     },
     {
       "sourceId": "FORECA",
-      "status": "pilot-adapter-exists-in-taiwan-pwa-not-yet-integrated-in-asia-app",
+      "status": "asia-private-collector-implemented-live-credentials-and-run-pending",
       "role": "independent short-range comparison; hourly up to 7 days and daily up to 14 days",
       "credentialPolicy": "FORECA_API_KEY must remain server-side. Existing pilot keeps raw output as a private workflow artifact until licence permits broader distribution; do not publish raw Foreca data to a public cache or browser before licence clearance."
     }
