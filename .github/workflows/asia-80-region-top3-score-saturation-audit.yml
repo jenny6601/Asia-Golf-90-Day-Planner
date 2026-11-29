@@ -1,0 +1,41 @@
+name: Asia 80-region Top 3 score saturation audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful App integration preview Run ID"
+        required: true
+        default: "46280540422"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  score-saturation-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run score saturation unit tests
+        run: node --test tests/score-saturation-audit.test.mjs
+      - name: Download the exact Run 21 integrated preview artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-90-app-data-integration-preview
+          path: artifacts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+      - name: Audit score-floor saturation and rank ties
+        run: node scripts/audit_asia_80_region_top3_score_saturation.mjs artifacts/data/asia-80-region-monthly-top3-display-policy.json artifacts/asia-80-region-top3-score-saturation-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-top3-score-saturation-audit
+          path: artifacts/asia-80-region-top3-score-saturation-audit.json
+          if-no-files-found: error
