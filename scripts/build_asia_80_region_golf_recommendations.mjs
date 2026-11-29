@@ -26,6 +26,11 @@ await fs.writeFile(outputPath,JSON.stringify(report,null,2));
 console.log(JSON.stringify({
  totalRegions:report.totalRegions,
  summary:report.summary,
- globalTopWindows:report.globalTopWindows.map(({rank,countryCode,subregionId,startDate,endDate,golfDates,planningScore,confidence})=>({rank,countryCode,subregionId,startDate,endDate,golfDates,planningScore,confidence})),
- byCountry:Object.fromEntries(Object.entries(report.byCountry).map(([code,value])=>[code,value.recommendations.map(({rank,subregionId,startDate,endDate,planningScore,confidence})=>({rank,subregionId,startDate,endDate,planningScore,confidence}))]))
+ regions:report.regions.map(region=>({
+  countryCode:region.countryCode,subregionId:region.subregionId,
+  monthlyRecommendations:region.monthlyRecommendations.map(month=>({
+   month:month.month,status:month.status,
+   recommendations:month.recommendations.map(({rank,startDate,endDate,golfDates,planningScore,confidence})=>({rank,startDate,endDate,golfDates,planningScore,confidence}))
+  }))
+ }))
 }));
