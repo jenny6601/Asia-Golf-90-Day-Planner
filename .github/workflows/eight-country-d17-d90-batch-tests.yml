@@ -21,4 +21,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/regional-long-range-outlook.test.js tests/weekly-seasonal-outlook.test.js tests/monthly-seasonal-outlook.test.js tests/eight-country-regional-outlooks.test.js
+      - run: node --test tests/regional-long-range-outlook.test.js tests/weekly-seasonal-outlook.test.js tests/monthly-seasonal-outlook.test.js tests/eight-country-regional-outlooks.test.js tests/validate-asia-80-region-d17-d90-integrity.test.mjs
