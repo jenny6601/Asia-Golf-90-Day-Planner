@@ -521,7 +521,7 @@ function appendMonthlyTop3Panel(container,group,month){
  const body=node("div",undefined,"monthly-top3-app-list");
  body.append(node("p","正在讀取本分區推薦資料…","monthly-analysis-note"));
  panel.append(body);container.append(panel);
- getAppMonthlyTop3Selection({countryCode:group.country,subregionId:group.subregionId,month,subregion:{id:group.subregionId,countryCode:group.country,label:group.subregion}})
+ getAppMonthlyTop3Selection({countryCode:group.country,subregionId:group.subregionId,month,subregion:{id:group.subregionId,countryCode:group.country,label:group.subregion},url:"./public/data/asia-80-region-monthly-top3-display-policy.json"})
   .then(model=>{
    body.replaceChildren();
    if(!model){body.append(node("p","本月份尚無可用的 Top 3 推薦資料。","monthly-analysis-note"));return}
