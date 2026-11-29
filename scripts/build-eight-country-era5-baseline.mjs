@@ -197,7 +197,7 @@ async function fetchBatch(batch){
         await sleep(Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:Math.min(120000,10000*Math.pow(2,attempt)));
       }catch(error){
         lastError=error;
-        if(error.message?.startsWith("ERA5 HTTP ")&&!/429|5\\d\\d/.test(error.message))throw error;
+        if(error.message?.startsWith("ERA5 HTTP ")&&!/429|5\d\d/.test(error.message))throw error;
         const delay=Math.min(60000,8000*Math.pow(2,attempt))+Math.floor(Math.random()*3000);
         console.warn("ERA5 period",period.start,period.end,"attempt",attempt+1,"failed:",error.cause?.code||error.message,"retry in",delay,"ms");
         if(attempt<6)await sleep(delay);
