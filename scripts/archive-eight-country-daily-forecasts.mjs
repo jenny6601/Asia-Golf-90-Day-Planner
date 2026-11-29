@@ -3,6 +3,7 @@ import { fetchCourseForecast } from "../assets/js/weather-api.js";
 import { fetchCourseSeasonalForecast, fetchCourseHistoricalWeekNormals } from "../assets/js/long-range-api.js";
 import { buildDailyClimateOutlook } from "../assets/js/daily-climate-outlook.js";
 import { buildEightCountrySnapshotRecord } from "../assets/js/eight-country-snapshot.js";
+import { partitionLiveValidationSubregions } from "../assets/js/live-validation-scope.js";
 
 const branchDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const countryOrder = ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"];
@@ -53,8 +54,17 @@ if (countries.length !== 8 || regions.length !== 80) {
 
 const records = [];
 const referenceDates = [];
+const { excluded: excludedOkinawaRegions } = partitionLiveValidationSubregions(regions);
+const excludedOkinawaIds = new Set(excludedOkinawaRegions.map(region => region.id));
 for (let index = 0; index < regions.length; index++) {
   const region = regions[index];
+  if (excludedOkinawaIds.has(region.id)) {
+    records.push({ countryCode: region.countryCode, subregionId: region.id,
+      subregionName: region.label || region.subregion || region.id,
+      scopeStatus: "excluded-okinawa-live-validation", status: "excluded",
+      errors: [], snapshot: null });
+    continue;
+  }
   const baseCourse = courseById.get(region.representativeCourseId);
   const point = region.candidateCoordinates;
   const timezone = point?.timezone || baseCourse?.timezone || null;
@@ -63,7 +73,7 @@ for (let index = 0; index < regions.length; index++) {
   const resultRecord = {
     countryCode: region.countryCode, subregionId: region.id,
     subregionName: region.label || region.subregion || region.id,
-    asOfLocalDate, status: "failed", errors: [], snapshot: null
+    scopeStatus: "included", asOfLocalDate, status: "failed", errors: [], snapshot: null
   };
   try {
     if (!baseCourse || !finite(point?.latitude) || !finite(point?.longitude) || !timezone) {
@@ -153,7 +163,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   localDateRange: referenceDates.length ? { earliest: referenceDates.sort()[0], latest: referenceDates.at(-1) } : null,
   scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length, liveValidationSubregions: includedRecords.length, excludedOkinawaSubregions: excludedOkinawa },
-  method: "One representative point per subregion. D01-D15 core daily fields are the completeness gate; D16 is retained with provider nulls when the endpoint has not populated all fields. Each record stores D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snowfall; other six countries do not apply snow rules. Missing values remain null.",
+  method: "One representative point per active subregion. The five Okinawa subregions are excluded from live API validation by prior decision; their static historical climatology remains in the 80-region registry. D01-D15 core daily fields are the completeness gate; D16 is retained with provider nulls when the endpoint has not populated all fields. Each record stores D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snowfall; other six countries do not apply snow rules. Missing values remain null.",
   counts: { complete, partial, failed, excludedByScope: excludedOkinawa, total: records.length },
   allRegionsComplete: complete === includedRecords.length,
   records
