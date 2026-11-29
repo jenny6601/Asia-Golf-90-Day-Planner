@@ -1,0 +1,173 @@
+import { classifyMonthlyDay, summarizeMonthlyWeather } from "./monthly-weather-summary.js";
+
+export const EIGHT_COUNTRY_SNAPSHOT_SCHEMA_VERSION = 1;
+const DAILY_FIELDS = [
+  "precipitation_probability_max",
+  "precipitation_sum",
+  "temperature_2m_min",
+  "temperature_2m_max"
+];
+const SNOW_FIELDS = ["snowfall_sum", "snow_depth_mean"];
+const WEEKLY_FIELDS = [
+  "precipitation_mean", "precipitation_anomaly", "precipitation_efi",
+  "precipitation_anomaly_gt0", "temperature_2m_anomaly"
+];
+const MONTHLY_FIELDS = [
+  "precipitation_mean", "precipitation_anomaly", "temperature_2m_anomaly"
+];
+const finite = value => typeof value === "number" && Number.isFinite(value);
+const validDate = value => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T12:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
+const copySeries = (source, key, length) => {
+  const values = source?.[key];
+  if (!Array.isArray(values) || values.length !== length) return Array(length).fill(null);
+  return values.map(value => finite(value) ? value : null);
+};
+function normalizeSection(section, fields) {
+  if (!section || !Array.isArray(section.time) || !section.time.length) {
+    return { time: [], fields: {}, coverage: {} };
+  }
+  const time = section.time.map(value => String(value).slice(0, 10));
+  const fieldsOut = {};
+  const coverage = {};
+  for (const key of fields) {
+    const values = copySeries(section, key, time.length);
+    fieldsOut[key] = values;
+    coverage[key] = {
+      valid: values.filter(finite).length,
+      expected: time.length
+    };
+  }
+  return { time, fields: fieldsOut, coverage };
+}
+export function buildEightCountrySnapshotRecord({
+  countryCode, countryNameZh, subregionId, subregionLabel,
+  representativeCourseId, representativeCourseName,
+  representativePoint, timezone, retrievedAt, asOfLocalDate,
+  forecastDaily, seasonal, historicalDays = [], outlook = [],
+  commitSha = null
+} = {}) {
+  if (!["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"].includes(countryCode)) {
+    throw new TypeError("Unsupported countryCode");
+  }
+  if (typeof subregionId !== "string" || !subregionId.trim()) throw new TypeError("subregionId is required");
+  if (!representativePoint || !finite(representativePoint.latitude) || !finite(representativePoint.longitude)) {
+    throw new TypeError("representativePoint is invalid");
+  }
+  if (typeof timezone !== "string" || !timezone.trim()) throw new TypeError("timezone is required");
+  if (!validDate(asOfLocalDate)) throw new TypeError("asOfLocalDate must be YYYY-MM-DD");
+  if (typeof retrievedAt !== "string" || !Number.isFinite(Date.parse(retrievedAt))) throw new TypeError("retrievedAt must be an ISO timestamp");
+
+  const dailyFields = countryCode === "JP" || countryCode === "KR"
+    ? [...DAILY_FIELDS, ...SNOW_FIELDS] : DAILY_FIELDS;
+  const daily = normalizeSection(forecastDaily, dailyFields);
+  const weekly = normalizeSection(seasonal?.weekly, WEEKLY_FIELDS);
+  const monthly = normalizeSection(seasonal?.monthly, MONTHLY_FIELDS);
+  const history = (historicalDays || []).map(row => ({
+    date: row.date,
+    sampleYears: finite(row.sampleYears) ? row.sampleYears : null,
+    rainSampleYears: finite(row.rainSampleYears) ? row.rainSampleYears : null,
+    temperatureSampleYears: finite(row.temperatureSampleYears) ? row.temperatureSampleYears : null,
+    rainFrequency: finite(row.rainFrequency) ? row.rainFrequency : null,
+    rainMean: finite(row.rainMean) ? row.rainMean : null,
+    rainP90: finite(row.rainP90) ? row.rainP90 : null,
+    highMean: finite(row.highMean) ? row.highMean : null,
+    lowMean: finite(row.lowMean) ? row.lowMean : null,
+    snowfallMeanCm: countryCode === "JP" || countryCode === "KR"
+      ? (finite(row.snowfallMeanCm) ? row.snowfallMeanCm : null) : null,
+    snowfallDayFrequency: countryCode === "JP" || countryCode === "KR"
+      ? (finite(row.snowfallDayFrequency) ? row.snowfallDayFrequency : null) : null
+  }));
+  const outlookRows = (outlook || []).map(row => ({
+    date: row.date, lead: row.lead, band: row.band,
+    highEstimate: finite(row.highEstimate) ? row.highEstimate : null,
+    lowEstimate: finite(row.lowEstimate) ? row.lowEstimate : null,
+    rainEstimate: finite(row.rainEstimate) ? row.rainEstimate : null,
+    rainChanceEstimate: finite(row.rainChanceEstimate) ? row.rainChanceEstimate : null,
+    sourceType: row.sourceType,
+    historicalRainSampleYears: row.historical?.rainSampleYears ?? null,
+    historicalTemperatureSampleYears: row.historical?.temperatureSampleYears ?? null
+  }));
+
+  const months = new Map();
+  const addMonthDay = (date, grade) => {
+    const month = date.slice(0, 7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push({ date, grade });
+  };
+  for (let i = 0; i < daily.time.length; i++) {
+    const date = daily.time[i];
+    const classification = classifyMonthlyDay({
+      rainFrequency: daily.fields.precipitation_probability_max[i],
+      rainAmount: daily.fields.precipitation_sum[i],
+      highTemp: daily.fields.temperature_2m_max[i]
+    });
+    if (classification) addMonthDay(date, classification.grade);
+  }
+  for (const row of outlookRows) {
+    const classification = classifyMonthlyDay({
+      rainFrequency: row.rainChanceEstimate,
+      rainAmount: row.rainEstimate,
+      highTemp: row.highEstimate
+    });
+    if (classification) addMonthDay(row.date, classification.grade);
+  }
+  const monthlyAssessment = [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, days]) => {
+    const summary = summarizeMonthlyWeather(days, asOfLocalDate, days.map(day => day.date));
+    const eligible = days.filter(day => day.grade <= 2).sort((a, b) => a.grade - b.grade || a.date.localeCompare(b.date));
+    return {
+      month,
+      summary: { label: summary.label, counts: summary.counts, validDays: summary.validDays, expectedDays: summary.expectedDays, coverage: summary.coverage },
+      topThreeCandidateDates: eligible.slice(0, 3).map(day => ({ date: day.date, grade: day.grade }))
+    };
+  });
+
+  return {
+    schemaVersion: EIGHT_COUNTRY_SNAPSHOT_SCHEMA_VERSION,
+    recordType: "eight-country-regional-daily-snapshot",
+    retrievedAt,
+    providerIssueTime: null,
+    providerIssueTimeStatus: "not-exposed-by-current-forecast-endpoint",
+    commitSha,
+    geography: {
+      countryCode, countryNameZh, subregionId, subregionLabel,
+      representativeCourseId, representativeCourseName,
+      representativePoint, timezone, asOfLocalDate
+    },
+    forecast: {
+      provider: "Open-Meteo Forecast API",
+      horizonDays: 16,
+      daily: { time: daily.time, fields: daily.fields, coverage: daily.coverage }
+    },
+    seasonal: {
+      provider: seasonal?.provider ?? "Open-Meteo Seasonal Forecast API",
+      model: seasonal?.model ?? null,
+      weekly: { time: weekly.time, fields: weekly.fields, coverage: weekly.coverage },
+      monthly: { time: monthly.time, fields: monthly.fields, coverage: monthly.coverage }
+    },
+    historicalClimateReference: {
+      provider: "Stored ERA5 1991-2020 80-region daily normals",
+      isForecast: false,
+      days: history
+    },
+    longRangeEstimate: {
+      isDeterministicDailyForecast: false,
+      days: outlookRows
+    },
+    monthlyAssessment,
+    quality: {
+      forecastDateCount: daily.time.length,
+      forecastDailyFieldsComplete: Object.values(daily.coverage).every(x => x.valid === x.expected && x.expected > 0),
+      seasonalWeeklyFieldsAvailable: Object.values(weekly.coverage).some(x => x.valid > 0),
+      seasonalMonthlyFieldsAvailable: Object.values(monthly.coverage).some(x => x.valid > 0),
+      historicalReferenceDays: history.length,
+      longRangeEstimateDays: outlookRows.length,
+      snowRuleApplies: countryCode === "JP" || countryCode === "KR",
+      missingValuesRemainNull: true,
+      historicalFrequencyIsNotDailyRainProbability: true
+    }
+  };
+}
