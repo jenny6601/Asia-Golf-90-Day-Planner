@@ -51,7 +51,8 @@ try{
   await page.waitForSelector(".monthly-analysis-open",{timeout:20000});
   await page.locator(".monthly-analysis-open").first().click();
   await page.waitForSelector(".monthly-top3-app-panel",{timeout:12000});
-  await page.waitForSelector(".monthly-top3-month-select option",{timeout:12000});
+  await page.waitForSelector(".monthly-top3-month-select",{state:"visible",timeout:12000});
+  await page.waitForFunction(()=>{const select=document.querySelector(".monthly-top3-month-select");return !!select&&select.options.length===12;},{timeout:12000});
   const monthOptions=await page.locator(".monthly-top3-month-select option").evaluateAll(nodes=>nodes.map(n=>n.value));
   if(monthOptions.length!==12)throw new Error(`Expected 12 selectable Top 3 months for ${target.id}; got ${monthOptions.length}`);
   const monthSelect=page.locator(".monthly-top3-month-select");
