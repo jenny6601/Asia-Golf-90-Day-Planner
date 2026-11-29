@@ -1,0 +1,44 @@
+name: Final 80-region recommendation quality integrity audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful 80-region monthly Top 3 build Run ID"
+        required: true
+        default: "46270332513"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  final-quality-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit tools
+        uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run integrity audit unit tests
+        run: node --test tests/final-recommendation-audit.test.mjs
+      - name: Download final 80-region Top 3 data
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-80-region-monthly-top3-final
+          path: artifacts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+      - name: Audit all final recommendation rows
+        run: node scripts/audit_asia_80_region_final_recommendations.mjs
+      - name: Upload read-only audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-final-recommendation-integrity-audit
+          path: artifacts/asia-80-region-final-recommendation-audit.json
+          if-no-files-found: error
+          retention-days: 7
