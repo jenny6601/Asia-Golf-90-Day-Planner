@@ -14,15 +14,16 @@ test("builds every daily estimate from D17 through D90 with explicit horizon ban
  assert.equal(rows.length,74);
  assert.equal(rows[0].date,"2026-12-12");
  assert.equal(rows[0].lead,17);
- assert.equal(rows[0].band,"D17–D18");
- assert.equal(rows[2].band,"D19–D46");
- assert.equal(rows[30].band,"D47–D60");
+ assert.equal(rows[0].band,"D17–D45");
+ assert.equal(rows[28].band,"D17–D45");
+ assert.equal(rows[29].band,"D46–D90");
+ assert.equal(rows[30].band,"D46–D90");
  assert.equal(rows.at(-1).lead,90);
  assert.equal(rows.at(-1).band,"D61–D90");
  assert.equal(rows[0].rainProbability,null);
 });
 
-test("seasonal weekly and monthly signals adjust historical rain frequency and temperature",()=>{
+test("D17-D45 weekly seasonal signals adjust historical rain frequency and temperature",()=>{
  const payload={
   weekly:{time:["2026-12-14"],precipitation_efi:[0.9],precipitation_anomaly_gt0:[80],precipitation_mean:[9],precipitation_anomaly:[4],temperature_2m_anomaly:[1.2],wind_speed_10m_mean:[6]},
   monthly:{time:["2026-12-01"],precipitation_mean:[180],precipitation_anomaly:[30],temperature_2m_anomaly:[0.8],wind_speed_10m_mean:[4]}
