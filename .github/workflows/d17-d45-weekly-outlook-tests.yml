@@ -1,0 +1,27 @@
+name: D17-D45 weekly outlook tests
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "assets/js/weekly-seasonal-outlook.js"
+      - "tests/weekly-seasonal-outlook.test.js"
+      - ".github/workflows/d17-d45-weekly-outlook-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-outlook-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run D17-D45 weekly outlook tests
+        run: node --test tests/weekly-seasonal-outlook.test.js
