@@ -1,0 +1,40 @@
+name: Seasonal API Full 80-Region Coverage Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit-seasonal-live-coverage]
+    paths:
+      - ".github/workflows/seasonal-80-region-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seasonal-80-region-audit
+  cancel-in-progress: false
+
+jobs:
+  live-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit-seasonal-live-coverage
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check audit script syntax
+        run: node --check scripts/audit-seasonal-live-coverage-80.mjs
+      - name: Run all 80 regional live seasonal API checks
+        env:
+          SEASONAL_AUDIT_TIMEOUT_MS: "60000"
+        run: node scripts/audit-seasonal-live-coverage-80.mjs
+      - name: Upload 80-region coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-live-coverage-80-regions
+          path: data/audits/seasonal-live-coverage-80-regions-latest.json
+          if-no-files-found: warn
