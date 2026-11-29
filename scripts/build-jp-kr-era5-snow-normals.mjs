@@ -38,13 +38,24 @@ async function download(region) {
     daily:"snowfall_sum", timezone, models:"era5"
   });
   let response;
-  for (let attempt=0; attempt<5; attempt++) {
-    response = await fetch(api + "?" + q);
-    if (response.ok) break;
-    if (![429,500,502,503,504].includes(response.status) || attempt===4)
-      throw new Error(region.id + " HTTP " + response.status + ": " + (await response.text()).slice(0,400));
-    await new Promise(r=>setTimeout(r,2000*(attempt+1)));
+  let lastError;
+  for (let attempt=0; attempt<6; attempt++) {
+    try {
+      response = await fetch(api + "?" + q, { signal: AbortSignal.timeout(60000) });
+      if (response.ok) break;
+      const body = await response.text();
+      if (![408,429,500,502,503,504].includes(response.status) || attempt===5)
+        throw new Error(region.id + " HTTP " + response.status + ": " + body.slice(0,400));
+      lastError = new Error(region.id + " HTTP " + response.status);
+    } catch (error) {
+      lastError = error;
+      if (attempt===5) throw new Error(region.id + " request failed after 6 attempts: " + String(error));
+    }
+    const delayMs = Math.min(30000, 5000 * (attempt + 1));
+    console.log("RETRY " + region.id + " attempt " + (attempt+2) + "/6 after " + delayMs + "ms: " + String(lastError));
+    await new Promise(r=>setTimeout(r,delayMs));
   }
+  if (!response?.ok) throw new Error(region.id + " request failed: " + String(lastError));
   const payload = await response.json();
   const dates = payload.daily?.time, values = payload.daily?.snowfall_sum;
   if (!Array.isArray(dates) || !Array.isArray(values) || dates.length!==values.length || dates.length<10950)
@@ -70,27 +81,37 @@ async function download(region) {
 
 await fs.mkdir(checkpointDir,{recursive:true});
 let dirty=[];
+async function saveCheckpoint() {
+  if (!dirty.length) return;
+  const count=Object.keys(completed).length;
+  const file=path.join(checkpointDir,"batch-"+String(count).padStart(2,"0")+".json");
+  await fs.writeFile(file,JSON.stringify({schemaVersion:1,provider:"Open-Meteo Historical Weather API",
+    model:"ERA5",referencePeriod,thresholdCm,regionCount:count,regions:completed}));
+  execFileSync("git",["add",file]);
+  execFileSync("git",["-c","user.name=github-actions[bot]","-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",
+    "commit","-m","Save ERA5 snowfall checkpoint "+count+"/43"]);
+  execFileSync("git",["push","origin","HEAD"]);
+  console.log("CHECKPOINT PUSHED "+count+"/43");
+  dirty=[];
+}
+
+
 for(let i=0;i<regions.length;i++){
   const r=regions[i];
   if(completed[r.id]?.status==="complete" && completed[r.id]?.daily?.length===365) {
     console.log("SKIP "+r.id); continue;
   }
   console.log("FETCH "+(i+1)+"/43 "+r.id);
-  completed[r.id]=await download(r);
-  dirty.push(r.id);
-  await new Promise(resolve=>setTimeout(resolve,500));
-  if(dirty.length===10 || i===regions.length-1){
-    const count=Object.keys(completed).length;
-    const file=path.join(checkpointDir,"batch-"+String(count).padStart(2,"0")+".json");
-    await fs.writeFile(file,JSON.stringify({schemaVersion:1,provider:"Open-Meteo Historical Weather API",
-      model:"ERA5",referencePeriod,thresholdCm,regionCount:count,regions:completed}));
-    execFileSync("git",["add",file]);
-    execFileSync("git",["-c","user.name=github-actions[bot]","-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",
-      "commit","-m","Save ERA5 snowfall checkpoint "+count+"/43"]);
-    execFileSync("git",["push","origin","HEAD"]);
-    console.log("CHECKPOINT PUSHED "+count+"/43");
-    dirty=[];
+  try {
+    completed[r.id]=await download(r);
+    dirty.push(r.id);
+    await new Promise(resolve=>setTimeout(resolve,1000));
+  } catch (error) {
+    console.error("DOWNLOAD FAILED; saving completed regions before exit: "+String(error));
+    if (dirty.length) await saveCheckpoint();
+    throw error;
   }
+  if(dirty.length>=10 || i===regions.length-1) await saveCheckpoint();
 }
 const dataset={schemaVersion:1,provider:"Open-Meteo Historical Weather API",
   model:"ERA5 reanalysis",referencePeriod,startDate:"1991-01-01",endDate:"2020-12-31",
