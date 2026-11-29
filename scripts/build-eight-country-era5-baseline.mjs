@@ -143,6 +143,90 @@ async function saveRegionPartial(index,regionIndex,region,regionMap){
     console.log("Single-region checkpoint committed to",BRANCH);
   }
 }
+async function fetchRegionYearSegments(index,regionIndex,region){
+  const keys=["time","temperature_2m_max","temperature_2m_min","dew_point_2m_mean","relative_humidity_2m_mean","wind_speed_10m_mean","precipitation_sum"];
+  const merged=Object.fromEntries(keys.map(key=>[key,[]]));
+  for(let year=1991;year<=2020;year++){
+    const name="batch-"+String(index+1).padStart(2,"0")+"-region-"+String(regionIndex+1).padStart(2,"0")+"-year-"+year+".json";
+    const url=new URL(name,CHECKPOINT_DIR);
+    let segment=null;
+    try{
+      const saved=JSON.parse(await fs.readFile(url,"utf8"));
+      if(saved?.schemaVersion===1&&saved.regionId===region.id&&saved.year===year&&saved.daily&&
+         keys.every(key=>Array.isArray(saved.daily[key]))){
+        const expectedDays=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
+        if(saved.daily.time.length===expectedDays&&saved.daily.time[0]===year+"-01-01"&&saved.daily.time.at(-1)===year+"-12-31"&&
+           keys.slice(1).every(key=>saved.daily[key].length===expectedDays)){
+          segment=saved.daily;
+          console.log("Skipping validated ERA5 yearly checkpoint:",region.id,year);
+        }
+      }
+    }catch(error){if(error.code!=="ENOENT")console.warn("Year checkpoint will be refetched:",region.id,year,error.message);}
+    if(!segment){
+      const params=new URLSearchParams({
+        latitude:String(region.latitude),longitude:String(region.longitude),
+        start_date:year+"-01-01",end_date:year+"-12-31",daily:DAILY,
+        timezone:region.timezone,temperature_unit:"celsius",wind_speed_unit:"ms",
+        precipitation_unit:"mm",models:"era5"
+      });
+      const requestUrl="https://archive-api.open-meteo.com/v1/archive?"+params;
+      let lastError=null;
+      for(let attempt=0;attempt<6;attempt++){
+        try{
+          const response=await fetch(requestUrl,{signal:AbortSignal.timeout(60000)});
+          if(!response.ok){
+            const detail=(await response.text()).slice(0,200);
+            if(response.status!==429&&response.status<500)throw new Error("ERA5 HTTP "+response.status+": "+detail);
+            const retryAfter=Number(response.headers.get("retry-after"));
+            lastError=new Error("ERA5 HTTP "+response.status);
+            const delay=Number.isFinite(retryAfter)&&retryAfter>0?Math.min(60000,retryAfter*1000):Math.min(45000,5000*Math.pow(2,attempt));
+            console.warn("ERA5 year",year,"HTTP",response.status,"retry in",delay,"ms");
+            if(attempt<5)await sleep(delay+Math.floor(Math.random()*1500));
+            continue;
+          }
+          const payload=await response.json();
+          const item=Array.isArray(payload)?payload[0]:payload;
+          const daily=item?.daily;
+          const expectedDays=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
+          if(!daily||!keys.every(key=>Array.isArray(daily[key])&&daily[key].length===expectedDays)||
+             daily.time[0]!==year+"-01-01"||daily.time.at(-1)!==year+"-12-31")
+            throw new Error("ERA5 yearly response validation failed for "+region.id+" "+year);
+          segment=daily;
+          break;
+        }catch(error){
+          lastError=error;
+          if(error.message?.startsWith("ERA5 HTTP 4")&&!error.message.includes("429"))throw error;
+          const delay=Math.min(45000,5000*Math.pow(2,attempt))+Math.floor(Math.random()*1500);
+          console.warn("ERA5 year",year,"attempt",attempt+1,"failed:",error.cause?.code||error.message,"retry in",delay,"ms");
+          if(attempt<5)await sleep(delay);
+        }
+      }
+      if(!segment)throw new Error("ERA5 yearly retry limit exceeded: "+region.id+" "+year+"; "+(lastError?.cause?.code||lastError?.message||"unknown"));
+      const saved={schemaVersion:1,regionId:region.id,year,daily:segment,savedAt:new Date().toISOString()};
+      await fs.mkdir(CHECKPOINT_DIR,{recursive:true});
+      const temp=new URL(name+".tmp",CHECKPOINT_DIR);
+      await fs.writeFile(temp,JSON.stringify(saved));
+      await fs.rename(temp,url);
+      console.log("ERA5 yearly segment saved and validated:",region.id,year);
+      if(process.env.GITHUB_ACTIONS==="true"){
+        const repoPath=CHECKPOINT_PATH+"/"+name;
+        execFileSync("git",["add",repoPath],{stdio:"inherit"});
+        execFileSync("git",["commit","-m","Save ERA5 yearly segment "+region.id+" "+year],{stdio:"inherit"});
+        execFileSync("git",["push","origin",BRANCH],{stdio:"inherit"});
+        console.log("ERA5 yearly segment durably committed:",region.id,year);
+      }
+    }
+    for(const key of keys)merged[key].push(...segment[key]);
+    await sleep(1200);
+  }
+  const expectedTotal=10957;
+  if(merged.time.length!==expectedTotal||merged.time[0]!=="1991-01-01"||merged.time.at(-1)!=="2020-12-31")
+    throw new Error("Combined yearly ERA5 sequence invalid for "+region.id+": "+merged.time.length);
+  for(const key of keys.slice(1))if(merged[key].length!==expectedTotal)throw new Error("Combined ERA5 field length mismatch: "+region.id+" "+key);
+  console.log("All 30 yearly ERA5 segments combined:",region.id,merged.time.length);
+  return [{daily:merged}];
+}
+
 async function saveCheckpoint(index,batch,batchRegions){
   const checkpoint={schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",referencePeriod:"1991-2020",batchIndex:index,regionIds:batch.map(x=>x.id),savedAt:new Date().toISOString(),regions:batchRegions};
   validateCheckpoint(checkpoint,index,batch);
@@ -287,7 +371,7 @@ for(let offset=0;offset<regions.length;offset+=BATCH_SIZE){
         continue;
       }
       console.log("Downloading ERA5 region independently:",region.id,"(batch",index+1,"region",regionIndex+1,"of",batch.length+")");
-      const payloads=await fetchBatch([region]);
+      const payloads=regionIndex>=8?await fetchRegionYearSegments(index,regionIndex,region):await fetchBatch([region]);
       const regionResult=buildRegion(region,payloads[0]?.daily);
       const regionMap={[region.id]:regionResult};
       await saveRegionPartial(index,regionIndex,region,regionMap);
