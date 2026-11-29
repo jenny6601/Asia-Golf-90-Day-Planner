@@ -953,7 +953,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   calendar.append(card);
  });
  const legend=node("div",undefined,"monthly-calendar-legend");legend.append(node("span","● 逐日預報（前16天）","monthly-legend-forecast"),node("span","● 歷史＋季節訊號估計（第17–90天）","monthly-legend-seasonal"));dailySection.append(legend);
- dailySection.append(node("p","全表說明：前16天維持逐日預報；第17–18天起以歷史同期資料結合可用週／月季節訊號估計；第19–46天主要參考週訊號，第47–90天主要參考月／季節訊號。雨日頻率是歷史雨日比例經季節訊號調整後的趨勢指標，不等同未來逐日降雨機率；體感溫度為高低範圍估計。信心反映歷史樣本與季節訊號覆蓋，不是預報命中率。","monthly-source-note"));
+ dailySection.append(node("p","全表說明：前16天維持逐日預報；第17–18天起以歷史同期資料結合可用週／月季節訊號估計；第17–45天主要參考週訊號，第46–90天主要參考月／季節訊號。雨日頻率是歷史雨日比例經季節訊號調整後的趨勢指標，不等同未來逐日降雨機率；體感溫度為高低範圍估計。信心反映歷史樣本與季節訊號覆蓋，不是預報命中率。","monthly-source-note"));
  if(!sampleCourses.length)dailySection.append(node("p","此分區尚無具有效 GPS 座標的球場，無法產生逐日天氣簡表。","risk-summary"));
  // Do not scroll to the report body after loading; keep the destination page header at the top.
  if(openWeekAnalysis){
