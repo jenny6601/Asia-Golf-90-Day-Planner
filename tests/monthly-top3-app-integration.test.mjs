@@ -35,7 +35,7 @@ test("App facade returns null for an unselected or missing region/month",async()
  resetMonthlyTop3DatasetCache();const d=dataset();
  const fetchImpl=async()=>({ok:true,json:async()=>d});
  assert.equal(await getAppMonthlyTop3Selection({fetchImpl}),null);
- assert.equal(await getAppMonthlyTop3Selection({countryCode:"JP",subregionId:"JP-OKI",month:"2027-03",fetchImpl}),null);
+ assert.equal(await getAppMonthlyTop3Selection({countryCode:"JP",subregionId:"JP-OKI",month:"2028-03",fetchImpl}),null);
 });
 
 test("App facade exposes all 12 months for a selected subregion",async()=>{
