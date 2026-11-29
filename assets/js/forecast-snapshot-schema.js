@@ -74,3 +74,9 @@ export function buildRegionalForecastSnapshot({
     }
   };
 }
+
+
+export function isOkinawaLiveValidationExcluded({ countryCode, region, id } = {}) {
+  return countryCode === "JP" &&
+    (region === "沖繩" || (typeof id === "string" && id.startsWith("JP-OKI-")));
+}
