@@ -163,37 +163,60 @@ async function saveCheckpoint(index,batch,batchRegions){
   }
 }
 async function fetchBatch(batch){
-  const q=new URLSearchParams({
-    latitude:batch.map(x=>x.latitude).join(","),
-    longitude:batch.map(x=>x.longitude).join(","),
-    start_date:START,end_date:END,daily:DAILY,
-    timezone:batch.map(x=>x.timezone).join(","),
-    temperature_unit:"celsius",wind_speed_unit:"ms",precipitation_unit:"mm",models:"era5"
-  });
-  const url="https://archive-api.open-meteo.com/v1/archive?"+q;
-  let lastError=null;
-  for(let attempt=0;attempt<7;attempt++){
-    try{
-      const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
-      if(response.ok){
-        const payload=await response.json();
-        const items=Array.isArray(payload)?payload:[payload];
-        if(items.length!==batch.length)throw new Error("ERA5 batch response count mismatch");
-        return items;
-      }
-      if(response.status!==429&&response.status<500)throw new Error("ERA5 batch HTTP "+response.status+": "+(await response.text()).slice(0,300));
-      const retryAfter=Number(response.headers.get("retry-after"));
-      lastError=new Error("ERA5 batch HTTP "+response.status);
-      await sleep(Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:Math.min(120000,10000*Math.pow(2,attempt)));
-    }catch(error){
-      lastError=error;
-      if(error.message?.startsWith("ERA5 batch HTTP ")&&!/429|5\d\d/.test(error.message))throw error;
-      const delay=Math.min(60000,8000*Math.pow(2,attempt))+Math.floor(Math.random()*3000);
-      console.warn("ERA5 batch attempt",attempt+1,"failed:",error.cause?.code||error.message,"retry in",delay,"ms");
-      if(attempt<6)await sleep(delay);
-    }
+  // Split the 30-year archive request into six 5-year windows.
+  // This avoids oversized/slow single requests and makes retries much cheaper.
+  const periods=[];
+  for(let year=1991;year<=2020;year+=5){
+    periods.push({start:year+"-01-01",end:Math.min(year+4,2020)+"-12-31"});
   }
-  throw new Error("ERA5 small-group retry limit exceeded: "+(lastError?.cause?.code||lastError?.message||"unknown"));
+  const merged=batch.map(()=>({time:[],temperature_2m_max:[],temperature_2m_min:[],dew_point_2m_mean:[],relative_humidity_2m_mean:[],wind_speed_10m_mean:[],precipitation_sum:[]}));
+  for(const period of periods){
+    const q=new URLSearchParams({
+      latitude:batch.map(x=>x.latitude).join(","),
+      longitude:batch.map(x=>x.longitude).join(","),
+      start_date:period.start,end_date:period.end,daily:DAILY,
+      timezone:batch.map(x=>x.timezone).join(","),
+      temperature_unit:"celsius",wind_speed_unit:"ms",precipitation_unit:"mm",models:"era5"
+    });
+    const url="https://archive-api.open-meteo.com/v1/archive?"+q;
+    let payloads=null,lastError=null;
+    for(let attempt=0;attempt<7;attempt++){
+      try{
+        const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
+        if(response.ok){
+          const payload=await response.json();
+          const items=Array.isArray(payload)?payload:[payload];
+          if(items.length!==batch.length)throw new Error("ERA5 response count mismatch for "+period.start);
+          payloads=items;
+          break;
+        }
+        if(response.status!==429&&response.status<500)
+          throw new Error("ERA5 HTTP "+response.status+" for "+period.start+": "+(await response.text()).slice(0,300));
+        const retryAfter=Number(response.headers.get("retry-after"));
+        lastError=new Error("ERA5 HTTP "+response.status+" for "+period.start);
+        await sleep(Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:Math.min(120000,10000*Math.pow(2,attempt)));
+      }catch(error){
+        lastError=error;
+        if(error.message?.startsWith("ERA5 HTTP ")&&!/429|5\\d\\d/.test(error.message))throw error;
+        const delay=Math.min(60000,8000*Math.pow(2,attempt))+Math.floor(Math.random()*3000);
+        console.warn("ERA5 period",period.start,period.end,"attempt",attempt+1,"failed:",error.cause?.code||error.message,"retry in",delay,"ms");
+        if(attempt<6)await sleep(delay);
+      }
+    }
+    if(!payloads)throw new Error("ERA5 5-year period retry limit exceeded: "+period.start+"–"+period.end+"; "+(lastError?.cause?.code||lastError?.message||"unknown"));
+    for(let i=0;i<batch.length;i++){
+      const daily=payloads[i]?.daily;
+      if(!daily?.time?.length)throw new Error("Missing ERA5 daily data for "+batch[i].id+" in "+period.start);
+      for(const key of ["time","temperature_2m_max","temperature_2m_min","dew_point_2m_mean","relative_humidity_2m_mean","wind_speed_10m_mean","precipitation_sum"]){
+        const values=daily[key];
+        if(!Array.isArray(values))throw new Error("Missing ERA5 field "+key+" for "+batch[i].id+" in "+period.start);
+        merged[i][key].push(...values);
+      }
+    }
+    console.log("ERA5 period completed:",period.start,"to",period.end,"for",batch.map(x=>x.id).join(", "));
+    await sleep(1500);
+  }
+  return merged.map(daily=>({daily}));
 }
 const dayNumber=date=>{
   // ERA5 leap days are excluded so the 30-year climatology maps to
