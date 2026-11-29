@@ -1,5 +1,6 @@
-import json, unittest
+import json, unittest, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from validate_okinawa_jma_batch_manifest import validate
 
 class OkinawaJmaBatchManifestTests(unittest.TestCase):
