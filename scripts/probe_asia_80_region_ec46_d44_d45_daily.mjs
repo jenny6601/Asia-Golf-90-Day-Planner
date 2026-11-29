@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// D17-D46 safety evidence probe; partial reports are retained for audit.
 import fs from "node:fs/promises";
 
 const ROOT = new URL("../", import.meta.url);
