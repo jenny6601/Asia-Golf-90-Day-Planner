@@ -3,7 +3,6 @@ import { fetchCourseForecast } from "../assets/js/weather-api.js";
 import { fetchCourseSeasonalForecast, fetchCourseHistoricalWeekNormals } from "../assets/js/long-range-api.js";
 import { buildDailyClimateOutlook } from "../assets/js/daily-climate-outlook.js";
 import { buildEightCountrySnapshotRecord } from "../assets/js/eight-country-snapshot.js";
-import { isOkinawaLiveValidationExcluded } from "../assets/js/forecast-snapshot-schema.js";
 
 const branchDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const countryOrder = ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"];
@@ -60,19 +59,12 @@ for (let index = 0; index < regions.length; index++) {
   const point = region.candidateCoordinates;
   const timezone = point?.timezone || baseCourse?.timezone || null;
   const asOfLocalDate = timezone ? localDate(timezone) : null;
-  const excludedByScope = isOkinawaLiveValidationExcluded(region);
-  if (asOfLocalDate && !excludedByScope) referenceDates.push(asOfLocalDate);
+  if (asOfLocalDate) referenceDates.push(asOfLocalDate);
   const resultRecord = {
     countryCode: region.countryCode, subregionId: region.id,
     subregionName: region.label || region.subregion || region.id,
-    asOfLocalDate, status: "failed", errors: [], snapshot: null,
-    scopeStatus: excludedByScope ? "excluded-okinawa-live-validation" : "included"
+    asOfLocalDate, status: "failed", errors: [], snapshot: null
   };
-  if (excludedByScope) {
-    resultRecord.status = "excluded-by-scope";
-    records.push(resultRecord);
-    continue;
-  }
   try {
     if (!baseCourse || !finite(point?.latitude) || !finite(point?.longitude) || !timezone) {
       throw new Error("Missing representative course, coordinates, or IANA timezone");
