@@ -51,12 +51,22 @@ try{
   await page.waitForSelector(".monthly-analysis-open",{timeout:20000});
   await page.locator(".monthly-analysis-open").first().click();
   await page.waitForSelector(".monthly-top3-app-panel",{timeout:12000});
+  await page.waitForSelector(".monthly-top3-month-select option",{timeout:12000});
+  const monthOptions=await page.locator(".monthly-top3-month-select option").evaluateAll(nodes=>nodes.map(n=>n.value));
+  if(monthOptions.length!==12)throw new Error(`Expected 12 selectable Top 3 months for ${target.id}; got ${monthOptions.length}`);
+  const monthSelect=page.locator(".monthly-top3-month-select");
+  await monthSelect.selectOption(monthOptions[0]);
   await page.waitForFunction(()=>document.querySelectorAll(".monthly-top3-app-card").length===3,{timeout:12000});
+  await monthSelect.selectOption(monthOptions[11]);
+  await page.waitForFunction((month)=> {
+   const cards=[...document.querySelectorAll(".monthly-top3-app-card strong")];
+   return cards.length===3&&cards.every(card=>card.innerText.includes(month));
+  },monthOptions[11],{timeout:12000});
   const cards=await page.locator(".monthly-top3-app-card").count();
   const panelText=await page.locator(".monthly-top3-app-panel").innerText();
   if(cards!==3||!panelText.includes("TOP 1")||!panelText.includes("TOP 2")||!panelText.includes("TOP 3"))
    throw new Error(`Top 3 cards invalid for ${target.id}`);
-  results.push({id:target.id,countryCode:target.countryCode,region:target.region,label:target.label,top3Cards:cards});
+  results.push({id:target.id,countryCode:target.countryCode,region:target.region,label:target.label,top3Cards:cards,availableMonths:monthOptions.length,monthSwitch:"first-to-last"});
   if((index+1)%10===0)console.log(JSON.stringify({progress:`${index+1}/80`}));
  }
  if(errors.length)throw new Error("Browser errors: "+errors.slice(0,20).join(" | "));
