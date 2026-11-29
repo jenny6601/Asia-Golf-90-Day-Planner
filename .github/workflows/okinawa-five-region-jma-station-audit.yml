@@ -1,10 +1,11 @@
 name: Okinawa Five Region JMA Station Audit
 
 on:
-  push:
-    branches:
-      - audit-okinawa-jma-five-region
   workflow_dispatch:
+
+concurrency:
+  group: okinawa-five-region-jma-station-audit
+  cancel-in-progress: false
 
 permissions:
   contents: read
