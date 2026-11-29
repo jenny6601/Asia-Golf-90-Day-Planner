@@ -26,13 +26,13 @@ export function classifyLeadDay(leadDaysAhead) {
     return { leadDaysAhead, leadDayNumber, band: "D17-D18", maturity: "transition-weekly-signal-only",
       dailyForecastEligible: false, description: "過渡期：僅接受週尺度訊號，不建立逐日降雨預報" };
   }
-  if (leadDaysAhead <= 45) {
-    return { leadDaysAhead, leadDayNumber, band: "D19-D46", maturity: "extended-range-seasonal-trend",
-      dailyForecastEligible: false, description: "延伸期：歷史同期基準加季節趨勢估計，非確定性逐日預報" };
+  if (leadDaysAhead <= 44) {
+    return { leadDaysAhead, leadDayNumber, band: "D19-D45", maturity: "extended-range-seasonal-trend",
+      dailyForecastEligible: false, description: "延伸期：歷史同期基準加週尺度季節趨勢估計，非確定性逐日預報" };
   }
   if (leadDaysAhead <= 89) {
-    return { leadDaysAhead, leadDayNumber, band: "D47-D90", maturity: "seasonal-climatology-outlook",
-      dailyForecastEligible: false, description: "季節期：季節機率與歷史氣候參考，不提供逐日降雨機率" };
+    return { leadDaysAhead, leadDayNumber, band: "D46-D90", maturity: "seasonal-climatology-outlook",
+      dailyForecastEligible: false, description: "季節期：月尺度季節訊號與歷史氣候參考，不提供逐日降雨機率" };
   }
   return { leadDaysAhead, leadDayNumber, band: "OUT-OF-RANGE", maturity: "outside-planning-horizon",
     dailyForecastEligible: false, description: "超出90天規劃範圍" };
