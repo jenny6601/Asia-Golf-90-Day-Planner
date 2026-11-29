@@ -167,8 +167,8 @@ async function loadStaticEra5Region(course,fetchImpl){
    let snowRegion=null;
    if(snowResponse.ok){
     const snowDataset=await snowResponse.json();
-    if(snowDataset?.regionCount===80&&snowDataset?.referencePeriod==="1991-2020"){
-     const candidate=snowDataset.regions?.[regionId];
+    if(snowDataset?.regionCount===43&&snowDataset?.referencePeriod==="1991-2020"){
+     const candidate=/^(JP|KR)-/.test(regionId)?snowDataset.regions?.[regionId]:null;
      if(candidate?.id===regionId&&candidate.status==="complete"&&candidate.daily?.length===365&&candidate.daily.every((row,i)=>row.dayOfYear===i+1))snowRegion=candidate;
     }
    }
