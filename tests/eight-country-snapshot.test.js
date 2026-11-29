@@ -85,3 +85,40 @@ test("invalid dates and unsupported countries are rejected", () => {
   assert.throws(() => buildEightCountrySnapshotRecord({ ...base, countryCode: "US" }), /Unsupported countryCode/);
   assert.throws(() => buildEightCountrySnapshotRecord({ ...base, asOfLocalDate: "2026-02-30" }), /asOfLocalDate/);
 });
+
+test("a daily forecast day with missing minimum temperature is omitted from monthly playability grades",()=>{
+ const time=Array.from({length:16},(_,i)=>new Date(Date.UTC(2026,10,30+i,12)).toISOString().slice(0,10));
+ const fields={
+  time,
+  precipitation_probability_max:Array(16).fill(10),
+  precipitation_sum:Array(16).fill(0),
+  temperature_2m_min:Array(16).fill(8),
+  temperature_2m_max:Array(16).fill(16),
+  weather_code:Array(16).fill(0)
+ };
+ fields.temperature_2m_min[15]=null;
+ fields.weather_code[15]=null;
+ for(const countryCode of ["JP","KR","CN","VN","TH","MY","SG","ID"]){
+  const record=buildEightCountrySnapshotRecord({...base,countryCode,forecastDaily:fields});
+  const date=time[15],month=record.monthlyAssessment.find(x=>x.month===date.slice(0,7));
+  assert.equal(month.dailyGrades.some(day=>day.date===date),false,countryCode+" must not grade a day without minimum temperature");
+ }
+});
+
+test("Japan and Korea require a forecast weather code before grading a daily forecast day",()=>{
+ const time=Array.from({length:16},(_,i)=>new Date(Date.UTC(2026,10,30+i,12)).toISOString().slice(0,10));
+ const fields={
+  time,
+  precipitation_probability_max:Array(16).fill(10),
+  precipitation_sum:Array(16).fill(0),
+  temperature_2m_min:Array(16).fill(8),
+  temperature_2m_max:Array(16).fill(16),
+  weather_code:Array(16).fill(0)
+ };
+ fields.weather_code[15]=null;
+ for(const countryCode of ["JP","KR"]){
+  const record=buildEightCountrySnapshotRecord({...base,countryCode,forecastDaily:fields});
+  const date=time[15],month=record.monthlyAssessment.find(x=>x.month===date.slice(0,7));
+  assert.equal(month.dailyGrades.some(day=>day.date===date),false,countryCode+" must not assume missing snow code means no snow");
+ }
+});
