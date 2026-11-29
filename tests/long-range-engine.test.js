@@ -6,13 +6,13 @@ const points=(weeklyEfi=0.1,monthlyAnomaly=0)=>[
  {point:{id:"central",label:"中部"},weekly:{time:["2026-12-10","2027-01-10"],precipitation_efi:[weeklyEfi,weeklyEfi]},monthly:{time:["2027-01-01","2027-02-01","2027-03-01"],precipitation_mean:[100,100,100],precipitation_anomaly:[monthlyAnomaly,monthlyAnomaly,monthlyAnomaly]}},
  {point:{id:"south",label:"南部"},weekly:{time:["2026-12-10","2027-01-10"],precipitation_efi:[weeklyEfi,weeklyEfi]},monthly:{time:["2027-01-01","2027-02-01","2027-03-01"],precipitation_mean:[100,100,100],precipitation_anomaly:[monthlyAnomaly,monthlyAnomaly,monthlyAnomaly]}}
 ];
-test("17-46 day windows use weekly EFI as a qualitative signal",()=>{
+test("17-45 day windows use weekly EFI as a qualitative signal",()=>{
  const r=evaluateLongRangeTripWindow({tripStart:"2026-12-15",referenceDate:"2026-11-23",points:points(.7,0)});
  assert.equal(r.status,"scored");
  assert.equal(r.tendencyRank,2);
  assert.match(r.interpretation,/不是逐日降雨預報/);
 });
-test("47-90 day windows use monthly anomaly ratios, not daily rain probability",()=>{
+test("46-90 day windows use monthly anomaly ratios, not daily rain probability",()=>{
  const r=evaluateLongRangeTripWindow({tripStart:"2027-01-15",referenceDate:"2026-11-23",points:points(.1,30)});
  assert.equal(r.status,"scored");
  assert.equal(r.tendencyRank,3);
