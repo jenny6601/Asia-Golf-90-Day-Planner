@@ -33,7 +33,11 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: ${{ github.event.workflow_run.id }}
-      - name: Build 80-region golf travel recommendations
+      - name: Collect D17-D46 EC46 daily safety evidence
+        run: node scripts/probe_asia_80_region_ec46_d44_d45_daily.mjs
+      - name: Collect D47-D90 seasonal daily safety evidence
+        run: node scripts/probe_asia_80_region_seasonal_d47_d90_safety.mjs
+      - name: Build 80-region golf travel recommendations with safety vetoes
         run: node scripts/build_asia_80_region_golf_recommendations.mjs
       - name: Upload regional and country recommendation report
         uses: actions/upload-artifact@v4
