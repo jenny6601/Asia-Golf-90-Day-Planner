@@ -8,7 +8,11 @@ function makeRegion(){
   {startDate:"2026-12-14",endDate:"2027-01-11",leadStart:17,leadEnd:45,periodType:"weekly",modelFamily:"ECMWF EC46",tendency:"偏乾訊號",historical:{rainFrequencyPct:20,meanDailyRainMm:1.2}},
   {startDate:"2027-01-12",endDate:"2027-02-25",leadStart:46,leadEnd:90,periodType:"monthly",modelFamily:"ECMWF SEAS5",tendency:"偏乾訊號",historical:{rainFrequencyPct:25,meanDailyRainMm:1.5}}
  ];
- return {countryCode:"JP",subregionId:"okinawa-central",today,outlook:{periods},dailySignals:[
+ const safetySignals=Array.from({length:74},(_,i)=>{
+  const d=new Date(today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+16+i);const date=d.toISOString().slice(0,10);
+  return {date,fields:{temperature_2m_min:8,weather_code:2},snow:{snowRisk:false},safetyEvidence:{minimumTemperatureAvailable:true,snowEvidenceAvailable:true,dailySafetyAvailable:true}};
+ });
+ return {countryCode:"JP",subregionId:"okinawa-central",today,outlook:{periods},safetySignals,dailySignals:[
   {date:"2027-01-10",leadDay:44,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.2}},
   {date:"2027-01-11",leadDay:45,available:true,model:"ECMWF EC46",fields:{precipitation_sum:0.1}}
  ]};
@@ -111,4 +115,33 @@ test("allows controlled cold-penalty sensitivity variants",()=>{
  const noPenalty=rankFiveDayGolfWindows(region,{minLeadDay:20,maxLeadDay:24,coldPenaltyModerate:0,coldPenaltySevere:0});
  assert.equal(current.monthlyRecommendations[0].recommendations[0].planningScore,
               noPenalty.monthlyRecommendations[0].recommendations[0].planningScore-20);
+});
+
+test("vetoes a five-day window when any of the three golf days reaches freezing",()=>{
+ const region=makeRegion();const date="2026-12-15";
+ region.safetySignals.find(x=>x.date===date).fields.temperature_2m_min=0;
+ const result=rankFiveDayGolfWindows(region,{minLeadDay:17,maxLeadDay:21});
+ assert.equal(result.excludedForSafetyVeto,1);
+ assert.equal(result.totalRecommendations,0);
+});
+test("vetoes a five-day window for any Japan or Korea snowfall signal regardless of amount",()=>{
+ const region=makeRegion();const date="2026-12-15";
+ const row=region.safetySignals.find(x=>x.date===date);row.snow.snowRisk=true;
+ const result=rankFiveDayGolfWindows(region,{minLeadDay:17,maxLeadDay:21});
+ assert.equal(result.excludedForSafetyVeto,1);
+ assert.equal(result.totalRecommendations,0);
+});
+test("skips a five-day window when a golf day lacks safety evidence",()=>{
+ const region=makeRegion();const date="2026-12-15";
+ region.safetySignals.find(x=>x.date===date).safetyEvidence.dailySafetyAvailable=false;
+ const result=rankFiveDayGolfWindows(region,{minLeadDay:17,maxLeadDay:21});
+ assert.equal(result.skippedForMissingSafetyEvidence,1);
+ assert.equal(result.totalRecommendations,0);
+});
+test("does not apply snowfall veto to countries other than Japan and Korea",()=>{
+ const region=makeRegion();region.countryCode="TH";
+ const date="2026-12-15";const row=region.safetySignals.find(x=>x.date===date);row.snow.snowRisk=true;
+ const result=rankFiveDayGolfWindows(region,{minLeadDay:17,maxLeadDay:21});
+ assert.equal(result.excludedForSafetyVeto,0);
+ assert.equal(result.totalRecommendations,1);
 });
