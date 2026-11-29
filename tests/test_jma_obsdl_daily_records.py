@@ -1,5 +1,7 @@
 import unittest
-from scripts.audit_jma_obsdl_daily_records import parse_obsdl_csv, audit_station
+import tempfile
+from pathlib import Path
+from scripts.audit_jma_obsdl_daily_records import parse_obsdl_csv, audit_station, read_obsdl_csv
 
 CSV = """ダウンロードした時刻：2026/11/27 20:00:00
 ,,札幌,札幌,札幌,札幌,札幌,札幌,札幌,札幌,札幌
