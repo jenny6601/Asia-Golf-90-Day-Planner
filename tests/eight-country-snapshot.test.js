@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildEightCountrySnapshotRecord } from "../assets/js/eight-country-snapshot.js";
+
+const base = {
+  countryCode: "JP", countryNameZh: "日本", subregionId: "JP-TEST",
+  subregionLabel: "測試分區", representativeCourseId: "jp-test",
+  representativeCourseName: "Test Course",
+  representativePoint: { latitude: 35, longitude: 139 },
+  timezone: "Asia/Tokyo", retrievedAt: "2026-11-30T00:00:00.000Z",
+  asOfLocalDate: "2026-11-30",
+  forecastDaily: {
+    time: ["2026-11-30", "2026-12-01"],
+    precipitation_probability_max: [10, null],
+    precipitation_sum: [0, 1],
+    temperature_2m_min: [8, 7],
+    temperature_2m_max: [16, 15],
+    snowfall_sum: [0, 0],
+    snow_depth_mean: [0, 0]
+  },
+  seasonal: {
+    provider: "Open-Meteo Seasonal Forecast API",
+    model: "ECMWF seasonal seamless",
+    weekly: { time: ["2026-12-01"], precipitation_efi: [0.2] },
+    monthly: { time: ["2026-12-01"], precipitation_mean: [4] }
+  },
+  historicalDays: [{ date: "2026-12-17", rainFrequency: 20, rainMean: 1, highMean: 18, lowMean: 9, snowfallMeanCm: 0.1, snowfallDayFrequency: 2 }],
+  outlook: [{ date: "2026-12-17", lead: 18, band: "D17-D45", highEstimate: 18, lowEstimate: 9, rainEstimate: 1, rainChanceEstimate: 20, sourceType: "seasonal-plus-historical-estimate", historical: { rainSampleYears: 30, temperatureSampleYears: 30 } }]
+};
+
+test("Japan/Korea snapshot retains snow fields and missing values as null", () => {
+  const record = buildEightCountrySnapshotRecord(base);
+  assert.deepEqual(record.forecast.daily.fields.snowfall_sum, [0, 0]);
+  assert.deepEqual(record.forecast.daily.fields.precipitation_probability_max, [10, null]);
+  assert.equal(record.quality.snowRuleApplies, true);
+  assert.equal(record.providerIssueTime, null);
+});
+
+test("other six countries do not include snowfall fields or snow-based historical metrics", () => {
+  const record = buildEightCountrySnapshotRecord({ ...base, countryCode: "VN" });
+  assert.equal("snowfall_sum" in record.forecast.daily.fields, false);
+  assert.equal("snow_depth_mean" in record.forecast.daily.fields, false);
+  assert.equal(record.historicalClimateReference.days[0].snowfallMeanCm, null);
+  assert.equal(record.quality.snowRuleApplies, false);
+});
+
+test("snapshot keeps seasonal estimate separate from daily forecast and history", () => {
+  const record = buildEightCountrySnapshotRecord(base);
+  assert.equal(record.longRangeEstimate.isDeterministicDailyForecast, false);
+  assert.equal(record.forecast.horizonDays, 16);
+  assert.equal(record.historicalClimateReference.isForecast, false);
+  assert.equal(record.longRangeEstimate.days[0].sourceType, "seasonal-plus-historical-estimate");
+});
+
+test("invalid dates and unsupported countries are rejected", () => {
+  assert.throws(() => buildEightCountrySnapshotRecord({ ...base, countryCode: "US" }), /Unsupported countryCode/);
+  assert.throws(() => buildEightCountrySnapshotRecord({ ...base, asOfLocalDate: "2026-02-30" }), /asOfLocalDate/);
+});
