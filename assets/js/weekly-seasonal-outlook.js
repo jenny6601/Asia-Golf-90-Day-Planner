@@ -15,13 +15,13 @@ const mean = values => {
   const valid = values.filter(finite);
   return valid.length ? valid.reduce((sum, value) => sum + value, 0) / valid.length : null;
 };
-const weightedMean = (rows, valueKey, weightKey) => {
-  const valid = rows.filter(row => finite(row[valueKey]));
+const valueAt = (row, path) => path.split(".").reduce((value, key) => value?.[key], row);\nconst weightedMean = (rows, valueKey, weightKey) => {
+  const valid = rows.filter(row => finite(valueAt(row, valueKey)));
   if (!valid.length) return null;
   let total = 0, weights = 0;
   for (const row of valid) {
-    const weight = finite(row[weightKey]) && row[weightKey] > 0 ? row[weightKey] : 1;
-    total += row[valueKey] * weight;
+    const weight = finite(valueAt(row, weightKey)) && valueAt(row, weightKey) > 0 ? valueAt(row, weightKey) : 1;
+    total += valueAt(row, valueKey) * weight;
     weights += weight;
   }
   return total / weights;
