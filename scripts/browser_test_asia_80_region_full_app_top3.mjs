@@ -34,7 +34,7 @@ await page.route("**/*",route=>{
 const results=[];
 async function clickMatching(locator,expected,extract){
  const values=await locator.evaluateAll((els,mode)=>els.map(el=>mode==="strong"?(el.querySelector("strong")?.innerText||""):el.innerText),extract);
- const index=values.findIndex(value=>extract==="strong"?value.trim()===expected:value.trim().startsWith(expected));
+ const index=values.findIndex(value=>extract==="strong"?value.trim()===expected:value.includes(expected));
  if(index<0)throw new Error(`Cannot find App option: ${expected}; available=${values.join(" | ")}`);
  await locator.nth(index).click();
 }
