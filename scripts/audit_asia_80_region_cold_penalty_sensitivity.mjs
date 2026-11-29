@@ -41,6 +41,9 @@ export function buildColdPenaltySensitivity(source) {
       }
     }
   }
+  for (const scenario of SCENARIOS) {
+    if (results.get(scenario.id).length !== 240) throw new Error("Expected 240 region-month buckets for " + scenario.id);
+  }
   const baseline = new Map(results.get("current_cold_penalty").map(x => [x.countryCode+"|"+x.subregionId+"|"+x.month,x]));
   const scenarioSummary = SCENARIOS.map(scenario => {
     const buckets = results.get(scenario.id);
