@@ -725,6 +725,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const snowClimateDetail=hasSnowData?
   "依 ERA5 1991–2020 再分析資料統計；降雪日定義為每日降雪量至少 0.1 cm。此為氣候常態，不代表指定日期預報或球場積雪深度。":
   "目前未取得此分區 ERA5 歷史降雪資料；不以降雨量或氣溫推估代替實際降雪統計。";
+
  const stats=node("div",undefined,"monthly-analysis-stats"),statItems=[
   [Number.isFinite(seasonRain)?"季節模式月均降雨":"歷史月平均降雨（季節模式未提供）",Number.isFinite(seasonRain)?seasonRain:historicalRain," mm"],
   ["季節模式降雨距平",rainAnomaly," mm"],
@@ -739,19 +740,6 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  if(snowApplicable)statItems.push(["ERA5 歷史月累計降雪量",historicalSnowfallCm," cm"],["ERA5 歷史降雪日數（≥0.1 cm）",historicalSnowfallDays," 日"]);
  for(const [label,value,unit] of statItems){const item=node("article",undefined,"monthly-analysis-stat");const shown=Number.isFinite(value)?value.toFixed(1)+unit:(label.includes("距平")?"無歷史距平可替代":label.startsWith("ERA5 歷史")?"此分區尚無降雪資料":"此資料來源未提供");item.append(node("small",label),node("strong",shown));stats.append(item)}
  if(snowApplicable)title.append(node("p","❄️ "+snowClimateLabel+"："+snowClimateDetail,"monthly-source-note"));
- title.append(stats);
- const stats=node("div",undefined,"monthly-analysis-stats"),statItems=[
-  [Number.isFinite(seasonRain)?"季節模式月均降雨":"歷史月平均降雨（季節模式未提供）",Number.isFinite(seasonRain)?seasonRain:historicalRain," mm"],
-  ["季節模式降雨距平",rainAnomaly," mm"],
-  [Number.isFinite(seasonTemp)?"季節模式月均氣溫":"歷史月均溫估計（高低溫平均）",Number.isFinite(seasonTemp)?seasonTemp:historicalMeanTemp," °C"],
-  ["季節模式氣溫距平",tempAnomaly," °C"],
-  ["季節模式平均風速（歷史資料未擷取）",wind," m/s"],
-  ["季節模式雲量（歷史資料未擷取）",cloud," %"],
-  ["歷史月平均最高溫",high," °C"],["歷史月平均最低溫",low," °C"],
-  ["歷史月降雨量",historicalRain," mm"],["歷史月降雨日數（≥1 mm）",rainDays," 日"],
-  ["歷史月平均日雨量",dailyRain," mm／日"],["歷史月最高單日雨量",maxRain," mm"]
- ];
- for(const [label,value,unit] of statItems){const item=node("article",undefined,"monthly-analysis-stat");const shown=Number.isFinite(value)?value.toFixed(1)+unit:(label.includes("距平")?"無歷史距平可替代":"此資料來源未提供");item.append(node("small",label),node("strong",shown));stats.append(item)}
  title.append(stats);
  const coverage=node("p","資料覆蓋：季節模式月資料 "+season.length+"/"+(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length+" 個球場；ERA5 歷史月統計 "+hist.length+"/"+(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length+" 個球場。季節模式缺值時以歷史統計作參考，不代表季節預報。","monthly-source-note");
  title.append(coverage);
