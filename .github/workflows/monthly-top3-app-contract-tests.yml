@@ -1,0 +1,27 @@
+name: Monthly Top 3 App data contract tests
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "assets/js/monthly-top3-recommendations.js"
+      - "tests/monthly-top3-recommendations.test.js"
+      - ".github/workflows/monthly-top3-app-contract-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app-data-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run strict monthly Top 3 data contract tests
+        run: node --test tests/monthly-top3-recommendations.test.js
