@@ -42,7 +42,7 @@ jobs:
       - name: Commit complete daily forecast snapshot
         if: always()
         run: |
-          if [ -f "data/eight-country-forecast-snapshots/$(date -u +%Y-%m-%d).json" ]; then
+          if [ -f "data/eight-country-forecast-snapshots/$(TZ=Asia/Taipei date +%Y-%m-%d).json" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/eight-country-forecast-snapshots/
