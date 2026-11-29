@@ -14,9 +14,24 @@ function dataset(){
   }}};
 }
 
+
+function snowDataset(){
+ const daily=Array.from({length:365},(_,i)=>({
+  dayOfYear:i+1,sampleDays:930,snowfallMeanCm:i<31?0.2:0,
+  snowfallDayFrequency:i<31?10:0
+ }));
+ return {schemaVersion:1,provider:"Open-Meteo Historical Weather API",model:"ERA5 reanalysis",
+  referencePeriod:"1991-2020",regionCount:80,regions:{"JP-OKI-MAIN-SOUTH":{
+   id:"JP-OKI-MAIN-SOUTH",status:"complete",daily
+  }}};
+}
+
 test("80-region ERA5 static normals power historical weekly and monthly adapters",async()=>{
- let calls=0,requested=null;
- const fetchImpl=async url=>{calls++;requested=new URL(url);return {ok:true,json:async()=>dataset()}};
+ let calls=0,requested=[];
+ const fetchImpl=async url=>{
+  calls++;const parsed=new URL(url);requested.push(parsed.pathname);
+  return {ok:true,json:async()=>parsed.pathname.endsWith("snow-normals.json")?snowDataset():dataset()};
+ };
  const course={id:"okinawa-test",subregionId:"JP-OKI-MAIN-SOUTH",regionalClimate:{subregionId:"JP-OKI-MAIN-SOUTH",representativePoint:{latitude:26.1,longitude:127.7},timezone:"Asia/Tokyo"}};
  const monthly=await fetchCourseHistoricalMonthlyClimate(course,fetchImpl);
  const weekly=await fetchCourseHistoricalWeekNormals(course,["2027-01-15"],fetchImpl);
@@ -26,6 +41,8 @@ test("80-region ERA5 static normals power historical weekly and monthly adapters
  assert.equal(monthly.monthly[0].rain,62);
  assert.equal(monthly.monthly[0].rainDays,15.5);
  assert.equal(monthly.monthly[0].high,25);
+ assert.ok(Math.abs(monthly.monthly[0].snowfallCm-6.2)<1e-9);
+ assert.ok(Math.abs(monthly.monthly[0].snowfallDays-3.1)<1e-9);
  assert.equal(weekly.source,"stored-80-region-era5-normals");
  assert.equal(weekly.days[0].rainMean,2);
  assert.equal(weekly.days[0].rainFrequency,50);
