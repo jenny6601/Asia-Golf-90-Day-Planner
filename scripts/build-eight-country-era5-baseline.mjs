@@ -263,7 +263,7 @@ for(let offset=0;offset<regions.length;offset+=BATCH_SIZE){
         console.log("Skipping previously completed single-region checkpoint:",region.id);
         continue;
       }
-      console.log("Downloading ERA5 region independently:",region.id,"(batchindex+1,"region",regionIndex+1,"of",batch.length+")");
+      console.log("Downloading ERA5 region independently:",region.id,"(batch",index+1,"region",regionIndex+1,"of",batch.length+")");
       const payloads=await fetchBatch([region]);
       const regionResult=buildRegion(region,payloads[0]?.daily);
       const regionMap={[region.id]:regionResult};
