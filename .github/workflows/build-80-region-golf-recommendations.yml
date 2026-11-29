@@ -1,0 +1,44 @@
+name: Build 80-region golf travel recommendations
+
+on:
+  workflow_run:
+    workflows:
+      - Live 80-region D17-D90 seasonal outlook build
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  recommend:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout recommendation engine
+        uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download successful 80-region outlook artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-80-region-d17-d90-outlook
+          path: artifacts
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Build 80-region golf travel recommendations
+        run: node scripts/build_asia_80_region_golf_recommendations.mjs
+      - name: Upload regional and country recommendation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-golf-recommendations
+          path: artifacts/asia-80-region-golf-recommendations.json
+          if-no-files-found: error
+          retention-days: 7
