@@ -18,7 +18,7 @@ test("creates a complete regional forecast snapshot and retains snow fields for 
  assert.equal(result.issueTime,null);
 });
 test("does not require or include snow fields outside Japan and Korea",()=>{
- const result=buildRegionalForecastSnapshot({...base,subregion:"VN-NORTH-HANOI",countryCode:"VN",timezone:"Asia/Ho_Chi_Minh",payload:{...payload(false),timezone:"Asia/Ho_Chi_Minh"}});
+ const result=buildRegionalForecastSnapshot({...base,subregion:"VN-NORTH-HANOI",countryCode:"VN",timezone:"Asia/Ho_Chi_Minh",payload:{...payload(16,false),timezone:"Asia/Ho_Chi_Minh"}});
  assert.equal(result.forecast.snowApplicable,false);
  assert.equal("snowfall_sum" in result.forecast.daily,false);
 });
