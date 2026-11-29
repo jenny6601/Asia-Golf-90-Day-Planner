@@ -49,13 +49,21 @@ function assessGolfDay(region,date){
   modelLabel=period.tendency;
  }
  const historicalPenalty=penalty?.value??null;
- const base=historicalPenalty===null?null:clamp(100-historicalPenalty-modelAdjustment,0,100);
+ const historicalMeanHighC=finite(historicalDay?.highMean)?historicalDay.highMean:null;
+ const historicalMeanLowC=finite(historicalDay?.lowMean)?historicalDay.lowMean:null;
+ // Golf suitability is assessed for daytime play. Use historical daytime high
+ // as a modest secondary penalty; overnight low is context only.
+ const daytimeColdPenalty=historicalMeanHighC===null?0:historicalMeanHighC<5?20:historicalMeanHighC<10?10:0;
+ const base=historicalPenalty===null?null:clamp(100-historicalPenalty-modelAdjustment-daytimeColdPenalty,0,100);
  return {
   date,leadDay:leadDay(date,region.today),periodType:period?.periodType||null,
   periodStartDate:period?.startDate||null,periodEndDate:period?.endDate||null,
   modelFamily:daily?.model||period?.modelFamily||null,
   historicalWetFrequencyPct:finite(historical?.rainFrequencyPct)?historical.rainFrequencyPct:null,
   historicalMeanDailyRainMm:finite(historical?.meanDailyRainMm)?historical.meanDailyRainMm:null,
+  historicalMeanHighC,
+  historicalMeanLowC,
+  daytimeColdPenalty,
   ec46DailyRainMm:finite(daily?.fields?.precipitation_sum)?daily.fields.precipitation_sum:null,
   modelTendency:modelLabel,
   planningScore:round(base,1),
@@ -142,6 +150,6 @@ export function rankFiveDayGolfWindows(region,{topN=3,minLeadDay=17,maxLeadDay=9
   recommendedMonths,totalRecommendations,
   status:totalRecommendations?"ranked":"insufficient_evidence",
   monthlyRecommendations,
-  limitations:["Top 3 are ranked independently within each departure month and each subregion.","Planning score is a relative heuristic, not a probability of playable weather.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","Only D44-D45 EC46 native daily precipitation is treated as a daily model value.","A month without sufficient evidence is not ranked."]
+  limitations:["Top 3 are ranked independently within each departure month and each subregion.","Planning score is a relative heuristic, not a probability of playable weather.","Historical daytime high below 10C receives a 10-point penalty; below 5C receives a 20-point penalty. Overnight minimum is context only.","Weekly/monthly model signals are regional tendencies, not daily forecasts.","Only D44-D45 EC46 native daily precipitation is treated as a daily model value.","A month without sufficient evidence is not ranked."]
  };
 }
