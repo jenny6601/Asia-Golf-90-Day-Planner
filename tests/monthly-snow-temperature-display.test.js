@@ -14,7 +14,7 @@ test("Japan and Korea daily cards explicitly show snow evidence and long-range l
  const source=await readFile(new URL("../assets/js/app.js",import.meta.url),"utf8");
  assert.match(source,/\["JP","KR"\]\.includes\(sampleCourses\[0\]\?\.countryCode\)/);
  assert.match(source,/有降雪｜不適打/);
- assert.match(source,/無降雪訊號/);
+ assert.match(source,/未見降雪訊號/);
  assert.match(source,/降雪資料未提供（長期估計）/);
 });
 
