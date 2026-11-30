@@ -11,6 +11,7 @@ on:
       - "tests/production-top3-package-browser-smoke.mjs"
       - "tests/release-version-gate.test.mjs"
       - "scripts/release-version-gate.mjs"
+      - "release/production-top3-integration/production-baseline.json"
 
 permissions:
   contents: read
@@ -111,3 +112,5 @@ jobs:
           path: release-candidate/
           if-no-files-found: error
           retention-days: 30
+
+# Release candidate validation is isolated; this workflow never deploys.
