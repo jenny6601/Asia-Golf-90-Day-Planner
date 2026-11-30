@@ -53,6 +53,7 @@ jobs:
           cp candidate-package/data/asia-80-region-monthly-top3-display-policy.json rehearsal/payload/asia-eight-country/public/data/
           OLD_SHA="$(sha256sum rehearsal/live-baseline.json | cut -d' ' -f1)"
           NEW_SHA="$(sha256sum rehearsal/payload/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json | cut -d' ' -f1)"
+          export OLD_SHA NEW_SHA
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const manifest = {
@@ -78,9 +79,6 @@ jobs:
           if (manifest.candidate.sha256 !== manifest.candidate.expectedSha256) throw new Error('Candidate checksum mismatch');
           fs.writeFileSync('rehearsal/release-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
           NODE
-        env:
-          OLD_SHA: ${{ env.OLD_SHA }}
-          NEW_SHA: ${{ env.NEW_SHA }}
 
       - name: Enforce exact two-file rehearsal package
         shell: bash
