@@ -50,8 +50,11 @@
     "sequence": 1,
     "id": "production-pages-run-46280540422",
     "datasetGitBlobSha": "7f8d1299d772169abaccc4d8656217d385c5d387",
-    "datasetSha256": null,
-    "sha256Status": "must-be-measured-from-live-production-bytes-before-first-publication"
+    "datasetSha256": "239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527",
+    "sha256Status": "verified-from-exact-artifact-used-by-successful-production-deployment",
+    "productionDeploymentRunId": 46320485706,
+    "sourceArtifactRunId": 46280540422,
+    "sourceArtifactId": 15317513862
   },
   "publication": {
     "target": "GitHub Pages",
