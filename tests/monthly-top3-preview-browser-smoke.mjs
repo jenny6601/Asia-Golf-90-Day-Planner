@@ -68,3 +68,5 @@ try {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
 }
+
+// Trigger the expanded browser workflow that also validates the staged production package.
