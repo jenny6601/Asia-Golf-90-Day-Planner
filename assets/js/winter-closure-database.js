@@ -1,4 +1,4 @@
-const DATABASE_URL = new URL("../config/global/winter-closure-database.json", import.meta.url);
+const DATABASE_URL = new URL("../../config/global/winter-closure-database.json", import.meta.url);
 let databasePromise;
 
 export async function loadWinterClosureDatabase() {
