@@ -1011,8 +1011,10 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const icon=createWeatherIcon(code,!isForecast&&!useSeasonal,rainProb);icon.classList.add("monthly-day-icon");
   const dayAssessment=byDate.get(date),playabilityStatus=dayAssessment?.status||"資料不足";
   const statusClass=playabilityStatus==="適打"?"monthly-status-good":playabilityStatus==="可打"?"monthly-status-watch":playabilityStatus==="不適"?"monthly-status-bad":"monthly-status-unknown";
-  card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast&&[71,73,75,77,85,86].includes(code)?"降雪":isForecast?weatherLabel(code):useSeasonal?(modeText(seasonalEntries.map(x=>x.weather))||"長期氣候估計"):(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
-  card.append(node("b",Number.isFinite(highValue)?"高 "+highValue.toFixed(0)+"°":"高溫 —","monthly-day-high"),node("span",Number.isFinite(lowValue)?"低 "+lowValue.toFixed(0)+"°":"低溫 —","monthly-day-low"));
+  const seasonalWeatherText=modeText(seasonalEntries.map(x=>x.weather));
+  const conciseSeasonalWeather=seasonalWeatherText?seasonalWeatherText.split(/[／/]/).pop().trim():"長期氣候估計";
+  card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast&&[71,73,75,77,85,86].includes(code)?"降雪":isForecast?weatherLabel(code):useSeasonal?conciseSeasonalWeather:(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
+  card.append(node("b",Number.isFinite(highValue)?"高 "+highValue.toFixed(0)+"°":"高 —","monthly-day-high"),node("span",Number.isFinite(lowValue)?"低 "+lowValue.toFixed(0)+"°":"低 —","monthly-day-low"));
   if(["JP","KR"].includes(sampleCourses[0]?.countryCode)){
    const snowCodes=[71,73,75,77,85,86];
    const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||(Number.isFinite(x.snowfall)&&x.snowfall>0));
@@ -1022,7 +1024,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
     if(hasSnow)card.append(node("small","❄ 有降雪｜不適打","monthly-day-snow"));
     else if(snowDataComplete)card.append(node("small","❄ 未見降雪訊號","monthly-day-snow"));
    }else if(Number.isFinite(historicalSnowChance)){
-    card.append(node("small","❄ 歷史同期降雪日比例 "+historicalSnowChance.toFixed(0)+"%","monthly-day-snow"));
+    card.append(node("small","❄ 歷史降雪日 "+historicalSnowChance.toFixed(0)+"%","monthly-day-snow"));
    }
   }
   card.append(node("small",isForecast?"雨機率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):useSeasonal?"雨日頻率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):"歷史雨頻 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"),"monthly-day-rain"));
