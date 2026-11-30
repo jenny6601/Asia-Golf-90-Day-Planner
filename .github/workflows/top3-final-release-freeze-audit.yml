@@ -55,8 +55,8 @@ jobs:
       - name: Verify production source has not drifted
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
-          EXPECTED_DEPLOY_BLOB: ${{ inputs.expected_deploy_workflow_blob }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha || '1f0192ef4579a8c3ab2e06eeca7466ea843c7aea' }}
+          EXPECTED_DEPLOY_BLOB: ${{ inputs.expected_deploy_workflow_blob || '91b82dba20485ac71ec72d80ab2ac2a21b70ac33' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -71,7 +71,7 @@ jobs:
       - name: Verify candidate run provenance and retrieve exact artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id || '46333051203' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -90,12 +90,12 @@ jobs:
         with:
           name: asia-golf-top3-release-candidate-validated
           path: candidate-package
-          run-id: ${{ inputs.candidate_run_id }}
+          run-id: ${{ inputs.candidate_run_id || '46333051203' }}
           github-token: ${{ github.token }}
 
       - name: Verify candidate checksum, scope, safety audit, and version
         env:
-          EXPECTED_CANDIDATE_SHA: ${{ inputs.expected_candidate_sha256 }}
+          EXPECTED_CANDIDATE_SHA: ${{ inputs.expected_candidate_sha256 || '6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -121,7 +121,7 @@ jobs:
 
       - name: Fetch live production data and verify exact baseline
         env:
-          EXPECTED_LIVE_SHA: ${{ inputs.expected_live_sha256 }}
+          EXPECTED_LIVE_SHA: ${{ inputs.expected_live_sha256 || '239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -139,9 +139,9 @@ jobs:
 
       - name: Assemble exact one-file release candidate package (not published)
         env:
-          EXPECTED_LIVE_SHA: ${{ inputs.expected_live_sha256 }}
-          EXPECTED_CANDIDATE_SHA: ${{ inputs.expected_candidate_sha256 }}
-          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+          EXPECTED_LIVE_SHA: ${{ inputs.expected_live_sha256 || '239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527' }}
+          EXPECTED_CANDIDATE_SHA: ${{ inputs.expected_candidate_sha256 || '6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8' }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id || '46333051203' }}
         shell: bash
         run: |
           set -euo pipefail
