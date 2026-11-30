@@ -1,4 +1,4 @@
-import { summarizeDaytimeHourly, summarizeForecaThreeHourlyDaytime } from "./daytime-weather.js";
+import { summarizeDaytimeHourly, summarizeForecaThreeHourlyDaytime, selectForecaDaytimeIntervals, formatForecaIntervalLabel } from "./daytime-weather.js";
 
 const DATA_URL = "https://raw.githubusercontent.com/jenny6601/Asia-Golf-90-Day-Planner/asia-forecast-data/data/short-range-80-regions.json";
 const catalogResponse = await fetch(new URL("../../config/global/weather-subregions.json", import.meta.url));
@@ -66,21 +66,6 @@ function sourceDates(source) {
 function allDates() {
   return sourceDates(providerRegion("open_meteo"));
 }
-function intervalOverlapsDaytime(timeLocal) {
-  const match = String(timeLocal ?? "").match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})/);
-  if (!match) return false;
-  const end = Number(match[1]) * 60 + Number(match[2]);
-  const start = end - 180;
-  return start < 15 * 60 && end > 9 * 60;
-}
-function intervalLabel(timeLocal) {
-  const match = String(timeLocal ?? "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
-  if (!match) return "—";
-  const end = Number(match[2]) * 60 + Number(match[3]);
-  const start = end - 180;
-  const fmt = value => `${String(Math.floor(((value % 1440) + 1440) % 1440 / 60)).padStart(2,"0")}:${String(((value % 60) + 60) % 60).padStart(2,"0")}`;
-  return `${fmt(start)}–${fmt(end)}`;
-}
 function dailyRows(key) {
   const source = providerRegion(key);
   if (!source) return [];
@@ -140,11 +125,11 @@ function renderSelectedDate(date) {
       const summaryLine = document.createElement("p"); summaryLine.className = "risk-summary";
       summaryLine.textContent = `09:00–15:00 降雨量：${cell(summary.daytimeRainfallMm," mm")}｜三小時區間降雨機率最高參考值：${cell(summary.daytimeRainProbabilityReferencePct,"%")}｜${summary.exactDaytimeCoverage ? "完整涵蓋日間時段" : "區間未完整涵蓋日間時段，不計算日間總雨量"}`;
       card.append(summaryLine);
-      const selected = (source.three_hourly ?? []).filter(row =>
-        row.time_local.slice(0,10) === date && intervalOverlapsDaytime(row.time_local)
-      );
+      const selected = selectForecaDaytimeIntervals((source.three_hourly ?? []).map(row => ({
+        ...row, time: row.time_local, precipitationAccumulationPeriodHours: row.interval_hours
+      })), {date});
       const rowsOut = selected.map(row => [
-        intervalLabel(row.time_local),cell(row.precipitation_probability_pct,"%"),
+        formatForecaIntervalLabel(row.time_local),cell(row.precipitation_probability_pct,"%"),
         cell(row.precipitation_mm," mm"),cell(row.temperature_c,"°C")
       ]);
       if (!rowsOut.length) card.append(document.createTextNode("此日期沒有與 09:00–15:00 重疊的 Foreca 區間資料。"));
