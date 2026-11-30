@@ -1,6 +1,11 @@
 name: Top 3 final release freeze audit (read only)
 
 on:
+  push:
+    branches:
+      - release/top3-deploy-guard-candidate
+    paths:
+      - ".github/workflows/top3-final-release-freeze-audit.yml"
   workflow_dispatch:
     inputs:
       candidate_run_id:
