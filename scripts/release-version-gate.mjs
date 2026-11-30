@@ -9,8 +9,8 @@ function fail(message) {
 }
 
 export function evaluateRelease(current, candidate, actualDatasetSha256) {
-  const currentSeq = Number(current?.release?.sequence);
-  const candidateSeq = Number(candidate?.release?.sequence);
+  const currentSeq = current?.release?.sequence;
+  const candidateSeq = candidate?.release?.sequence;
   if (!Number.isInteger(currentSeq) || !Number.isInteger(candidateSeq)) {
     throw new Error("Both current and candidate release sequences must be integers");
   }
