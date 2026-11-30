@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "package": "production-top3-integration-staging",
+  "status": "research-only-not-deployed",
+  "sourceBranch": "phase1-station-independent-multisource",
+  "sourceCommit": "1b3ffcf28f150ac6fb4663cabc1482efe161a977",
+  "dataset": {
+    "sourcePath": "public/data/asia-80-region-monthly-top3-display-policy.json",
+    "blobSha": "116d7c531932aff5cafb49129b604da2365d819f",
+    "destinationPath": "release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json",
+    "regions": 80,
+    "monthlyBuckets": 240,
+    "recommendations": 534,
+    "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02"
+    ]
+  },
+  "registry": {
+    "sourcePath": "config/global/weather-subregions.json",
+    "blobSha": "b53315db040165dd2b55cb80af62e451fa10a799",
+    "destinationPath": "release/production-top3-integration/data/weather-subregions.json",
+    "countries": 8,
+    "subregions": 80
+  },
+  "runtimeModules": [
+    {
+      "path": "assets/js/monthly-top3-app-integration.js",
+      "blobSha": "9728de85192004409189b6bca5700be70664d66b",
+      "alreadyOnMain": true
+    },
+    {
+      "path": "assets/js/monthly-top3-data-loader.js",
+      "alreadyOnMain": true
+    },
+    {
+      "path": "assets/js/monthly-top3-display-adapter.js",
+      "alreadyOnMain": true
+    },
+    {
+      "path": "assets/js/monthly-top3-recommendations.js",
+      "alreadyOnMain": true
+    }
+  ],
+  "constraints": {
+    "modifyMain": false,
+    "deploy": false,
+    "changeUi": false,
+    "merge": false
+  }
+}
