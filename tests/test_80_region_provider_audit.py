@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.collect_asia_short_range_sources import load_representative_points
+from scripts.collect_asia_short_range_sources import load_representative_points, collect
 from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map, build_foreca_daytime_precipitation
 
 
@@ -58,6 +58,16 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertEqual(kr["status"], "incomplete")
         self.assertIsNone(kr["daytime_rainfall_mm"])
         self.assertIsNone(kr["daytime_three_hour_probability_reference_pct"])
+
+    def test_provider_failures_are_summarized_without_leaking_exception_text(self):
+        points = [{"subregion_id": "JP-TEST"}]
+        def failing_fetch(point, api_key):
+            raise RuntimeError("request failed with secret-token-in-url")
+        result = collect(points, "test", "secret-token", failing_fetch)
+        self.assertEqual(result["successful_regions"], 0)
+        self.assertEqual(result["failed_regions"], 1)
+        self.assertEqual(result["errors"][0]["error_type"], "RuntimeError")
+        self.assertNotIn("secret-token", str(result))
 
 
 if __name__ == "__main__":
