@@ -863,7 +863,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const dailySection=section(host,"② "+month+"｜全月逐日天氣簡表");dailySection.id="monthly-section-2";dailySection.classList.add("monthly-calendar-section");
  const daysInMonth=new Date(Date.UTC(Number(month.slice(0,4)),monthIndex,0)).getUTCDate(),dates=Array.from({length:daysInMonth},(_,i)=>month+"-"+String(i+1).padStart(2,"0"));
  const sampleCourses=(group.courses||[]).filter(c=>Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).slice(0,1),startForecast=today(),endForecast=add(startForecast,15),overlaps=dates.some(d=>d>=startForecast&&d<=endForecast);
- let forecastCourses=[],historicalNormals=[],seasonalDailyRows=[];
+ let forecastCourses=[],historicalNormals=[],seasonalDailyRows=[],multiSourceSnapshot=null;
  const loadNote=node("p","正在整理全月逐日資料…","data-note");dailySection.append(loadNote);
  const tasks=[];
  if(overlaps&&sampleCourses.length)tasks.push(fetchCourseForecast(sampleCourses).then(r=>{forecastCourses=r.courses||[]}).catch(e=>{loadNote.textContent="即時逐日預報暫時無法取得，將以氣候資料呈現："+(e?.message||String(e))}));
@@ -898,14 +898,24 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   })());
  }
  await Promise.all(tasks);
- pageLoading.remove();
+  if(overlaps&&sampleCourses.length){
+   try{
+    const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(sampleCourses[0].id)+".json",import.meta.url),{cache:"no-store"});
+    if(response.ok)multiSourceSnapshot=await response.json();
+   }catch(error){loadNote.textContent+="；VC／Foreca 快照暫時無法讀取，短期評估使用可用的 Open-Meteo 資料。"}
+  }
+  pageLoading.remove();
  // Aggregate the complete month into a practical golf-planning assessment.
  const excludedAssessmentDays=[];
  const winterClosureSubregionId=group.courses?.[0]?.regionalClimate?.subregionId||group.courses?.[0]?.regionalSubregionId||group.courses?.[0]?.subregionId||"";
  const winterClosureDatabase=await loadWinterClosureDatabase().catch(()=>null);
  const dailyAssessment=dates.map(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
-  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
+  const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{provider:"Open-Meteo",code:f.daily.weather_code?.[i],rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
+   for(const [provider,rows] of [["Visual Crossing",multiSourceSnapshot?.sources?.visualCrossing?.daily],["Foreca",multiSourceSnapshot?.sources?.foreca?.daily]]){
+    const row=rows?.find(x=>x.date===date);
+    if(row)actual.push({provider,rain:row.precipitation,prob:row.precipitationProbability,high:row.high,low:row.low});
+   }
   const seasonal=seasonalDailyRows.filter(x=>x.date===date),historical=historicalNormals.map(n=>n.days?.find(x=>x.date===date)).filter(Boolean);
   const mean=(arr,key)=>{const v=arr.map(x=>x?.[key]).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   const isForecast=lead>=0&&lead<16&&actual.length>0;
@@ -938,7 +948,8 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const grade=snowRisk||freezingRisk?3:baseGrade;
   const classification={grade,status:grade===3?"不適":grade===2?"可打":"適打",playable:grade<=1};
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
-  const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
+  const activeForecastProviders=[...new Set(actual.map(x=>x.provider).filter(Boolean))];
+  const source=activeForecastProviders.length?"逐日多來源預報（"+activeForecastProviders.join("＋")+"）":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
   return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,lowTemp,freezingRisk,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRisk,source};
  }).map(item=>{
