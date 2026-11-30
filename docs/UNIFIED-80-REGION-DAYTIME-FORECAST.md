@@ -4,17 +4,16 @@
 All 80 golf-course-cluster subregions in Japan, South Korea, China, Vietnam, Thailand, Malaysia, Singapore and Indonesia use one provider pipeline and one evaluation contract. Okinawa remains an ordinary Japanese subregion only; it has no pilot status, special API, special workflow, priority validation path or separate scoring rules.
 
 ## Daytime window
-All primary golf-weather summaries and suitability calculations use local course time 06:00–18:00.
-- Hourly accumulation periods: 06:00 through 17:00 (12 one-hour periods); 18:00 is the exclusive end boundary.
-- Temperature and other instantaneous hourly values are summarized over daytime timestamps from 06:00 through 18:00 where available.
+All primary golf-weather summaries and provider comparisons use local course time 09:00–15:00.
+- Hourly accumulation periods: 09:00 through 14:00 (six one-hour periods); 15:00 is the exclusive end boundary.
+- Temperature and other instantaneous hourly values are summarized over local timestamps from 09:00 through 14:00.
 - Every record must retain the region's IANA timezone. Never use a single country timezone assumption for Indonesia.
 
 ## Foreca three-hourly data
 Foreca 3-hourly precipitation accumulation remains a 3-hour accumulation and must never be relabelled as hourly rainfall.
 - Each timestamp marks the end of its 3-hour accumulation interval. The interval is calculated as [timestamp - 3 hours, timestamp].
-- The provider's 3-hour grid is not necessarily aligned to local 06:00 and 18:00 boundaries. For example, UTC+9 may return 00/03/06/09/12/15/18/21, UTC+8 may return 02/05/08/11/14/17/20/23, and UTC+7 may return 01/04/07/10/13/16/19/22.
-- Select all 3-hour intervals that overlap the local daytime window [06:00,18:00). Report their interval start/end times and the maximum probability among those overlapping intervals as a reference only.
-- Sum precipitation into a daytime total only when the returned intervals exactly and continuously cover 06:00–18:00. If the provider grid cuts across either boundary, keep the daytime total null; do not sum partial or out-of-window intervals.
+- Select all 3-hour intervals that overlap local 09:00–15:00. Report their actual start/end times and the maximum probability among overlapping intervals as a reference only.
+- Sum precipitation into a daytime total only when the returned intervals exactly and continuously cover 09:00–15:00. If the provider grid cuts across either boundary, keep the daytime total null; do not sum partial or out-of-window accumulations.
 - Do not label the maximum as a mathematically combined daily probability or as the probability of rain at any time during the whole day.
 - Missing intervals or fields remain missing; do not fill from another provider.
 
