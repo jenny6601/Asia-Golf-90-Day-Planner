@@ -81,6 +81,7 @@ def compare_pair(left, right, docs):
     metric_values = defaultdict(list)
     region_details = []
     timezone_mismatches = []
+    provider_timezone_aliases = []
     source_index = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
 
     for region_id in sorted(docs[left]["regions"]):
@@ -94,6 +95,15 @@ def compare_pair(left, right, docs):
             continue
 
         left_tz, right_tz = left_region.get("timezone"), right_region.get("timezone")
+        left_provider_tz = left_region.get("provider_timezone") or left_tz
+        right_provider_tz = right_region.get("provider_timezone") or right_tz
+        if left_provider_tz != right_provider_tz:
+            provider_timezone_aliases.append({
+                "subregion_id": region_id,
+                "canonical_timezone": left_tz or right_tz,
+                "left_provider_timezone": left_provider_tz,
+                "right_provider_timezone": right_provider_tz,
+            })
         if left_tz and right_tz and left_tz != right_tz:
             timezone_mismatches.append({
                 "subregion_id": region_id, "left_timezone": left_tz,
@@ -148,6 +158,7 @@ def compare_pair(left, right, docs):
         "matched_timestamp_median": sorted(overlaps)[len(overlaps) // 2] if overlaps else 0,
         "matched_timestamp_max": max(overlaps) if overlaps else 0,
         "timezone_mismatches": timezone_mismatches,
+        "provider_timezone_aliases": provider_timezone_aliases,
         "metrics": metrics,
         "regions": region_details,
     }
@@ -169,6 +180,21 @@ def build_foreca_daytime_precipitation(doc):
                 continue
             if hour in expected_end_hours:
                 by_date[stamp[:10]][hour] = row
+        source_rows = region.get("three_hourly", [])
+        source_hour_counts = defaultdict(int)
+        source_times = []
+        numeric_rain_rows = 0
+        numeric_probability_rows = 0
+        for row in source_rows:
+            stamp = str(row.get("time") or "")
+            if len(stamp) >= 16:
+                source_times.append(stamp[:16])
+                try:
+                    source_hour_counts[int(stamp[11:13])] += 1
+                except ValueError:
+                    pass
+            numeric_rain_rows += int(numeric(row.get("precipAccum")))
+            numeric_probability_rows += int(numeric(row.get("precipProb")))
         daily_rows = []
         for date, slots in sorted(by_date.items()):
             selected = [slots[h] for h in expected_end_hours if h in slots]
@@ -191,6 +217,12 @@ def build_foreca_daytime_precipitation(doc):
             "temporal_resolution": "3-hourly",
             "daytime_window": "06:00-18:00",
             "interval_end_hours": list(expected_end_hours),
+            "source_row_count": len(source_rows),
+            "source_first_timestamp": min(source_times) if source_times else None,
+            "source_last_timestamp": max(source_times) if source_times else None,
+            "source_local_hour_counts": {str(hour): source_hour_counts[hour] for hour in sorted(source_hour_counts)},
+            "numeric_precip_accum_rows": numeric_rain_rows,
+            "numeric_precip_probability_rows": numeric_probability_rows,
             "days": daily_rows,
         }
     return {
