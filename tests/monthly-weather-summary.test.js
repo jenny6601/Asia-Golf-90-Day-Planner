@@ -125,3 +125,12 @@ test("partial winter closure is disclosed in the monthly assessment", () => {
   assert.equal(result.winterClosureDays, 4);
   assert.match(result.description, /另有 4 天為代表球場官方冬季休場日期/);
 });
+
+
+test("multi-source daily metrics use the median and ignore unavailable providers", async () => {
+  const { medianAvailableMetric } = await import("../assets/js/monthly-weather-summary.js");
+  assert.equal(medianAvailableMetric([24, 26, 25]), 25);
+  assert.equal(medianAvailableMetric([24, 40]), 32);
+  assert.equal(medianAvailableMetric([24, null, NaN]), 24);
+  assert.equal(medianAvailableMetric([null, NaN]), null);
+});
