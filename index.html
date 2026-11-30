@@ -2,33 +2,32 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="亞洲八國80區高爾夫日間天氣規劃">
+<meta name="description" content="亞洲八國80區三來源高爾夫日間天氣規劃">
 <title>Asia Golf Climate｜八國80區</title>
-<link rel="stylesheet" href="./assets/css/style.css?v=unified-80-region-v1">
+<link rel="stylesheet" href="./assets/css/style.css?v=three-provider-v1">
 </head>
 <body>
 <main class="shell">
-<header><p class="eyebrow">ASIA GOLF CLIMATE · 8 COUNTRIES · 80 REGIONS</p><h1>亞洲高爾夫日間天氣</h1><p class="subtitle">選擇國家與球場群聚區，查看當地時間 09:00–15:00 的天氣資料。</p></header>
-<section class="notice"><strong>資料範圍與判讀方式</strong><p>八國共 80 個分區使用相同查詢流程。短期資料目前由 Open-Meteo Forecast API 提供；VC 與 Foreca 尚未完成全區串接。分區代表座標用於區域天氣參考，不等同每座球場的精確 GPS。</p></section>
+<header><p class="eyebrow">ASIA GOLF CLIMATE · 8 COUNTRIES · 80 REGIONS</p><h1>亞洲高爾夫日間天氣</h1><p class="subtitle">選擇國家與球場群聚區，比較當地時間 09:00–15:00 的三來源預報。</p></header>
+<section class="notice"><strong>資料範圍與判讀方式</strong><p>八國共 80 個分區使用相同資料發布流程。短期預報整合 Visual Crossing、Foreca 與 Open-Meteo，各來源分開呈現，不直接平均或互相填補缺漏。Foreca 保留原生三小時累積區間；只有完整涵蓋 09:00–15:00 才計算日間雨量。分區代表座標用於區域天氣參考，不等同每座球場的精確 GPS。</p></section>
 <section class="panel">
 <h2>選擇目的地</h2>
 <div class="controls">
 <label>國家／地區<select id="country-select"></select></label>
 <label>分區／球場群<select id="region-select"></select></label>
-<button id="load-forecast" type="button">讀取 16 天預報</button>
+<button id="load-forecast" type="button">讀取三來源預報</button>
 </div>
 <p id="region-meta" class="data-note">請選擇目的地。</p>
 <p id="forecast-status" class="counts" aria-live="polite">尚未讀取預報。</p>
 <div id="daily-results" class="weather-grid" aria-live="polite"></div>
 <div id="daytime-panel" hidden>
-<h3>指定日期｜日間逐時資料（當地時間 09:00–15:00）</h3>
+<h3>指定日期｜三來源日間資料（當地時間 09:00–15:00）</h3>
 <div class="controls"><label>預報日期<input id="forecast-date" type="date"></label></div>
-<div id="daytime-summary" class="risk-summary"></div>
 <div id="hourly-results" class="weather-grid"></div>
 </div>
 </section>
 <section class="panel"><h2>17–90 天長期展望</h2><p>長期展望仍屬獨立資料層；本階段不以短期逐時資料外推，也不將尚未完成驗證的長期訊號顯示成逐日精確預報。</p><p class="data-note">目前此區塊尚未接入八國 80 區共用長期資料發布流程。</p></section>
-<footer>Asia Golf Climate · Unified 80-region daytime forecast · preview branch</footer>
+<footer>Asia Golf Climate · Three-provider short-range preview · development branch</footer>
 </main>
-<script type="module" src="./assets/js/app.js?v=unified-80-region-v1"></script>
+<script type="module" src="./assets/js/app.js?v=three-provider-v1"></script>
 </body></html>
