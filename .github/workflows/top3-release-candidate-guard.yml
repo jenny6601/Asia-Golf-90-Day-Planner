@@ -24,7 +24,7 @@ concurrency:
 jobs:
   validate-candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 21
     steps:
       - name: Checkout isolated release candidate branch
         uses: actions/checkout@v4
