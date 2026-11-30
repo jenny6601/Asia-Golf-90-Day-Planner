@@ -1,0 +1,133 @@
+name: Top 3 release preflight (no deployment)
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run_id:
+        description: Successful candidate validation workflow run ID
+        required: true
+        default: "46331999653"
+        type: string
+      expected_dataset_sha256:
+        description: Expected SHA-256 of the candidate dataset
+        required: true
+        default: "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: top3-release-preflight
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated release candidate branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/top3-deploy-guard-candidate
+
+      - name: Verify source run is a successful candidate validation run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}")"
+          test "$(jq -r .status <<<"$RUN")" = "completed"
+          test "$(jq -r .conclusion <<<"$RUN")" = "success"
+          test "$(jq -r .head_branch <<<"$RUN")" = "release/top3-deploy-guard-candidate"
+          test "$(jq -r .workflow_id <<<"$RUN")" = "435104066"
+          echo "Candidate source run verified: ${CANDIDATE_RUN_ID}"
+
+          ARTIFACTS="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}/artifacts")"
+          COUNT="$(jq '[.artifacts[] | select(.name == "asia-golf-top3-release-candidate-validated" and .expired == false)] | length' <<<"$ARTIFACTS")"
+          test "$COUNT" = "1"
+
+      - name: Download exact candidate artifact from selected run
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-top3-release-candidate-validated
+          path: candidate-package
+          run-id: ${{ inputs.candidate_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify artifact contents, provenance, safety evidence, and checksum
+        env:
+          EXPECTED_SHA256: ${{ inputs.expected_dataset_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA="candidate-package/data/asia-80-region-monthly-top3-display-policy.json"
+          REGISTRY="candidate-package/data/weather-subregions.json"
+          MANIFEST="candidate-package/manifest.json"
+          AUDIT="candidate-package/safety-audit-summary.json"
+          BASELINE="release/production-top3-integration/production-baseline.json"
+
+          test -s "$DATA"
+          test -s "$REGISTRY"
+          test -s "$MANIFEST"
+          test -s "$AUDIT"
+          test -s "$BASELINE"
+
+          ACTUAL="$(sha256sum "$DATA" | cut -d' ' -f1)"
+          test "$ACTUAL" = "$EXPECTED_SHA256"
+
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('candidate-package/manifest.json', 'utf8'));
+          const audit = JSON.parse(fs.readFileSync('candidate-package/safety-audit-summary.json', 'utf8'));
+          const registry = JSON.parse(fs.readFileSync('candidate-package/data/weather-subregions.json', 'utf8'));
+          const data = JSON.parse(fs.readFileSync('candidate-package/data/asia-80-region-monthly-top3-display-policy.json', 'utf8'));
+          const countries = registry.countries.length;
+          const regions = registry.countries.reduce((sum, country) => sum + (country.subregions?.length ?? 0), 0);
+          if (manifest.status !== 'research-only-not-deployed') throw new Error('Candidate is not marked research-only');
+          if (manifest.release?.sequence !== 2 || manifest.release?.id !== 'asia-top3-2026-11-30-r2') throw new Error('Unexpected candidate release identity');
+          if (countries !== 8 || regions !== 80 || data.totalRegions !== 80 || data.monthlyRegionBuckets !== 240 || data.totalRecommendations !== 534) throw new Error('Candidate data counts mismatch');
+          if (audit.status !== 'passed' || audit.scope?.regions !== 80 || audit.results?.totalRecommendations !== 534) throw new Error('Safety audit status or scope mismatch');
+          if (audit.results?.missingSafetyEvidence !== 0 || audit.results?.freezingViolations !== 0 || audit.results?.snowViolations !== 0) throw new Error('Safety veto audit contains violations');
+          if (manifest.safetyAudit?.passed !== true || manifest.safetyAudit?.workflowRunId !== audit.source?.workflowRunId) throw new Error('Safety audit provenance mismatch');
+          console.log(JSON.stringify({release:manifest.release,countries,regions,monthlyBuckets:data.monthlyRegionBuckets,recommendations:data.totalRecommendations,safetyAudit:audit.results},null,2));
+          NODE
+
+      - name: Apply monotonic version and checksum gate against deployed baseline
+        run: |
+          node scripts/release-version-gate.mjs \
+            release/production-top3-integration/production-baseline.json \
+            candidate-package/manifest.json \
+            candidate-package/data/asia-80-region-monthly-top3-display-policy.json
+
+      - name: Produce preflight report (no deployment)
+        if: success()
+        run: |
+          mkdir -p preflight-report
+          cat > preflight-report/RESULT.md <<EOF
+          # Top 3 release preflight
+
+          - Candidate run: ${{ inputs.candidate_run_id }}
+          - Candidate release: asia-top3-2026-11-30-r2 (sequence 2)
+          - Dataset SHA-256: ${{ inputs.expected_dataset_sha256 }}
+          - Scope: 8 countries / 80 regions / 240 region-month buckets
+          - Actual recommendations: 534
+          - Safety audit: passed; zero missing evidence, freezing violations, or snow violations
+          - Version gate: passed against the checked-in production bootstrap baseline
+
+          This is a preflight result only. No merge, GitHub Pages publish, or production deployment was performed.
+          EOF
+          cp candidate-package/manifest.json preflight-report/
+          cp candidate-package/safety-audit-summary.json preflight-report/
+
+      - name: Upload preflight report only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-golf-top3-release-preflight-report
+          path: preflight-report/
+          if-no-files-found: error
+          retention-days: 30
