@@ -9,6 +9,8 @@ on:
       - "release/production-top3-integration/**"
       - ".github/workflows/top3-release-candidate-guard.yml"
       - "tests/production-top3-package-browser-smoke.mjs"
+      - "tests/release-version-gate.test.mjs"
+      - "scripts/release-version-gate.mjs"
 
 permissions:
   contents: read
