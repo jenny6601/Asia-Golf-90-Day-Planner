@@ -306,7 +306,7 @@ export function renderTaiwanPwaHourly(host,course,date,records){
  makeChart("pwaHourlyRainAmount",3,"③ 每小時預報雨量圖（mm）");
  const tempSection=document.createElement("section");tempSection.className="card pwa-hourly-chart-card";tempSection.append(heading(4,"④ 逐小時氣溫與體感溫度（°C）"));const tempCanvas=document.createElement("canvas");tempCanvas.id="pwaHourlyTemperature";tempCanvas.height=260;tempCanvas.width=900;tempSection.append(tempCanvas);
  const leg=document.createElement("div");leg.className="legend";leg.innerHTML='<span style="color:#1769aa;font-weight:800">🔵 氣溫（2公尺高度）</span><span style="color:#dc2626;font-weight:800">🔴 體感溫度（Apparent temperature）</span>';tempSection.append(leg);const explanation=document.createElement("p");explanation.className="muted";explanation.textContent="比較實際預報氣溫與人體感受的估算溫度；體感溫度會受濕度、風速及日照等因素影響，並非人體核心溫度。";tempSection.append(explanation);card.append(tempSection);
- const source=document.createElement("p");source.className="muted";source.textContent="逐時資料來源：Open-Meteo 球場座標預報。圖表與表格以所選日期當地時間呈現。";card.append(source);
+ const source=document.createElement("p");source.className="muted";source.textContent=records.some(x=>x.fusion)?"逐時資料來源：Open-Meteo、Visual Crossing、Foreca 可用資料中位數；缺漏時使用可用來源。圖表與表格以所選日期當地時間呈現。":"逐時資料來源：Open-Meteo 球場座標預報。圖表與表格以所選日期當地時間呈現。";card.append(source);
  host.append(card);
  const times=records.map(x=>x.time),maxOf=k=>{const vals=records.map(x=>x[k]).filter(v=>Number.isFinite(v));return vals.length?Math.max(...vals):null};
  chart("pwaHourlyRainProbability",[records.map(x=>x.rain)],100,["#15966a"],times,"%","rainProbability");
