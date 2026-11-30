@@ -24,5 +24,6 @@ jobs:
         run: npm test
       - name: Validate Python provider-audit modules
         run: |
-          python -m py_compile scripts/collect_asia_short_range_sources.py scripts/compare_asia_short_range_sources.py tests/test_80_region_provider_audit.py
+          python -m py_compile scripts/collect_asia_short_range_sources.py scripts/compare_asia_short_range_sources.py scripts/build_public_short_range_forecast.py tests/test_80_region_provider_audit.py tests/test_public_short_range_publisher.py
           python tests/test_80_region_provider_audit.py
+          python tests/test_public_short_range_publisher.py
