@@ -223,8 +223,21 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const rainEstimate = finite(rainMean) ? Math.max(0, rainMean * multiplier.value) : null;
     const wetDayRainEstimate = finite(rainEstimate) && finite(rainChance) && rainChance > 0
       ? rainEstimate / (rainChance / 100) : null;
-    const historicalRainP90 = finite(h.rainP90) ? h.rainP90 : null;
-    const adjustedRainP90 = finite(historicalRainP90) ? historicalRainP90 * multiplier.value : null;
+    const uncertaintyWidening = 1 + 0.5 * clamp((lead - 17) / 73, 0, 1);
+    const highSpread = finite(h.highStd) ? h.highStd * uncertaintyWidening : null;
+    const lowSpread = finite(h.lowStd) ? h.lowStd * uncertaintyWidening : null;
+    const highRange = finite(high) && finite(highSpread) ? {
+      low: Math.round((high - highSpread) * 10) / 10,
+      high: Math.round((high + highSpread) * 10) / 10
+    } : null;
+    const lowRange = finite(low) && finite(lowSpread) ? {
+      low: Math.round((low - lowSpread) * 10) / 10,
+      high: Math.round((low + lowSpread) * 10) / 10
+    } : null;
+    const historicalRainP10 = finite(h.rainP10) ? h.rainP10 : finite(h.rainMin) ? h.rainMin : null;
+    const historicalRainP90 = finite(h.rainP90) ? h.rainP90 : finite(h.rainMax) ? h.rainMax : null;
+    const adjustedRainP10 = finite(historicalRainP10) ? Math.max(0, historicalRainP10 * multiplier.value) : null;
+    const adjustedRainP90 = finite(historicalRainP90) ? Math.max(0, historicalRainP90 * multiplier.value) : null;
     const windMean = blended.windMean;
     const weather = weatherType(rainChance, rainEstimate, wetDayRainEstimate, adjustedRainP90, m?.cloudAnomaly);
     const seasonalEvidence = (w ? Object.values(w).filter(finite).length : 0) + (m ? Object.values(m).filter(finite).length : 0);
@@ -263,7 +276,13 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       rainAmountBand: weather.amountBand,
       rainFrequencyBand: weather.frequencyBand,
       wetDayRainEstimate: finite(wetDayRainEstimate) ? Math.round(wetDayRainEstimate * 10) / 10 : null,
+      rainP10Estimate: finite(adjustedRainP10) ? Math.round(adjustedRainP10 * 10) / 10 : null,
       rainP90Estimate: finite(adjustedRainP90) ? Math.round(adjustedRainP90 * 10) / 10 : null,
+      temperatureUncertainty: {
+        high: highRange, low: lowRange,
+        wideningFactor: Math.round(uncertaintyWidening * 100) / 100,
+        method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval"
+      },
       rainConsistency: weather.consistency,
       windMeanEstimate: windMean,
       weather: weather.label, code: weather.code,
