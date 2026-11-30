@@ -37,7 +37,7 @@ jobs:
           node-version: 22
       - name: Run project unit tests
         run: npm test
-      - name: Validate 75 live regional points; retain 80-region climatology
+      - name: Validate all 80 live regional points, including Okinawa
         run: node scripts/validate-eight-country-90day.mjs
       - name: Upload eight-country validation report
         if: always()
