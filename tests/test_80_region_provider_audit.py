@@ -56,9 +56,9 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertTrue(jp["exact_daytime_coverage"])
         self.assertEqual(jp["daytime_rainfall_mm"], 1.0)
         self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 90)
-        self.assertEqual(kr["status"], "incomplete")
+        self.assertEqual(kr["status"], "interval_reference_only")
         self.assertIsNone(kr["daytime_rainfall_mm"])
-        self.assertIsNone(kr["daytime_three_hour_probability_reference_pct"])
+        self.assertEqual(kr["daytime_three_hour_probability_reference_pct"], 60)
 
     def test_provider_failures_are_summarized_without_leaking_exception_text(self):
         points = [{"subregion_id": "JP-TEST"}]
