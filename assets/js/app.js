@@ -215,7 +215,15 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
    assessment.append(node("p",overview));
    const suitability=node("div",undefined,"departure-suitability-list");
    const teeHour=9;
-   const hourly=S.forecast?.courses?.find(x=>x.course.id===course.id)?.hourly;
+   const assessmentForecast=S.forecast?.courses?.find(x=>x.course.id===course.id);
+   const hourly=assessmentForecast?.hourly;
+   let assessmentSnapshot=null;
+   if(hourly?.time?.length){
+    try{
+     const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),{cache:"no-store"});
+     if(response.ok)assessmentSnapshot=await response.json();
+    }catch(error){}
+   }
    rows.slice(1,4).forEach((r,idx)=>{
     const historicalDay=!r.actual;
     let status,reason;
@@ -235,9 +243,12 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
       reason=`歷史降雨頻率 ${Number.isFinite(freq)?freq.toFixed(0)+"%":"資料不足"}，日均雨量 ${Number.isFinite(rain)?rain.toFixed(1)+" mm":"資料不足"}；此為氣候統計，不能判定當日實際適打情況。`;
      }
     }else{
-     const indices=(hourly?.time||[]).map((t,i)=>String(t).slice(0,10)===r.date&&Number(String(t).slice(11,13))>=teeHour&&Number(String(t).slice(11,13))<teeHour+6?i:-1).filter(i=>i>=0);
-     const vals=key=>indices.map(i=>hourly?.[key]?.[i]).filter(v=>Number.isFinite(v));
-     const probs=vals("precipitation_probability"),rainValues=vals("precipitation"),temps=vals("temperature_2m"),codes=vals("weather_code");
+     const rawHourlyRecords=makeSelectedWeekHourlyRecords(assessmentForecast,r.date,teeHour);
+     const fusedHourlyRecords=assessmentSnapshot?fuseHourlyCourseRecords(rawHourlyRecords,assessmentSnapshot,r.date):rawHourlyRecords;
+     const probs=fusedHourlyRecords.map(x=>x.rain).filter(Number.isFinite);
+     const rainValues=fusedHourlyRecords.map(x=>x.mm).filter(Number.isFinite);
+     const temps=fusedHourlyRecords.map(x=>x.temp).filter(Number.isFinite);
+     const codes=fusedHourlyRecords.map(x=>x.code).filter(Number.isFinite);
      const maxProb=probs.length?Math.max(...probs):null,totalRain=rainValues.length?rainValues.reduce((sum,v)=>sum+v,0):null;
      const minTemp=temps.length?Math.min(...temps):null,maxTemp=temps.length?Math.max(...temps):null;
      const thunder=codes.some(c=>c>=95),rainCode=codes.some(c=>c>=51&&c<=82);
@@ -253,7 +264,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
      }else{
       status=wet?"較不適合":caution?"可打但需留意":"較適合打球";
       const windowLabel=String(teeHour).padStart(2,"0")+":00–"+String(teeHour+6).padStart(2,"0")+":00";
-      reason=indices.length
+      reason=fusedHourlyRecords.length
        ? `預報時段（${windowLabel}）：最高降雨機率 ${maxProb!==null?maxProb.toFixed(0)+"%":"資料不足"}，累積預報雨量 ${totalRain!==null?totalRain.toFixed(1)+" mm":"資料不足"}，氣溫 ${minTemp!==null&&maxTemp!==null?minTemp.toFixed(0)+"–"+maxTemp.toFixed(0)+"°C":"資料不足"}。`
        : `預報時段（${windowLabel}）逐時資料不足，暫無法判斷適打性。`;
      }
