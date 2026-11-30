@@ -6,7 +6,7 @@ const representatives=courses.filter(c=>c.regionalRepresentative===true && Numbe
 const selected=requestedId==="all"?representatives:representatives.filter(c=>c.id===requestedId);
 if(!selected.length)throw new Error("No regional representative found for COURSE_ID="+requestedId);
 const now=new Date(),addDays=n=>new Date(now.getTime()+n*86400000).toISOString().slice(0,10);
-const startDate=addDays(0),endDate=addDays(15),dir=new URL("../data/multi-source-course-forecasts/",import.meta.url);
+const startDate=addDays(0),endDate=addDays(15),dir=new URL("../data/multi-source-course-forecasts/",import.meta.url);\nconst runStamp=new Date().toISOString().replace(/[:.]/g,"-");\nconst historyDir=new URL("history/"+startDate+"/",dir);\nawait fs.mkdir(historyDir,{recursive:true});
 await fs.mkdir(dir,{recursive:true});
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),results=[];
 for(let i=0;i<selected.length;i+=3){
