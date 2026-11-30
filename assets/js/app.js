@@ -335,10 +335,10 @@ async function renderDepartureDayDetails(host,course,row,departureDate){
   uv:hourly.uv_index?.[i]??null
  }));
  renderTaiwanPwaHourly(card,course,row.date,records);
- await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour);
+ await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour,records);
 }
 
-async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour){
+async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour,openMeteoRecords=[]){
  const panel=section(host,"多來源預報交叉分析｜Open-Meteo × Visual Crossing × Foreca");
  panel.append(node("p","三來源使用相同球場座標及當地時區；來源原始值分開呈現，不以缺值補值，也不直接平均成單一預報。","data-note"));
  try{
@@ -350,8 +350,8 @@ async function renderMultiSourceForecastComparison(host,course,date,startHour,en
   for(let hour=startHour;hour<endHour;hour++){
    const time=date+"T"+String(hour).padStart(2,"0");
    const pick=(source)=>source?.hourly?.find(x=>String(x.time||"").slice(0,13)===time);
-   const v=pick(vc),f=pick(fc);
-   rows.push({time:String(hour).padStart(2,"0")+":00",om:null,vc:v,fc:f});
+   const v=pick(vc),f=pick(fc),om=openMeteoRecords.find(x=>x.time===String(hour).padStart(2,"0")+":00");
+   rows.push({time:String(hour).padStart(2,"0")+":00",om:om?{temperature:om.temp,feelsLike:om.feel,precipitation:om.mm,precipitationProbability:om.rain}:null,vc:v,fc:f});
   }
   const table=node("div",undefined,"table-scroll");
   const grid=node("table");const head=node("thead");const hr=node("tr");
