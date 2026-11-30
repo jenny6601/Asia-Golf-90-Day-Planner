@@ -60,3 +60,17 @@ Stop without publishing if the live baseline changed, any hash/count/audit diffe
 - UI/runtime changes: NOT AUTHORIZED
 
 This checklist is a release-control record only. It performs no production action.
+
+
+## Final read-only freeze audit — 2026-11-30
+
+- Workflow: [Final release freeze audit run #46335418234](https://github.com/jenny6601/Asia-Golf-90-Day-Planner/actions/runs/46335418234) — success.
+- Artifact: `asia-golf-top3-final-release-freeze-audit`, ID `15339123877`, SHA-256 `cb9197f4afa8c6527e509853d19d1f8aed656d69bc899810c09d6c5178890d53`.
+- Candidate branch head at audit: `9b08ab0dce1805fa10e83abe5dd35ab961b34d1f`.
+- Verified production `main` SHA: `1f0192ef4579a8c3ab2e06eeca7466ea843c7aea`.
+- Verified production deploy workflow blob SHA: `91b82dba20485ac71ec72d80ab2ac2a21b70ac33`.
+- Live Pages data matched the approved production baseline SHA-256 and 80/240/720 counts.
+- Candidate artifact provenance, checksum, 8/80/240/534 scope, safety audit, one-file payload, and read-only/no-deploy guard all passed.
+- The resulting artifact contains the single approved JSON payload plus a release-freeze manifest. It was uploaded for manual review only; no production write or deployment occurred.
+
+The `main` branch remains reported as unprotected by GitHub branch metadata. The `production` Environment's required-reviewer configuration remains unverified. These governance controls are still release blockers even though the technical freeze audit passed.
