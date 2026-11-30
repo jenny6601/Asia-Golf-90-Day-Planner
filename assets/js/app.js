@@ -9,6 +9,7 @@ import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from ".
 import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
+import {loadWinterClosureDatabase,findWinterClosure} from "./winter-closure-database.js";
 const $=id=>document.getElementById(id),S={};
 let climateBackAction=null,departureFormReturnAction=null,departureCoursePriorityIds=[],exitConfirmed=false,exitDialogOpen=false;
 function ensureHomeExitGuard(){
@@ -699,7 +700,7 @@ async function openMonthlyDateSevenDayReport(host,group,month,seasonalRecords,hi
  finally{loading.remove()}
  host.scrollIntoView({behavior:"smooth",block:"start"});
 }
-async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historicalRecords,openWeekAnalysis=false){
+async async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historicalRecords,openWeekAnalysis=false){
  let monthlyDailyAssessmentForWeeks=[];
  const host=$("region-report");host.replaceChildren();
  const back=()=>renderRegionMonths(group.country,group.rootRegion,group.months||monthOptions(),group.courses,group.subregion||"");
@@ -816,6 +817,8 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  pageLoading.remove();
  // Aggregate the complete month into a practical golf-planning assessment.
  const excludedAssessmentDays=[];
+ const winterClosureSubregionId=group.courses?.[0]?.regionalClimate?.subregionId||group.courses?.[0]?.regionalSubregionId||group.courses?.[0]?.subregionId||"";
+ const winterClosureDatabase=await loadWinterClosureDatabase().catch(()=>null);
  const dailyAssessment=dates.map(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
   const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
@@ -852,6 +855,10 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
   return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,lowTemp,freezingRisk,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRisk,source};
+ }).map(item=>{
+  const closure=findWinterClosure(winterClosureDatabase,winterClosureSubregionId,item.date);
+  if(!closure)return item;
+  return {...item,valid:true,grade:3,status:"冬季休場",playable:false,winterClosure:true,winterClosureCourse:closure.courseName,winterClosureStartDate:closure.startDate,winterClosureEndDate:closure.endDate};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
  monthlyDailyAssessmentForWeeks=assessmentDays;
@@ -1011,7 +1018,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const code=mode(isForecast?actualEntries.map(x=>x.code):useSeasonal?seasonalEntries.map(x=>x.code):[]),highValue=isForecast?avg(actualEntries,"high"):useSeasonal?avg(seasonalEntries,"highEstimate"):avg(historicalEntries,"highMean"),lowValue=isForecast?avg(actualEntries,"low"):useSeasonal?avg(seasonalEntries,"lowEstimate"):avg(historicalEntries,"lowMean"),rainProb=isForecast?avg(actualEntries,"prob"):useSeasonal?avg(seasonalEntries,"rainChanceEstimate"):avg(historicalEntries,"rainFrequency"),rainValue=useSeasonal?avg(seasonalEntries,"rainEstimate"):null,confidenceLabel=useSeasonal?seasonalEntries.map(x=>x.confidence).filter(Boolean).sort((a,b)=>({ "中低":0,"偏低":1,"低":2,"資料不足":3 }[b]??4)-({ "中低":0,"偏低":1,"低":2,"資料不足":3 }[a]??4))[0]:null;
   const icon=createWeatherIcon(code,!isForecast&&!useSeasonal,rainProb);icon.classList.add("monthly-day-icon");
   const dayAssessment=byDate.get(date),playabilityStatus=dayAssessment?.status||"資料不足";
-  const statusClass=playabilityStatus==="適打"?"monthly-status-good":playabilityStatus==="可打"?"monthly-status-watch":playabilityStatus==="不適"?"monthly-status-bad":"monthly-status-unknown";
+  const statusClass=playabilityStatus==="適打"?"monthly-status-good":playabilityStatus==="可打"?"monthly-status-watch":playabilityStatus==="不適"||playabilityStatus==="冬季休場"?"monthly-status-bad":"monthly-status-unknown";
   const seasonalWeatherText=modeText(seasonalEntries.map(x=>x.weather));
   const conciseSeasonalWeather=seasonalWeatherText?seasonalWeatherText.split(/[／/]/).pop().trim():"長期氣候估計";
   card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast&&[71,73,75,77,85,86].includes(code)?"降雪":isForecast?weatherLabel(code):useSeasonal?conciseSeasonalWeather:(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
