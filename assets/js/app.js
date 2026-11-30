@@ -1012,8 +1012,9 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   card.append(node("b",Number.isFinite(highValue)?"高 "+highValue.toFixed(0)+"°":"高溫 —","monthly-day-high"),node("span",Number.isFinite(lowValue)?"低 "+lowValue.toFixed(0)+"°":"低溫 —","monthly-day-low"));
   if(["JP","KR"].includes(sampleCourses[0]?.countryCode)){
    const snowCodes=[71,73,75,77,85,86];
-   const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||Number(x.snowfall)>0);
-   card.append(node("small",isForecast?(hasSnow?"❄ 有降雪｜不適打":"❄ 無降雪訊號"):"❄ 降雪資料未提供（長期估計）","monthly-day-snow"));
+   const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||(Number.isFinite(x.snowfall)&&x.snowfall>0));
+   const snowDataComplete=isForecast&&actualEntries.every(x=>Number.isFinite(x.code)||Number.isFinite(x.snowfall));
+   card.append(node("small",!isForecast?"❄ 降雪資料未提供（長期估計）":hasSnow?"❄ 有降雪｜不適打":snowDataComplete?"❄ 未見降雪訊號":"❄ 降雪資料缺漏","monthly-day-snow"));
   }
   if(Number.isFinite(lowValue)&&lowValue<=0)card.append(node("small","⚠ 最低溫 ≤0°C｜不適打","monthly-day-safety"));
   card.append(node("small",isForecast?"雨機率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):useSeasonal?"雨日頻率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):"歷史雨頻 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"),"monthly-day-rain"));
