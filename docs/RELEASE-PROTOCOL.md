@@ -29,14 +29,9 @@ Never reuse a release sequence. A release with the same sequence and different d
 
 ## First-release bootstrap gate
 
-The currently deployed site predates the release-manifest convention. The inspected production baseline has a Git blob SHA for its dataset, but no retained SHA-256. A Git blob SHA is not interchangeable with a file SHA-256.
+The currently deployed site predates the release-manifest convention. Its baseline SHA-256 has now been measured from the exact artifact consumed by the latest verified successful production Pages deployment (run `46320485706`, source artifact `15317513862`). The deployment workflow copies that artifact's `full-app` contents unchanged into the published `asia-eight-country` directory. The measured dataset is 3,089,052 bytes, with Git blob SHA `7f8d1299d772169abaccc4d8656217d385c5d387` and SHA-256 `239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527`; counts are 80 regions, 240 region-month buckets, and 720 recommendations.
 
-Therefore, before the first publication:
-1. Fetch the exact dataset currently served by the production GitHub Pages URL.
-2. Calculate its SHA-256 from the downloaded bytes.
-3. Verify the served dataset's 8-country/80-region/240-bucket/720-recommendation baseline against the recorded production package.
-4. Record the measured SHA-256 and verification timestamp in `production-baseline.json`.
-5. If the file cannot be fetched or any count/hash differs, stop. Do not infer or substitute a hash.
+The first-release bootstrap baseline is therefore pinned in `production-baseline.json` with deployment run, source artifact ID, artifact digest, path, and measured file hashes. Before publication, a future workflow must still confirm that no newer production deployment has superseded this verified baseline. If a newer deployment exists or the live baseline differs, stop and re-baseline; never infer or substitute a hash.
 
 After the first approved publication, the live `release-manifest.json` becomes authoritative; the checked-in bootstrap record is retained for audit history only.
 
@@ -70,4 +65,4 @@ Any of the following is a hard stop:
 
 The current candidate is release sequence 2 (`asia-top3-2026-11-30-r2`), with dataset SHA-256 `6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8`, 8 countries, 80 regions, 240 region-month buckets, and 534 recommendations.
 
-The first-release bootstrap SHA-256 for the currently deployed sequence-1 dataset is still unknown. Consequently, this candidate is not publishable yet. No production deployment workflow is enabled by this specification.
+The sequence-1 bootstrap SHA-256 is now pinned to the exact artifact consumed by the latest verified successful production deployment. This removes the missing-hash blocker, but does not itself authorize publication. A future publish workflow must re-check the live deployment baseline, require configured human approval, and publish data assets only. No production deployment workflow is enabled by this specification.
