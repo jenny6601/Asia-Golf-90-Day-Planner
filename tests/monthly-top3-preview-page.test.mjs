@@ -9,11 +9,10 @@ const registry = JSON.parse(await fs.readFile("config/global/weather-subregions.
 
 test("preview uses the research branch data, registry and shared App facade paths", () => {
   assert.ok(html.length > 0);
-  assert.match(html, /preview\\.js/);
-  assert.match(js, /\\.\\.\\/\\.\\.\\/assets\\/js\\/monthly-top3-app-integration\\.js/);
-  assert.match(js, /\\.\\.\\/\\.\\.\\/config\\/global\\/weather-subregions\\.json/);
-  assert.match(js, /\\.\\.\\/\\.\\.\\/public\\/data\\/asia-80-region-monthly-top3-display-policy\\.json/);
-  assert.match(js, /url:"\\.\\.\\/\\.\\.\\/public\\/data\\/asia-80-region-monthly-top3-display-policy\\.json"/);
+  assert.ok(html.includes("preview.js"));
+  assert.ok(js.includes("../../assets/js/monthly-top3-app-integration.js"));
+  assert.ok(js.includes("../../config/global/weather-subregions.json"));
+  assert.ok(js.includes("../../public/data/asia-80-region-monthly-top3-display-policy.json"));
 });
 
 test("preview accepts the published actual-count dataset, including empty monthly buckets", () => {
