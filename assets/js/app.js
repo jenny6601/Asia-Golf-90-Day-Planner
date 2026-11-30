@@ -1014,7 +1014,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const seasonalWeatherText=modeText(seasonalEntries.map(x=>x.weather));
   const conciseSeasonalWeather=seasonalWeatherText?seasonalWeatherText.split(/[／/]/).pop().trim():"長期氣候估計";
   card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast&&[71,73,75,77,85,86].includes(code)?"降雪":isForecast?weatherLabel(code):useSeasonal?conciseSeasonalWeather:(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
-  card.append(node("b",Number.isFinite(highValue)?"高 "+highValue.toFixed(0)+"°":"高 —","monthly-day-high"),node("span",Number.isFinite(lowValue)?"低 "+lowValue.toFixed(0)+"°":"低 —","monthly-day-low"));
+  card.append(node("b",Number.isFinite(highValue)?highValue.toFixed(0)+"°":"—","monthly-day-high"),node("span",Number.isFinite(lowValue)?lowValue.toFixed(0)+"°":"—","monthly-day-low"));
   if(["JP","KR"].includes(sampleCourses[0]?.countryCode)){
    const snowCodes=[71,73,75,77,85,86];
    const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||(Number.isFinite(x.snowfall)&&x.snowfall>0));
