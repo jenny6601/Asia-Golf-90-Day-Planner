@@ -889,32 +889,34 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const rainUnsuitableDays=wet.filter(x=>!x.freezingRisk&&!x.snowAdjusted).length;
  const unsuitableReasons=[...(freezingRiskDays?["最低溫 ≤0°C"]:[]),...(snowRiskDays?["日本／韓國有降雪"]:[]),...(rainUnsuitableDays?["降雨條件不利"]:[]),...(!playable.length&&watch.length?["日期多落在需留意等級，未達適打門檻"]:[])];
  const noRecommendationReason=unsuitableReasons.length?unsuitableReasons.join("、"):exclusionSummary||"符合條件的日期不足";
- const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"無推薦日期："+noRecommendationReason;
+ const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"無";
  const playableDates=playable.map(x=>x.date);
  const playableDateSet=new Set(playableDates);
- const allPlayableDatesText=playableDates.length?playableDates.map(x=>Number(x.slice(8,10))+"日").join("、"):"目前沒有符合適打門檻的日期（"+noRecommendationReason+"）";
+ const allPlayableDatesText=playableDates.length?playableDates.map(x=>Number(x.slice(8,10))+"日").join("、"):"無";
  // Recommend a continuous five-day travel window only when all five dates have usable data.
  const planningDates=dates.filter(d=>d>=today());
  const fiveDayWindows=buildFiveDayWindows(dailyAssessment,planningDates);
  const preferredWindow=pickRecommendedFiveDayWindows(fiveDayWindows,1)[0]||null;
- const dateRange=preferredWindow?Number(preferredWindow.days[0].date.slice(5,7))+"月"+Number(preferredWindow.days[0].date.slice(8,10))+"日 ～ "+Number(preferredWindow.days[4].date.slice(5,7))+"月"+Number(preferredWindow.days[4].date.slice(8,10))+"日":"資料不足，無法推薦連續5天";
- const modelDescription=Number.isFinite(seasonRatio)?
-  (modelType==="明顯偏濕"?"模式估計月雨量明顯高於常年約 "+Math.round((seasonRatio-1)*100)+"%。":
-   modelType==="偏濕"?"模式估計月雨量高於常年約 "+Math.round((seasonRatio-1)*100)+"%。":
-   modelType==="偏乾"?"模式估計月雨量低於常年約 "+Math.round((1-seasonRatio)*100)+"%。":
-   "模式訊號接近常年，未見明顯偏濕或偏乾。"):
-  "季節模式資料不足，暫以歷史同期型態作參考。";
+ const dateRange=preferredWindow?Number(preferredWindow.days[0].date.slice(5,7))+"月"+Number(preferredWindow.days[0].date.slice(8,10))+"日 ～ "+Number(preferredWindow.days[4].date.slice(5,7))+"月"+Number(preferredWindow.days[4].date.slice(8,10))+"日":"無";
+ const modelDescription="資料不足";
  const playableRatio=assessmentDays.length?playable.length/assessmentDays.length:null;
  const playableDescription=Number.isFinite(playableRatio)?
   ("適打天數："+playable.length+" 天／"+assessmentDays.length+" 個可評估日（"+Math.round(playableRatio*100)+"%）"):
   "適打天數：資料不足，暫無法判定";
- const historyDescription=historicalMonthType==="歷史同期資料不足，無法判定"?
-  "資料不足，無法判定季節型態。":
+ const historicalLowValues=historicalNormals.flatMap(n=>(n.days||[]).filter(x=>x.date.startsWith(month+"-")).map(x=>x.lowMean).filter(Number.isFinite));
+ const historicalLowMean=historicalLowValues.length?historicalLowValues.reduce((a,b)=>a+b,0)/historicalLowValues.length:null;
+ const historicalSnowValues=historicalNormals.flatMap(n=>(n.days||[]).filter(x=>x.date.startsWith(month+"-")).map(x=>x.snowfallDayFrequency).filter(Number.isFinite));
+ const historicalSnowFrequency=historicalSnowValues.length?historicalSnowValues.reduce((a,b)=>a+b,0)/historicalSnowValues.length:null;
+ const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
+ const historySeasonText=historicalMonthType==="歷史同期資料不足，無法判定"?"資料不足，無法判定季節型態。":
   historicalTypeLabel==="雨季"?"雨季，降雨多、雨日多。":
   historicalTypeLabel==="乾季"?"乾季，降雨少、雨日少。":
   historicalTypeLabel==="偏濕季"?"偏濕季，雨量或雨日較多。":
   historicalTypeLabel==="偏乾季"?"偏乾季，降雨相對較少。":
   "季節轉換型，雨量介於乾季與雨季之間。";
+ const historyTemperatureText=Number.isFinite(historicalLowMean)?"歷史同期平均最低溫約 "+historicalLowMean.toFixed(1)+"°C。":"歷史同期低溫資料不足。";
+ const historySnowText=snowRelevant?(Number.isFinite(historicalSnowFrequency)?"歷史同期降雪日比例約 "+historicalSnowFrequency.toFixed(1)+"%。":"歷史同期降雪資料不足。"):"";
+ const historyDescription=[historySeasonText,historyTemperatureText,historySnowText].filter(Boolean).join(" ");
  const suitabilitySection=section(host,"③ "+month+"｜本月高爾夫適打評估");suitabilitySection.id="monthly-section-3";suitabilitySection.classList.add("monthly-suitability-section");
  const summary=node("div",undefined,"monthly-playability-card");
  const reportHeader=node("header",undefined,"monthly-playability-header");
@@ -1015,9 +1017,14 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
    const snowCodes=[71,73,75,77,85,86];
    const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||(Number.isFinite(x.snowfall)&&x.snowfall>0));
    const snowDataComplete=isForecast&&actualEntries.every(x=>Number.isFinite(x.code)||Number.isFinite(x.snowfall));
-   card.append(node("small",!isForecast?"❄ 降雪資料未提供（長期估計）":hasSnow?"❄ 有降雪｜不適打":snowDataComplete?"❄ 未見降雪訊號":"❄ 降雪資料缺漏","monthly-day-snow"));
+   const historicalSnowChance=useSeasonal?avg(seasonalEntries,"historicalSnowfallDayFrequency"):avg(historicalEntries,"snowfallDayFrequency");
+   if(isForecast){
+    if(hasSnow)card.append(node("small","❄ 有降雪｜不適打","monthly-day-snow"));
+    else if(snowDataComplete)card.append(node("small","❄ 未見降雪訊號","monthly-day-snow"));
+   }else if(Number.isFinite(historicalSnowChance)){
+    card.append(node("small","❄ 歷史同期降雪日比例 "+historicalSnowChance.toFixed(0)+"%","monthly-day-snow"));
+   }
   }
-  if(Number.isFinite(lowValue)&&lowValue<=0)card.append(node("small","⚠ 最低溫 ≤0°C｜不適打","monthly-day-safety"));
   card.append(node("small",isForecast?"雨機率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):useSeasonal?"雨日頻率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):"歷史雨頻 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"),"monthly-day-rain"));
   if(useSeasonal){
    card.append(node("small","雨量 "+(Number.isFinite(rainValue)?rainValue.toFixed(1)+" mm":"—"),"monthly-day-rain"));
