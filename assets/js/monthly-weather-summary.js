@@ -40,9 +40,13 @@ export function summarizeMonthlyWeather(days, today, expectedDates = []) {
   const suitableRatio = valid.length ? counts.suitable / valid.length : 0;
   const poorRatio = valid.length ? counts.poor / valid.length : 0;
 
+  const winterClosureDays = valid.filter(day => day.winterClosure).length;
   let label = "資料不足";
   let description = "可評估日期不足，暫不判定本月整體天氣。";
-  if (valid.length && coverage >= 0.5) {
+  if (valid.length && winterClosureDays === valid.length) {
+    label = "冬季休場";
+    description = "代表球場本月全月處於官方公告的冬季休場期間，天氣條件不代表可實際預約開球。";
+  } else if (valid.length && coverage >= 0.5) {
     if (suitableRatio >= 0.7 && poorRatio <= 0.15) {
       label = "整體適打";
       description = "多數可評估日期的降雨、低溫及降雪風險較低，適合安排球敘。";
@@ -73,7 +77,8 @@ export function summarizeMonthlyWeather(days, today, expectedDates = []) {
         : "較多日期未達適打門檻，建議改選其他月份。";
     }
   }
-  return { label, description, counts, validDays: valid.length, expectedDays: expected, coverage };
+  if (winterClosureDays > 0 && winterClosureDays < valid.length) description += " 另有 " + winterClosureDays + " 天為代表球場官方冬季休場日期。";
+  return { label, description, counts, validDays: valid.length, expectedDays: expected, coverage, winterClosureDays };
 }
 
 /** Select the first source that actually contains a finite value for a metric. */
