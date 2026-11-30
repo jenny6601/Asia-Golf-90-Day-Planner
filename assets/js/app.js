@@ -193,6 +193,10 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
    r.playabilityStatus="冬季休場";
    return;
   }
+  if(!hasRequiredEnvironmentalSafetyData({countryCode:course.countryCode,lowTemp:r.low,weatherCodes:[r.code],actualForecast:r.actual})){
+   r.playabilityStatus="資料不足";
+   return;
+  }
   if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!environmentalRisk.unsuitable){r.playabilityStatus="資料不足";return}
   const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
   const tooHot=Number.isFinite(r.high)&&r.high>33;
