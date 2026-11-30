@@ -225,6 +225,8 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
         rainMean, rainP10: finite(h.rainP10) ? h.rainP10 : finite(h.rainMin) ? h.rainMin : null,
         rainP90: finite(h.rainP90) ? h.rainP90 : finite(h.rainMax) ? h.rainMax : null,
         highMean: finite(h.highMean) ? h.highMean : null, lowMean: finite(h.lowMean) ? h.lowMean : null,
+        snowfallMeanCm: finite(h.snowfallMeanCm) ? h.snowfallMeanCm : null,
+        snowfallDayFrequency: finite(h.snowfallDayFrequency) ? h.snowfallDayFrequency : null,
         feelsLikeMinMeanC: finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC : null,
         feelsLikeMaxMeanC: finite(h.feelsLikeMaxMeanC) ? h.feelsLikeMaxMeanC : null,
         highStd: finite(h.highStd) ? h.highStd : null, lowStd: finite(h.lowStd) ? h.lowStd : null
