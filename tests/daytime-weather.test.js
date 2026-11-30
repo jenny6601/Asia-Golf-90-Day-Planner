@@ -30,3 +30,11 @@ test("Foreca 3-hourly probability is a daytime reference maximum, not a fabricat
  assert.deepEqual(result.records.map(x=>Number(x.time.slice(11,13))),[9,12,15,18]);
  assert.match(result.probabilityInterpretation,/不是整日事件機率/);
 });
+
+test("Foreca daytime summary rejects arbitrary four timestamps and missing required end slots",()=>{
+ const rows=[8,11,14,17].map(hour=>({time:`2026-12-01T${String(hour).padStart(2,"0")}:00:00+08:00`,precipitationAccumulationPeriodHours:3,precipitationMm:0.5,precipitationProbabilityPct:40}));
+ const result=summarizeForecaThreeHourlyDaytime(rows,{date:"2026-12-01"});
+ assert.equal(result.status,"incomplete");
+ assert.equal(result.daytimeRainfallMm,null);
+ assert.equal(result.intervalsReturned,0);
+});
