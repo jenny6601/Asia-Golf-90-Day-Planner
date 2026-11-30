@@ -886,7 +886,8 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const freezingRiskDays=assessmentDays.filter(x=>x.freezingRisk).length,snowRiskDays=assessmentDays.filter(x=>x.snowAdjusted).length;
  const reasonCounts=new Map();excludedAssessmentDays.forEach(x=>reasonCounts.set(x.reason,(reasonCounts.get(x.reason)||0)+1));
  const exclusionSummary=[...reasonCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([reason,count])=>reason+"（"+count+"天）").join("、");
- const unsuitableReasons=[...(freezingRiskDays?["最低溫 ≤0°C"]:[]),...(snowRiskDays?["日本／韓國有降雪"]:[]),...(wet.length?["降雨條件不利"]:[])];
+ const rainUnsuitableDays=wet.filter(x=>!x.freezingRisk&&!x.snowAdjusted).length;
+ const unsuitableReasons=[...(freezingRiskDays?["最低溫 ≤0°C"]:[]),...(snowRiskDays?["日本／韓國有降雪"]:[]),...(rainUnsuitableDays?["降雨條件不利"]:[]),...(!playable.length&&watch.length?["日期多落在需留意等級，未達適打門檻"]:[])];
  const noRecommendationReason=unsuitableReasons.length?unsuitableReasons.join("、"):exclusionSummary||"符合條件的日期不足";
  const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"無推薦日期："+noRecommendationReason;
  const playableDates=playable.map(x=>x.date);
