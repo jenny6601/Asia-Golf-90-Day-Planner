@@ -1017,7 +1017,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
    const snowCodes=[71,73,75,77,85,86];
    const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||(Number.isFinite(x.snowfall)&&x.snowfall>0));
    const snowDataComplete=isForecast&&actualEntries.every(x=>Number.isFinite(x.code)||Number.isFinite(x.snowfall));
-   const historicalSnowChance=useSeasonal?avg(seasonalEntries,"historicalSnowfallDayFrequency"):avg(historicalEntries,"snowfallDayFrequency");
+   const historicalSnowChance=useSeasonal?avg(seasonalEntries.map(x=>({value:x.historical?.snowfallDayFrequency})),"value"):avg(historicalEntries,"snowfallDayFrequency");
    if(isForecast){
     if(hasSnow)card.append(node("small","❄ 有降雪｜不適打","monthly-day-snow"));
     else if(snowDataComplete)card.append(node("small","❄ 未見降雪訊號","monthly-day-snow"));
