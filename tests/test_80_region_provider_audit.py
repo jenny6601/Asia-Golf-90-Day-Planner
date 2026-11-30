@@ -1,11 +1,12 @@
 import unittest
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from scripts.collect_asia_short_range_sources import load_representative_points
 from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map, build_foreca_daytime_precipitation
-
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class UnifiedProviderAuditTests(unittest.TestCase):
