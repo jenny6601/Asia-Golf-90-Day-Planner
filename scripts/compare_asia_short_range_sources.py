@@ -58,7 +58,7 @@ def canonical_local_hour(value):
         hour = int(stamp[11:13])
     except (ValueError, IndexError):
         return None
-    return stamp if 6 <= hour < 18 else None
+    return stamp if 9 <= hour < 15 else None
 
 
 def timestamp_map(region, source):
@@ -165,10 +165,10 @@ def compare_pair(left, right, docs):
 
 
 def build_foreca_daytime_precipitation(doc):
-    """Map each 3-hour accumulation interval onto local 06:00-18:00.
+    """Map each 3-hour accumulation interval onto local 09:00-15:00.
 
     A daytime total is emitted only when the returned 3-hour intervals exactly
-    tile the full 06:00-18:00 window. For offset-aligned grids that do not match
+    tile the full 09:00-15:00 window. For offset-aligned grids that do not match
     the daytime boundaries, retain overlapping interval references and their
     probabilities but do not sum partial/out-of-window accumulations.
     """
@@ -203,8 +203,8 @@ def build_foreca_daytime_precipitation(doc):
             last_date = max(x[1] for x in intervals).date()
             day = first_date
             while day <= last_date:
-                window_start = datetime.combine(day, datetime.min.time()).replace(hour=6)
-                window_end = datetime.combine(day, datetime.min.time()).replace(hour=18)
+                window_start = datetime.combine(day, datetime.min.time()).replace(hour=9)
+                window_end = datetime.combine(day, datetime.min.time()).replace(hour=15)
                 selected = [
                     item for item in intervals
                     if item[0] < window_end and item[1] > window_start
@@ -247,7 +247,7 @@ def build_foreca_daytime_precipitation(doc):
         regions[region_id] = {
             "timezone": region.get("timezone"),
             "temporal_resolution": "3-hourly",
-            "daytime_window": "06:00-18:00",
+            "daytime_window": "09:00-15:00",
             "aggregation_policy": "Only sum precipitation when 3-hour intervals exactly cover 06:00-18:00; otherwise report overlapping interval references without a daytime total.",
             "source_row_count": len(source_rows),
             "source_first_timestamp": min(source_times) if source_times else None,
@@ -272,7 +272,7 @@ def build_report(root: str | Path):
     }
     report = {
         "schema_version": 2,
-        "scope": "80 regions; local daytime 06:00-18:00 (end exclusive); exact matching timestamps only",
+        "scope": "80 regions; local daytime 09:00-15:00 (end exclusive); exact matching timestamps only",
         "interpretation": "Provider agreement only, not forecast accuracy. Temperature, feels-like, humidity and wind are compared at exact shared timestamps; Foreca contributes 3-hourly timestamp samples, not hourly precipitation probabilities.",
         "timestamp_policy": "Normalize timestamp formatting only; keep each region IANA timezone; filter local timestamps [06:00,18:00); compare condition samples only at exact shared timestamps; do not shift timezones or interpolate missing values.",
         "precipitation_amount_comparison": "excluded_pending_accumulation_window_semantics",
