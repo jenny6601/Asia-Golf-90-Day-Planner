@@ -18,7 +18,7 @@ Foreca 3-hourly precipitation accumulation remains a 3-hour accumulation and mus
 - Missing intervals or fields remain missing; do not fill from another provider.
 
 ## Provider evidence and scoring
-VC, Foreca and Open-Meteo remain independent evidence. The private audit workflow reads the canonical 80-region directory, compares only exact matching local daytime timestamps, and uploads aggregate agreement metrics only; raw provider payloads and API credentials are not published. Foreca 3-hour precipitation is summarized separately from hourly provider values. Align local timestamps and units before comparison. A provider missing a field is incomplete for that metric. No synthetic values and no silent fallback.
+VC, Foreca and Open-Meteo remain independent evidence. The private audit workflow reads the canonical 80-region directory and records each provider's success/failure coverage independently. It compares temperature, feels-like, humidity and wind only at exact shared local timestamps; Foreca contributes 3-hourly condition samples at their associated timestamps, not hourly precipitation probabilities. If any provider is incomplete, agreement comparison is skipped but the aggregate coverage report is still uploaded. Raw provider payloads and API credentials are not published. Foreca 3-hour precipitation is summarized separately from hourly provider values. Align local timestamps and units before comparison. A provider missing a field is incomplete for that metric. No synthetic values and no silent fallback.
 
 ## Long-range horizon
 17–90 day regional outlook remains a separate evidence tier from short-range hourly forecasts. It is not expanded into invented hourly data.
