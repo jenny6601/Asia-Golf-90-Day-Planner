@@ -1,0 +1,102 @@
+name: Top 3 production baseline dry run (read only)
+
+on:
+  push:
+    branches:
+      - release/top3-deploy-guard-candidate
+    paths:
+      - ".github/workflows/top3-production-baseline-dry-run.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: top3-production-baseline-dry-run
+  cancel-in-progress: false
+
+jobs:
+  verify-live-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated candidate branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/top3-deploy-guard-candidate
+
+      - name: Download exact validated candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-top3-release-candidate-validated
+          path: candidate-package
+          run-id: 46333051203
+          github-token: ${{ github.token }}
+
+      - name: Verify candidate package checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA="candidate-package/data/asia-80-region-monthly-top3-display-policy.json"
+          test -s "$DATA"
+          echo "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8  $DATA" | sha256sum --check -
+
+      - name: Fetch current GitHub Pages production data (read only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://jenny6601.github.io/Asia-Golf-90-Day-Planner/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json?baseline-check=${GITHUB_RUN_ID}"
+          mkdir -p dry-run-report
+          curl --fail --silent --show-error --location \
+            --retry 3 --retry-delay 2 \
+            -H "Cache-Control: no-cache" \
+            "$URL" -o dry-run-report/live-production-top3.json
+          test -s dry-run-report/live-production-top3.json
+
+      - name: Compare live production bytes with verified bootstrap baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          EXPECTED="239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527"
+          ACTUAL="$(sha256sum dry-run-report/live-production-top3.json | cut -d' ' -f1)"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "Live production SHA-256 mismatch. Expected=$EXPECTED Actual=$ACTUAL"
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const live = JSON.parse(fs.readFileSync('dry-run-report/live-production-top3.json', 'utf8'));
+          if (live.totalRegions !== 80 || live.monthlyRegionBuckets !== 240 || live.totalRecommendations !== 720) {
+            throw new Error('Live production dataset counts differ from the verified baseline');
+          }
+          console.log(JSON.stringify({
+            result: 'LIVE_BASELINE_MATCH',
+            regions: live.totalRegions,
+            monthlyBuckets: live.monthlyRegionBuckets,
+            recommendations: live.totalRecommendations
+          }, null, 2));
+          NODE
+          cat > dry-run-report/RESULT.md <<EOF
+          # Top 3 production baseline dry run
+
+          - Result: PASS
+          - Mode: read-only; no repository writes, merge, or deployment
+          - Live URL: https://jenny6601.github.io/Asia-Golf-90-Day-Planner/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
+          - Expected live SHA-256: $EXPECTED
+          - Actual live SHA-256: $ACTUAL
+          - Live baseline counts: 80 regions / 240 monthly buckets / 720 recommendations
+          - Candidate artifact run: 46333051203
+          - Candidate data SHA-256: 6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8
+
+          This dry run verifies the currently served production baseline only. It does not authorize or perform a release.
+          EOF
+
+      - name: Upload read-only dry-run report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-golf-top3-production-baseline-dry-run
+          path: dry-run-report/
+          if-no-files-found: error
+          retention-days: 30
