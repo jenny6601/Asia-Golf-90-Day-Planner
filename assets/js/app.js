@@ -67,14 +67,14 @@ function allDates() {
   return sourceDates(providerRegion("open_meteo"));
 }
 function intervalOverlapsDaytime(timeLocal) {
-  const match = String(timeLocal ?? "").match(/^\\d{4}-\\d{2}-\\d{2}T(\\d{2}):(\\d{2})/);
+  const match = String(timeLocal ?? "").match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})/);
   if (!match) return false;
   const end = Number(match[1]) * 60 + Number(match[2]);
   const start = end - 180;
   return start < 15 * 60 && end > 9 * 60;
 }
 function intervalLabel(timeLocal) {
-  const match = String(timeLocal ?? "").match(/^(\\d{4}-\\d{2}-\\d{2})T(\\d{2}):(\\d{2})/);
+  const match = String(timeLocal ?? "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
   if (!match) return "—";
   const end = Number(match[2]) * 60 + Number(match[3]);
   const start = end - 180;
