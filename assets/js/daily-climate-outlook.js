@@ -295,6 +295,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
         : sourceType === "seasonal-signal-without-daily-baseline"
         ? "只有季節模式訊號，缺少歷史逐日基準；不產生具體逐日氣象數值"
         : "缺少足夠歷史樣本與季節訊號，不能形成可靠逐日估計",
+      confidenceScoreMeaning: "資料來源與樣本覆蓋指標，不代表經驗證的逐日預報準確率",
       sourceType, sourceLabel, fieldQuality,
       seasonalEvidenceCount: seasonalEvidence,
       historicalSampleYears: samples,
