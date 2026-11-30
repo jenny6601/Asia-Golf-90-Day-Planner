@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "production-baseline-bootstrap",
+  "source": "currently deployed GitHub Pages package",
+  "verifiedAt": "2026-11-30",
+  "release": {
+    "sequence": 1,
+    "id": "production-pages-run-46280540422"
+  },
+  "dataset": {
+    "gitBlobSha": "7f8d1299d772169abaccc4d8656217d385c5d387",
+    "sha256": null,
+    "regions": 80,
+    "monthlyBuckets": 240,
+    "recommendations": 720
+  },
+  "note": "The deployed package predates the candidate release manifest; its SHA-256 was not retained in the inspected deployment record. The Git blob SHA is the available immutable identifier. After the first approved release, the deployed release-manifest.json must become the authoritative baseline."
+}
