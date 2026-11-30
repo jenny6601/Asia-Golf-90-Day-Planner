@@ -84,3 +84,20 @@ test("extreme heat remains assessable when rainfall metrics are unavailable", ()
   assert.equal(classifyMonthlyDay({rainFrequency:null,rainAmount:null,highTemp:33}), null);
   assert.equal(classifyMonthlyDay({rainFrequency:null,rainAmount:null,highTemp:null}), null);
 });
+
+test("poor winter month verdict explains freezing and historical snowfall rather than blaming rainfall", () => {
+  const days = Array.from({ length: 28 }, (_, i) => ({
+    date: `2027-02-${String(i + 1).padStart(2, "0")}`,
+    grade: 3,
+    freezingRisk: true,
+    lowTemp: -6.9,
+    historicalSnowFrequency: 50.9,
+    chance: 8,
+    amount: 0.3
+  }));
+  const result = summarizeMonthlyWeather(days, "2027-02-01", days.map(day => day.date));
+  assert.equal(result.label, "不優先安排");
+  assert.match(result.description, /低溫不利（28天最低溫≤0°C）/);
+  assert.match(result.description, /歷史同期降雪日比例約51%，降雪風險偏高/);
+  assert.doesNotMatch(result.description, /明顯降雨/);
+});
