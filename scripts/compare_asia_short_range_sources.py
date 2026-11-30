@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private same-local-hour comparison for Open-Meteo, Visual Crossing and Foreca.
+"""Private same-local-timestamp comparison for Open-Meteo, Visual Crossing and Foreca.
 
 This measures inter-provider agreement, not forecast accuracy. Precipitation
 amounts are excluded until provider accumulation-window semantics are verified.
@@ -88,7 +88,7 @@ def compare_pair(left, right, docs):
         right_region = docs[right]["regions"].get(region_id)
         if right_region is None:
             region_details.append({
-                "subregion_id": region_id, "matched_hours": 0,
+                "subregion_id": region_id, "matched_timestamps": 0,
                 "status": "missing_region",
             })
             continue
@@ -123,8 +123,8 @@ def compare_pair(left, right, docs):
             "subregion_id": region_id,
             "timezone": left_tz or right_tz,
             "matched_hours": len(common),
-            "first_common_hour": common[0] if common else None,
-            "last_common_hour": common[-1] if common else None,
+            "first_common_timestamp": common[0] if common else None,
+            "last_common_timestamp": common[-1] if common else None,
             "matched_dates": sorted({stamp[:10] for stamp in common}),
             "metric_matched_counts": counts,
             "status": "matched" if common else "no_overlap",
@@ -134,7 +134,7 @@ def compare_pair(left, right, docs):
     for metric, pairs in metric_values.items():
         differences = [a - b for a, b in pairs]
         metrics[metric] = {
-            "matched_hour_count": len(pairs),
+            "matched_timestamp_count": len(pairs),
             "mae": round(sum(abs(x) for x in differences) / len(differences), 3) if differences else None,
             "bias_left_minus_right": round(sum(differences) / len(differences), 3) if differences else None,
         }
@@ -144,9 +144,9 @@ def compare_pair(left, right, docs):
         "regions_matched": len(region_details),
         "regions_with_overlap": sum(value > 0 for value in overlaps),
         "regions_with_timezone_mismatch": len(timezone_mismatches),
-        "matched_hour_min": min(overlaps) if overlaps else 0,
-        "matched_hour_median": sorted(overlaps)[len(overlaps) // 2] if overlaps else 0,
-        "matched_hour_max": max(overlaps) if overlaps else 0,
+        "matched_timestamp_min": min(overlaps) if overlaps else 0,
+        "matched_timestamp_median": sorted(overlaps)[len(overlaps) // 2] if overlaps else 0,
+        "matched_timestamp_max": max(overlaps) if overlaps else 0,
         "timezone_mismatches": timezone_mismatches,
         "metrics": metrics,
         "regions": region_details,
@@ -209,8 +209,8 @@ def build_report(root: str | Path):
     report = {
         "schema_version": 2,
         "scope": "80 regions; local daytime 06:00-18:00 (end exclusive); exact matching timestamps only",
-        "interpretation": "Provider agreement only; not verification against observations or forecast skill.",
-        "timestamp_policy": "Normalize timestamp formatting only; keep each region IANA timezone; filter local hours [06:00,18:00); do not shift timezones or interpolate missing hours.",
+        "interpretation": "Provider agreement only, not forecast accuracy. Temperature, feels-like, humidity and wind are compared at exact shared timestamps; Foreca contributes 3-hourly timestamp samples, not hourly precipitation probabilities.",
+        "timestamp_policy": "Normalize timestamp formatting only; keep each region IANA timezone; filter local timestamps [06:00,18:00); compare condition samples only at exact shared timestamps; do not shift timezones or interpolate missing values.",
         "precipitation_amount_comparison": "excluded_pending_accumulation_window_semantics",
         "sources": {
             source: {
