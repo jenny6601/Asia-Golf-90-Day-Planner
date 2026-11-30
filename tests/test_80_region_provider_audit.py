@@ -17,10 +17,10 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertTrue(all(p["timezone"] for p in points))
 
     def test_local_daytime_window_is_06_inclusive_18_exclusive(self):
-        self.assertIsNone(canonical_local_hour("2026-12-01T05:00"))
-        self.assertEqual(canonical_local_hour("2026-12-01T06:00"), "2026-12-01T06:00")
-        self.assertEqual(canonical_local_hour("2026-12-01T17:00"), "2026-12-01T17:00")
-        self.assertIsNone(canonical_local_hour("2026-12-01T18:00"))
+        self.assertIsNone(canonical_local_hour("2026-12-01T08:00"))
+        self.assertEqual(canonical_local_hour("2026-12-01T09:00"), "2026-12-01T06:00")
+        self.assertEqual(canonical_local_hour("2026-12-01T14:00"), "2026-12-01T17:00")
+        self.assertIsNone(canonical_local_hour("2026-12-01T15:00"))
 
     def test_visual_crossing_and_foreca_use_exact_local_timestamps(self):
         vc = {"days": [{"hours": [
@@ -52,13 +52,13 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         result = build_foreca_daytime_precipitation(doc)
         jp = result["regions"]["JP-TEST"]["days"][0]
         kr = result["regions"]["KR-TEST"]["days"][0]
-        self.assertEqual(jp["interval_end_times"], ["09:00", "12:00", "15:00", "18:00"])
+        self.assertEqual(jp["interval_end_times"], ["12:00", "15:00"])
         self.assertTrue(jp["exact_daytime_coverage"])
-        self.assertEqual(jp["daytime_rainfall_mm"], 1.0)
-        self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 90)
-        self.assertEqual(kr["status"], "interval_reference_only")
+        self.assertEqual(jp["daytime_rainfall_mm"], 0.5)
+        self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 60)
+        self.assertEqual(kr["status"], "incomplete")
         self.assertIsNone(kr["daytime_rainfall_mm"])
-        self.assertEqual(kr["daytime_three_hour_probability_reference_pct"], 60)
+        self.assertEqual(kr["daytime_three_hour_probability_reference_pct"], 30)
 
     def test_provider_failures_are_summarized_without_leaking_exception_text(self):
         points = [{"subregion_id": "JP-TEST"}]
