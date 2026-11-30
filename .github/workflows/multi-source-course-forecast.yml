@@ -5,7 +5,7 @@ on:
       course_id:
         description: Course ID from config/global/courses.json
         required: true
-        default: vn-vn-north-01
+        default: all
   schedule:
     - cron: "15 */6 * * *"
   push:
@@ -34,7 +34,7 @@ jobs:
         env:
           VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
           FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
-          COURSE_ID: ${{ inputs.course_id || 'vn-vn-north-01' }}
+          COURSE_ID: ${{ inputs.course_id || 'all' }}
         run: node scripts/refresh-multisource-course-forecast.mjs
       - name: Commit forecast snapshot
         run: |
