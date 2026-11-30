@@ -9,7 +9,7 @@
     "longitude": 103.02897,
     "timezone": "Asia/Shanghai"
   },
-  "generatedAt": "2026-11-30T09:56:35.023Z",
+  "generatedAt": "2026-11-30T10:26:47.186Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T09:56:34.553Z",
+      "retrievedAt": "2026-11-30T10:26:46.814Z",
       "timezone": "Asia/Shanghai",
       "latitude": 24.92756,
       "longitude": 103.02897,
@@ -33,7 +33,7 @@
         {
           "date": "2026-12-01",
           "high": 16.4,
-          "low": 5.4,
+          "low": 5.5,
           "conditions": "Partially cloudy",
           "precipitation": 0,
           "precipitationProbability": 0
@@ -64,7 +64,7 @@
         },
         {
           "date": "2026-12-05",
-          "high": 18.7,
+          "high": 18.8,
           "low": 8.7,
           "conditions": "Clear",
           "precipitation": 0,
@@ -96,7 +96,7 @@
         },
         {
           "date": "2026-12-09",
-          "high": 18.9,
+          "high": 18.8,
           "low": 7.4,
           "conditions": "Clear",
           "precipitation": 0,
@@ -104,7 +104,7 @@
         },
         {
           "date": "2026-12-10",
-          "high": 19.1,
+          "high": 19.2,
           "low": 6.7,
           "conditions": "Clear",
           "precipitation": 0,
@@ -113,30 +113,30 @@
         {
           "date": "2026-12-11",
           "high": 18.5,
-          "low": 6.1,
+          "low": 6.2,
           "conditions": "Clear",
           "precipitation": 0,
           "precipitationProbability": 13
         },
         {
           "date": "2026-12-12",
-          "high": 16.7,
-          "low": 8.2,
+          "high": 16.6,
+          "low": 8.1,
           "conditions": "Partially cloudy",
           "precipitation": 3.265,
           "precipitationProbability": 26
         },
         {
           "date": "2026-12-13",
-          "high": 13.8,
-          "low": 7.4,
+          "high": 13.7,
+          "low": 7.2,
           "conditions": "Partially cloudy",
           "precipitation": 0.233,
           "precipitationProbability": 29
         },
         {
           "date": "2026-12-14",
-          "high": 15.7,
+          "high": 15.8,
           "low": 7.7,
           "conditions": "Partially cloudy",
           "precipitation": 0.099,
@@ -307,8 +307,8 @@
         },
         {
           "time": "2026-11-30T17:00:00",
-          "temperature": 15.8,
-          "feelsLike": 15.8,
+          "temperature": 15.6,
+          "feelsLike": 15.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -433,7 +433,7 @@
         },
         {
           "time": "2026-12-01T07:00:00",
-          "temperature": 5.4,
+          "temperature": 5.5,
           "feelsLike": 4,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -478,8 +478,8 @@
         },
         {
           "time": "2026-12-01T12:00:00",
-          "temperature": 14.2,
-          "feelsLike": 14.2,
+          "temperature": 14.1,
+          "feelsLike": 14.1,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -487,8 +487,8 @@
         },
         {
           "time": "2026-12-01T13:00:00",
-          "temperature": 15.5,
-          "feelsLike": 15.5,
+          "temperature": 15.4,
+          "feelsLike": 15.4,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -514,8 +514,8 @@
         },
         {
           "time": "2026-12-01T16:00:00",
-          "temperature": 16.1,
-          "feelsLike": 16.1,
+          "temperature": 16.2,
+          "feelsLike": 16.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -668,7 +668,7 @@
         {
           "time": "2026-12-02T09:00:00",
           "temperature": 8.5,
-          "feelsLike": 7.6,
+          "feelsLike": 7.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -685,8 +685,8 @@
         },
         {
           "time": "2026-12-02T11:00:00",
-          "temperature": 13.3,
-          "feelsLike": 13.3,
+          "temperature": 13.2,
+          "feelsLike": 13.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -946,8 +946,8 @@
         },
         {
           "time": "2026-12-03T16:00:00",
-          "temperature": 16.9,
-          "feelsLike": 16.9,
+          "temperature": 17,
+          "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1010,7 +1010,7 @@
         {
           "time": "2026-12-03T23:00:00",
           "temperature": 9.2,
-          "feelsLike": 8.1,
+          "feelsLike": 8.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1027,7 +1027,7 @@
         },
         {
           "time": "2026-12-04T01:00:00",
-          "temperature": 8.4,
+          "temperature": 8.5,
           "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -1261,7 +1261,7 @@
         },
         {
           "time": "2026-12-05T03:00:00",
-          "temperature": 9.9,
+          "temperature": 10,
           "feelsLike": 8.5,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -1297,7 +1297,7 @@
         },
         {
           "time": "2026-12-05T07:00:00",
-          "temperature": 8.9,
+          "temperature": 9,
           "feelsLike": 7.2,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -1324,8 +1324,8 @@
         },
         {
           "time": "2026-12-05T10:00:00",
-          "temperature": 13,
-          "feelsLike": 13,
+          "temperature": 12.9,
+          "feelsLike": 12.9,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -1360,8 +1360,8 @@
         },
         {
           "time": "2026-12-05T14:00:00",
-          "temperature": 18.7,
-          "feelsLike": 18.7,
+          "temperature": 18.8,
+          "feelsLike": 18.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1378,8 +1378,8 @@
         },
         {
           "time": "2026-12-05T16:00:00",
-          "temperature": 18.1,
-          "feelsLike": 18.1,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1423,8 +1423,8 @@
         },
         {
           "time": "2026-12-05T21:00:00",
-          "temperature": 12.6,
-          "feelsLike": 12.6,
+          "temperature": 12.7,
+          "feelsLike": 12.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1558,8 +1558,8 @@
         },
         {
           "time": "2026-12-06T12:00:00",
-          "temperature": 16.2,
-          "feelsLike": 16.2,
+          "temperature": 16.3,
+          "feelsLike": 16.3,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1594,8 +1594,8 @@
         },
         {
           "time": "2026-12-06T16:00:00",
-          "temperature": 17.6,
-          "feelsLike": 17.6,
+          "temperature": 17.7,
+          "feelsLike": 17.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1666,8 +1666,8 @@
         },
         {
           "time": "2026-12-07T00:00:00",
-          "temperature": 11.1,
-          "feelsLike": 11.1,
+          "temperature": 11.2,
+          "feelsLike": 11.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1721,7 +1721,7 @@
         {
           "time": "2026-12-07T06:00:00",
           "temperature": 8.5,
-          "feelsLike": 6.9,
+          "feelsLike": 6.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1783,8 +1783,8 @@
         },
         {
           "time": "2026-12-07T13:00:00",
-          "temperature": 17.3,
-          "feelsLike": 17.3,
+          "temperature": 17.2,
+          "feelsLike": 17.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1810,8 +1810,8 @@
         },
         {
           "time": "2026-12-07T16:00:00",
-          "temperature": 17.7,
-          "feelsLike": 17.7,
+          "temperature": 17.6,
+          "feelsLike": 17.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1819,8 +1819,8 @@
         },
         {
           "time": "2026-12-07T17:00:00",
-          "temperature": 17.2,
-          "feelsLike": 17.2,
+          "temperature": 17.3,
+          "feelsLike": 17.3,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1837,8 +1837,8 @@
         },
         {
           "time": "2026-12-07T19:00:00",
-          "temperature": 14.5,
-          "feelsLike": 14.5,
+          "temperature": 14.4,
+          "feelsLike": 14.4,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -1910,7 +1910,7 @@
         {
           "time": "2026-12-08T03:00:00",
           "temperature": 8.6,
-          "feelsLike": 7.1,
+          "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2134,8 +2134,8 @@
         },
         {
           "time": "2026-12-09T04:00:00",
-          "temperature": 8.4,
-          "feelsLike": 6.7,
+          "temperature": 8.3,
+          "feelsLike": 6.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2152,7 +2152,7 @@
         },
         {
           "time": "2026-12-09T06:00:00",
-          "temperature": 7.9,
+          "temperature": 7.8,
           "feelsLike": 6.1,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -2162,7 +2162,7 @@
         {
           "time": "2026-12-09T07:00:00",
           "temperature": 7.6,
-          "feelsLike": 5.9,
+          "feelsLike": 5.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2224,8 +2224,8 @@
         },
         {
           "time": "2026-12-09T14:00:00",
-          "temperature": 18.9,
-          "feelsLike": 18.9,
+          "temperature": 18.8,
+          "feelsLike": 18.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2233,8 +2233,8 @@
         },
         {
           "time": "2026-12-09T15:00:00",
-          "temperature": 18.3,
-          "feelsLike": 18.3,
+          "temperature": 18.2,
+          "feelsLike": 18.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2242,8 +2242,8 @@
         },
         {
           "time": "2026-12-09T16:00:00",
-          "temperature": 17.7,
-          "feelsLike": 17.7,
+          "temperature": 17.6,
+          "feelsLike": 17.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2251,8 +2251,8 @@
         },
         {
           "time": "2026-12-09T17:00:00",
-          "temperature": 17.1,
-          "feelsLike": 17.1,
+          "temperature": 17,
+          "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2260,8 +2260,8 @@
         },
         {
           "time": "2026-12-09T18:00:00",
-          "temperature": 15.4,
-          "feelsLike": 15.4,
+          "temperature": 15.6,
+          "feelsLike": 15.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2269,8 +2269,8 @@
         },
         {
           "time": "2026-12-09T19:00:00",
-          "temperature": 13.8,
-          "feelsLike": 13.8,
+          "temperature": 13.7,
+          "feelsLike": 13.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2287,8 +2287,8 @@
         },
         {
           "time": "2026-12-09T21:00:00",
-          "temperature": 11.5,
-          "feelsLike": 11.5,
+          "temperature": 11.4,
+          "feelsLike": 11.4,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2296,8 +2296,8 @@
         },
         {
           "time": "2026-12-09T22:00:00",
-          "temperature": 10.8,
-          "feelsLike": 10.8,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2305,8 +2305,8 @@
         },
         {
           "time": "2026-12-09T23:00:00",
-          "temperature": 10.2,
-          "feelsLike": 10.2,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -2314,7 +2314,7 @@
         },
         {
           "time": "2026-12-10T00:00:00",
-          "temperature": 9.6,
+          "temperature": 9.5,
           "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -2323,7 +2323,7 @@
         },
         {
           "time": "2026-12-10T01:00:00",
-          "temperature": 9,
+          "temperature": 8.9,
           "feelsLike": 8.6,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -2350,8 +2350,8 @@
         },
         {
           "time": "2026-12-10T04:00:00",
-          "temperature": 8.1,
-          "feelsLike": 8.1,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -2359,8 +2359,8 @@
         },
         {
           "time": "2026-12-10T05:00:00",
-          "temperature": 7.9,
-          "feelsLike": 7.9,
+          "temperature": 7.8,
+          "feelsLike": 7.8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -2368,8 +2368,8 @@
         },
         {
           "time": "2026-12-10T06:00:00",
-          "temperature": 7.5,
-          "feelsLike": 7.5,
+          "temperature": 7.4,
+          "feelsLike": 7.4,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -2396,7 +2396,7 @@
         {
           "time": "2026-12-10T09:00:00",
           "temperature": 9.1,
-          "feelsLike": 8.3,
+          "feelsLike": 8.2,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -2413,8 +2413,8 @@
         },
         {
           "time": "2026-12-10T11:00:00",
-          "temperature": 13.9,
-          "feelsLike": 13.9,
+          "temperature": 13.8,
+          "feelsLike": 13.8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -2440,8 +2440,8 @@
         },
         {
           "time": "2026-12-10T14:00:00",
-          "temperature": 19.1,
-          "feelsLike": 19.1,
+          "temperature": 19.2,
+          "feelsLike": 19.2,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -2449,8 +2449,8 @@
         },
         {
           "time": "2026-12-10T15:00:00",
-          "temperature": 18.3,
-          "feelsLike": 18.3,
+          "temperature": 18.4,
+          "feelsLike": 18.4,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2458,8 +2458,8 @@
         },
         {
           "time": "2026-12-10T16:00:00",
-          "temperature": 17.6,
-          "feelsLike": 17.6,
+          "temperature": 17.7,
+          "feelsLike": 17.7,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2467,8 +2467,8 @@
         },
         {
           "time": "2026-12-10T17:00:00",
-          "temperature": 16.8,
-          "feelsLike": 16.8,
+          "temperature": 16.9,
+          "feelsLike": 16.9,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2476,8 +2476,8 @@
         },
         {
           "time": "2026-12-10T18:00:00",
-          "temperature": 15.3,
-          "feelsLike": 15.3,
+          "temperature": 15.4,
+          "feelsLike": 15.4,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2485,8 +2485,8 @@
         },
         {
           "time": "2026-12-10T19:00:00",
-          "temperature": 13.7,
-          "feelsLike": 13.7,
+          "temperature": 13.8,
+          "feelsLike": 13.8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2494,8 +2494,8 @@
         },
         {
           "time": "2026-12-10T20:00:00",
-          "temperature": 12.2,
-          "feelsLike": 12.2,
+          "temperature": 12.3,
+          "feelsLike": 12.3,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2503,8 +2503,8 @@
         },
         {
           "time": "2026-12-10T21:00:00",
-          "temperature": 11.6,
-          "feelsLike": 11.6,
+          "temperature": 11.7,
+          "feelsLike": 11.7,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
@@ -2512,8 +2512,8 @@
         },
         {
           "time": "2026-12-10T22:00:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 11.1,
+          "feelsLike": 11.1,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
@@ -2521,8 +2521,8 @@
         },
         {
           "time": "2026-12-10T23:00:00",
-          "temperature": 10.4,
-          "feelsLike": 10.4,
+          "temperature": 10.5,
+          "feelsLike": 10.5,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
@@ -2530,8 +2530,8 @@
         },
         {
           "time": "2026-12-11T00:00:00",
-          "temperature": 9.8,
-          "feelsLike": 8.9,
+          "temperature": 9.9,
+          "feelsLike": 9.1,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
@@ -2539,8 +2539,8 @@
         },
         {
           "time": "2026-12-11T01:00:00",
-          "temperature": 9.2,
-          "feelsLike": 8.6,
+          "temperature": 9.4,
+          "feelsLike": 8.8,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
@@ -2548,8 +2548,8 @@
         },
         {
           "time": "2026-12-11T02:00:00",
-          "temperature": 8.7,
-          "feelsLike": 8.2,
+          "temperature": 8.8,
+          "feelsLike": 8.4,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
@@ -2557,8 +2557,8 @@
         },
         {
           "time": "2026-12-11T03:00:00",
-          "temperature": 8.1,
-          "feelsLike": 8.1,
+          "temperature": 8.3,
+          "feelsLike": 8.3,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2566,8 +2566,8 @@
         },
         {
           "time": "2026-12-11T04:00:00",
-          "temperature": 7.6,
-          "feelsLike": 7.6,
+          "temperature": 7.7,
+          "feelsLike": 7.7,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2575,8 +2575,8 @@
         },
         {
           "time": "2026-12-11T05:00:00",
-          "temperature": 7.1,
-          "feelsLike": 7.1,
+          "temperature": 7.2,
+          "feelsLike": 7.2,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2584,8 +2584,8 @@
         },
         {
           "time": "2026-12-11T06:00:00",
-          "temperature": 6.8,
-          "feelsLike": 6.8,
+          "temperature": 6.9,
+          "feelsLike": 6.9,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2602,8 +2602,8 @@
         },
         {
           "time": "2026-12-11T08:00:00",
-          "temperature": 6.1,
-          "feelsLike": 5.4,
+          "temperature": 6.2,
+          "feelsLike": 5.5,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
@@ -2612,7 +2612,7 @@
         {
           "time": "2026-12-11T09:00:00",
           "temperature": 8.3,
-          "feelsLike": 7.4,
+          "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Clear",
@@ -2719,8 +2719,8 @@
         },
         {
           "time": "2026-12-11T21:00:00",
-          "temperature": 11.5,
-          "feelsLike": 11.5,
+          "temperature": 11.4,
+          "feelsLike": 11.4,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
@@ -2728,8 +2728,8 @@
         },
         {
           "time": "2026-12-11T22:00:00",
-          "temperature": 10.7,
-          "feelsLike": 10.7,
+          "temperature": 10.6,
+          "feelsLike": 10.6,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
@@ -2737,7 +2737,7 @@
         },
         {
           "time": "2026-12-11T23:00:00",
-          "temperature": 9.9,
+          "temperature": 9.8,
           "feelsLike": 8.6,
           "precipitation": 0,
           "precipitationProbability": 13,
@@ -2747,7 +2747,7 @@
         {
           "time": "2026-12-12T00:00:00",
           "temperature": 9.5,
-          "feelsLike": 8.4,
+          "feelsLike": 8.3,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
@@ -2755,8 +2755,8 @@
         },
         {
           "time": "2026-12-12T01:00:00",
-          "temperature": 9.2,
-          "feelsLike": 8.2,
+          "temperature": 9.1,
+          "feelsLike": 8.1,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
@@ -2764,8 +2764,8 @@
         },
         {
           "time": "2026-12-12T02:00:00",
-          "temperature": 8.9,
-          "feelsLike": 7.9,
+          "temperature": 8.8,
+          "feelsLike": 7.8,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -2773,34 +2773,7 @@
         },
         {
           "time": "2026-12-12T03:00:00",
-          "temperature": 8.9,
-          "feelsLike": 8,
-          "precipitation": 0,
-          "precipitationProbability": 26,
-          "conditions": "Partially cloudy",
-          "icon": "partly-cloudy-night"
-        },
-        {
-          "time": "2026-12-12T04:00:00",
           "temperature": 8.8,
-          "feelsLike": 8.1,
-          "precipitation": 0,
-          "precipitationProbability": 26,
-          "conditions": "Partially cloudy",
-          "icon": "partly-cloudy-night"
-        },
-        {
-          "time": "2026-12-12T05:00:00",
-          "temperature": 8.8,
-          "feelsLike": 8.2,
-          "precipitation": 0,
-          "precipitationProbability": 26,
-          "conditions": "Partially cloudy",
-          "icon": "partly-cloudy-night"
-        },
-        {
-          "time": "2026-12-12T06:00:00",
-          "temperature": 8.6,
           "feelsLike": 7.9,
           "precipitation": 0,
           "precipitationProbability": 26,
@@ -2808,9 +2781,36 @@
           "icon": "partly-cloudy-night"
         },
         {
+          "time": "2026-12-12T04:00:00",
+          "temperature": 8.7,
+          "feelsLike": 8,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
+        },
+        {
+          "time": "2026-12-12T05:00:00",
+          "temperature": 8.6,
+          "feelsLike": 8.1,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
+        },
+        {
+          "time": "2026-12-12T06:00:00",
+          "temperature": 8.5,
+          "feelsLike": 7.8,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
+        },
+        {
           "time": "2026-12-12T07:00:00",
-          "temperature": 8.4,
-          "feelsLike": 7.6,
+          "temperature": 8.3,
+          "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
@@ -2818,8 +2818,8 @@
         },
         {
           "time": "2026-12-12T08:00:00",
-          "temperature": 8.2,
-          "feelsLike": 7.3,
+          "temperature": 8.1,
+          "feelsLike": 7.1,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
@@ -2827,8 +2827,8 @@
         },
         {
           "time": "2026-12-12T09:00:00",
-          "temperature": 9.5,
-          "feelsLike": 8.6,
+          "temperature": 9.4,
+          "feelsLike": 8.4,
           "precipitation": 0,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
@@ -2836,8 +2836,8 @@
         },
         {
           "time": "2026-12-12T10:00:00",
-          "temperature": 10.8,
-          "feelsLike": 10.8,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
@@ -2845,8 +2845,8 @@
         },
         {
           "time": "2026-12-12T11:00:00",
-          "temperature": 12.2,
-          "feelsLike": 12.2,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0.033,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
@@ -2854,8 +2854,8 @@
         },
         {
           "time": "2026-12-12T12:00:00",
-          "temperature": 13.7,
-          "feelsLike": 13.7,
+          "temperature": 13.6,
+          "feelsLike": 13.6,
           "precipitation": 0.033,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
@@ -2863,8 +2863,8 @@
         },
         {
           "time": "2026-12-12T13:00:00",
-          "temperature": 15.2,
-          "feelsLike": 15.2,
+          "temperature": 15.1,
+          "feelsLike": 15.1,
           "precipitation": 0.033,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
@@ -2872,8 +2872,8 @@
         },
         {
           "time": "2026-12-12T14:00:00",
-          "temperature": 16.7,
-          "feelsLike": 16.7,
+          "temperature": 16.6,
+          "feelsLike": 16.6,
           "precipitation": 0.333,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
@@ -2881,8 +2881,8 @@
         },
         {
           "time": "2026-12-12T15:00:00",
-          "temperature": 16.2,
-          "feelsLike": 16.2,
+          "temperature": 16.1,
+          "feelsLike": 16.1,
           "precipitation": 0.333,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -2890,8 +2890,8 @@
         },
         {
           "time": "2026-12-12T16:00:00",
-          "temperature": 15.6,
-          "feelsLike": 15.6,
+          "temperature": 15.5,
+          "feelsLike": 15.5,
           "precipitation": 0.333,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -2899,8 +2899,8 @@
         },
         {
           "time": "2026-12-12T17:00:00",
-          "temperature": 15.1,
-          "feelsLike": 15.1,
+          "temperature": 15,
+          "feelsLike": 15,
           "precipitation": 0.533,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -2908,8 +2908,8 @@
         },
         {
           "time": "2026-12-12T18:00:00",
-          "temperature": 14.2,
-          "feelsLike": 14.2,
+          "temperature": 14.1,
+          "feelsLike": 14.1,
           "precipitation": 0.533,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -2917,8 +2917,8 @@
         },
         {
           "time": "2026-12-12T19:00:00",
-          "temperature": 13.4,
-          "feelsLike": 13.4,
+          "temperature": 13.3,
+          "feelsLike": 13.3,
           "precipitation": 0.533,
           "precipitationProbability": 13,
           "conditions": "Clear",
@@ -2953,8 +2953,8 @@
         },
         {
           "time": "2026-12-12T23:00:00",
-          "temperature": 10.2,
-          "feelsLike": 10.2,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0.067,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
@@ -2962,8 +2962,8 @@
         },
         {
           "time": "2026-12-13T00:00:00",
-          "temperature": 9.6,
-          "feelsLike": 8,
+          "temperature": 9.5,
+          "feelsLike": 7.9,
           "precipitation": 0.067,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
@@ -2971,8 +2971,8 @@
         },
         {
           "time": "2026-12-13T01:00:00",
-          "temperature": 9.1,
-          "feelsLike": 7.5,
+          "temperature": 9,
+          "feelsLike": 7.3,
           "precipitation": 0.067,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
@@ -2980,8 +2980,8 @@
         },
         {
           "time": "2026-12-13T02:00:00",
-          "temperature": 8.6,
-          "feelsLike": 7,
+          "temperature": 8.5,
+          "feelsLike": 6.8,
           "precipitation": 0.033,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
@@ -2989,8 +2989,8 @@
         },
         {
           "time": "2026-12-13T03:00:00",
-          "temperature": 8.4,
-          "feelsLike": 6.8,
+          "temperature": 8.3,
+          "feelsLike": 6.7,
           "precipitation": 0.033,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -2998,8 +2998,8 @@
         },
         {
           "time": "2026-12-13T04:00:00",
-          "temperature": 8.2,
-          "feelsLike": 6.7,
+          "temperature": 8,
+          "feelsLike": 6.5,
           "precipitation": 0.033,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -3007,15 +3007,6 @@
         },
         {
           "time": "2026-12-13T05:00:00",
-          "temperature": 8,
-          "feelsLike": 6.5,
-          "precipitation": 0,
-          "precipitationProbability": 29,
-          "conditions": "Partially cloudy",
-          "icon": "fog"
-        },
-        {
-          "time": "2026-12-13T06:00:00",
           "temperature": 7.8,
           "feelsLike": 6.3,
           "precipitation": 0,
@@ -3024,9 +3015,18 @@
           "icon": "fog"
         },
         {
-          "time": "2026-12-13T07:00:00",
+          "time": "2026-12-13T06:00:00",
           "temperature": 7.6,
-          "feelsLike": 6,
+          "feelsLike": 6.1,
+          "precipitation": 0,
+          "precipitationProbability": 29,
+          "conditions": "Partially cloudy",
+          "icon": "fog"
+        },
+        {
+          "time": "2026-12-13T07:00:00",
+          "temperature": 7.4,
+          "feelsLike": 5.9,
           "precipitation": 0,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -3034,8 +3034,8 @@
         },
         {
           "time": "2026-12-13T08:00:00",
-          "temperature": 7.4,
-          "feelsLike": 5.8,
+          "temperature": 7.2,
+          "feelsLike": 5.6,
           "precipitation": 0,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -3043,8 +3043,8 @@
         },
         {
           "time": "2026-12-13T09:00:00",
-          "temperature": 8.4,
-          "feelsLike": 6.8,
+          "temperature": 8.2,
+          "feelsLike": 6.6,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3052,8 +3052,8 @@
         },
         {
           "time": "2026-12-13T10:00:00",
-          "temperature": 9.3,
-          "feelsLike": 7.8,
+          "temperature": 9.2,
+          "feelsLike": 7.6,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3061,8 +3061,8 @@
         },
         {
           "time": "2026-12-13T11:00:00",
-          "temperature": 10.2,
-          "feelsLike": 10.2,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3070,8 +3070,8 @@
         },
         {
           "time": "2026-12-13T12:00:00",
-          "temperature": 11.4,
-          "feelsLike": 11.4,
+          "temperature": 11.3,
+          "feelsLike": 11.3,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3079,8 +3079,8 @@
         },
         {
           "time": "2026-12-13T13:00:00",
-          "temperature": 12.6,
-          "feelsLike": 12.6,
+          "temperature": 12.5,
+          "feelsLike": 12.5,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3088,8 +3088,8 @@
         },
         {
           "time": "2026-12-13T14:00:00",
-          "temperature": 13.8,
-          "feelsLike": 13.8,
+          "temperature": 13.7,
+          "feelsLike": 13.7,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3106,8 +3106,8 @@
         },
         {
           "time": "2026-12-13T16:00:00",
-          "temperature": 13.1,
-          "feelsLike": 13.1,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Partially cloudy",
@@ -3115,8 +3115,8 @@
         },
         {
           "time": "2026-12-13T17:00:00",
-          "temperature": 12.7,
-          "feelsLike": 12.7,
+          "temperature": 12.6,
+          "feelsLike": 12.6,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Partially cloudy",
@@ -3124,8 +3124,8 @@
         },
         {
           "time": "2026-12-13T18:00:00",
-          "temperature": 11.9,
-          "feelsLike": 11.9,
+          "temperature": 11.8,
+          "feelsLike": 11.8,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Partially cloudy",
@@ -3161,7 +3161,7 @@
         {
           "time": "2026-12-13T22:00:00",
           "temperature": 9.6,
-          "feelsLike": 8.4,
+          "feelsLike": 8.3,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -3188,7 +3188,7 @@
         {
           "time": "2026-12-14T01:00:00",
           "temperature": 8.5,
-          "feelsLike": 7.2,
+          "feelsLike": 7.1,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -3224,7 +3224,7 @@
         {
           "time": "2026-12-14T05:00:00",
           "temperature": 7.8,
-          "feelsLike": 6.4,
+          "feelsLike": 6.5,
           "precipitation": 0.033,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -3232,7 +3232,7 @@
         },
         {
           "time": "2026-12-14T06:00:00",
-          "temperature": 7.7,
+          "temperature": 7.8,
           "feelsLike": 6.4,
           "precipitation": 0.033,
           "precipitationProbability": 29,
@@ -3259,8 +3259,8 @@
         },
         {
           "time": "2026-12-14T09:00:00",
-          "temperature": 9.1,
-          "feelsLike": 7.5,
+          "temperature": 9.2,
+          "feelsLike": 7.6,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3268,8 +3268,8 @@
         },
         {
           "time": "2026-12-14T10:00:00",
-          "temperature": 10.6,
-          "feelsLike": 10.6,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3295,8 +3295,8 @@
         },
         {
           "time": "2026-12-14T13:00:00",
-          "temperature": 14.5,
-          "feelsLike": 14.5,
+          "temperature": 14.6,
+          "feelsLike": 14.6,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3304,8 +3304,8 @@
         },
         {
           "time": "2026-12-14T14:00:00",
-          "temperature": 15.7,
-          "feelsLike": 15.7,
+          "temperature": 15.8,
+          "feelsLike": 15.8,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3313,8 +3313,8 @@
         },
         {
           "time": "2026-12-14T15:00:00",
-          "temperature": 15.4,
-          "feelsLike": 15.4,
+          "temperature": 15.5,
+          "feelsLike": 15.5,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3322,8 +3322,8 @@
         },
         {
           "time": "2026-12-14T16:00:00",
-          "temperature": 15.1,
-          "feelsLike": 15.1,
+          "temperature": 15.2,
+          "feelsLike": 15.2,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3331,8 +3331,8 @@
         },
         {
           "time": "2026-12-14T17:00:00",
-          "temperature": 14.8,
-          "feelsLike": 14.8,
+          "temperature": 14.9,
+          "feelsLike": 14.9,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3349,8 +3349,8 @@
         },
         {
           "time": "2026-12-14T19:00:00",
-          "temperature": 12.1,
-          "feelsLike": 12.1,
+          "temperature": 12.2,
+          "feelsLike": 12.2,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3358,8 +3358,8 @@
         },
         {
           "time": "2026-12-14T20:00:00",
-          "temperature": 10.8,
-          "feelsLike": 10.8,
+          "temperature": 10.9,
+          "feelsLike": 10.9,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
@@ -3367,8 +3367,8 @@
         },
         {
           "time": "2026-12-14T21:00:00",
-          "temperature": 10.1,
-          "feelsLike": 10.1,
+          "temperature": 10.2,
+          "feelsLike": 10.2,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3376,8 +3376,8 @@
         },
         {
           "time": "2026-12-14T22:00:00",
-          "temperature": 9.5,
-          "feelsLike": 8.1,
+          "temperature": 9.6,
+          "feelsLike": 8.2,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3385,8 +3385,8 @@
         },
         {
           "time": "2026-12-14T23:00:00",
-          "temperature": 8.8,
-          "feelsLike": 7.4,
+          "temperature": 8.9,
+          "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
@@ -3396,20 +3396,11 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T09:56:35.023Z",
+      "retrievedAt": "2026-11-30T10:26:47.186Z",
       "timezone": "Asia/Shanghai",
       "latitude": 24.92756,
       "longitude": 103.02897,
       "hourly": [
-        {
-          "time": "2026-11-30T17:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
-          "precipitation": 0,
-          "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
-        },
         {
           "time": "2026-11-30T18:00+08:00",
           "temperature": 15,
@@ -3443,12 +3434,12 @@
           "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n000",
-          "symbol": "n000"
+          "conditions": "n100",
+          "symbol": "n100"
         },
         {
           "time": "2026-11-30T22:00+08:00",
-          "temperature": 10,
+          "temperature": 9,
           "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -3458,20 +3449,20 @@
         {
           "time": "2026-11-30T23:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
-          "precipitation": 0,
-          "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
-        },
-        {
-          "time": "2026-12-01T00:00+08:00",
-          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n000",
-          "symbol": "n000"
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-01T00:00+08:00",
+          "temperature": 8,
+          "feelsLike": 8,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n200",
+          "symbol": "n200"
         },
         {
           "time": "2026-12-01T01:00+08:00",
@@ -3485,11 +3476,11 @@
         {
           "time": "2026-12-01T02:00+08:00",
           "temperature": 8,
-          "feelsLike": 8,
+          "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
+          "conditions": "n200",
+          "symbol": "n200"
         },
         {
           "time": "2026-12-01T03:00+08:00",
@@ -3497,8 +3488,8 @@
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n300",
+          "symbol": "n300"
         },
         {
           "time": "2026-12-01T04:00+08:00",
@@ -3515,8 +3506,8 @@
           "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n300",
-          "symbol": "n300"
+          "conditions": "n200",
+          "symbol": "n200"
         },
         {
           "time": "2026-12-01T06:00+08:00",
@@ -3542,8 +3533,8 @@
           "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d300",
-          "symbol": "d300"
+          "conditions": "d200",
+          "symbol": "d200"
         },
         {
           "time": "2026-12-01T09:00+08:00",
@@ -3560,8 +3551,8 @@
           "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200"
+          "conditions": "d100",
+          "symbol": "d100"
         },
         {
           "time": "2026-12-01T11:00+08:00",
@@ -3569,8 +3560,8 @@
           "feelsLike": 15,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200"
+          "conditions": "d100",
+          "symbol": "d100"
         },
         {
           "time": "2026-12-01T12:00+08:00",
@@ -3587,8 +3578,8 @@
           "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200"
+          "conditions": "d100",
+          "symbol": "d100"
         },
         {
           "time": "2026-12-01T14:00+08:00",
@@ -3605,8 +3596,8 @@
           "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d100",
-          "symbol": "d100"
+          "conditions": "d000",
+          "symbol": "d000"
         },
         {
           "time": "2026-12-01T16:00+08:00",
@@ -3623,8 +3614,8 @@
           "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d300",
-          "symbol": "d300"
+          "conditions": "d100",
+          "symbol": "d100"
         },
         {
           "time": "2026-12-01T18:00+08:00",
@@ -3641,11 +3632,20 @@
           "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n300",
+          "symbol": "n300"
         },
         {
           "time": "2026-12-01T20:00+08:00",
+          "temperature": 13,
+          "feelsLike": 13,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-01T21:00+08:00",
           "temperature": 12,
           "feelsLike": 12,
           "precipitation": 0,
@@ -3654,27 +3654,18 @@
           "symbol": "n200"
         },
         {
-          "time": "2026-12-01T21:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
-          "precipitation": 0,
-          "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
-        },
-        {
           "time": "2026-12-01T22:00+08:00",
           "temperature": 11,
           "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n300",
-          "symbol": "n300"
+          "conditions": "n200",
+          "symbol": "n200"
         },
         {
           "time": "2026-12-01T23:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n100",
@@ -3683,11 +3674,11 @@
         {
           "time": "2026-12-02T00:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n100",
+          "symbol": "n100"
         },
         {
           "time": "2026-12-02T01:00+08:00",
@@ -3695,8 +3686,8 @@
           "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
+          "conditions": "n000",
+          "symbol": "n000"
         },
         {
           "time": "2026-12-02T02:00+08:00",
@@ -3727,8 +3718,8 @@
         },
         {
           "time": "2026-12-02T05:00+08:00",
-          "temperature": 7,
-          "feelsLike": 7,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -3758,17 +3749,17 @@
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
+          "conditions": "d600",
+          "symbol": "d600"
         },
         {
           "time": "2026-12-02T09:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
+          "conditions": "d100",
+          "symbol": "d100"
         },
         {
           "time": "2026-12-02T10:00+08:00",
@@ -3799,8 +3790,8 @@
         },
         {
           "time": "2026-12-02T13:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 16,
+          "feelsLike": 16,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -3826,8 +3817,8 @@
         },
         {
           "time": "2026-12-02T16:00+08:00",
-          "temperature": 19,
-          "feelsLike": 19,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -3952,8 +3943,8 @@
         },
         {
           "time": "2026-12-03T06:00+08:00",
-          "temperature": 7,
-          "feelsLike": 7,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4015,8 +4006,8 @@
         },
         {
           "time": "2026-12-03T13:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4060,8 +4051,8 @@
         },
         {
           "time": "2026-12-03T18:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 16,
+          "feelsLike": 16,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4069,8 +4060,8 @@
         },
         {
           "time": "2026-12-03T19:00+08:00",
-          "temperature": 15,
-          "feelsLike": 15,
+          "temperature": 14,
+          "feelsLike": 14,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4150,7 +4141,7 @@
         },
         {
           "time": "2026-12-04T04:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -4160,7 +4151,7 @@
         {
           "time": "2026-12-04T05:00+08:00",
           "temperature": 8,
-          "feelsLike": 7,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4169,7 +4160,7 @@
         {
           "time": "2026-12-04T06:00+08:00",
           "temperature": 8,
-          "feelsLike": 7,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4177,7 +4168,7 @@
         },
         {
           "time": "2026-12-04T07:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -4186,7 +4177,7 @@
         },
         {
           "time": "2026-12-04T08:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -4231,6 +4222,15 @@
         },
         {
           "time": "2026-12-04T13:00+08:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d000",
+          "symbol": "d000"
+        },
+        {
+          "time": "2026-12-04T14:00+08:00",
           "temperature": 19,
           "feelsLike": 19,
           "precipitation": 0,
@@ -4239,18 +4239,9 @@
           "symbol": "d000"
         },
         {
-          "time": "2026-12-04T14:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
-          "precipitation": 0,
-          "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
-        },
-        {
           "time": "2026-12-04T15:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4357,8 +4348,8 @@
         },
         {
           "time": "2026-12-05T03:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4367,7 +4358,7 @@
         {
           "time": "2026-12-05T04:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4375,8 +4366,8 @@
         },
         {
           "time": "2026-12-05T05:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4384,8 +4375,8 @@
         },
         {
           "time": "2026-12-05T06:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4393,17 +4384,17 @@
         },
         {
           "time": "2026-12-05T07:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n000",
-          "symbol": "n000"
+          "conditions": "n100",
+          "symbol": "n100"
         },
         {
           "time": "2026-12-05T08:00+08:00",
           "temperature": 10,
-          "feelsLike": 8,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d100",
@@ -4414,16 +4405,16 @@
           "temperature": 12,
           "feelsLike": 12,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 3,
           "conditions": "d100",
           "symbol": "d100"
         },
         {
           "time": "2026-12-05T10:00+08:00",
-          "temperature": 14,
-          "feelsLike": 14,
+          "temperature": 15,
+          "feelsLike": 15,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 4,
           "conditions": "d000",
           "symbol": "d000"
         },
@@ -4432,16 +4423,16 @@
           "temperature": 17,
           "feelsLike": 17,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 5,
           "conditions": "d000",
           "symbol": "d000"
         },
         {
           "time": "2026-12-05T12:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 4,
           "conditions": "d000",
           "symbol": "d000"
         },
@@ -4450,7 +4441,7 @@
           "temperature": 18,
           "feelsLike": 18,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 3,
           "conditions": "d000",
           "symbol": "d000"
         },
@@ -4474,8 +4465,8 @@
         },
         {
           "time": "2026-12-05T16:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4483,8 +4474,8 @@
         },
         {
           "time": "2026-12-05T17:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4492,8 +4483,8 @@
         },
         {
           "time": "2026-12-05T18:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
+          "temperature": 17,
+          "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4528,8 +4519,8 @@
         },
         {
           "time": "2026-12-05T22:00+08:00",
-          "temperature": 13,
-          "feelsLike": 13,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4564,8 +4555,8 @@
         },
         {
           "time": "2026-12-06T02:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4582,8 +4573,8 @@
         },
         {
           "time": "2026-12-06T04:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4592,7 +4583,7 @@
         {
           "time": "2026-12-06T05:00+08:00",
           "temperature": 10,
-          "feelsLike": 10,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4681,8 +4672,8 @@
         },
         {
           "time": "2026-12-06T15:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4690,8 +4681,8 @@
         },
         {
           "time": "2026-12-06T16:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4699,8 +4690,8 @@
         },
         {
           "time": "2026-12-06T17:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4708,8 +4699,8 @@
         },
         {
           "time": "2026-12-06T18:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4771,8 +4762,8 @@
         },
         {
           "time": "2026-12-07T01:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4808,7 +4799,7 @@
         {
           "time": "2026-12-07T05:00+08:00",
           "temperature": 10,
-          "feelsLike": 8,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -4888,8 +4879,8 @@
         },
         {
           "time": "2026-12-07T14:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -4921,6 +4912,15 @@
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
+        },
+        {
+          "time": "2026-12-07T18:00+08:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d000",
+          "symbol": "d000"
         }
       ],
       "threeHourly": [
@@ -4947,21 +4947,21 @@
         {
           "time": "2026-11-30T23:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100",
+          "conditions": "n200",
+          "symbol": "n200",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-01T02:00+08:00",
           "temperature": 8,
-          "feelsLike": 8,
+          "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100",
+          "conditions": "n200",
+          "symbol": "n200",
           "resolutionHours": 3
         },
         {
@@ -4970,8 +4970,8 @@
           "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n300",
-          "symbol": "n300",
+          "conditions": "n200",
+          "symbol": "n200",
           "resolutionHours": 3
         },
         {
@@ -4980,8 +4980,8 @@
           "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d300",
-          "symbol": "d300",
+          "conditions": "d200",
+          "symbol": "d200",
           "resolutionHours": 3
         },
         {
@@ -4990,8 +4990,8 @@
           "feelsLike": 15,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200",
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
@@ -5010,24 +5010,24 @@
           "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d300",
-          "symbol": "d300",
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-01T20:00+08:00",
-          "temperature": 12,
-          "feelsLike": 12,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200",
+          "conditions": "n300",
+          "symbol": "n300",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-01T23:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n100",
@@ -5046,8 +5046,8 @@
         },
         {
           "time": "2026-12-02T05:00+08:00",
-          "temperature": 7,
-          "feelsLike": 7,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5060,8 +5060,8 @@
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000",
+          "conditions": "d600",
+          "symbol": "d600",
           "resolutionHours": 3
         },
         {
@@ -5207,7 +5207,7 @@
         {
           "time": "2026-12-04T05:00+08:00",
           "temperature": 8,
-          "feelsLike": 7,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5216,7 +5216,7 @@
         },
         {
           "time": "2026-12-04T08:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -5236,8 +5236,8 @@
         },
         {
           "time": "2026-12-04T14:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -5286,8 +5286,8 @@
         },
         {
           "time": "2026-12-05T05:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5297,7 +5297,7 @@
         {
           "time": "2026-12-05T08:00+08:00",
           "temperature": 10,
-          "feelsLike": 8,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d100",
@@ -5308,8 +5308,8 @@
           "time": "2026-12-05T11:00+08:00",
           "temperature": 17,
           "feelsLike": 17,
-          "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitation": 0.01,
+          "precipitationProbability": 5,
           "conditions": "d000",
           "symbol": "d000",
           "resolutionHours": 3
@@ -5326,8 +5326,8 @@
         },
         {
           "time": "2026-12-05T17:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -5356,8 +5356,8 @@
         },
         {
           "time": "2026-12-06T02:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5367,7 +5367,7 @@
         {
           "time": "2026-12-06T05:00+08:00",
           "temperature": 10,
-          "feelsLike": 10,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5406,8 +5406,8 @@
         },
         {
           "time": "2026-12-06T17:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -5447,7 +5447,7 @@
         {
           "time": "2026-12-07T05:00+08:00",
           "temperature": 10,
-          "feelsLike": 8,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5476,8 +5476,8 @@
         },
         {
           "time": "2026-12-07T14:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -5526,8 +5526,8 @@
         },
         {
           "time": "2026-12-08T05:00+08:00",
-          "temperature": 10,
-          "feelsLike": 9,
+          "temperature": 9,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -5537,7 +5537,7 @@
         {
           "time": "2026-12-08T08:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
@@ -5549,7 +5549,7 @@
           "temperature": 17,
           "feelsLike": 17,
           "precipitation": 0,
-          "precipitationProbability": 4,
+          "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000",
           "resolutionHours": 3
@@ -5559,7 +5559,7 @@
           "temperature": 20,
           "feelsLike": 20,
           "precipitation": 0,
-          "precipitationProbability": 7,
+          "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000",
           "resolutionHours": 3
@@ -5569,7 +5569,7 @@
           "temperature": 20,
           "feelsLike": 20,
           "precipitation": 0,
-          "precipitationProbability": 5,
+          "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000",
           "resolutionHours": 3
@@ -5579,7 +5579,7 @@
           "temperature": 14,
           "feelsLike": 14,
           "precipitation": 0,
-          "precipitationProbability": 4,
+          "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5589,7 +5589,7 @@
           "temperature": 12,
           "feelsLike": 12,
           "precipitation": 0,
-          "precipitationProbability": 4,
+          "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5599,7 +5599,7 @@
           "temperature": 10,
           "feelsLike": 10,
           "precipitation": 0,
-          "precipitationProbability": 4,
+          "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5607,41 +5607,41 @@
         {
           "time": "2026-12-09T05:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
+          "feelsLike": 8,
           "precipitation": 0,
-          "precipitationProbability": 5,
+          "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-09T08:00+08:00",
-          "temperature": 9,
-          "feelsLike": 9,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
-          "precipitationProbability": 6,
-          "conditions": "d100",
-          "symbol": "d100",
+          "precipitationProbability": 2,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-09T11:00+08:00",
           "temperature": 16,
           "feelsLike": 16,
-          "precipitation": 0.09,
-          "precipitationProbability": 13,
-          "conditions": "d100",
-          "symbol": "d100",
+          "precipitation": 0,
+          "precipitationProbability": 5,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-09T14:00+08:00",
-          "temperature": 19,
-          "feelsLike": 19,
-          "precipitation": 0.09,
-          "precipitationProbability": 20,
-          "conditions": "d100",
-          "symbol": "d100",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
@@ -5649,7 +5649,7 @@
           "temperature": 20,
           "feelsLike": 20,
           "precipitation": 0,
-          "precipitationProbability": 4,
+          "precipitationProbability": 5,
           "conditions": "d000",
           "symbol": "d000",
           "resolutionHours": 3
@@ -5659,7 +5659,7 @@
           "temperature": 14,
           "feelsLike": 14,
           "precipitation": 0,
-          "precipitationProbability": 5,
+          "precipitationProbability": 3,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5668,8 +5668,8 @@
           "time": "2026-12-09T23:00+08:00",
           "temperature": 12,
           "feelsLike": 12,
-          "precipitation": 0.03,
-          "precipitationProbability": 5,
+          "precipitation": 0,
+          "precipitationProbability": 3,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5678,68 +5678,68 @@
           "time": "2026-12-10T02:00+08:00",
           "temperature": 10,
           "feelsLike": 10,
-          "precipitation": 0.03,
-          "precipitationProbability": 6,
-          "conditions": "n100",
-          "symbol": "n100",
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "n000",
+          "symbol": "n000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-10T05:00+08:00",
           "temperature": 9,
           "feelsLike": 8,
-          "precipitation": 0.26,
-          "precipitationProbability": 8,
-          "conditions": "n210",
-          "symbol": "n210",
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n000",
+          "symbol": "n000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-10T08:00+08:00",
-          "temperature": 9,
+          "temperature": 8,
           "feelsLike": 8,
-          "precipitation": 0.26,
-          "precipitationProbability": 10,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-10T11:00+08:00",
           "temperature": 16,
           "feelsLike": 16,
-          "precipitation": 0.44,
-          "precipitationProbability": 20,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.06,
+          "precipitationProbability": 8,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-10T14:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
-          "precipitation": 0.44,
-          "precipitationProbability": 30,
-          "conditions": "d210",
-          "symbol": "d210",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.06,
+          "precipitationProbability": 12,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-10T17:00+08:00",
           "temperature": 19,
           "feelsLike": 19,
-          "precipitation": 0.07,
-          "precipitationProbability": 30,
-          "conditions": "d100",
-          "symbol": "d100",
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "d000",
+          "symbol": "d000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-10T20:00+08:00",
           "temperature": 14,
           "feelsLike": 14,
-          "precipitation": 0.07,
-          "precipitationProbability": 30,
+          "precipitation": 0,
+          "precipitationProbability": 14,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5748,8 +5748,8 @@
           "time": "2026-12-10T23:00+08:00",
           "temperature": 11,
           "feelsLike": 11,
-          "precipitation": 0.12,
-          "precipitationProbability": 25,
+          "precipitation": 0,
+          "precipitationProbability": 13,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5758,18 +5758,18 @@
           "time": "2026-12-11T02:00+08:00",
           "temperature": 10,
           "feelsLike": 10,
-          "precipitation": 0.12,
-          "precipitationProbability": 20,
-          "conditions": "n100",
-          "symbol": "n100",
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "n000",
+          "symbol": "n000",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-11T05:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
-          "precipitation": 0.08,
-          "precipitationProbability": 26,
+          "feelsLike": 8,
+          "precipitation": 0.11,
+          "precipitationProbability": 12,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5777,111 +5777,111 @@
         {
           "time": "2026-12-11T08:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
-          "precipitation": 0.08,
-          "precipitationProbability": 32,
-          "conditions": "d600",
-          "symbol": "d600",
+          "feelsLike": 8,
+          "precipitation": 0.11,
+          "precipitationProbability": 11,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-11T11:00+08:00",
           "temperature": 16,
           "feelsLike": 16,
-          "precipitation": 0.15,
-          "precipitationProbability": 46,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.14,
+          "precipitationProbability": 23,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-11T14:00+08:00",
           "temperature": 18,
           "feelsLike": 18,
-          "precipitation": 0.15,
-          "precipitationProbability": 60,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.14,
+          "precipitationProbability": 35,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-11T17:00+08:00",
           "temperature": 19,
           "feelsLike": 19,
-          "precipitation": 0.09,
-          "precipitationProbability": 54,
-          "conditions": "d000",
-          "symbol": "d000",
+          "precipitation": 0,
+          "precipitationProbability": 35,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-11T20:00+08:00",
-          "temperature": 13,
-          "feelsLike": 13,
-          "precipitation": 0.09,
-          "precipitationProbability": 48,
-          "conditions": "n000",
-          "symbol": "n000",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0,
+          "precipitationProbability": 36,
+          "conditions": "n100",
+          "symbol": "n100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-11T23:00+08:00",
           "temperature": 11,
           "feelsLike": 11,
-          "precipitation": 0.26,
-          "precipitationProbability": 41,
-          "conditions": "n210",
-          "symbol": "n210",
+          "precipitation": 0,
+          "precipitationProbability": 31,
+          "conditions": "n100",
+          "symbol": "n100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-12T02:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
-          "precipitation": 0.26,
-          "precipitationProbability": 33,
-          "conditions": "n210",
-          "symbol": "n210",
+          "feelsLike": 10,
+          "precipitation": 0,
+          "precipitationProbability": 27,
+          "conditions": "n100",
+          "symbol": "n100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-12T05:00+08:00",
           "temperature": 9,
-          "feelsLike": 8,
-          "precipitation": 0.4,
-          "precipitationProbability": 40,
-          "conditions": "n210",
-          "symbol": "n210",
+          "feelsLike": 9,
+          "precipitation": 0,
+          "precipitationProbability": 32,
+          "conditions": "n100",
+          "symbol": "n100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-12T08:00+08:00",
           "temperature": 9,
-          "feelsLike": 8,
-          "precipitation": 0.4,
-          "precipitationProbability": 46,
-          "conditions": "d210",
-          "symbol": "d210",
+          "feelsLike": 9,
+          "precipitation": 0,
+          "precipitationProbability": 37,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-12T11:00+08:00",
           "temperature": 16,
           "feelsLike": 16,
-          "precipitation": 0.35,
-          "precipitationProbability": 54,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.11,
+          "precipitationProbability": 49,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-12T14:00+08:00",
           "temperature": 18,
           "feelsLike": 18,
-          "precipitation": 0.35,
-          "precipitationProbability": 63,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.11,
+          "precipitationProbability": 60,
+          "conditions": "d100",
+          "symbol": "d100",
           "resolutionHours": 3
         },
         {
@@ -5889,7 +5889,7 @@
           "temperature": 19,
           "feelsLike": 19,
           "precipitation": 0,
-          "precipitationProbability": 54,
+          "precipitationProbability": 51,
           "conditions": "d100",
           "symbol": "d100",
           "resolutionHours": 3
@@ -5899,7 +5899,7 @@
           "temperature": 14,
           "feelsLike": 14,
           "precipitation": 0,
-          "precipitationProbability": 45,
+          "precipitationProbability": 42,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5909,7 +5909,7 @@
           "temperature": 11,
           "feelsLike": 11,
           "precipitation": 0,
-          "precipitationProbability": 46,
+          "precipitationProbability": 38,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5919,49 +5919,49 @@
           "temperature": 10,
           "feelsLike": 10,
           "precipitation": 0,
-          "precipitationProbability": 46,
-          "conditions": "n000",
-          "symbol": "n000",
+          "precipitationProbability": 33,
+          "conditions": "n600",
+          "symbol": "n600",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-13T05:00+08:00",
           "temperature": 9,
           "feelsLike": 9,
-          "precipitation": 0.05,
-          "precipitationProbability": 50,
-          "conditions": "n100",
-          "symbol": "n100",
+          "precipitation": 0.03,
+          "precipitationProbability": 38,
+          "conditions": "n600",
+          "symbol": "n600",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-13T08:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
-          "precipitation": 0.05,
-          "precipitationProbability": 54,
-          "conditions": "d200",
-          "symbol": "d200",
+          "temperature": 9,
+          "feelsLike": 9,
+          "precipitation": 0.03,
+          "precipitationProbability": 42,
+          "conditions": "d600",
+          "symbol": "d600",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-13T11:00+08:00",
           "temperature": 16,
           "feelsLike": 16,
-          "precipitation": 0.17,
-          "precipitationProbability": 59,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.14,
+          "precipitationProbability": 48,
+          "conditions": "d200",
+          "symbol": "d200",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-13T14:00+08:00",
           "temperature": 18,
           "feelsLike": 18,
-          "precipitation": 0.17,
-          "precipitationProbability": 65,
-          "conditions": "d210",
-          "symbol": "d210",
+          "precipitation": 0.14,
+          "precipitationProbability": 53,
+          "conditions": "d200",
+          "symbol": "d200",
           "resolutionHours": 3
         },
         {
@@ -5969,17 +5969,17 @@
           "temperature": 19,
           "feelsLike": 19,
           "precipitation": 0,
-          "precipitationProbability": 54,
+          "precipitationProbability": 45,
           "conditions": "d100",
           "symbol": "d100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-13T20:00+08:00",
-          "temperature": 14,
-          "feelsLike": 14,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0,
-          "precipitationProbability": 44,
+          "precipitationProbability": 36,
           "conditions": "n000",
           "symbol": "n000",
           "resolutionHours": 3
@@ -5989,78 +5989,78 @@
           "temperature": 11,
           "feelsLike": 11,
           "precipitation": 0,
-          "precipitationProbability": 36,
-          "conditions": "n000",
-          "symbol": "n000",
+          "precipitationProbability": 35,
+          "conditions": "n100",
+          "symbol": "n100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-14T02:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
-          "precipitationProbability": 29,
-          "conditions": "n000",
-          "symbol": "n000",
+          "precipitationProbability": 33,
+          "conditions": "n100",
+          "symbol": "n100",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-14T05:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
-          "precipitation": 0,
-          "precipitationProbability": 38,
-          "conditions": "n000",
-          "symbol": "n000",
+          "temperature": 10,
+          "feelsLike": 9,
+          "precipitation": 0.22,
+          "precipitationProbability": 37,
+          "conditions": "n210",
+          "symbol": "n210",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-14T08:00+08:00",
-          "temperature": 9,
+          "temperature": 10,
           "feelsLike": 9,
-          "precipitation": 0,
-          "precipitationProbability": 46,
-          "conditions": "d000",
-          "symbol": "d000",
+          "precipitation": 0.22,
+          "precipitationProbability": 41,
+          "conditions": "d310",
+          "symbol": "d310",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-14T11:00+08:00",
-          "temperature": 15,
-          "feelsLike": 15,
-          "precipitation": 0,
-          "precipitationProbability": 58,
-          "conditions": "d000",
-          "symbol": "d000",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0.43,
+          "precipitationProbability": 54,
+          "conditions": "d210",
+          "symbol": "d210",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-14T14:00+08:00",
-          "temperature": 16,
-          "feelsLike": 16,
-          "precipitation": 0,
-          "precipitationProbability": 70,
-          "conditions": "d000",
-          "symbol": "d000",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.43,
+          "precipitationProbability": 67,
+          "conditions": "d210",
+          "symbol": "d210",
           "resolutionHours": 3
         },
         {
           "time": "2026-12-14T17:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
-          "precipitation": 0,
-          "precipitationProbability": 53,
-          "conditions": "d000",
-          "symbol": "d000",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.21,
+          "precipitationProbability": 59,
+          "conditions": "d210",
+          "symbol": "d210",
           "resolutionHours": 3
         }
       ],
       "daily": [
         {
           "date": "2026-11-30",
-          "high": 19,
+          "high": 18,
           "low": 5,
-          "feelsLikeHigh": 19,
+          "feelsLikeHigh": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "clear",
@@ -6083,7 +6083,7 @@
           "feelsLikeHigh": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "clear",
+          "conditions": "mostly clear",
           "confidence": "g"
         },
         {
@@ -6109,10 +6109,10 @@
         {
           "date": "2026-12-05",
           "high": 20,
-          "low": 8,
+          "low": 9,
           "feelsLikeHigh": 20,
-          "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitation": 0.01,
+          "precipitationProbability": 5,
           "conditions": "clear",
           "confidence": "g"
         },
@@ -6139,10 +6139,10 @@
         {
           "date": "2026-12-08",
           "high": 21,
-          "low": 9,
+          "low": 8,
           "feelsLikeHigh": 21,
           "precipitation": 0,
-          "precipitationProbability": 7,
+          "precipitationProbability": 2,
           "conditions": "clear",
           "confidence": "y"
         },
@@ -6151,9 +6151,9 @@
           "high": 21,
           "low": 8,
           "feelsLikeHigh": 21,
-          "precipitation": 0.22,
-          "precipitationProbability": 20,
-          "conditions": "mostly clear",
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "clear",
           "confidence": "o"
         },
         {
@@ -6161,49 +6161,49 @@
           "high": 20,
           "low": 8,
           "feelsLikeHigh": 20,
-          "precipitation": 1.74,
-          "precipitationProbability": 30,
-          "conditions": "showers",
+          "precipitation": 0.12,
+          "precipitationProbability": 13,
+          "conditions": "clear",
           "confidence": "o"
         },
         {
           "date": "2026-12-11",
           "high": 20,
-          "low": 9,
+          "low": 8,
           "feelsLikeHigh": 20,
-          "precipitation": 1.08,
-          "precipitationProbability": 60,
-          "conditions": "light rain",
+          "precipitation": 0.5,
+          "precipitationProbability": 35,
+          "conditions": "mostly clear",
           "confidence": "o"
         },
         {
           "date": "2026-12-12",
           "high": 19,
-          "low": 8,
+          "low": 9,
           "feelsLikeHigh": 19,
-          "precipitation": 1.68,
-          "precipitationProbability": 63,
-          "conditions": "showers",
+          "precipitation": 0.22,
+          "precipitationProbability": 60,
+          "conditions": "mostly clear",
           "confidence": "o"
         },
         {
           "date": "2026-12-13",
-          "high": 20,
+          "high": 19,
           "low": 9,
-          "feelsLikeHigh": 20,
-          "precipitation": 0.43,
-          "precipitationProbability": 65,
-          "conditions": "light rain",
+          "feelsLikeHigh": 19,
+          "precipitation": 0.34,
+          "precipitationProbability": 53,
+          "conditions": "partly cloudy",
           "confidence": "o"
         },
         {
           "date": "2026-12-14",
-          "high": 18,
+          "high": 19,
           "low": 9,
-          "feelsLikeHigh": 18,
-          "precipitation": 0,
-          "precipitationProbability": 70,
-          "conditions": "clear",
+          "feelsLikeHigh": 19,
+          "precipitation": 1.89,
+          "precipitationProbability": 67,
+          "conditions": "showers",
           "confidence": "o"
         }
       ]
@@ -6521,27 +6521,18 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-11-30T17:00:00",
-          "temperature": 15.8,
-          "feelsLike": 15.8,
+          "temperature": 15.6,
+          "feelsLike": 15.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
-        },
-        "foreca": {
-          "time": "2026-11-30T17:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
-          "precipitation": 0,
-          "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
         }
       },
-      "temperatureMean": 16.9,
-      "temperatureSpread": 2.1999999999999993,
-      "rainProbabilityMean": 1,
-      "availableSources": 2
+      "temperatureMean": 15.6,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 0,
+      "availableSources": 1
     },
     {
       "time": "2026-11-30T18:00",
@@ -6642,8 +6633,8 @@
           "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n000",
-          "symbol": "n000"
+          "conditions": "n100",
+          "symbol": "n100"
         }
       },
       "temperatureMean": 9.7,
@@ -6665,7 +6656,7 @@
         },
         "foreca": {
           "time": "2026-11-30T22:00+08:00",
-          "temperature": 10,
+          "temperature": 9,
           "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -6673,8 +6664,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 9.25,
-      "temperatureSpread": 1.5,
+      "temperatureMean": 8.75,
+      "temperatureSpread": 0.5,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -6693,11 +6684,11 @@
         "foreca": {
           "time": "2026-11-30T23:00+08:00",
           "temperature": 9,
-          "feelsLike": 9,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
+          "conditions": "n200",
+          "symbol": "n200"
         }
       },
       "temperatureMean": 8.5,
@@ -6719,16 +6710,16 @@
         },
         "foreca": {
           "time": "2026-12-01T00:00+08:00",
-          "temperature": 9,
+          "temperature": 8,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n000",
-          "symbol": "n000"
+          "conditions": "n200",
+          "symbol": "n200"
         }
       },
-      "temperatureMean": 8.2,
-      "temperatureSpread": 1.5999999999999996,
+      "temperatureMean": 7.7,
+      "temperatureSpread": 0.5999999999999996,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -6774,11 +6765,11 @@
         "foreca": {
           "time": "2026-12-01T02:00+08:00",
           "temperature": 8,
-          "feelsLike": 8,
+          "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
+          "conditions": "n200",
+          "symbol": "n200"
         }
       },
       "temperatureMean": 7.3,
@@ -6804,8 +6795,8 @@
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n300",
+          "symbol": "n300"
         }
       },
       "temperatureMean": 7.15,
@@ -6858,8 +6849,8 @@
           "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n300",
-          "symbol": "n300"
+          "conditions": "n200",
+          "symbol": "n200"
         }
       },
       "temperatureMean": 6.4,
@@ -6899,7 +6890,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-01T07:00:00",
-          "temperature": 5.4,
+          "temperature": 5.5,
           "feelsLike": 4,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -6916,8 +6907,8 @@
           "symbol": "n200"
         }
       },
-      "temperatureMean": 6.2,
-      "temperatureSpread": 1.5999999999999996,
+      "temperatureMean": 6.25,
+      "temperatureSpread": 1.5,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -6939,8 +6930,8 @@
           "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d300",
-          "symbol": "d300"
+          "conditions": "d200",
+          "symbol": "d200"
         }
       },
       "temperatureMean": 6.3,
@@ -6993,8 +6984,8 @@
           "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200"
+          "conditions": "d100",
+          "symbol": "d100"
         }
       },
       "temperatureMean": 11.85,
@@ -7020,8 +7011,8 @@
           "feelsLike": 15,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200"
+          "conditions": "d100",
+          "symbol": "d100"
         }
       },
       "temperatureMean": 13.95,
@@ -7034,8 +7025,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-01T12:00:00",
-          "temperature": 14.2,
-          "feelsLike": 14.2,
+          "temperature": 14.1,
+          "feelsLike": 14.1,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -7051,8 +7042,8 @@
           "symbol": "d200"
         }
       },
-      "temperatureMean": 15.1,
-      "temperatureSpread": 1.8000000000000007,
+      "temperatureMean": 15.05,
+      "temperatureSpread": 1.9000000000000004,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7061,8 +7052,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-01T13:00:00",
-          "temperature": 15.5,
-          "feelsLike": 15.5,
+          "temperature": 15.4,
+          "feelsLike": 15.4,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -7074,12 +7065,12 @@
           "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d200",
-          "symbol": "d200"
+          "conditions": "d100",
+          "symbol": "d100"
         }
       },
-      "temperatureMean": 16.25,
-      "temperatureSpread": 1.5,
+      "temperatureMean": 16.2,
+      "temperatureSpread": 1.5999999999999996,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7128,8 +7119,8 @@
           "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d100",
-          "symbol": "d100"
+          "conditions": "d000",
+          "symbol": "d000"
         }
       },
       "temperatureMean": 17.2,
@@ -7142,8 +7133,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-01T16:00:00",
-          "temperature": 16.1,
-          "feelsLike": 16.1,
+          "temperature": 16.2,
+          "feelsLike": 16.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -7159,8 +7150,8 @@
           "symbol": "d200"
         }
       },
-      "temperatureMean": 17.05,
-      "temperatureSpread": 1.8999999999999986,
+      "temperatureMean": 17.1,
+      "temperatureSpread": 1.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7182,8 +7173,8 @@
           "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d300",
-          "symbol": "d300"
+          "conditions": "d100",
+          "symbol": "d100"
         }
       },
       "temperatureMean": 16.8,
@@ -7236,8 +7227,8 @@
           "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n300",
+          "symbol": "n300"
         }
       },
       "temperatureMean": 12.55,
@@ -7259,16 +7250,16 @@
         },
         "foreca": {
           "time": "2026-12-01T20:00+08:00",
-          "temperature": 12,
-          "feelsLike": 12,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n300",
+          "symbol": "n300"
         }
       },
-      "temperatureMean": 11.6,
-      "temperatureSpread": 0.8000000000000007,
+      "temperatureMean": 12.1,
+      "temperatureSpread": 1.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7286,16 +7277,16 @@
         },
         "foreca": {
           "time": "2026-12-01T21:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
+          "conditions": "n200",
+          "symbol": "n200"
         }
       },
-      "temperatureMean": 10.8,
-      "temperatureSpread": 0.40000000000000036,
+      "temperatureMean": 11.3,
+      "temperatureSpread": 1.4000000000000004,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7317,8 +7308,8 @@
           "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n300",
-          "symbol": "n300"
+          "conditions": "n200",
+          "symbol": "n200"
         }
       },
       "temperatureMean": 10.5,
@@ -7341,7 +7332,7 @@
         "foreca": {
           "time": "2026-12-01T23:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n100",
@@ -7368,11 +7359,11 @@
         "foreca": {
           "time": "2026-12-02T00:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n200",
-          "symbol": "n200"
+          "conditions": "n100",
+          "symbol": "n100"
         }
       },
       "temperatureMean": 9.45,
@@ -7398,8 +7389,8 @@
           "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n100",
-          "symbol": "n100"
+          "conditions": "n000",
+          "symbol": "n000"
         }
       },
       "temperatureMean": 9.2,
@@ -7502,16 +7493,16 @@
         },
         "foreca": {
           "time": "2026-12-02T05:00+08:00",
-          "temperature": 7,
-          "feelsLike": 7,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 7,
-      "temperatureSpread": 0,
+      "temperatureMean": 7.5,
+      "temperatureSpread": 1,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7587,8 +7578,8 @@
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
+          "conditions": "d600",
+          "symbol": "d600"
         }
       },
       "temperatureMean": 7.05,
@@ -7602,7 +7593,7 @@
         "visualCrossing": {
           "time": "2026-12-02T09:00:00",
           "temperature": 8.5,
-          "feelsLike": 7.6,
+          "feelsLike": 7.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -7610,16 +7601,16 @@
         },
         "foreca": {
           "time": "2026-12-02T09:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "d000",
-          "symbol": "d000"
+          "conditions": "d100",
+          "symbol": "d100"
         }
       },
-      "temperatureMean": 9.25,
-      "temperatureSpread": 1.5,
+      "temperatureMean": 9.75,
+      "temperatureSpread": 2.5,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7655,8 +7646,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-02T11:00:00",
-          "temperature": 13.3,
-          "feelsLike": 13.3,
+          "temperature": 13.2,
+          "feelsLike": 13.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -7672,8 +7663,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 14.15,
-      "temperatureSpread": 1.6999999999999993,
+      "temperatureMean": 14.1,
+      "temperatureSpread": 1.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7718,16 +7709,16 @@
         },
         "foreca": {
           "time": "2026-12-02T13:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 16,
+          "feelsLike": 16,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 16.35,
-      "temperatureSpread": 1.3000000000000007,
+      "temperatureMean": 15.85,
+      "temperatureSpread": 0.3000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -7799,16 +7790,16 @@
         },
         "foreca": {
           "time": "2026-12-02T16:00+08:00",
-          "temperature": 19,
-          "feelsLike": 19,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 17.85,
-      "temperatureSpread": 2.3000000000000007,
+      "temperatureMean": 17.35,
+      "temperatureSpread": 1.3000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8177,16 +8168,16 @@
         },
         "foreca": {
           "time": "2026-12-03T06:00+08:00",
-          "temperature": 7,
-          "feelsLike": 7,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 6.45,
-      "temperatureSpread": 1.0999999999999996,
+      "temperatureMean": 6.95,
+      "temperatureSpread": 2.0999999999999996,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8366,16 +8357,16 @@
         },
         "foreca": {
           "time": "2026-12-03T13:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 16.55,
-      "temperatureSpread": 0.8999999999999986,
+      "temperatureMean": 17.05,
+      "temperatureSpread": 1.8999999999999986,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8438,8 +8429,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-03T16:00:00",
-          "temperature": 16.9,
-          "feelsLike": 16.9,
+          "temperature": 17,
+          "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -8455,8 +8446,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 17.95,
-      "temperatureSpread": 2.1000000000000014,
+      "temperatureMean": 18,
+      "temperatureSpread": 2,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8501,16 +8492,16 @@
         },
         "foreca": {
           "time": "2026-12-03T18:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 16,
+          "feelsLike": 16,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 15.8,
-      "temperatureSpread": 2.4000000000000004,
+      "temperatureMean": 15.3,
+      "temperatureSpread": 1.4000000000000004,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8528,16 +8519,16 @@
         },
         "foreca": {
           "time": "2026-12-03T19:00+08:00",
-          "temperature": 15,
-          "feelsLike": 15,
+          "temperature": 14,
+          "feelsLike": 14,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 13.95,
-      "temperatureSpread": 2.0999999999999996,
+      "temperatureMean": 13.45,
+      "temperatureSpread": 1.0999999999999996,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8628,7 +8619,7 @@
         "visualCrossing": {
           "time": "2026-12-03T23:00:00",
           "temperature": 9.2,
-          "feelsLike": 8.1,
+          "feelsLike": 8.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -8681,7 +8672,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-04T01:00:00",
-          "temperature": 8.4,
+          "temperature": 8.5,
           "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -8698,8 +8689,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 9.2,
-      "temperatureSpread": 1.5999999999999996,
+      "temperatureMean": 9.25,
+      "temperatureSpread": 1.5,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8771,7 +8762,7 @@
         },
         "foreca": {
           "time": "2026-12-04T04:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -8779,8 +8770,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 7.9,
-      "temperatureSpread": 0.20000000000000018,
+      "temperatureMean": 8.4,
+      "temperatureSpread": 1.2000000000000002,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8799,7 +8790,7 @@
         "foreca": {
           "time": "2026-12-04T05:00+08:00",
           "temperature": 8,
-          "feelsLike": 7,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -8826,7 +8817,7 @@
         "foreca": {
           "time": "2026-12-04T06:00+08:00",
           "temperature": 8,
-          "feelsLike": 7,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -8852,7 +8843,7 @@
         },
         "foreca": {
           "time": "2026-12-04T07:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -8860,8 +8851,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 7.85,
-      "temperatureSpread": 0.2999999999999998,
+      "temperatureMean": 8.35,
+      "temperatureSpread": 1.2999999999999998,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -8879,7 +8870,7 @@
         },
         "foreca": {
           "time": "2026-12-04T08:00+08:00",
-          "temperature": 8,
+          "temperature": 9,
           "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
@@ -8887,8 +8878,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 7.85,
-      "temperatureSpread": 0.2999999999999998,
+      "temperatureMean": 8.35,
+      "temperatureSpread": 1.2999999999999998,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9014,16 +9005,16 @@
         },
         "foreca": {
           "time": "2026-12-04T13:00+08:00",
-          "temperature": 19,
-          "feelsLike": 19,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.05,
-      "temperatureSpread": 1.8999999999999986,
+      "temperatureMean": 17.55,
+      "temperatureSpread": 0.8999999999999986,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9041,16 +9032,16 @@
         },
         "foreca": {
           "time": "2026-12-04T14:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 19.1,
-      "temperatureSpread": 1.8000000000000007,
+      "temperatureMean": 18.6,
+      "temperatureSpread": 0.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9068,16 +9059,16 @@
         },
         "foreca": {
           "time": "2026-12-04T15:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.95,
-      "temperatureSpread": 2.1000000000000014,
+      "temperatureMean": 18.45,
+      "temperatureSpread": 1.1000000000000014,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9383,7 +9374,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-05T03:00:00",
-          "temperature": 9.9,
+          "temperature": 10,
           "feelsLike": 8.5,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -9392,16 +9383,16 @@
         },
         "foreca": {
           "time": "2026-12-05T03:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 9.95,
-      "temperatureSpread": 0.09999999999999964,
+      "temperatureMean": 10.5,
+      "temperatureSpread": 1,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9420,7 +9411,7 @@
         "foreca": {
           "time": "2026-12-05T04:00+08:00",
           "temperature": 10,
-          "feelsLike": 9,
+          "feelsLike": 10,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -9446,15 +9437,15 @@
         },
         "foreca": {
           "time": "2026-12-05T05:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 9.25,
+      "temperatureMean": 9.75,
       "temperatureSpread": 0.5,
       "rainProbabilityMean": 1,
       "availableSources": 2
@@ -9473,16 +9464,16 @@
         },
         "foreca": {
           "time": "2026-12-05T06:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 9.1,
-      "temperatureSpread": 0.1999999999999993,
+      "temperatureMean": 9.6,
+      "temperatureSpread": 0.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9491,7 +9482,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-05T07:00:00",
-          "temperature": 8.9,
+          "temperature": 9,
           "feelsLike": 7.2,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -9500,16 +9491,16 @@
         },
         "foreca": {
           "time": "2026-12-05T07:00+08:00",
-          "temperature": 9,
-          "feelsLike": 8,
+          "temperature": 10,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
-          "conditions": "n000",
-          "symbol": "n000"
+          "conditions": "n100",
+          "symbol": "n100"
         }
       },
-      "temperatureMean": 8.95,
-      "temperatureSpread": 0.09999999999999964,
+      "temperatureMean": 9.5,
+      "temperatureSpread": 1,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9528,7 +9519,7 @@
         "foreca": {
           "time": "2026-12-05T08:00+08:00",
           "temperature": 10,
-          "feelsLike": 8,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d100",
@@ -9557,14 +9548,14 @@
           "temperature": 12,
           "feelsLike": 12,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 3,
           "conditions": "d100",
           "symbol": "d100"
         }
       },
       "temperatureMean": 11.4,
       "temperatureSpread": 1.1999999999999993,
-      "rainProbabilityMean": 1,
+      "rainProbabilityMean": 1.5,
       "availableSources": 2
     },
     {
@@ -9572,8 +9563,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-05T10:00:00",
-          "temperature": 13,
-          "feelsLike": 13,
+          "temperature": 12.9,
+          "feelsLike": 12.9,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -9581,17 +9572,17 @@
         },
         "foreca": {
           "time": "2026-12-05T10:00+08:00",
-          "temperature": 14,
-          "feelsLike": 14,
+          "temperature": 15,
+          "feelsLike": 15,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 4,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 13.5,
-      "temperatureSpread": 1,
-      "rainProbabilityMean": 1,
+      "temperatureMean": 13.95,
+      "temperatureSpread": 2.0999999999999996,
+      "rainProbabilityMean": 2,
       "availableSources": 2
     },
     {
@@ -9611,14 +9602,14 @@
           "temperature": 17,
           "feelsLike": 17,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 5,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
       "temperatureMean": 16.05,
       "temperatureSpread": 1.9000000000000004,
-      "rainProbabilityMean": 1,
+      "rainProbabilityMean": 2.5,
       "availableSources": 2
     },
     {
@@ -9635,17 +9626,17 @@
         },
         "foreca": {
           "time": "2026-12-05T12:00+08:00",
-          "temperature": 17,
-          "feelsLike": 17,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 4,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 16.65,
-      "temperatureSpread": 0.6999999999999993,
-      "rainProbabilityMean": 1,
+      "temperatureMean": 17.15,
+      "temperatureSpread": 1.6999999999999993,
+      "rainProbabilityMean": 2,
       "availableSources": 2
     },
     {
@@ -9665,14 +9656,14 @@
           "temperature": 18,
           "feelsLike": 18,
           "precipitation": 0,
-          "precipitationProbability": 2,
+          "precipitationProbability": 3,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
       "temperatureMean": 17.75,
       "temperatureSpread": 0.5,
-      "rainProbabilityMean": 1,
+      "rainProbabilityMean": 1.5,
       "availableSources": 2
     },
     {
@@ -9680,8 +9671,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-05T14:00:00",
-          "temperature": 18.7,
-          "feelsLike": 18.7,
+          "temperature": 18.8,
+          "feelsLike": 18.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -9697,8 +9688,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.85,
-      "temperatureSpread": 0.3000000000000007,
+      "temperatureMean": 18.9,
+      "temperatureSpread": 0.1999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9734,8 +9725,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-05T16:00:00",
-          "temperature": 18.1,
-          "feelsLike": 18.1,
+          "temperature": 18,
+          "feelsLike": 18,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -9743,16 +9734,16 @@
         },
         "foreca": {
           "time": "2026-12-05T16:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 19.05,
-      "temperatureSpread": 1.8999999999999986,
+      "temperatureMean": 18.5,
+      "temperatureSpread": 1,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9770,16 +9761,16 @@
         },
         "foreca": {
           "time": "2026-12-05T17:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.9,
-      "temperatureSpread": 2.1999999999999993,
+      "temperatureMean": 18.4,
+      "temperatureSpread": 1.1999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9797,16 +9788,16 @@
         },
         "foreca": {
           "time": "2026-12-05T18:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
+          "temperature": 17,
+          "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 17.1,
-      "temperatureSpread": 1.8000000000000007,
+      "temperatureMean": 16.6,
+      "temperatureSpread": 0.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9869,8 +9860,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-05T21:00:00",
-          "temperature": 12.6,
-          "feelsLike": 12.6,
+          "temperature": 12.7,
+          "feelsLike": 12.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -9886,8 +9877,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 12.8,
-      "temperatureSpread": 0.40000000000000036,
+      "temperatureMean": 12.85,
+      "temperatureSpread": 0.3000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -9905,16 +9896,16 @@
         },
         "foreca": {
           "time": "2026-12-05T22:00+08:00",
-          "temperature": 13,
-          "feelsLike": 13,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 12.55,
-      "temperatureSpread": 0.9000000000000004,
+      "temperatureMean": 12.05,
+      "temperatureSpread": 0.09999999999999964,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10013,16 +10004,16 @@
         },
         "foreca": {
           "time": "2026-12-06T02:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 10.7,
-      "temperatureSpread": 0.5999999999999996,
+      "temperatureMean": 11.2,
+      "temperatureSpread": 1.5999999999999996,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10067,16 +10058,16 @@
         },
         "foreca": {
           "time": "2026-12-06T04:00+08:00",
-          "temperature": 10,
-          "feelsLike": 10,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 9.9,
-      "temperatureSpread": 0.1999999999999993,
+      "temperatureMean": 10.4,
+      "temperatureSpread": 1.1999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10095,7 +10086,7 @@
         "foreca": {
           "time": "2026-12-06T05:00+08:00",
           "temperature": 10,
-          "feelsLike": 10,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -10274,8 +10265,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-06T12:00:00",
-          "temperature": 16.2,
-          "feelsLike": 16.2,
+          "temperature": 16.3,
+          "feelsLike": 16.3,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -10291,8 +10282,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 17.1,
-      "temperatureSpread": 1.8000000000000007,
+      "temperatureMean": 17.15,
+      "temperatureSpread": 1.6999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10364,16 +10355,16 @@
         },
         "foreca": {
           "time": "2026-12-06T15:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 19.2,
-      "temperatureSpread": 1.6000000000000014,
+      "temperatureMean": 19.7,
+      "temperatureSpread": 2.6000000000000014,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10382,8 +10373,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-06T16:00:00",
-          "temperature": 17.6,
-          "feelsLike": 17.6,
+          "temperature": 17.7,
+          "feelsLike": 17.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -10391,16 +10382,16 @@
         },
         "foreca": {
           "time": "2026-12-06T16:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.8,
-      "temperatureSpread": 2.3999999999999986,
+      "temperatureMean": 19.35,
+      "temperatureSpread": 3.3000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10418,16 +10409,16 @@
         },
         "foreca": {
           "time": "2026-12-06T17:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.45,
-      "temperatureSpread": 3.1000000000000014,
+      "temperatureMean": 18.95,
+      "temperatureSpread": 4.100000000000001,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10445,16 +10436,16 @@
         },
         "foreca": {
           "time": "2026-12-06T18:00+08:00",
-          "temperature": 18,
-          "feelsLike": 18,
+          "temperature": 19,
+          "feelsLike": 19,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 16.9,
-      "temperatureSpread": 2.1999999999999993,
+      "temperatureMean": 17.4,
+      "temperatureSpread": 3.1999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10598,8 +10589,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-07T00:00:00",
-          "temperature": 11.1,
-          "feelsLike": 11.1,
+          "temperature": 11.2,
+          "feelsLike": 11.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -10615,8 +10606,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 11.55,
-      "temperatureSpread": 0.9000000000000004,
+      "temperatureMean": 11.6,
+      "temperatureSpread": 0.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10634,16 +10625,16 @@
         },
         "foreca": {
           "time": "2026-12-07T01:00+08:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
           "symbol": "n000"
         }
       },
-      "temperatureMean": 10.8,
-      "temperatureSpread": 0.40000000000000036,
+      "temperatureMean": 11.3,
+      "temperatureSpread": 1.4000000000000004,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10743,7 +10734,7 @@
         "foreca": {
           "time": "2026-12-07T05:00+08:00",
           "temperature": 10,
-          "feelsLike": 8,
+          "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "n000",
@@ -10761,7 +10752,7 @@
         "visualCrossing": {
           "time": "2026-12-07T06:00:00",
           "temperature": 8.5,
-          "feelsLike": 6.9,
+          "feelsLike": 6.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -10949,8 +10940,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-07T13:00:00",
-          "temperature": 17.3,
-          "feelsLike": 17.3,
+          "temperature": 17.2,
+          "feelsLike": 17.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -10966,8 +10957,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 18.15,
-      "temperatureSpread": 1.6999999999999993,
+      "temperatureMean": 18.1,
+      "temperatureSpread": 1.8000000000000007,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -10985,16 +10976,16 @@
         },
         "foreca": {
           "time": "2026-12-07T14:00+08:00",
-          "temperature": 20,
-          "feelsLike": 20,
+          "temperature": 21,
+          "feelsLike": 21,
           "precipitation": 0,
           "precipitationProbability": 2,
           "conditions": "d000",
           "symbol": "d000"
         }
       },
-      "temperatureMean": 19.3,
-      "temperatureSpread": 1.3999999999999986,
+      "temperatureMean": 19.8,
+      "temperatureSpread": 2.3999999999999986,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -11030,8 +11021,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-07T16:00:00",
-          "temperature": 17.7,
-          "feelsLike": 17.7,
+          "temperature": 17.6,
+          "feelsLike": 17.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -11047,8 +11038,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 19.35,
-      "temperatureSpread": 3.3000000000000007,
+      "temperatureMean": 19.3,
+      "temperatureSpread": 3.3999999999999986,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -11057,8 +11048,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-07T17:00:00",
-          "temperature": 17.2,
-          "feelsLike": 17.2,
+          "temperature": 17.3,
+          "feelsLike": 17.3,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -11074,8 +11065,8 @@
           "symbol": "d000"
         }
       },
-      "temperatureMean": 19.1,
-      "temperatureSpread": 3.8000000000000007,
+      "temperatureMean": 19.15,
+      "temperatureSpread": 3.6999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -11090,27 +11081,36 @@
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
+        },
+        "foreca": {
+          "time": "2026-12-07T18:00+08:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d000",
+          "symbol": "d000"
         }
       },
-      "temperatureMean": 15.8,
-      "temperatureSpread": null,
-      "rainProbabilityMean": 0,
-      "availableSources": 1
+      "temperatureMean": 17.4,
+      "temperatureSpread": 3.1999999999999993,
+      "rainProbabilityMean": 1,
+      "availableSources": 2
     },
     {
       "time": "2026-12-07T19:00",
       "sources": {
         "visualCrossing": {
           "time": "2026-12-07T19:00:00",
-          "temperature": 14.5,
-          "feelsLike": 14.5,
+          "temperature": 14.4,
+          "feelsLike": 14.4,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 14.5,
+      "temperatureMean": 14.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11247,7 +11247,7 @@
         "visualCrossing": {
           "time": "2026-12-08T03:00:00",
           "temperature": 8.6,
-          "feelsLike": 7.1,
+          "feelsLike": 7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -11696,15 +11696,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T04:00:00",
-          "temperature": 8.4,
-          "feelsLike": 6.7,
+          "temperature": 8.3,
+          "feelsLike": 6.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 8.4,
+      "temperatureMean": 8.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11732,7 +11732,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T06:00:00",
-          "temperature": 7.9,
+          "temperature": 7.8,
           "feelsLike": 6.1,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -11740,7 +11740,7 @@
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 7.9,
+      "temperatureMean": 7.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11751,7 +11751,7 @@
         "visualCrossing": {
           "time": "2026-12-09T07:00:00",
           "temperature": 7.6,
-          "feelsLike": 5.9,
+          "feelsLike": 5.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
@@ -11876,15 +11876,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T14:00:00",
-          "temperature": 18.9,
-          "feelsLike": 18.9,
+          "temperature": 18.8,
+          "feelsLike": 18.8,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 18.9,
+      "temperatureMean": 18.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11894,15 +11894,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T15:00:00",
-          "temperature": 18.3,
-          "feelsLike": 18.3,
+          "temperature": 18.2,
+          "feelsLike": 18.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 18.3,
+      "temperatureMean": 18.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11912,15 +11912,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T16:00:00",
-          "temperature": 17.7,
-          "feelsLike": 17.7,
+          "temperature": 17.6,
+          "feelsLike": 17.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 17.7,
+      "temperatureMean": 17.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11930,15 +11930,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T17:00:00",
-          "temperature": 17.1,
-          "feelsLike": 17.1,
+          "temperature": 17,
+          "feelsLike": 17,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 17.1,
+      "temperatureMean": 17,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11948,15 +11948,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T18:00:00",
-          "temperature": 15.4,
-          "feelsLike": 15.4,
+          "temperature": 15.6,
+          "feelsLike": 15.6,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 15.4,
+      "temperatureMean": 15.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -11966,15 +11966,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T19:00:00",
-          "temperature": 13.8,
-          "feelsLike": 13.8,
+          "temperature": 13.7,
+          "feelsLike": 13.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 13.8,
+      "temperatureMean": 13.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -12002,15 +12002,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T21:00:00",
-          "temperature": 11.5,
-          "feelsLike": 11.5,
+          "temperature": 11.4,
+          "feelsLike": 11.4,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 11.5,
+      "temperatureMean": 11.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -12020,15 +12020,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T22:00:00",
-          "temperature": 10.8,
-          "feelsLike": 10.8,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 10.8,
+      "temperatureMean": 10.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -12038,15 +12038,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-09T23:00:00",
-          "temperature": 10.2,
-          "feelsLike": 10.2,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 10.2,
+      "temperatureMean": 10.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -12056,7 +12056,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T00:00:00",
-          "temperature": 9.6,
+          "temperature": 9.5,
           "feelsLike": 9,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -12064,7 +12064,7 @@
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 9.6,
+      "temperatureMean": 9.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -12074,7 +12074,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T01:00:00",
-          "temperature": 9,
+          "temperature": 8.9,
           "feelsLike": 8.6,
           "precipitation": 0,
           "precipitationProbability": 0,
@@ -12082,7 +12082,7 @@
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 9,
+      "temperatureMean": 8.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -12128,15 +12128,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T04:00:00",
-          "temperature": 8.1,
-          "feelsLike": 8.1,
+          "temperature": 8,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.1,
+      "temperatureMean": 8,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12146,15 +12146,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T05:00:00",
-          "temperature": 7.9,
-          "feelsLike": 7.9,
+          "temperature": 7.8,
+          "feelsLike": 7.8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 7.9,
+      "temperatureMean": 7.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12164,15 +12164,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T06:00:00",
-          "temperature": 7.5,
-          "feelsLike": 7.5,
+          "temperature": 7.4,
+          "feelsLike": 7.4,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 7.5,
+      "temperatureMean": 7.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12219,7 +12219,7 @@
         "visualCrossing": {
           "time": "2026-12-10T09:00:00",
           "temperature": 9.1,
-          "feelsLike": 8.3,
+          "feelsLike": 8.2,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -12254,15 +12254,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T11:00:00",
-          "temperature": 13.9,
-          "feelsLike": 13.9,
+          "temperature": 13.8,
+          "feelsLike": 13.8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 13.9,
+      "temperatureMean": 13.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12308,15 +12308,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T14:00:00",
-          "temperature": 19.1,
-          "feelsLike": 19.1,
+          "temperature": 19.2,
+          "feelsLike": 19.2,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 19.1,
+      "temperatureMean": 19.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12326,15 +12326,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T15:00:00",
-          "temperature": 18.3,
-          "feelsLike": 18.3,
+          "temperature": 18.4,
+          "feelsLike": 18.4,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 18.3,
+      "temperatureMean": 18.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12344,15 +12344,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T16:00:00",
-          "temperature": 17.6,
-          "feelsLike": 17.6,
+          "temperature": 17.7,
+          "feelsLike": 17.7,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 17.6,
+      "temperatureMean": 17.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12362,15 +12362,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T17:00:00",
-          "temperature": 16.8,
-          "feelsLike": 16.8,
+          "temperature": 16.9,
+          "feelsLike": 16.9,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 16.8,
+      "temperatureMean": 16.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12380,15 +12380,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T18:00:00",
-          "temperature": 15.3,
-          "feelsLike": 15.3,
+          "temperature": 15.4,
+          "feelsLike": 15.4,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 15.3,
+      "temperatureMean": 15.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12398,15 +12398,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T19:00:00",
-          "temperature": 13.7,
-          "feelsLike": 13.7,
+          "temperature": 13.8,
+          "feelsLike": 13.8,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 13.7,
+      "temperatureMean": 13.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12416,15 +12416,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T20:00:00",
-          "temperature": 12.2,
-          "feelsLike": 12.2,
+          "temperature": 12.3,
+          "feelsLike": 12.3,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 12.2,
+      "temperatureMean": 12.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12434,15 +12434,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T21:00:00",
-          "temperature": 11.6,
-          "feelsLike": 11.6,
+          "temperature": 11.7,
+          "feelsLike": 11.7,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 11.6,
+      "temperatureMean": 11.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -12452,15 +12452,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T22:00:00",
-          "temperature": 11,
-          "feelsLike": 11,
+          "temperature": 11.1,
+          "feelsLike": 11.1,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 11,
+      "temperatureMean": 11.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -12470,15 +12470,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-10T23:00:00",
-          "temperature": 10.4,
-          "feelsLike": 10.4,
+          "temperature": 10.5,
+          "feelsLike": 10.5,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 10.4,
+      "temperatureMean": 10.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -12488,15 +12488,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T00:00:00",
-          "temperature": 9.8,
-          "feelsLike": 8.9,
+          "temperature": 9.9,
+          "feelsLike": 9.1,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 9.8,
+      "temperatureMean": 9.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -12506,15 +12506,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T01:00:00",
-          "temperature": 9.2,
-          "feelsLike": 8.6,
+          "temperature": 9.4,
+          "feelsLike": 8.8,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 9.2,
+      "temperatureMean": 9.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -12524,15 +12524,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T02:00:00",
-          "temperature": 8.7,
-          "feelsLike": 8.2,
+          "temperature": 8.8,
+          "feelsLike": 8.4,
           "precipitation": 0,
           "precipitationProbability": 7,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 8.7,
+      "temperatureMean": 8.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -12542,15 +12542,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T03:00:00",
-          "temperature": 8.1,
-          "feelsLike": 8.1,
+          "temperature": 8.3,
+          "feelsLike": 8.3,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 8.1,
+      "temperatureMean": 8.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12560,15 +12560,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T04:00:00",
-          "temperature": 7.6,
-          "feelsLike": 7.6,
+          "temperature": 7.7,
+          "feelsLike": 7.7,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 7.6,
+      "temperatureMean": 7.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12578,15 +12578,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T05:00:00",
-          "temperature": 7.1,
-          "feelsLike": 7.1,
+          "temperature": 7.2,
+          "feelsLike": 7.2,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 7.1,
+      "temperatureMean": 7.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12596,15 +12596,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T06:00:00",
-          "temperature": 6.8,
-          "feelsLike": 6.8,
+          "temperature": 6.9,
+          "feelsLike": 6.9,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 6.8,
+      "temperatureMean": 6.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12632,15 +12632,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T08:00:00",
-          "temperature": 6.1,
-          "feelsLike": 5.4,
+          "temperature": 6.2,
+          "feelsLike": 5.5,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Clear",
           "icon": "clear-day"
         }
       },
-      "temperatureMean": 6.1,
+      "temperatureMean": 6.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 3,
       "availableSources": 1
@@ -12651,7 +12651,7 @@
         "visualCrossing": {
           "time": "2026-12-11T09:00:00",
           "temperature": 8.3,
-          "feelsLike": 7.4,
+          "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Clear",
@@ -12866,15 +12866,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T21:00:00",
-          "temperature": 11.5,
-          "feelsLike": 11.5,
+          "temperature": 11.4,
+          "feelsLike": 11.4,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 11.5,
+      "temperatureMean": 11.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -12884,15 +12884,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T22:00:00",
-          "temperature": 10.7,
-          "feelsLike": 10.7,
+          "temperature": 10.6,
+          "feelsLike": 10.6,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 10.7,
+      "temperatureMean": 10.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -12902,7 +12902,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-11T23:00:00",
-          "temperature": 9.9,
+          "temperature": 9.8,
           "feelsLike": 8.6,
           "precipitation": 0,
           "precipitationProbability": 13,
@@ -12910,7 +12910,7 @@
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 9.9,
+      "temperatureMean": 9.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -12921,7 +12921,7 @@
         "visualCrossing": {
           "time": "2026-12-12T00:00:00",
           "temperature": 9.5,
-          "feelsLike": 8.4,
+          "feelsLike": 8.3,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
@@ -12938,15 +12938,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T01:00:00",
-          "temperature": 9.2,
-          "feelsLike": 8.2,
+          "temperature": 9.1,
+          "feelsLike": 8.1,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 9.2,
+      "temperatureMean": 9.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -12956,15 +12956,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T02:00:00",
-          "temperature": 8.9,
-          "feelsLike": 7.9,
+          "temperature": 8.8,
+          "feelsLike": 7.8,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.9,
+      "temperatureMean": 8.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -12974,15 +12974,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T03:00:00",
-          "temperature": 8.9,
-          "feelsLike": 8,
+          "temperature": 8.8,
+          "feelsLike": 7.9,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.9,
+      "temperatureMean": 8.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 26,
       "availableSources": 1
@@ -12992,15 +12992,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T04:00:00",
-          "temperature": 8.8,
-          "feelsLike": 8.1,
+          "temperature": 8.7,
+          "feelsLike": 8,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.8,
+      "temperatureMean": 8.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 26,
       "availableSources": 1
@@ -13010,26 +13010,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T05:00:00",
-          "temperature": 8.8,
-          "feelsLike": 8.2,
-          "precipitation": 0,
-          "precipitationProbability": 26,
-          "conditions": "Partially cloudy",
-          "icon": "partly-cloudy-night"
-        }
-      },
-      "temperatureMean": 8.8,
-      "temperatureSpread": null,
-      "rainProbabilityMean": 26,
-      "availableSources": 1
-    },
-    {
-      "time": "2026-12-12T06:00",
-      "sources": {
-        "visualCrossing": {
-          "time": "2026-12-12T06:00:00",
           "temperature": 8.6,
-          "feelsLike": 7.9,
+          "feelsLike": 8.1,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
@@ -13042,19 +13024,37 @@
       "availableSources": 1
     },
     {
-      "time": "2026-12-12T07:00",
+      "time": "2026-12-12T06:00",
       "sources": {
         "visualCrossing": {
-          "time": "2026-12-12T07:00:00",
-          "temperature": 8.4,
-          "feelsLike": 7.6,
+          "time": "2026-12-12T06:00:00",
+          "temperature": 8.5,
+          "feelsLike": 7.8,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.4,
+      "temperatureMean": 8.5,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 26,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-12T07:00",
+      "sources": {
+        "visualCrossing": {
+          "time": "2026-12-12T07:00:00",
+          "temperature": 8.3,
+          "feelsLike": 7.5,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
+        }
+      },
+      "temperatureMean": 8.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 26,
       "availableSources": 1
@@ -13064,15 +13064,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T08:00:00",
-          "temperature": 8.2,
-          "feelsLike": 7.3,
+          "temperature": 8.1,
+          "feelsLike": 7.1,
           "precipitation": 0,
           "precipitationProbability": 26,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 8.2,
+      "temperatureMean": 8.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 26,
       "availableSources": 1
@@ -13082,15 +13082,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T09:00:00",
-          "temperature": 9.5,
-          "feelsLike": 8.6,
+          "temperature": 9.4,
+          "feelsLike": 8.4,
           "precipitation": 0,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 9.5,
+      "temperatureMean": 9.4,
       "temperatureSpread": null,
       "rainProbabilityMean": 16,
       "availableSources": 1
@@ -13100,15 +13100,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T10:00:00",
-          "temperature": 10.8,
-          "feelsLike": 10.8,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 10.8,
+      "temperatureMean": 10.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 16,
       "availableSources": 1
@@ -13118,15 +13118,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T11:00:00",
-          "temperature": 12.2,
-          "feelsLike": 12.2,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0.033,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 12.2,
+      "temperatureMean": 12,
       "temperatureSpread": null,
       "rainProbabilityMean": 16,
       "availableSources": 1
@@ -13136,15 +13136,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T12:00:00",
-          "temperature": 13.7,
-          "feelsLike": 13.7,
+          "temperature": 13.6,
+          "feelsLike": 13.6,
           "precipitation": 0.033,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 13.7,
+      "temperatureMean": 13.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 16,
       "availableSources": 1
@@ -13154,15 +13154,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T13:00:00",
-          "temperature": 15.2,
-          "feelsLike": 15.2,
+          "temperature": 15.1,
+          "feelsLike": 15.1,
           "precipitation": 0.033,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 15.2,
+      "temperatureMean": 15.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 16,
       "availableSources": 1
@@ -13172,15 +13172,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T14:00:00",
-          "temperature": 16.7,
-          "feelsLike": 16.7,
+          "temperature": 16.6,
+          "feelsLike": 16.6,
           "precipitation": 0.333,
           "precipitationProbability": 16,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 16.7,
+      "temperatureMean": 16.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 16,
       "availableSources": 1
@@ -13190,15 +13190,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T15:00:00",
-          "temperature": 16.2,
-          "feelsLike": 16.2,
+          "temperature": 16.1,
+          "feelsLike": 16.1,
           "precipitation": 0.333,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 16.2,
+      "temperatureMean": 16.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -13208,15 +13208,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T16:00:00",
-          "temperature": 15.6,
-          "feelsLike": 15.6,
+          "temperature": 15.5,
+          "feelsLike": 15.5,
           "precipitation": 0.333,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 15.6,
+      "temperatureMean": 15.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -13226,15 +13226,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T17:00:00",
-          "temperature": 15.1,
-          "feelsLike": 15.1,
+          "temperature": 15,
+          "feelsLike": 15,
           "precipitation": 0.533,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 15.1,
+      "temperatureMean": 15,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -13244,15 +13244,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T18:00:00",
-          "temperature": 14.2,
-          "feelsLike": 14.2,
+          "temperature": 14.1,
+          "feelsLike": 14.1,
           "precipitation": 0.533,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 14.2,
+      "temperatureMean": 14.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -13262,15 +13262,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T19:00:00",
-          "temperature": 13.4,
-          "feelsLike": 13.4,
+          "temperature": 13.3,
+          "feelsLike": 13.3,
           "precipitation": 0.533,
           "precipitationProbability": 13,
           "conditions": "Clear",
           "icon": "clear-night"
         }
       },
-      "temperatureMean": 13.4,
+      "temperatureMean": 13.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -13334,15 +13334,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-12T23:00:00",
-          "temperature": 10.2,
-          "feelsLike": 10.2,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0.067,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 10.2,
+      "temperatureMean": 10.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -13352,15 +13352,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T00:00:00",
-          "temperature": 9.6,
-          "feelsLike": 8,
+          "temperature": 9.5,
+          "feelsLike": 7.9,
           "precipitation": 0.067,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
           "icon": "fog"
         }
       },
-      "temperatureMean": 9.6,
+      "temperatureMean": 9.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -13370,15 +13370,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T01:00:00",
-          "temperature": 9.1,
-          "feelsLike": 7.5,
+          "temperature": 9,
+          "feelsLike": 7.3,
           "precipitation": 0.067,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 9.1,
+      "temperatureMean": 9,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -13388,15 +13388,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T02:00:00",
-          "temperature": 8.6,
-          "feelsLike": 7,
+          "temperature": 8.5,
+          "feelsLike": 6.8,
           "precipitation": 0.033,
           "precipitationProbability": 7,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.6,
+      "temperatureMean": 8.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 7,
       "availableSources": 1
@@ -13406,15 +13406,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T03:00:00",
-          "temperature": 8.4,
-          "feelsLike": 6.8,
+          "temperature": 8.3,
+          "feelsLike": 6.7,
           "precipitation": 0.033,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.4,
+      "temperatureMean": 8.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 29,
       "availableSources": 1
@@ -13424,27 +13424,9 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T04:00:00",
-          "temperature": 8.2,
-          "feelsLike": 6.7,
-          "precipitation": 0.033,
-          "precipitationProbability": 29,
-          "conditions": "Partially cloudy",
-          "icon": "fog"
-        }
-      },
-      "temperatureMean": 8.2,
-      "temperatureSpread": null,
-      "rainProbabilityMean": 29,
-      "availableSources": 1
-    },
-    {
-      "time": "2026-12-13T05:00",
-      "sources": {
-        "visualCrossing": {
-          "time": "2026-12-13T05:00:00",
           "temperature": 8,
           "feelsLike": 6.5,
-          "precipitation": 0,
+          "precipitation": 0.033,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
           "icon": "fog"
@@ -13456,10 +13438,10 @@
       "availableSources": 1
     },
     {
-      "time": "2026-12-13T06:00",
+      "time": "2026-12-13T05:00",
       "sources": {
         "visualCrossing": {
-          "time": "2026-12-13T06:00:00",
+          "time": "2026-12-13T05:00:00",
           "temperature": 7.8,
           "feelsLike": 6.3,
           "precipitation": 0,
@@ -13474,12 +13456,12 @@
       "availableSources": 1
     },
     {
-      "time": "2026-12-13T07:00",
+      "time": "2026-12-13T06:00",
       "sources": {
         "visualCrossing": {
-          "time": "2026-12-13T07:00:00",
+          "time": "2026-12-13T06:00:00",
           "temperature": 7.6,
-          "feelsLike": 6,
+          "feelsLike": 6.1,
           "precipitation": 0,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -13492,12 +13474,12 @@
       "availableSources": 1
     },
     {
-      "time": "2026-12-13T08:00",
+      "time": "2026-12-13T07:00",
       "sources": {
         "visualCrossing": {
-          "time": "2026-12-13T08:00:00",
+          "time": "2026-12-13T07:00:00",
           "temperature": 7.4,
-          "feelsLike": 5.8,
+          "feelsLike": 5.9,
           "precipitation": 0,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -13510,19 +13492,37 @@
       "availableSources": 1
     },
     {
+      "time": "2026-12-13T08:00",
+      "sources": {
+        "visualCrossing": {
+          "time": "2026-12-13T08:00:00",
+          "temperature": 7.2,
+          "feelsLike": 5.6,
+          "precipitation": 0,
+          "precipitationProbability": 29,
+          "conditions": "Partially cloudy",
+          "icon": "fog"
+        }
+      },
+      "temperatureMean": 7.2,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 29,
+      "availableSources": 1
+    },
+    {
       "time": "2026-12-13T09:00",
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T09:00:00",
-          "temperature": 8.4,
-          "feelsLike": 6.8,
+          "temperature": 8.2,
+          "feelsLike": 6.6,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "fog"
         }
       },
-      "temperatureMean": 8.4,
+      "temperatureMean": 8.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -13532,15 +13532,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T10:00:00",
-          "temperature": 9.3,
-          "feelsLike": 7.8,
+          "temperature": 9.2,
+          "feelsLike": 7.6,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 9.3,
+      "temperatureMean": 9.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -13550,15 +13550,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T11:00:00",
-          "temperature": 10.2,
-          "feelsLike": 10.2,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 10.2,
+      "temperatureMean": 10.1,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -13568,15 +13568,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T12:00:00",
-          "temperature": 11.4,
-          "feelsLike": 11.4,
+          "temperature": 11.3,
+          "feelsLike": 11.3,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 11.4,
+      "temperatureMean": 11.3,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -13586,15 +13586,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T13:00:00",
-          "temperature": 12.6,
-          "feelsLike": 12.6,
+          "temperature": 12.5,
+          "feelsLike": 12.5,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 12.6,
+      "temperatureMean": 12.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -13604,15 +13604,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T14:00:00",
-          "temperature": 13.8,
-          "feelsLike": 13.8,
+          "temperature": 13.7,
+          "feelsLike": 13.7,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 13.8,
+      "temperatureMean": 13.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -13640,15 +13640,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T16:00:00",
-          "temperature": 13.1,
-          "feelsLike": 13.1,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 13.1,
+      "temperatureMean": 13,
       "temperatureSpread": null,
       "rainProbabilityMean": 10,
       "availableSources": 1
@@ -13658,15 +13658,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T17:00:00",
-          "temperature": 12.7,
-          "feelsLike": 12.7,
+          "temperature": 12.6,
+          "feelsLike": 12.6,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 12.7,
+      "temperatureMean": 12.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 10,
       "availableSources": 1
@@ -13676,15 +13676,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T18:00:00",
-          "temperature": 11.9,
-          "feelsLike": 11.9,
+          "temperature": 11.8,
+          "feelsLike": 11.8,
           "precipitation": 0,
           "precipitationProbability": 10,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 11.9,
+      "temperatureMean": 11.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 10,
       "availableSources": 1
@@ -13749,7 +13749,7 @@
         "visualCrossing": {
           "time": "2026-12-13T22:00:00",
           "temperature": 9.6,
-          "feelsLike": 8.4,
+          "feelsLike": 8.3,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -13803,7 +13803,7 @@
         "visualCrossing": {
           "time": "2026-12-14T01:00:00",
           "temperature": 8.5,
-          "feelsLike": 7.2,
+          "feelsLike": 7.1,
           "precipitation": 0,
           "precipitationProbability": 3,
           "conditions": "Partially cloudy",
@@ -13875,7 +13875,7 @@
         "visualCrossing": {
           "time": "2026-12-14T05:00:00",
           "temperature": 7.8,
-          "feelsLike": 6.4,
+          "feelsLike": 6.5,
           "precipitation": 0.033,
           "precipitationProbability": 29,
           "conditions": "Partially cloudy",
@@ -13892,7 +13892,7 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T06:00:00",
-          "temperature": 7.7,
+          "temperature": 7.8,
           "feelsLike": 6.4,
           "precipitation": 0.033,
           "precipitationProbability": 29,
@@ -13900,7 +13900,7 @@
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 7.7,
+      "temperatureMean": 7.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 29,
       "availableSources": 1
@@ -13946,15 +13946,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T09:00:00",
-          "temperature": 9.1,
-          "feelsLike": 7.5,
+          "temperature": 9.2,
+          "feelsLike": 7.6,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 9.1,
+      "temperatureMean": 9.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -13964,15 +13964,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T10:00:00",
-          "temperature": 10.6,
-          "feelsLike": 10.6,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 10.6,
+      "temperatureMean": 10.7,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14018,15 +14018,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T13:00:00",
-          "temperature": 14.5,
-          "feelsLike": 14.5,
+          "temperature": 14.6,
+          "feelsLike": 14.6,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 14.5,
+      "temperatureMean": 14.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14036,15 +14036,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T14:00:00",
-          "temperature": 15.7,
-          "feelsLike": 15.7,
+          "temperature": 15.8,
+          "feelsLike": 15.8,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 15.7,
+      "temperatureMean": 15.8,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14054,15 +14054,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T15:00:00",
-          "temperature": 15.4,
-          "feelsLike": 15.4,
+          "temperature": 15.5,
+          "feelsLike": 15.5,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 15.4,
+      "temperatureMean": 15.5,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14072,15 +14072,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T16:00:00",
-          "temperature": 15.1,
-          "feelsLike": 15.1,
+          "temperature": 15.2,
+          "feelsLike": 15.2,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 15.1,
+      "temperatureMean": 15.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14090,15 +14090,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T17:00:00",
-          "temperature": 14.8,
-          "feelsLike": 14.8,
+          "temperature": 14.9,
+          "feelsLike": 14.9,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-day"
         }
       },
-      "temperatureMean": 14.8,
+      "temperatureMean": 14.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14126,15 +14126,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T19:00:00",
-          "temperature": 12.1,
-          "feelsLike": 12.1,
+          "temperature": 12.2,
+          "feelsLike": 12.2,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 12.1,
+      "temperatureMean": 12.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14144,15 +14144,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T20:00:00",
-          "temperature": 10.8,
-          "feelsLike": 10.8,
+          "temperature": 10.9,
+          "feelsLike": 10.9,
           "precipitation": 0,
           "precipitationProbability": 13,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 10.8,
+      "temperatureMean": 10.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 13,
       "availableSources": 1
@@ -14162,15 +14162,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T21:00:00",
-          "temperature": 10.1,
-          "feelsLike": 10.1,
+          "temperature": 10.2,
+          "feelsLike": 10.2,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 10.1,
+      "temperatureMean": 10.2,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -14180,15 +14180,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T22:00:00",
-          "temperature": 9.5,
-          "feelsLike": 8.1,
+          "temperature": 9.6,
+          "feelsLike": 8.2,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 9.5,
+      "temperatureMean": 9.6,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -14198,15 +14198,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-14T23:00:00",
-          "temperature": 8.8,
-          "feelsLike": 7.4,
+          "temperature": 8.9,
+          "feelsLike": 7.5,
           "precipitation": 0,
           "precipitationProbability": 19,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 8.8,
+      "temperatureMean": 8.9,
       "temperatureSpread": null,
       "rainProbabilityMean": 19,
       "availableSources": 1
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}
+}\n
