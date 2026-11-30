@@ -9,7 +9,7 @@
 const finite = value => typeof value === "number" && Number.isFinite(value);
 const hourOf = timestamp => {
   if (typeof timestamp !== "string") return null;
-  const match = timestamp.match(/T(\\d{2}):\\d{2}/);
+  const match = timestamp.match(/T(\d{2}):\d{2}/);
   return match ? Number(match[1]) : null;
 };
 
@@ -26,7 +26,7 @@ export function selectDaytimeHourly(records, {startHour = 6, endHour = 18} = {})
 
 export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 6, endHour = 18} = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
   const selected = records.filter(record => {
     if (typeof record?.time !== "string" || !record.time.startsWith(date)) return false;
     const hour = hourOf(record.time);
@@ -54,7 +54,7 @@ export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 6,
 
 export function summarizeDaytimeHourly(records, {date, startHour = 6, endHour = 18} = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
   const selected = selectDaytimeHourly(records.filter(x => x?.time?.startsWith(date)), {startHour, endHour});
   const values = key => selected.map(x => x[key]).filter(finite);
   const rainfall = values("precipitationMm");
