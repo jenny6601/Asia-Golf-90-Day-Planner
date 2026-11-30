@@ -254,8 +254,8 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
       status=wet?"較不適合":caution?"可打但需留意":"較適合打球";
       const windowLabel=String(teeHour).padStart(2,"0")+":00–"+String(teeHour+6).padStart(2,"0")+":00";
       reason=indices.length
-       ? `開球後六小時（${windowLabel}）：最高降雨機率 ${maxProb!==null?maxProb.toFixed(0)+"%":"資料不足"}，累積預報雨量 ${totalRain!==null?totalRain.toFixed(1)+" mm":"資料不足"}，氣溫 ${minTemp!==null&&maxTemp!==null?minTemp.toFixed(0)+"–"+maxTemp.toFixed(0)+"°C":"資料不足"}。`
-       : `開球後六小時（${windowLabel}）逐時資料不足，暫無法判斷適打性。`;
+       ? `預報時段（${windowLabel}）：最高降雨機率 ${maxProb!==null?maxProb.toFixed(0)+"%":"資料不足"}，累積預報雨量 ${totalRain!==null?totalRain.toFixed(1)+" mm":"資料不足"}，氣溫 ${minTemp!==null&&maxTemp!==null?minTemp.toFixed(0)+"–"+maxTemp.toFixed(0)+"°C":"資料不足"}。`
+       : `預報時段（${windowLabel}）逐時資料不足，暫無法判斷適打性。`;
      }
     }
     const item=node("article",undefined,"departure-suitability-item");
@@ -1262,7 +1262,7 @@ async function renderSelectedWeekHourlyPage(host,group,week,records,month,date,c
   const teeHour=9;
   const hourlyRecords=makeSelectedWeekHourlyRecords(forecast,date,teeHour);
   if(!hourlyRecords.length){detail.append(node("p","此球場在所選日期沒有 09:00–15:00 的完整逐時資料。","risk-summary"));return}
-  const note=node("p","已選日期："+date+"｜球場："+forecast.course.name+"｜開球時間："+String(teeHour).padStart(2,"0")+":00（顯示開球後六小時）","data-note");
+  const note=node("p","已選日期："+date+"｜球場："+forecast.course.name+"｜預報時段：09:00–15:00","data-note");
   detail.append(note);
   renderTaiwanPwaHourly(detail,forecast.course,date,hourlyRecords);
  };
