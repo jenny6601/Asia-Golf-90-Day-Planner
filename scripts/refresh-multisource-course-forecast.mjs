@@ -20,7 +20,9 @@ for(let i=0;i<selected.length;i+=3){
   const names=["visualCrossing","foreca"],sources={},errors={};
   outcomes.forEach((x,j)=>{if(x.status==="fulfilled")sources[names[j]]=x.value;else errors[names[j]]=String(x.reason?.message||x.reason)});
   const output={schemaVersion:1,course:{id:selectedCourse.id,name:selectedCourse.name,countryCode:selectedCourse.countryCode,subregionId:selectedCourse.subregionId,latitude:selectedCourse.latitude,longitude:selectedCourse.longitude,timezone:selectedCourse.timezone},generatedAt:new Date().toISOString(),range:{startDate,endDate},sources,comparison:buildMultiSourceComparison(sources),errors,sourceCount:Object.keys(sources).length};
-  await fs.writeFile(new URL(selectedCourse.id+".json",dir),JSON.stringify(output,null,2)+"\n");
+  const serialized=JSON.stringify(output,null,2)+"\n";
+  await fs.writeFile(new URL(selectedCourse.id+".json",dir),serialized);
+  await fs.writeFile(new URL(selectedCourse.id+"-"+runStamp+".json",historyDir),serialized);
   return {courseId:selectedCourse.id,countryCode:selectedCourse.countryCode,subregionId:selectedCourse.subregionId,sourceCount:output.sourceCount,vcRows:sources.visualCrossing?.hourly?.length||0,foreca3hRows:sources.foreca?.threeHourly?.length||0,errors};
  }));
  results.push(...batchResults);console.log(JSON.stringify({completed:results.length,total:selected.length,batch:batchResults},null,2));
@@ -28,5 +30,6 @@ for(let i=0;i<selected.length;i+=3){
 }
 const summary={schemaVersion:1,generatedAt:new Date().toISOString(),range:{startDate,endDate},requestedCourseId:requestedId,total:selected.length,success:results.filter(x=>x.sourceCount===2).length,partial:results.filter(x=>x.sourceCount===1).length,failed:results.filter(x=>x.sourceCount===0).length,results};
 await fs.writeFile(new URL("multi-source-refresh-summary.json",dir),JSON.stringify(summary,null,2)+"\n");
+await fs.writeFile(new URL("summary-"+runStamp+".json",historyDir),JSON.stringify(summary,null,2)+"\n");
 console.log("FINAL "+JSON.stringify({total:summary.total,success:summary.success,partial:summary.partial,failed:summary.failed}));
 if(summary.success===0)process.exitCode=1;
