@@ -186,17 +186,18 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const chance=Number.isFinite(r.prob)?r.prob:100,amount=Number.isFinite(r.rain)?r.rain:0;
   const environmentalRisk=assessDailyEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,weatherCodes:[r.code],actualForecast:r.actual});
   r.freezingRisk=environmentalRisk.freezingRisk;r.snowRisk=environmentalRisk.snowRisk;
-  if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!environmentalRisk.unsuitable){r.playabilityStatus="資料不足";return}
-  const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
-  const tooHot=Number.isFinite(r.high)&&r.high>33;
-  const adjustedGrade=environmentalRisk.unsuitable?3:grade;
-  r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
   const closure=findWinterClosure(winterClosureDatabase,winterClosureSubregionId,r.date);
   if(closure){
    r.winterClosure=true;
    r.winterClosureCourse=closure.courseName;
    r.playabilityStatus="冬季休場";
+   return;
   }
+  if(!Number.isFinite(r.prob)&&!Number.isFinite(r.rain)&&!environmentalRisk.unsuitable){r.playabilityStatus="資料不足";return}
+  const grade=chance<30&&amount<1?0:chance<45&&amount<2?1:chance<60&&amount<4?2:3;
+  const tooHot=Number.isFinite(r.high)&&r.high>33;
+  const adjustedGrade=environmentalRisk.unsuitable?3:grade;
+  r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
  const assessment=node("section",undefined,"departure-week-analysis");
