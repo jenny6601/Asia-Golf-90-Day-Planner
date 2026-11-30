@@ -335,10 +335,10 @@ async function renderDepartureDayDetails(host,course,row,departureDate){
   uv:hourly.uv_index?.[i]??null
  }));
  renderTaiwanPwaHourly(card,course,row.date,records);
- await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour,records);
+ await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour,records,forecast.daily);
 }
 
-async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour,openMeteoRecords=[]){
+async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour,openMeteoRecords=[],openMeteoDaily=null){
  const panel=section(host,"多來源預報交叉分析｜Open-Meteo × Visual Crossing × Foreca");
  panel.append(node("p","三來源使用相同球場座標及當地時區；來源原始值分開呈現，不以缺值補值，也不直接平均成單一預報。","data-note"));
  try{
@@ -369,6 +369,21 @@ async function renderMultiSourceForecastComparison(host,course,date,startHour,en
    body.append(tr);
   }
   grid.append(body);table.append(grid);panel.append(table);
+  const dailyFor=(source)=>source?.daily?.find(x=>x.date===date);
+  const vcDay=dailyFor(vc),fcDay=dailyFor(fc);
+  const dayIndex=(openMeteoDaily?.time||[]).indexOf(date);
+  const omDay=dayIndex>=0?{high:openMeteoDaily.temperature_2m_max?.[dayIndex],low:openMeteoDaily.temperature_2m_min?.[dayIndex],precipitation:openMeteoDaily.precipitation_sum?.[dayIndex],precipitationProbability:openMeteoDaily.precipitation_probability_max?.[dayIndex]}:null;
+  const dailyTable=node("table");const dailyHead=node("thead");const dailyHeadRow=node("tr");
+  ["來源","最高溫","最低溫","降雨機率","降雨量"].forEach(x=>dailyHeadRow.append(node("th",x)));
+  dailyHead.append(dailyHeadRow);dailyTable.append(dailyHead);const dailyBody=node("tbody");
+  for(const [label,item] of [["Open-Meteo",omDay],["Visual Crossing",vcDay],["Foreca",fcDay]]){
+   const tr=node("tr");tr.append(node("th",label));
+   for(const value of [item?.high,item?.low,item?.precipitationProbability,item?.precipitation]){
+    tr.append(node("td",Number.isFinite(value)?value.toFixed(1)+(value===item?.precipitationProbability?"%":value===item?.precipitation?" mm":"°C"):"—"));
+   }
+   dailyBody.append(tr);
+  }
+  dailyTable.append(dailyBody);panel.append(node("p",date+"｜三來源整日預報摘要","data-note"),dailyTable);
   const errors=Object.entries(snapshot.errors||{}).map(([k,v])=>k+": "+v);
   if(errors.length)panel.append(node("p","來源取得狀態："+errors.join("；"),"risk-summary"));
   panel.append(node("p","資料更新："+new Date(snapshot.generatedAt).toLocaleString("zh-TW")+"｜來源有效數："+snapshot.sourceCount+"/2。Open-Meteo 仍使用上方即時逐時資料；此表顯示已發布的 VC／Foreca 後端快照。","data-note"));
