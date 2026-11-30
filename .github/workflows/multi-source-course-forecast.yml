@@ -43,5 +43,7 @@ jobs:
           git add data/multi-source-course-forecasts/
           if ! git diff --cached --quiet; then
             git commit -m "Refresh multi-source course weather forecast"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
             git push origin HEAD:asia-eight-country-shared-engine
           fi
