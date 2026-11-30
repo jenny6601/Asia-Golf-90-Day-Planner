@@ -1,0 +1,179 @@
+name: Top 3 final release freeze audit (read only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run_id:
+        description: Successful candidate validation run ID
+        required: true
+        default: "46333051203"
+        type: string
+      expected_candidate_sha256:
+        description: Pinned candidate dataset SHA-256
+        required: true
+        default: "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8"
+        type: string
+      expected_live_sha256:
+        description: Approved current production dataset SHA-256
+        required: true
+        default: "239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527"
+        type: string
+      expected_main_sha:
+        description: Approved production main commit SHA
+        required: true
+        default: "1f0192ef4579a8c3ab2e06eeca7466ea843c7aea"
+        type: string
+      expected_deploy_workflow_blob:
+        description: Approved deploy-pages.yml Git blob SHA
+        required: true
+        default: "91b82dba20485ac71ec72d80ab2ac2a21b70ac33"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: top3-final-release-freeze-audit
+  cancel-in-progress: false
+
+jobs:
+  final-read-only-freeze-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout isolated candidate branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/top3-deploy-guard-candidate
+
+      - name: Verify production source has not drifted
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+          EXPECTED_DEPLOY_BLOB: ${{ inputs.expected_deploy_workflow_blob }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAIN="$(gh api "repos/${GITHUB_REPOSITORY}/branches/main")"
+          ACTUAL_MAIN="$(jq -r '.commit.sha' <<<"$MAIN")"
+          test "$ACTUAL_MAIN" = "$EXPECTED_MAIN_SHA"
+          DEPLOY="$(gh api "repos/${GITHUB_REPOSITORY}/contents/.github/workflows/deploy-pages.yml?ref=main")"
+          ACTUAL_DEPLOY_BLOB="$(jq -r '.sha' <<<"$DEPLOY")"
+          test "$ACTUAL_DEPLOY_BLOB" = "$EXPECTED_DEPLOY_BLOB"
+          echo "main SHA and deploy workflow blob match approved baselines."
+
+      - name: Verify candidate run provenance and retrieve exact artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}")"
+          test "$(jq -r '.status' <<<"$RUN")" = "completed"
+          test "$(jq -r '.conclusion' <<<"$RUN")" = "success"
+          test "$(jq -r '.head_branch' <<<"$RUN")" = "release/top3-deploy-guard-candidate"
+          test "$(jq -r '.workflow_id' <<<"$RUN")" = "435104066"
+          ARTIFACTS="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${CANDIDATE_RUN_ID}/artifacts")"
+          COUNT="$(jq '[.artifacts[] | select(.name == "asia-golf-top3-release-candidate-validated" and .expired == false)] | length' <<<"$ARTIFACTS")"
+          test "$COUNT" = "1"
+          echo "Exact candidate validation run and artifact provenance verified."
+
+      - name: Download pinned candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-top3-release-candidate-validated
+          path: candidate-package
+          run-id: ${{ inputs.candidate_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify candidate checksum, scope, safety audit, and version
+        env:
+          EXPECTED_CANDIDATE_SHA: ${{ inputs.expected_candidate_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA="candidate-package/data/asia-80-region-monthly-top3-display-policy.json"
+          test -s "$DATA"
+          ACTUAL="$(sha256sum "$DATA" | cut -d' ' -f1)"
+          test "$ACTUAL" = "$EXPECTED_CANDIDATE_SHA"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('candidate-package/manifest.json', 'utf8'));
+          const audit = JSON.parse(fs.readFileSync('candidate-package/safety-audit-summary.json', 'utf8'));
+          const registry = JSON.parse(fs.readFileSync('candidate-package/data/weather-subregions.json', 'utf8'));
+          const data = JSON.parse(fs.readFileSync('candidate-package/data/asia-80-region-monthly-top3-display-policy.json', 'utf8'));
+          const countries = registry.countries.length;
+          const regions = registry.countries.reduce((n, c) => n + (c.subregions?.length ?? 0), 0);
+          if (manifest.status !== 'research-only-not-deployed') throw new Error('Candidate status mismatch');
+          if (manifest.release?.sequence !== 2 || manifest.release?.id !== 'asia-top3-2026-11-30-r2') throw new Error('Release identity mismatch');
+          if (countries !== 8 || regions !== 80 || data.totalRegions !== 80 || data.monthlyRegionBuckets !== 240 || data.totalRecommendations !== 534) throw new Error('Candidate scope mismatch');
+          if (audit.status !== 'passed' || audit.scope?.regions !== 80 || audit.results?.totalRecommendations !== 534) throw new Error('Safety audit mismatch');
+          if (audit.results?.missingSafetyEvidence !== 0 || audit.results?.freezingViolations !== 0 || audit.results?.snowViolations !== 0) throw new Error('Safety veto audit failed');
+          console.log(JSON.stringify({release:manifest.release,countries,regions,buckets:data.monthlyRegionBuckets,recommendations:data.totalRecommendations,safety:audit.results},null,2));
+          NODE
+
+      - name: Fetch live production data and verify exact baseline
+        env:
+          EXPECTED_LIVE_SHA: ${{ inputs.expected_live_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p freeze-audit/payload/asia-eight-country/public/data
+          URL="https://jenny6601.github.io/Asia-Golf-90-Day-Planner/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json?freeze-audit=${GITHUB_RUN_ID}"
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 2 -H "Cache-Control: no-cache" "$URL" -o freeze-audit/live-baseline.json
+          ACTUAL="$(sha256sum freeze-audit/live-baseline.json | cut -d' ' -f1)"
+          test "$ACTUAL" = "$EXPECTED_LIVE_SHA"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const live = JSON.parse(fs.readFileSync('freeze-audit/live-baseline.json', 'utf8'));
+          if (live.totalRegions !== 80 || live.monthlyRegionBuckets !== 240 || live.totalRecommendations !== 720) throw new Error('Live production baseline counts changed');
+          console.log('Live production baseline checksum and 80/240/720 counts match.');
+          NODE
+
+      - name: Assemble exact one-file release candidate package (not published)
+        env:
+          EXPECTED_LIVE_SHA: ${{ inputs.expected_live_sha256 }}
+          EXPECTED_CANDIDATE_SHA: ${{ inputs.expected_candidate_sha256 }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp candidate-package/data/asia-80-region-monthly-top3-display-policy.json freeze-audit/payload/asia-eight-country/public/data/
+          ACTUAL_LIVE="$(sha256sum freeze-audit/live-baseline.json | cut -d' ' -f1)"
+          ACTUAL_CANDIDATE="$(sha256sum freeze-audit/payload/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json | cut -d' ' -f1)"
+          test "$ACTUAL_LIVE" = "$EXPECTED_LIVE_SHA"
+          test "$ACTUAL_CANDIDATE" = "$EXPECTED_CANDIDATE_SHA"
+          export ACTUAL_LIVE ACTUAL_CANDIDATE CANDIDATE_RUN_ID
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = {
+            status: 'freeze-audit-passed-not-deployed',
+            release: { sequence: 2, id: 'asia-top3-2026-11-30-r2' },
+            sourceCandidateRunId: Number(process.env.CANDIDATE_RUN_ID),
+            productionBaselineSha256: process.env.ACTUAL_LIVE,
+            candidateSha256: process.env.ACTUAL_CANDIDATE,
+            scope: { countries: 8, regions: 80, monthlyBuckets: 240, recommendations: 534 },
+            onlyPayload: 'asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json',
+            safeguards: { merge: false, productionWrite: false, deploy: false, uiChange: false }
+          };
+          fs.writeFileSync('freeze-audit/release-freeze-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+          NODE
+          test "$(find freeze-audit/payload -type f | wc -l | tr -d ' ')" = "1"
+
+      - name: Upload freeze audit and one-file payload for manual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-golf-top3-final-release-freeze-audit
+          path: |
+            freeze-audit/payload/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
+            freeze-audit/release-freeze-manifest.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Assert workflow is read-only and has no deployment command
+        shell: bash
+        run: |
+          ! grep -Eq 'actions/deploy-pages|gh-pages|git push origin main|contents: write|pages: write' .github/workflows/top3-final-release-freeze-audit.yml
+          echo "Freeze audit completed without repository writes or deployment."
