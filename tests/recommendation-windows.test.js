@@ -101,3 +101,14 @@ test("a complete 90-day planning horizon produces exactly 86 rolling five-day tr
  assert.ok(top.every(x=>x.qualifies));
  assert.ok(top.every((x,i)=>i===0||(Date.parse(x.start+"T12:00:00Z")-Date.parse(top[i-1].start+"T12:00:00Z"))/86400000>=5));
 });
+
+
+test("confirmed winter closure is never eligible as one of the three core golf days",()=>{
+ const assessment=makeAssessment(["2026-12-02","2026-12-03","2026-12-04","2026-12-09","2026-12-10","2026-12-11"]);
+ const closed=assessment.find(x=>x.date==="2026-12-03");
+ Object.assign(closed,{grade:3,status:"冬季休場",playable:false,winterClosure:true});
+ const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(assessment,dates),3);
+ assert.equal(top.length,1);
+ assert.equal(top[0].coreStart,"2026-12-09");
+ assert.ok(top.every(x=>x.coreDays.every(day=>["適打","可打"].includes(day.status))));
+});
