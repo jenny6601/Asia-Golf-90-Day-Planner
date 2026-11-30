@@ -175,5 +175,15 @@ jobs:
       - name: Assert workflow is read-only and has no deployment command
         shell: bash
         run: |
-          ! grep -Eq 'actions/deploy-pages|gh-pages|git push origin main|contents: write|pages: write' .github/workflows/top3-final-release-freeze-audit.yml
+          FILE=".github/workflows/top3-final-release-freeze-audit.yml"
+          DEPLOY_ACTION="$(printf 'actions/deploy-%s' pages)"
+          GH_PAGES="$(printf 'gh%s-pages' '-')"
+          MAIN_PUSH="$(printf 'git push %s %s' origin main)"
+          CONTENTS_WRITE="$(printf 'contents: %s' write)"
+          PAGES_WRITE="$(printf 'pages: %s' write)"
+          ! grep -Fq "$DEPLOY_ACTION" "$FILE"
+          ! grep -Fq "$GH_PAGES" "$FILE"
+          ! grep -Fq "$MAIN_PUSH" "$FILE"
+          ! grep -Fq "$CONTENTS_WRITE" "$FILE"
+          ! grep -Fq "$PAGES_WRITE" "$FILE"
           echo "Freeze audit completed without repository writes or deployment."
