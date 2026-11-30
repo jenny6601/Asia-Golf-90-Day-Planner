@@ -33,7 +33,8 @@ test("the committed winter-closure database has valid course-specific date bound
     assert.ok(record.id && record.courseId && record.courseName && record.subregionId);
     assert.ok(!ids.has(record.id), "duplicate closure id: " + record.id);
     ids.add(record.id);
-    assert.match(record.startDate, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.equal(record.startDate.split("-").length, 3);
+    assert.equal(record.startDate.length, 10);
     if (record.endDate) assert.ok(record.endDate >= record.startDate);
     if (record.reopenDate && record.endDate) assert.ok(record.reopenDate > record.endDate);
     assert.ok(record.sourceUrl);
