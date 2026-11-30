@@ -1,0 +1,77 @@
+name: Publish Asia 80-region three-provider forecast data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asia-three-provider-publication
+  cancel-in-progress: false
+
+jobs:
+  collect-validate-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout selected development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Set up runtimes
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run application and publisher tests
+        run: |
+          python -m py_compile scripts/collect_asia_short_range_sources.py scripts/compare_asia_short_range_sources.py scripts/build_public_short_range_forecast.py
+          python tests/test_80_region_provider_audit.py
+          python tests/test_public_short_range_publisher.py
+          npm test
+      - name: Collect all three providers for the canonical 80 regions
+        env:
+          VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
+          FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
+          ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca,open_meteo
+        run: python scripts/collect_asia_short_range_sources.py config/global/weather-subregions.json /tmp/asia-short-range-sources
+      - name: Require complete coverage and compare provider signals
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          root = pathlib.Path("/tmp/asia-short-range-sources")
+          coverage = json.loads((root / "coverage-report.json").read_text())
+          if not coverage.get("all_providers_complete"):
+              raise SystemExit("Public publication blocked: one or more providers did not cover all 80 regions.")
+          subprocess.run([sys.executable, "scripts/compare_asia_short_range_sources.py", str(root)], check=True)
+          PY
+      - name: Build sanitized public data
+        run: python scripts/build_public_short_range_forecast.py /tmp/asia-short-range-sources /tmp/asia-public-data/short-range-80-regions.json
+      - name: Publish sanitized JSON to the dedicated data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin asia-forecast-data
+          git checkout -B asia-forecast-data origin/asia-forecast-data
+          mkdir -p data
+          cp /tmp/asia-public-data/short-range-80-regions.json data/short-range-80-regions.json
+          git add data/short-range-80-regions.json
+          if git diff --cached --quiet; then
+            echo "Published data unchanged; no commit required."
+          else
+            git commit -m "Publish validated Asia 80-region three-provider forecasts"
+            git push origin asia-forecast-data
+          fi
+      - name: Retain aggregate coverage and agreement audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-80-region-three-provider-publication-audit
+          path: |
+            /tmp/asia-short-range-sources/coverage-report.json
+            /tmp/asia-short-range-sources/three-source-agreement-report.json
+          retention-days: 7
+          if-no-files-found: warn
