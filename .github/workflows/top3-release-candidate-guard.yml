@@ -62,6 +62,18 @@ jobs:
           console.log(JSON.stringify({countries: registry.countries.length, regions: regionCount, monthlyBuckets: data.monthlyRegionBuckets, recommendations: data.totalRecommendations, months: manifest.dataset.months, status: manifest.status}, null, 2));
           NODE
 
+      - name: Verify attached safety audit evidence
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const audit = JSON.parse(fs.readFileSync('release/production-top3-integration/safety-audit-summary.json', 'utf8'));
+          const manifest = JSON.parse(fs.readFileSync('release/production-top3-integration/manifest.json', 'utf8'));
+          if (audit.status !== 'passed' || audit.results.missingSafetyEvidence !== 0 || audit.results.freezingViolations !== 0 || audit.results.snowViolations !== 0) throw new Error('Safety audit did not pass');
+          if (audit.results.totalRecommendations !== 534 || audit.scope.regions !== 80 || audit.scope.countries !== 8) throw new Error('Safety audit scope does not match candidate dataset');
+          if (manifest.safetyAudit?.passed !== true || manifest.safetyAudit?.workflowRunId !== audit.source.workflowRunId) throw new Error('Manifest safety audit provenance mismatch');
+          console.log('Safety audit evidence verified:', JSON.stringify(audit.results));
+          NODE
+
       - name: Run monotonic version gate tests
         run: node --test tests/release-version-gate.test.mjs
 
