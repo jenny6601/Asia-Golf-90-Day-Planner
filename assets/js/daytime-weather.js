@@ -4,7 +4,8 @@
  * [06:00,18:00); 18:00 is the end boundary, not a further accumulation hour.
  * Foreca 3-hourly precipitation probability is a reference signal only:
  * report the maximum daytime interval probability, never call it a true
- * daily probability or convert it into hourly values.
+ * daily probability or convert it into hourly values. Foreca timestamps mark
+ * the END of each 3-hour accumulation: 09, 12, 15 and 18 cover 06–18.
  */
 const finite = value => typeof value === "number" && Number.isFinite(value);
 const hourOf = timestamp => {
