@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Private short-range Open-Meteo/VC/Foreca audit for the 80 Asia regional representative points.
 
-Raw provider payloads are written only to a local workflow artifact. Nothing is
-published to a public cache. Credentials are read from environment variables.
+Raw provider payloads stay in the workflow runner's temporary directory and are
+never uploaded. Only aggregate agreement metrics are published as a short-lived
+workflow artifact. Credentials are read from environment variables.
 """
 from __future__ import annotations
 
