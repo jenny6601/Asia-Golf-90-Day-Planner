@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.collect_asia_short_range_sources import load_representative_points, collect
-from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map, build_foreca_daytime_precipitation
+from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map, build_foreca_daytime_precipitation, compare_pair
 
 
 class UnifiedProviderAuditTests(unittest.TestCase):
@@ -68,6 +68,22 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertEqual(result["failed_regions"], 1)
         self.assertEqual(result["errors"][0]["error_type"], "RuntimeError")
         self.assertNotIn("secret-token", str(result))
+
+    def test_provider_agreement_counts_exact_shared_timestamps_not_hours(self):
+        vc = {"regions": {"JP-TEST": {"timezone": "Asia/Tokyo", "days": [{"hours": [
+            {"time_local": "2026-12-01T06:00", "temperature_c": 10, "feels_like_c": 9, "humidity_pct": 50, "wind_speed_kmh": 3, "wind_gust_kmh": 5},
+            {"time_local": "2026-12-01T09:00", "temperature_c": 12, "feels_like_c": 11, "humidity_pct": 48, "wind_speed_kmh": 4, "wind_gust_kmh": 6},
+            {"time_local": "2026-12-01T18:00", "temperature_c": 15, "feels_like_c": 14, "humidity_pct": 45, "wind_speed_kmh": 4, "wind_gust_kmh": 6},
+        ]}]}}}
+        foreca = {"regions": {"JP-TEST": {"timezone": "Asia/Tokyo", "three_hourly": [
+            {"time": "2026-12-01T06:00+09:00", "temperature": 10, "feelsLikeTemp": 9, "relHumidity": 50, "windSpeed": 3, "windGust": 5},
+            {"time": "2026-12-01T09:00+09:00", "temperature": 13, "feelsLikeTemp": 12, "relHumidity": 48, "windSpeed": 4, "windGust": 6},
+        ]}}}
+        report = compare_pair("VISUAL_CROSSING", "FORECA", {"VISUAL_CROSSING": vc, "FORECA": foreca})
+        region = report["regions"][0]
+        self.assertEqual(region["matched_timestamps"], 2)
+        self.assertNotIn("matched_hours", region)
+        self.assertEqual(report["metrics"]["temperature_c"]["matched_timestamp_count"], 2)
 
 
 if __name__ == "__main__":
