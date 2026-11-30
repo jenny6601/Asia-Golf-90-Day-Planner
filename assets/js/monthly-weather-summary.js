@@ -85,3 +85,11 @@ export function summarizeMonthlyWeather(days, today, expectedDates = []) {
 export function firstAvailableMetric(...values) {
   return values.find(Number.isFinite) ?? null;
 }
+
+/** Median of finite values; robust to a single outlying forecast provider. */
+export function medianAvailableMetric(values) {
+  const sorted=(Array.isArray(values)?values:[]).filter(Number.isFinite).sort((a,b)=>a-b);
+  if(!sorted.length)return null;
+  const middle=Math.floor(sorted.length/2);
+  return sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2;
+}
