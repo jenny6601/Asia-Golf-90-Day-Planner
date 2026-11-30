@@ -30,7 +30,7 @@ jobs:
           node-version: 22
       - name: Run unit tests
         run: npm test
-      - name: Collect daily and seasonal forecasts for 75 non-Okinawa regions
+      - name: Collect daily and seasonal forecasts for all 80 regions, including Okinawa
         run: node scripts/archive-eight-country-daily-forecasts.mjs
       - name: Commit complete daily forecast snapshot to development branch
         if: success()
