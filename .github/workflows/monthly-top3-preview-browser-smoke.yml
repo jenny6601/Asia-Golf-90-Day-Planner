@@ -10,6 +10,7 @@ on:
       - "public/data/asia-80-region-monthly-top3-display-policy.json"
       - "config/global/weather-subregions.json"
       - "tests/monthly-top3-preview-browser-smoke.mjs"
+      - "tests/production-top3-package-browser-smoke.mjs"
       - ".github/workflows/monthly-top3-preview-browser-smoke.yml"
   workflow_dispatch:
 
@@ -33,3 +34,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Exercise all 80 regions and published months in Chromium
         run: node tests/monthly-top3-preview-browser-smoke.mjs
+      - name: Verify staged production package under GitHub Pages base path
+        run: node tests/production-top3-package-browser-smoke.mjs
