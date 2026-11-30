@@ -815,6 +815,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  await Promise.all(tasks);
  pageLoading.remove();
  // Aggregate the complete month into a practical golf-planning assessment.
+ const excludedAssessmentDays=[];
  const dailyAssessment=dates.map(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
   const actual=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],rain:f.daily.precipitation_sum?.[i],prob:f.daily.precipitation_probability_max?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],snowfall:f.daily.snowfall_sum?.[i],snowDepth:f.daily.snow_depth_mean?.[i]}}).filter(Boolean);
@@ -833,24 +834,24 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const snowRelevant=["JP","KR"].includes(sampleCourses[0]?.countryCode);
   // Never substitute historical minimum temperature or a missing snow code
   // for a partially populated actual forecast day.
-  if(isForecast&&!hasRequiredEnvironmentalSafetyData({countryCode:sampleCourses[0]?.countryCode,lowTemp:actualLow,weatherCodes:actual.map(x=>x.code),actualForecast:true}))return {date,valid:false};
-  if(!isForecast&&!hasRequiredEnvironmentalSafetyData({countryCode:sampleCourses[0]?.countryCode,lowTemp,actualForecast:false}))return {date,valid:false};
+  if(isForecast&&!hasRequiredEnvironmentalSafetyData({countryCode:sampleCourses[0]?.countryCode,lowTemp:actualLow,weatherCodes:actual.map(x=>x.code),actualForecast:true})){excludedAssessmentDays.push({date,reason:!Number.isFinite(actualLow)?"缺少最低溫資料":"缺少有效天氣代碼"});return {date,valid:false};}
+  if(!isForecast&&!hasRequiredEnvironmentalSafetyData({countryCode:sampleCourses[0]?.countryCode,lowTemp,actualForecast:false})){excludedAssessmentDays.push({date,reason:!Number.isFinite(lowTemp)?"缺少最低溫估計":"缺少必要安全資料"});return {date,valid:false};}
   const actualSnowfall=mean(actual,"snowfall"),actualSnowDepth=mean(actual,"snowDepth");
   const historicalSnowFrequency=snowRelevant?mean(historical,"snowfallDayFrequency"):null;
   // Historical frequency is a climatological caution signal, not a daily forecast.
   const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:sampleCourses[0]?.countryCode,lowTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,weatherCodes:actual.map(x=>x.code)});
   const freezingRisk=environmentalRisk.freezingRisk;
   const snowRisk=environmentalRisk.snowRisk;
-  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk&&!freezingRisk)return {date,valid:false};
+  if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!snowRisk&&!freezingRisk){excludedAssessmentDays.push({date,reason:"缺少可用降雨評估資料"});return {date,valid:false};}
   const baseClassification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp});
-  if(!baseClassification&&!snowRisk&&!freezingRisk)return {date,valid:false};
+  if(!baseClassification&&!snowRisk&&!freezingRisk){excludedAssessmentDays.push({date,reason:"降雨資料不足，無法判定適打等級"});return {date,valid:false};}
   const baseGrade=baseClassification?.grade??0;
   const grade=snowRisk||freezingRisk?3:baseGrade;
   const classification={grade,status:grade===3?"不適":grade===2?"可打":"適打",playable:grade<=1};
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
-  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRisk,source};
+  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,lowTemp,freezingRisk,snowfall:actualSnowfall,snowDepth:actualSnowDepth,historicalSnowFrequency,snowAdjusted:snowRisk,source};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
  monthlyDailyAssessmentForWeeks=assessmentDays;
@@ -882,10 +883,16 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const seasonLabel=historicalTypeLabel;
  // 「優先日期」是全月評分最高的前5天；「本月適打日期」則列出所有符合適打門檻的日期，兩者用途不同。
  const best=[...playable].sort((a,b)=>a.grade-b.grade||a.chance-b.chance||a.amount-b.amount||a.date.localeCompare(b.date)).slice(0,5);
- const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"資料不足，暫無推薦日期";
+ const freezingRiskDays=assessmentDays.filter(x=>x.freezingRisk).length,snowRiskDays=assessmentDays.filter(x=>x.snowAdjusted).length;
+ const reasonCounts=new Map();excludedAssessmentDays.forEach(x=>reasonCounts.set(x.reason,(reasonCounts.get(x.reason)||0)+1));
+ const exclusionSummary=[...reasonCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([reason,count])=>reason+"（"+count+"天）").join("、");
+ const rainUnsuitableDays=wet.filter(x=>!x.freezingRisk&&!x.snowAdjusted).length;
+ const unsuitableReasons=[...(freezingRiskDays?["最低溫 ≤0°C"]:[]),...(snowRiskDays?["日本／韓國有降雪"]:[]),...(rainUnsuitableDays?["降雨條件不利"]:[]),...(!playable.length&&watch.length?["日期多落在需留意等級，未達適打門檻"]:[])];
+ const noRecommendationReason=unsuitableReasons.length?unsuitableReasons.join("、"):exclusionSummary||"符合條件的日期不足";
+ const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"無推薦日期："+noRecommendationReason;
  const playableDates=playable.map(x=>x.date);
  const playableDateSet=new Set(playableDates);
- const allPlayableDatesText=playableDates.length?playableDates.map(x=>Number(x.slice(8,10))+"日").join("、"):"目前沒有符合適打門檻的日期";
+ const allPlayableDatesText=playableDates.length?playableDates.map(x=>Number(x.slice(8,10))+"日").join("、"):"目前沒有符合適打門檻的日期（"+noRecommendationReason+"）";
  // Recommend a continuous five-day travel window only when all five dates have usable data.
  const planningDates=dates.filter(d=>d>=today());
  const fiveDayWindows=buildFiveDayWindows(dailyAssessment,planningDates);
@@ -975,7 +982,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const modeText=values=>{const items=values.filter(v=>typeof v==="string"&&v.length);if(!items.length)return null;const counts=new Map();items.forEach(v=>counts.set(v,(counts.get(v)||0)+1));return [...counts.entries()].sort((a,b)=>b[1]-a[1])[0][0]};
  dates.forEach(date=>{
   const lead=Math.floor((Date.parse(date+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/86400000);
-  const actualEntries=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],prob:f.daily.precipitation_probability_max?.[i]}}).filter(Boolean);
+  const actualEntries=forecastCourses.map(f=>{const i=(f.daily?.time||[]).indexOf(date);return i<0?null:{code:f.daily.weather_code?.[i],high:f.daily.temperature_2m_max?.[i],low:f.daily.temperature_2m_min?.[i],prob:f.daily.precipitation_probability_max?.[i],snowfall:f.daily.snowfall_sum?.[i]}}).filter(Boolean);
   const isForecast=lead>=0&&lead<16&&actualEntries.length>0,historicalEntries=historicalNormals.map(n=>n.days?.find(d=>d.date===date)).filter(Boolean);
   const seasonalEntries=seasonalDailyRows.filter(x=>x.date===date);
   const useSeasonal=!isForecast&&lead>=16&&lead<=89&&seasonalEntries.length>0;
@@ -998,12 +1005,19 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   card.setAttribute("aria-label",date+" 天氣摘要，點選查看出發日七天天氣摘要");
   card.title="點選查看 "+date+" 出發日七天天氣摘要";
   card.addEventListener("click",()=>showDepartureForm(date,()=>renderMonthlyClimateAnalysis(group,month,seasonalRecords,historicalRecords),{country:group.country,region:group.rootRegion,courses:group.courses}))
-  const code=mode(isForecast?actualEntries.map(x=>x.code):useSeasonal?seasonalEntries.map(x=>x.code):[]),highValue=isForecast?avg(actualEntries,"high"):useSeasonal?avg(seasonalEntries,"feelsLikeMaxEstimateC"):avg(historicalEntries,"feelsLikeMaxMeanC"),lowValue=isForecast?avg(actualEntries,"low"):useSeasonal?avg(seasonalEntries,"feelsLikeMinEstimateC"):avg(historicalEntries,"feelsLikeMinMeanC"),rainProb=isForecast?avg(actualEntries,"prob"):useSeasonal?avg(seasonalEntries,"rainChanceEstimate"):avg(historicalEntries,"rainFrequency"),rainValue=useSeasonal?avg(seasonalEntries,"rainEstimate"):null,confidenceLabel=useSeasonal?seasonalEntries.map(x=>x.confidence).filter(Boolean).sort((a,b)=>({ "中低":0,"偏低":1,"低":2,"資料不足":3 }[b]??4)-({ "中低":0,"偏低":1,"低":2,"資料不足":3 }[a]??4))[0]:null;
+  const code=mode(isForecast?actualEntries.map(x=>x.code):useSeasonal?seasonalEntries.map(x=>x.code):[]),highValue=isForecast?avg(actualEntries,"high"):useSeasonal?avg(seasonalEntries,"highEstimate"):avg(historicalEntries,"highMean"),lowValue=isForecast?avg(actualEntries,"low"):useSeasonal?avg(seasonalEntries,"lowEstimate"):avg(historicalEntries,"lowMean"),rainProb=isForecast?avg(actualEntries,"prob"):useSeasonal?avg(seasonalEntries,"rainChanceEstimate"):avg(historicalEntries,"rainFrequency"),rainValue=useSeasonal?avg(seasonalEntries,"rainEstimate"):null,confidenceLabel=useSeasonal?seasonalEntries.map(x=>x.confidence).filter(Boolean).sort((a,b)=>({ "中低":0,"偏低":1,"低":2,"資料不足":3 }[b]??4)-({ "中低":0,"偏低":1,"低":2,"資料不足":3 }[a]??4))[0]:null;
   const icon=createWeatherIcon(code,!isForecast&&!useSeasonal,rainProb);icon.classList.add("monthly-day-icon");
   const dayAssessment=byDate.get(date),playabilityStatus=dayAssessment?.status||"資料不足";
   const statusClass=playabilityStatus==="適打"?"monthly-status-good":playabilityStatus==="可打"?"monthly-status-watch":playabilityStatus==="不適"?"monthly-status-bad":"monthly-status-unknown";
   card.append(node("strong",String(Number(date.slice(8,10)))+(isPlayable?" ✓":""),"monthly-day-date"),icon,node("small",playabilityStatus,"monthly-day-playability "+statusClass),node("span",isForecast&&[71,73,75,77,85,86].includes(code)?"降雪":isForecast?weatherLabel(code):useSeasonal?(modeText(seasonalEntries.map(x=>x.weather))||"長期氣候估計"):(Number.isFinite(rainProb)?rainProb>=60?"歷史常有雨":rainProb>=30?"歷史偶有雨":"歷史較少雨":"歷史資料不足"),"monthly-day-condition"));
-  card.append(node("b",Number.isFinite(highValue)?highValue.toFixed(0)+"°":"—","monthly-day-high"),node("span",Number.isFinite(lowValue)?lowValue.toFixed(0)+"°":"—","monthly-day-low"));
+  card.append(node("b",Number.isFinite(highValue)?"高 "+highValue.toFixed(0)+"°":"高溫 —","monthly-day-high"),node("span",Number.isFinite(lowValue)?"低 "+lowValue.toFixed(0)+"°":"低溫 —","monthly-day-low"));
+  if(["JP","KR"].includes(sampleCourses[0]?.countryCode)){
+   const snowCodes=[71,73,75,77,85,86];
+   const hasSnow=isForecast&&actualEntries.some(x=>snowCodes.includes(Number(x.code))||(Number.isFinite(x.snowfall)&&x.snowfall>0));
+   const snowDataComplete=isForecast&&actualEntries.every(x=>Number.isFinite(x.code)||Number.isFinite(x.snowfall));
+   card.append(node("small",!isForecast?"❄ 降雪資料未提供（長期估計）":hasSnow?"❄ 有降雪｜不適打":snowDataComplete?"❄ 未見降雪訊號":"❄ 降雪資料缺漏","monthly-day-snow"));
+  }
+  if(Number.isFinite(lowValue)&&lowValue<=0)card.append(node("small","⚠ 最低溫 ≤0°C｜不適打","monthly-day-safety"));
   card.append(node("small",isForecast?"雨機率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):useSeasonal?"雨日頻率 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"):"歷史雨頻 "+(Number.isFinite(rainProb)?rainProb.toFixed(0)+"%":"—"),"monthly-day-rain"));
   if(useSeasonal){
    card.append(node("small","雨量 "+(Number.isFinite(rainValue)?rainValue.toFixed(1)+" mm":"—"),"monthly-day-rain"));

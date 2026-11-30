@@ -118,6 +118,7 @@ export function buildEightCountrySnapshotRecord({
       countryCode,
       lowTemp: daily.fields.temperature_2m_min[i],
       weatherCodes: [daily.fields.weather_code[i]],
+      snowfall: daily.fields.snowfall_sum?.[i],
       actualForecast: true
     })) continue;
     let classification = classifyMonthlyDay({
@@ -128,7 +129,8 @@ export function buildEightCountrySnapshotRecord({
     const environmentalRisk = assessEnvironmentalUnsuitability({
       countryCode,
       lowTemp: daily.fields.temperature_2m_min[i],
-      weatherCodes: [daily.fields.weather_code[i]]
+      weatherCodes: [daily.fields.weather_code[i]],
+      snowfall: daily.fields.snowfall_sum?.[i]
     });
     if (environmentalRisk.unsuitable) classification = { grade: 3, status: "不適", playable: false };
     if (classification) addMonthDay(date, classification);
@@ -143,8 +145,7 @@ export function buildEightCountrySnapshotRecord({
     const environmentalRisk = assessEnvironmentalUnsuitability({
       countryCode,
       lowTemp: row.lowEstimate,
-      snowfall: row.historicalSnowfallMeanCm,
-      snowFrequency: row.historicalSnowfallDayFrequency
+      // Historical snowfall normals are climatology, not evidence of snow on this specific future date.
     });
     if (environmentalRisk.unsuitable) classification = { grade: 3, status: "不適", playable: false };
     if (classification) addMonthDay(row.date, classification);

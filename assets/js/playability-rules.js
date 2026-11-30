@@ -1,25 +1,26 @@
 // Shared daily safety overrides for all eight supported countries.
-// Snow is a hard override only for Japan and Korea, based solely on an
-// actual forecast snow weather code; snowfall amount and snow depth are ignored.
+// Snow is a hard override only for Japan and Korea, based on an actual
+// forecast snow weather code or any positive daily snowfall amount.
 const SNOW_COUNTRIES=new Set(["JP","KR"]);
 const SNOW_WEATHER_CODES=new Set([71,73,75,77,85,86]);
-export function assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes}={}){
+export function assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes,snowfall}={}){
  const freezingRisk=Number.isFinite(lowTemp)&&lowTemp<=0;
  const codes=Array.isArray(weatherCodes)?weatherCodes:[weatherCodes];
- const snowRisk=SNOW_COUNTRIES.has(countryCode)&&codes.some(code=>SNOW_WEATHER_CODES.has(Number(code)));
+ const snowRisk=SNOW_COUNTRIES.has(countryCode)&&(codes.some(code=>SNOW_WEATHER_CODES.has(Number(code)))||(Number.isFinite(snowfall)&&snowfall>0));
  return {freezingRisk,snowRisk,unsuitable:freezingRisk||snowRisk};
 }
 
 /**
- * Only actual daily forecast weather codes can trigger snow unsuitability.
+ * Only actual daily forecast snow codes or positive snowfall can trigger unsuitability.
  * Historical/seasonal snowfall normals are context, not a daily forecast.
  * Temperature safety applies to forecasts and long-range daily estimates.
  */
-export function assessDailyEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes,actualForecast=false}={}){
+export function assessDailyEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes,snowfall,actualForecast=false}={}){
  return assessEnvironmentalUnsuitability({
   countryCode,
   lowTemp,
-  weatherCodes:actualForecast?weatherCodes:[]
+  weatherCodes:actualForecast?weatherCodes:[],
+  snowfall:actualForecast?snowfall:null
  });
 }
 
