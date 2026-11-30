@@ -100,7 +100,7 @@ def compare_pair(left, right, docs):
                 "right_timezone": right_tz,
             })
             region_details.append({
-                "subregion_id": region_id, "matched_hours": 0,
+                "subregion_id": region_id, "matched_timestamps": 0,
                 "status": "timezone_mismatch",
             })
             continue
@@ -122,7 +122,7 @@ def compare_pair(left, right, docs):
         region_details.append({
             "subregion_id": region_id,
             "timezone": left_tz or right_tz,
-            "matched_hours": len(common),
+            "matched_timestamps": len(common),
             "first_common_timestamp": common[0] if common else None,
             "last_common_timestamp": common[-1] if common else None,
             "matched_dates": sorted({stamp[:10] for stamp in common}),
@@ -139,7 +139,7 @@ def compare_pair(left, right, docs):
             "bias_left_minus_right": round(sum(differences) / len(differences), 3) if differences else None,
         }
 
-    overlaps = [row["matched_hours"] for row in region_details]
+    overlaps = [row["matched_timestamps"] for row in region_details]
     return {
         "regions_matched": len(region_details),
         "regions_with_overlap": sum(value > 0 for value in overlaps),
@@ -238,9 +238,9 @@ def main(root):
         name: {
             "regions_with_overlap": data["regions_with_overlap"],
             "timezone_mismatches": data["regions_with_timezone_mismatch"],
-            "matched_hour_min_median_max": [
-                data["matched_hour_min"], data["matched_hour_median"],
-                data["matched_hour_max"],
+            "matched_timestamp_min_median_max": [
+                data["matched_timestamp_min"], data["matched_timestamp_median"],
+                data["matched_timestamp_max"],
             ],
             "metrics": data["metrics"],
         }
