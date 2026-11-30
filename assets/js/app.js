@@ -920,12 +920,10 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const suitabilitySection=section(host,"③ "+month+"｜本月高爾夫適打評估");suitabilitySection.id="monthly-section-3";suitabilitySection.classList.add("monthly-suitability-section");
  const summary=node("div",undefined,"monthly-playability-card");
  const reportHeader=node("header",undefined,"monthly-playability-header");
- const headerTitle=node("strong",month.slice(0,4)+"年"+monthIndex+"月適打評估");
- const countryName=String(group.country||"").replace(/^[A-Z]{2,3}[・\\s]*/,"");
  const regionParts=String(group.region||"").split(/[・|｜]/).map(x=>x.trim()).filter(Boolean);
- const regionName=regionParts.length>1?regionParts[0]+"（"+regionParts.slice(1).join("・")+"）":(regionParts[0]||"");
- const headerRegion=node("span",[countryName,regionName].filter(Boolean).join("・"));
- reportHeader.append(headerTitle,headerRegion);
+ const regionName=regionParts.length>1?regionParts[0]+"（"+regionParts.slice(1).join("・")+"）":(regionParts[0]||String(group.region||""));
+ const headerRegion=node("span",regionName);
+ reportHeader.append(headerRegion);
  summary.append(reportHeader);
  const seasonBanner=node("div",undefined,"monthly-playability-season");
  const seasonMain=node("div",undefined,"monthly-playability-season-main");
@@ -942,9 +940,9 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  summary.append(seasonBanner);
  const counts=node("div",undefined,"monthly-playability-counts");
  const countItems=[
-  {label:"較適合",count:playable.length,desc:"降雨風險低且雨量少",tone:"good",icon:"😊"},
-  {label:"需留意",count:watch.length,desc:"有一定降雨風險",tone:"watch",icon:"😐"},
-  {label:"不優先",count:wet.length,desc:"降雨頻率或雨量偏高",tone:"poor",icon:"🌧️"}
+  {label:"較適合",count:playable.length,desc:"降雨、低溫及降雪風險較低",tone:"good",icon:"😊"},
+  {label:"需留意",count:watch.length,desc:"有一定天氣風險",tone:"watch",icon:"😐"},
+  {label:"不優先",count:wet.length,desc:"低溫、降雪或降雨等不利條件",tone:"poor",icon:"🌧️"}
  ];
  countItems.forEach(item=>{const card=node("div",undefined,"monthly-playability-count "+item.tone);card.append(node("span",item.icon,"monthly-playability-icon"),node("strong",item.label),node("b","約 "+item.count+" 天"),node("small",item.desc));counts.append(card)});
  summary.append(counts);
@@ -955,14 +953,17 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
  const week=node("div",undefined,"monthly-playability-week");
  week.append(node("strong","🗓️ 優先五天行程"),node("span",dateRange));
  summary.append(priority,allPlayable,week);
- const notes=node("div",undefined,"monthly-playability-notes");
+ const notes=node("details",undefined,"monthly-playability-notes");
+ notes.append(node("summary","評估方式與資料說明（點選展開）","monthly-playability-notes-toggle"));
+ const noteContent=node("div",undefined,"monthly-playability-notes-content");
  const noteRows=[
   ["🎯 日期評估","依降雨頻率及估計雨量排序，並非保證晴天。"],
   ["📊 資料來源","優先使用前16天逐日預報；其他日期採 ERA5 歷史同期統計與可取得的週／月季節模式訊號。"],
-  ["⛳ 適打天數","僅列入資料完整且可評估的日期；出發前仍須確認最新降雨、風勢及雷雨警示。"],
-  ["ⓘ 說明","月分析的優先五天行程依整段5天的降雨條件排序；週分析 Top 1–3 則要求中間連續3天均為適打或可打，供安排主要球敘。推薦數量最多3組；符合條件不足3組時，僅呈現實際合格組數，不以不合格日期補足；沒有合格組數時不提供推薦。資料不足的日期不列入評估。"]
+  ["⛳ 適打天數","僅列入資料完整且可評估的日期；出發前仍須確認最新降雨、低溫及降雪警示。"],
+  ["ⓘ 說明","月分析的優先五天行程依整段5天的天氣條件排序；週分析 Top 1–3 則要求中間連續3天均為適打或可打，供安排主要球敘。推薦數量最多3組；符合條件不足3組時，僅呈現實際合格組數，不以不合格日期補足；沒有合格組數時不提供推薦。資料不足的日期不列入評估。"]
  ];
- noteRows.forEach(([label,detail])=>{const row=node("div",undefined,"monthly-playability-note-row");row.append(node("strong",label),node("span",detail));notes.append(row)});
+ noteRows.forEach(([label,detail])=>{const row=node("div",undefined,"monthly-playability-note-row");row.append(node("strong",label),node("span",detail));noteContent.append(row)});
+ notes.append(noteContent);
  summary.append(notes);
  suitabilitySection.append(summary);
  // Display the three report blocks in the requested order: suitability, daily calendar, monthly climate analysis.
