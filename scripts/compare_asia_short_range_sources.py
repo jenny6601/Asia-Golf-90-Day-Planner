@@ -165,58 +165,90 @@ def compare_pair(left, right, docs):
 
 
 def build_foreca_daytime_precipitation(doc):
-    """Summarize four 3-hour precipitation periods ending at 09, 12, 15 and 18 local time."""
-    expected_end_hours = (9, 12, 15, 18)
+    """Map each 3-hour accumulation interval onto local 06:00-18:00.
+
+    A daytime total is emitted only when the returned 3-hour intervals exactly
+    tile the full 06:00-18:00 window. For offset-aligned grids that do not match
+    the daytime boundaries, retain overlapping interval references and their
+    probabilities but do not sum partial/out-of-window accumulations.
+    """
+    from datetime import datetime, timedelta
+
     regions = {}
     for region_id, region in sorted(doc.get("regions", {}).items()):
-        by_date = defaultdict(dict)
-        for row in region.get("three_hourly", []):
-            stamp = str(row.get("time") or "")
-            if len(stamp) < 16:
-                continue
-            try:
-                hour = int(stamp[11:13])
-            except ValueError:
-                continue
-            if hour in expected_end_hours:
-                by_date[stamp[:10]][hour] = row
         source_rows = region.get("three_hourly", [])
+        intervals = []
         source_hour_counts = defaultdict(int)
         source_times = []
         numeric_rain_rows = 0
         numeric_probability_rows = 0
         for row in source_rows:
-            stamp = str(row.get("time") or "")
-            if len(stamp) >= 16:
-                source_times.append(stamp[:16])
-                try:
-                    source_hour_counts[int(stamp[11:13])] += 1
-                except ValueError:
-                    pass
+            stamp = str(row.get("time") or "").strip().replace(" ", "T", 1)
+            if len(stamp) < 16:
+                continue
+            try:
+                interval_end = datetime.strptime(stamp[:16], "%Y-%m-%dT%H:%M")
+            except ValueError:
+                continue
+            interval_start = interval_end - timedelta(hours=3)
+            intervals.append((interval_start, interval_end, row))
+            source_times.append(stamp[:16])
+            source_hour_counts[interval_end.hour] += 1
             numeric_rain_rows += int(numeric(row.get("precipAccum")))
             numeric_probability_rows += int(numeric(row.get("precipProb")))
+
         daily_rows = []
-        for date, slots in sorted(by_date.items()):
-            selected = [slots[h] for h in expected_end_hours if h in slots]
-            rain = [row.get("precipAccum") for row in selected]
-            probability = [row.get("precipProb") for row in selected]
-            rain_complete = len(selected) == 4 and all(numeric(v) for v in rain)
-            probability_complete = len(selected) == 4 and all(numeric(v) for v in probability)
-            daily_rows.append({
-                "local_date": date,
-                "interval_end_hours": [h for h in expected_end_hours if h in slots],
-                "intervals_returned": len(selected),
-                "expected_intervals": 4,
-                "status": "available" if rain_complete else "incomplete",
-                "daytime_rainfall_mm": round(sum(rain), 1) if rain_complete else None,
-                "daytime_three_hour_probability_reference_pct": max(probability) if probability_complete else None,
-                "probability_interpretation": "白天三小時區間降雨機率最高值；不是整日事件機率",
-            })
+        if intervals:
+            first_date = min(x[0] for x in intervals).date()
+            last_date = max(x[1] for x in intervals).date()
+            day = first_date
+            while day <= last_date:
+                window_start = datetime.combine(day, datetime.min.time()).replace(hour=6)
+                window_end = datetime.combine(day, datetime.min.time()).replace(hour=18)
+                selected = [
+                    item for item in intervals
+                    if item[0] < window_end and item[1] > window_start
+                ]
+                selected.sort(key=lambda item: item[0])
+                cursor = window_start
+                exact_cover = bool(selected)
+                for interval_start, interval_end, _row in selected:
+                    if interval_start != cursor:
+                        exact_cover = False
+                    cursor = interval_end
+                exact_cover = exact_cover and cursor == window_end
+
+                rain_values = [item[2].get("precipAccum") for item in selected]
+                probability_values = [item[2].get("precipProb") for item in selected]
+                rain_numeric = bool(selected) and all(numeric(v) for v in rain_values)
+                probability_numeric = bool(selected) and all(numeric(v) for v in probability_values)
+                rain_available = exact_cover and rain_numeric
+                if rain_available:
+                    status = "available"
+                elif selected and rain_numeric:
+                    status = "interval_reference_only"
+                else:
+                    status = "incomplete"
+
+                daily_rows.append({
+                    "local_date": day.isoformat(),
+                    "intervals_returned": len(selected),
+                    "expected_intervals": 4 if exact_cover else None,
+                    "interval_end_times": [item[1].strftime("%H:%M") for item in selected],
+                    "interval_start_times": [item[0].strftime("%H:%M") for item in selected],
+                    "exact_daytime_coverage": exact_cover,
+                    "status": status,
+                    "daytime_rainfall_mm": round(sum(rain_values), 1) if rain_available else None,
+                    "daytime_three_hour_probability_reference_pct": max(probability_values) if probability_numeric else None,
+                    "probability_interpretation": "白天有重疊的三小時區間降雨機率最高值；不是整日事件機率",
+                })
+                day += timedelta(days=1)
+
         regions[region_id] = {
             "timezone": region.get("timezone"),
             "temporal_resolution": "3-hourly",
             "daytime_window": "06:00-18:00",
-            "interval_end_hours": list(expected_end_hours),
+            "aggregation_policy": "Only sum precipitation when 3-hour intervals exactly cover 06:00-18:00; otherwise report overlapping interval references without a daytime total.",
             "source_row_count": len(source_rows),
             "source_first_timestamp": min(source_times) if source_times else None,
             "source_last_timestamp": max(source_times) if source_times else None,
