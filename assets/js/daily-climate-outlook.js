@@ -253,7 +253,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       },
       seasonal: {
         weeklyDate: w?.signalDate || null, precipitationEfi: finite(w?.precipitationEfi) ? w.precipitationEfi : null,
-        precipitationAnomaly: finite(w?.precipitationAnomaly) ? w.precipitationAnomaly : finite(m?.precipitationAnomaly) ? m.precipitationAnomaly : null,
+        precipitationAnomaly: finite(blended.precipitationAnomaly) ? blended.precipitationAnomaly : null,
         temperatureAnomaly: finite(tempAnomaly) ? tempAnomaly : null,
         rainMultiplier: multiplier.value, rainMultiplierAvailable: multiplier.available,
         weeklyWeight: day <= 45 && w ? blended.weeklyWeight : 0,
