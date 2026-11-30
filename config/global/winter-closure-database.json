@@ -47,14 +47,13 @@
       "courseId": "jp-nidom-classic",
       "courseName": "Nidom Classic Course",
       "startDate": "2026-12-14",
-      "endDate": "2027-03-19",
-      "reopenDate": "2027-03-20",
-      "status": "published_schedule",
+      "endDate": null,
+      "reopenDate": null,
+      "status": "confirmed_reopen_pending",
       "scope": "representative_course",
-      "sourceType": "official_and_booking_schedule",
-      "sourceUrl": "https://www.nidomcc.jp/newsandevents/newsandevents-936/",
-      "secondarySourceUrl": "https://reserve.golfdigest.co.jp/golf-course/114203/",
-      "sourceNote": "2026 官方營運季至 12/13；預訂資料列出 2027 預定 3/20 開放。實際日期仍可能因積雪融雪調整。"
+      "sourceType": "official_operator",
+      "sourceUrl": "https://www.nidomcc.jp/english/newsandevents/newsandevents-1495/",
+      "sourceNote": "官方公告 2026 球季營業至 12/13；因此 12/14 起列為休場。2027 重新開放日期尚未取得官方公告，不預填日期。"
     },
     {
       "id": "JP-APPI-2026-27",
