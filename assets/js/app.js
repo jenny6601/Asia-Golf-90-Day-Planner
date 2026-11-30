@@ -74,8 +74,8 @@ function renderDaytime(date) {
   }));
   const summary = summarizeDaytimeHourly(records, {date});
   $("daytime-summary").textContent = summary.status === "available"
-    ? `06:00–18:00 日間雨量 ${cell(summary.daytimeRainfallMm, " mm")}｜時段降雨機率參考值（區間最高）${cell(summary.daytimeRainProbabilityReferencePct, "%")}｜日間氣溫 ${cell(summary.daytimeTemperatureMinC, "°C")}–${cell(summary.daytimeTemperatureMaxC, "°C")}`
-    : `資料不完整：取得 ${summary.hoursReturned}/${summary.expectedHours} 個日間小時；不以推估值補齊。`;
+    ? `09:00–15:00 日間雨量 ${cell(summary.daytimeRainfallMm, " mm")}｜時段降雨機率參考值（區間最高）${cell(summary.daytimeRainProbabilityReferencePct, "%")}｜日間氣溫 ${cell(summary.daytimeTemperatureMinC, "°C")}–${cell(summary.daytimeTemperatureMaxC, "°C")}`
+    : `資料不完整：取得 ${summary.hoursReturned}/${summary.expectedHours} 個預報小時；不以推估值補齊。`;
   const rows = summary.records.map(x => [
     x.time.slice(11,16), cell(x.precipitationProbabilityPct,"%"),
     cell(x.precipitationMm," mm"), cell(x.temperatureC,"°C")
