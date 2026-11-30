@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 function fail(message) {
   console.error(`RELEASE_GATE_REJECTED: ${message}`);
@@ -37,7 +39,7 @@ export function evaluateRelease(current, candidate, actualDatasetSha256) {
   return { decision: "ALLOW_CANDIDATE", from: currentSeq, to: candidateSeq };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const [currentPath, candidatePath, datasetPath] = process.argv.slice(2);
     if (!currentPath || !candidatePath || !datasetPath) {
