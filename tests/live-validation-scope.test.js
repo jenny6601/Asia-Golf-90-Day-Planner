@@ -6,20 +6,21 @@ import {EXCLUDED_OKINAWA_LIVE_VALIDATION_IDS,partitionLiveValidationSubregions} 
 const registry=JSON.parse(readFileSync(new URL("../config/global/weather-subregions.json",import.meta.url),"utf8"));
 const regions=registry.countries.flatMap(country=>(country.subregions||[]).map(region=>({...region,countryCode:country.countryCode})));
 
-test("Okinawa five subregions are excluded only from live validation",()=>{
+test("all 80 subregions, including all five Okinawa regions, are in live validation",()=>{
  const {included,excluded}=partitionLiveValidationSubregions(regions);
  assert.equal(regions.length,80);
- assert.equal(included.length,75);
- assert.equal(excluded.length,5);
- assert.deepEqual(excluded.map(x=>x.id).sort(),[...EXCLUDED_OKINAWA_LIVE_VALIDATION_IDS].sort());
- assert.ok(excluded.every(x=>x.countryCode==="JP"));
- assert.ok(included.every(x=>!EXCLUDED_OKINAWA_LIVE_VALIDATION_IDS.includes(x.id)));
+ assert.equal(included.length,80);
+ assert.equal(excluded.length,0);
+ assert.deepEqual(EXCLUDED_OKINAWA_LIVE_VALIDATION_IDS,[]);
+ const okinawa=included.filter(x=>x.id.startsWith("JP-OKI-"));
+ assert.equal(okinawa.length,5);
+ assert.ok(okinawa.every(x=>x.countryCode==="JP"));
 });
 
-test("non-Okinawa Japan and the other seven countries remain in live validation",()=>{
+test("all eight countries remain in live validation, including Okinawa",()=>{
  const {included}=partitionLiveValidationSubregions(regions);
  for(const code of ["JP","KR","CN","VN","TH","MY","SG","ID"]){
   assert.ok(included.some(x=>x.countryCode===code),code+" must remain included");
  }
- assert.equal(included.filter(x=>x.countryCode==="JP").length,32);
+ assert.equal(included.filter(x=>x.countryCode==="JP").length,37);
 });
