@@ -30,7 +30,7 @@ export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 6,
   const selected = records.filter(record => {
     if (typeof record?.time !== "string" || !record.time.startsWith(date)) return false;
     const hour = hourOf(record.time);
-    return hour !== null && hour >= startHour && hour < endHour &&
+    return hour !== null && hour > startHour && hour <= endHour &&
       record.precipitationAccumulationPeriodHours === 3;
   });
   const probabilities = selected.map(x => x.precipitationProbabilityPct).filter(finite);
