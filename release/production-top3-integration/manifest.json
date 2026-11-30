@@ -2,11 +2,16 @@
   "schemaVersion": 1,
   "package": "production-top3-integration-staging",
   "status": "research-only-not-deployed",
+  "release": {
+    "sequence": 2,
+    "id": "asia-top3-2026-11-30-r2"
+  },
   "sourceBranch": "phase1-station-independent-multisource",
   "sourceCommit": "1b3ffcf28f150ac6fb4663cabc1482efe161a977",
   "dataset": {
     "sourcePath": "public/data/asia-80-region-monthly-top3-display-policy.json",
     "blobSha": "116d7c531932aff5cafb49129b604da2365d819f",
+    "sha256": "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8",
     "destinationPath": "release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json",
     "regions": 80,
     "monthlyBuckets": 240,
@@ -23,6 +28,17 @@
     "destinationPath": "release/production-top3-integration/data/weather-subregions.json",
     "countries": 8,
     "subregions": 80
+  },
+  "safetyAudit": {
+    "workflowRunId": 46326007756,
+    "artifactId": 15336181127,
+    "regions": 80,
+    "recommendedDaysChecked": 1602,
+    "missingSafetyEvidence": 0,
+    "freezingViolations": 0,
+    "snowViolations": 0,
+    "totalRecommendations": 534,
+    "passed": true
   },
   "runtimeModules": [
     {
