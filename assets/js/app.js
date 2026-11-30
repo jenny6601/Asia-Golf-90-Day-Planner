@@ -8,6 +8,7 @@ import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendatio
 import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric,medianAvailableMetric} from "./monthly-weather-summary.js";
 import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
+import {fuseHourlyCourseRecords} from "./multi-source-hourly-fusion.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
 import {loadWinterClosureDatabase,findWinterClosure} from "./winter-closure-database.js";
 const $=id=>document.getElementById(id),S={};
@@ -334,17 +335,26 @@ async function renderDepartureDayDetails(host,course,row,departureDate){
   cloud:hourly.cloud_cover?.[i]??null,
   uv:hourly.uv_index?.[i]??null
  }));
- renderTaiwanPwaHourly(card,course,row.date,records);
- await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour,records,forecast.daily);
+ let multiSourceSnapshot=null;
+ try{
+  const snapshotResponse=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),{cache:"no-store"});
+  if(snapshotResponse.ok)multiSourceSnapshot=await snapshotResponse.json();
+ }catch(error){}
+ const fusedRecords=multiSourceSnapshot?fuseHourlyCourseRecords(records,multiSourceSnapshot,row.date):records;
+ renderTaiwanPwaHourly(card,course,row.date,fusedRecords);
+ await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour,records,forecast.daily,multiSourceSnapshot);
 }
 
-async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour,openMeteoRecords=[],openMeteoDaily=null){
+async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour,openMeteoRecords=[],openMeteoDaily=null,providedSnapshot=null){
  const panel=section(host,"多來源預報交叉分析｜Open-Meteo × Visual Crossing × Foreca");
  panel.append(node("p","三來源使用相同球場座標及當地時區。Open-Meteo、Visual Crossing、Foreca 均直接納入綜合分析；每項指標以當下可取得來源的中位數作為綜合參考值，並保留各來源原始數值。來源差異僅作參考，不作為排除來源的條件。","data-note"));
  try{
-  const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),{cache:"no-store"});
-  if(!response.ok)throw new Error("尚未發布此球場的多來源快照");
-  const snapshot=await response.json();
+  let snapshot=providedSnapshot;
+  if(!snapshot){
+   const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),{cache:"no-store"});
+   if(!response.ok)throw new Error("尚未發布此球場的多來源快照");
+   snapshot=await response.json();
+  }
   const vc=snapshot.sources?.visualCrossing,fc=snapshot.sources?.foreca;
   const rows=[];
   for(let hour=startHour;hour<endHour;hour++){
