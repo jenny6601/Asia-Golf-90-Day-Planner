@@ -1,4 +1,6 @@
-import catalog from "../../config/global/weather-subregions.json" with { type: "json" };
+const catalogResponse = await fetch("../../config/global/weather-subregions.json");
+if (!catalogResponse.ok) throw new Error(`無法讀取八國分區目錄：HTTP ${catalogResponse.status}`);
+const catalog = await catalogResponse.json();
 import { summarizeDaytimeHourly } from "./daytime-weather.js";
 
 const $ = id => document.getElementById(id);
