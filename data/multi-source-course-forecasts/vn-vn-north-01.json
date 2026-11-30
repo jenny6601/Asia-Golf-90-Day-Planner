@@ -7,7 +7,7 @@
     "longitude": 105.472269,
     "timezone": "Asia/Ho_Chi_Minh"
   },
-  "generatedAt": "2026-11-30T09:51:39.403Z",
+  "generatedAt": "2026-11-30T09:52:25.222Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -15,7 +15,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T09:51:39.295Z",
+      "retrievedAt": "2026-11-30T09:52:24.889Z",
       "timezone": "Asia/Bangkok",
       "latitude": 21.060953,
       "longitude": 105.472269,
@@ -3394,7 +3394,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T09:51:39.403Z",
+      "retrievedAt": "2026-11-30T09:52:25.222Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 21.060953,
       "longitude": 105.472269,
@@ -4919,6 +4919,148 @@
           "precipitationProbability": 2,
           "conditions": "d100",
           "symbol": "d100"
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-30",
+          "high": 26,
+          "low": 17,
+          "feelsLikeHigh": 26,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "cloudy",
+          "confidence": "g"
+        },
+        {
+          "date": "2026-12-01",
+          "high": 26,
+          "low": 20,
+          "feelsLikeHigh": 26,
+          "precipitation": 1.93,
+          "precipitationProbability": 53,
+          "conditions": "light rain",
+          "confidence": "g"
+        },
+        {
+          "date": "2026-12-02",
+          "high": 29,
+          "low": 21,
+          "feelsLikeHigh": 32,
+          "precipitation": 1.65,
+          "precipitationProbability": 75,
+          "conditions": "showers",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-03",
+          "high": 28,
+          "low": 22,
+          "feelsLikeHigh": 30,
+          "precipitation": 2.35,
+          "precipitationProbability": 96,
+          "conditions": "showers",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-04",
+          "high": 29,
+          "low": 21,
+          "feelsLikeHigh": 31,
+          "precipitation": 1.52,
+          "precipitationProbability": 86,
+          "conditions": "showers",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-05",
+          "high": 31,
+          "low": 22,
+          "feelsLikeHigh": 34,
+          "precipitation": 0.08,
+          "precipitationProbability": 24,
+          "conditions": "partly cloudy",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-06",
+          "high": 32,
+          "low": 21,
+          "feelsLikeHigh": 36,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "partly cloudy",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-07",
+          "high": 32,
+          "low": 21,
+          "feelsLikeHigh": 36,
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "partly cloudy",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-08",
+          "high": 31,
+          "low": 21,
+          "feelsLikeHigh": 36,
+          "precipitation": 0.02,
+          "precipitationProbability": 19,
+          "conditions": "partly cloudy",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-09",
+          "high": 30,
+          "low": 22,
+          "feelsLikeHigh": 34,
+          "precipitation": 3.16,
+          "precipitationProbability": 39,
+          "conditions": "showers",
+          "confidence": "o"
+        },
+        {
+          "date": "2026-12-10",
+          "high": 27,
+          "low": 21,
+          "feelsLikeHigh": 27,
+          "precipitation": 15.69,
+          "precipitationProbability": 78,
+          "conditions": "rain",
+          "confidence": "o"
+        },
+        {
+          "date": "2026-12-11",
+          "high": 24,
+          "low": 20,
+          "feelsLikeHigh": 24,
+          "precipitation": 18.35,
+          "precipitationProbability": 80,
+          "conditions": "rain",
+          "confidence": "o"
+        },
+        {
+          "date": "2026-12-12",
+          "high": 24,
+          "low": 19,
+          "feelsLikeHigh": 24,
+          "precipitation": 6.79,
+          "precipitationProbability": 82,
+          "conditions": "showers",
+          "confidence": "o"
+        },
+        {
+          "date": "2026-12-13",
+          "high": 23,
+          "low": 18,
+          "feelsLikeHigh": 23,
+          "precipitation": 1.91,
+          "precipitationProbability": 76,
+          "conditions": "showers",
+          "confidence": "o"
         }
       ]
     }
