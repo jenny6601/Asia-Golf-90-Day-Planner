@@ -55,8 +55,12 @@ jobs:
           export BASELINE_ROOT
           CANDIDATE_SHA="$(sha256sum "$CANDIDATE_FILE" | awk '{print $1}')"
           BASELINE_SHA="$(sha256sum "$BASELINE_FILE" | awk '{print $1}')"
-          test "$BASELINE_SHA" = "$EXPECTED_BASELINE"
-          test "$CANDIDATE_SHA" = "$EXPECTED_CANDIDATE"
+          echo "BASELINE_FILE=$BASELINE_FILE"
+          echo "CANDIDATE_FILE=$CANDIDATE_FILE"
+          echo "BASELINE_SHA=$BASELINE_SHA"
+          echo "CANDIDATE_SHA=$CANDIDATE_SHA"
+          test "$BASELINE_SHA" = "$EXPECTED_BASELINE" || { echo "Baseline hash mismatch"; exit 21; }
+          test "$CANDIDATE_SHA" = "$EXPECTED_CANDIDATE" || { echo "Candidate hash mismatch"; exit 22; }
 
           mkdir -p /tmp/top3-pages-rehearsal
           cp -a "$BASELINE_ROOT/." /tmp/top3-pages-rehearsal/
