@@ -52,7 +52,8 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         result = build_foreca_daytime_precipitation(doc)
         jp = result["regions"]["JP-TEST"]["days"][0]
         kr = result["regions"]["KR-TEST"]["days"][0]
-        self.assertEqual(jp["interval_end_hours"], [9, 12, 15, 18])
+        self.assertEqual(jp["interval_end_times"], ["09:00", "12:00", "15:00", "18:00"])
+        self.assertTrue(jp["exact_daytime_coverage"])
         self.assertEqual(jp["daytime_rainfall_mm"], 1.0)
         self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 90)
         self.assertEqual(kr["status"], "incomplete")
