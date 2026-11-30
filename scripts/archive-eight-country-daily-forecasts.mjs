@@ -165,7 +165,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   localDateRange: referenceDates.length ? { earliest: referenceDates.sort()[0], latest: referenceDates.at(-1) } : null,
   scope: { countries: countryOrder, countryCount: 8, subregionCount: regions.length, liveValidationSubregions: includedRecords.length, excludedOkinawaSubregions: excludedOkinawa },
-  method: "One representative point per active subregion. The five Okinawa subregions are excluded from live API validation by prior decision; their static historical climatology remains in the 80-region registry. D01-D15 core daily fields are the completeness gate; D16 is retained with provider nulls when the endpoint has not populated all fields. Each record stores D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snowfall; other six countries do not apply snow rules. Missing values remain null.",
+  method: "One representative point per active subregion. All five Okinawa subregions are included in live API validation, for a total of 80 regional representative points. D01-D15 core daily fields are the completeness gate; D16 is retained with provider nulls when the endpoint has not populated all fields. Each record stores D01-D16 daily forecast, D17-D90 seasonal-plus-historical estimate, 1991-2020 ERA5 daily climate reference, monthly grades and source coverage. Japan/Korea retain snowfall; other six countries do not apply snow rules. Missing values remain null.",
   counts: { complete, partial, failed, excludedByScope: excludedOkinawa, total: records.length },
   allRegionsComplete: complete === includedRecords.length,
   records
@@ -180,4 +180,4 @@ console.log(JSON.stringify({
   generatedAt: report.generatedAt, counts: report.counts,
   allRegionsComplete: report.allRegionsComplete
 }, null, 2));
-if (records.length !== 80 || excludedOkinawa !== 5 || partial > 0 || failed > 0) process.exitCode = 1;
+if (records.length !== 80 || excludedOkinawa !== 0 || complete !== 80 || partial > 0 || failed > 0) process.exitCode = 1;
