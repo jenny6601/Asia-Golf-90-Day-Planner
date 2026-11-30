@@ -20,7 +20,7 @@ test("Japan and Korea daily cards explicitly show snow evidence and long-range l
 
 test("empty recommendation dates explain the exclusion or safety reason",async()=>{
  const source=await readFile(new URL("../assets/js/app.js",import.meta.url),"utf8");
- assert.match(source,/無推薦日期：\+"\+noRecommendationReason/);
+ assert.match(source,/無推薦日期："\+noRecommendationReason/);
  assert.match(source,/最低溫 ≤0°C/);
  assert.match(source,/日本／韓國有降雪/);
  assert.match(source,/缺少最低溫資料/);
