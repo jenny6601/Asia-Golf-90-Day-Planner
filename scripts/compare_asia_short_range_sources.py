@@ -61,7 +61,7 @@ def canonical_local_hour(value):
     return stamp if 6 <= hour < 18 else None
 
 
-def hourly_map(region, source):
+def timestamp_map(region, source):
     if source == "VISUAL_CROSSING":
         rows = [hour for day in region.get("days", [])
                 for hour in day.get("hours", [])]
@@ -105,15 +105,15 @@ def compare_pair(left, right, docs):
             })
             continue
 
-        left_hours = hourly_map(left_region, left)
-        right_hours = hourly_map(right_region, right)
-        common = sorted(set(left_hours) & set(right_hours))
+        left_samples = timestamp_map(left_region, left)
+        right_samples = timestamp_map(right_region, right)
+        common = sorted(set(left_samples) & set(right_samples))
         counts = {}
         for metric, keys in FIELDS.items():
             left_key, right_key = keys[source_index[left]], keys[source_index[right]]
             values = []
             for stamp in common:
-                a, b = left_hours[stamp].get(left_key), right_hours[stamp].get(right_key)
+                a, b = left_samples[stamp].get(left_key), right_samples[stamp].get(right_key)
                 if numeric(a) and numeric(b):
                     pair = (float(a), float(b))
                     values.append(pair)
