@@ -340,7 +340,7 @@ async function renderDepartureDayDetails(host,course,row,departureDate){
 
 async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour,openMeteoRecords=[],openMeteoDaily=null){
  const panel=section(host,"多來源預報交叉分析｜Open-Meteo × Visual Crossing × Foreca");
- panel.append(node("p","三來源使用相同球場座標及當地時區。逐時溫差≤2°C標示來源一致；>2至4°C標示有差異；>4°C標示差異大。這是資料一致性提示，不代表已驗證準確率；不以缺值補值，也不直接平均成單一預報。","data-note"));
+ panel.append(node("p","三來源使用相同球場座標及當地時區。Open-Meteo、Visual Crossing、Foreca 均直接納入綜合分析；每項指標以當下可取得來源的中位數作為綜合參考值，並保留各來源原始數值。來源差異僅作參考，不作為排除來源的條件。","data-note"));
  try{
   const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),{cache:"no-store"});
   if(!response.ok)throw new Error("尚未發布此球場的多來源快照");
@@ -355,7 +355,7 @@ async function renderMultiSourceForecastComparison(host,course,date,startHour,en
   }
   const table=node("div",undefined,"table-scroll");
   const grid=node("table");const head=node("thead");const hr=node("tr");
-  ["時間","Open-Meteo","Visual Crossing","Foreca","溫度差異判讀"].forEach(x=>hr.append(node("th",x)));
+  ["時間","Open-Meteo","Visual Crossing","Foreca","三來源綜合參考","溫度差異"].forEach(x=>hr.append(node("th",x)));
   head.append(hr);grid.append(head);const body=node("tbody");
   for(const row of rows){
    const tr=node("tr");tr.append(node("th",row.time));
@@ -368,10 +368,14 @@ async function renderMultiSourceForecastComparison(host,course,date,startHour,en
     tr.append(node("td",[temp,feel,rain,mm].filter(Boolean).join(" / ")||"尚無資料"));
    }
    const temps=rowItems.map(x=>x?.temperature).filter(Number.isFinite);
+   const median=values=>{const v=values.filter(Number.isFinite).sort((a,b)=>a-b);return v.length?v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2:null};
+   const combinedTemp=median(rowItems.map(x=>x?.temperature));
+   const combinedRain=median(rowItems.map(x=>x?.precipitationProbability));
+   const combinedMm=median(rowItems.map(x=>x?.precipitation));
+   const combined=[Number.isFinite(combinedTemp)?combinedTemp.toFixed(1)+"°C":null,Number.isFinite(combinedRain)?combinedRain.toFixed(0)+"%":null,Number.isFinite(combinedMm)?combinedMm.toFixed(1)+"mm":null].filter(Boolean).join(" / ")||"資料不足";
+   tr.append(node("td",combined,"data-note"));
    const spread=temps.length>=2?Math.max(...temps)-Math.min(...temps):null;
-   const judgement=temps.length<2?"資料不足":spread<=2?"來源一致":spread<=4?"有差異，需觀察":"差異大，暫不合併";
-   const detail=spread===null?"":"｜溫差 "+spread.toFixed(1)+"°C";
-   tr.append(node("td",judgement+detail,spread!==null&&spread>4?"risk-summary":"data-note"));
+   tr.append(node("td",spread===null?"來源不足":spread.toFixed(1)+"°C","data-note"));
    body.append(tr);
   }
   grid.append(body);table.append(grid);panel.append(table);
