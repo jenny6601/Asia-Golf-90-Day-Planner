@@ -393,6 +393,12 @@ async function renderMultiSourceForecastComparison(host,course,date,startHour,en
    }
    dailyBody.append(tr);
   }
+  const dailySources=[omDay,vcDay,fcDay];
+  const medianDaily=values=>{const v=values.filter(Number.isFinite).sort((a,b)=>a-b);return v.length?v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2:null};
+  const combinedDaily=[medianDaily(dailySources.map(x=>x?.high)),medianDaily(dailySources.map(x=>x?.low)),medianDaily(dailySources.map(x=>x?.precipitationProbability)),medianDaily(dailySources.map(x=>x?.precipitation))];
+  const combinedRow=node("tr");combinedRow.append(node("th","三來源綜合參考"));
+  combinedDaily.forEach((value,i)=>combinedRow.append(node("td",Number.isFinite(value)?value.toFixed(1)+(i===2?"%":i===3?" mm":"°C"):"—")));
+  dailyBody.append(combinedRow);
   dailyTable.append(dailyBody);panel.append(node("p",date+"｜三來源整日預報摘要","data-note"),dailyTable);
   const errors=Object.entries(snapshot.errors||{}).map(([k,v])=>k+": "+v);
   if(errors.length)panel.append(node("p","來源取得狀態："+errors.join("；"),"risk-summary"));
