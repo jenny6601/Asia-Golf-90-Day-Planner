@@ -1256,17 +1256,25 @@ async function renderSelectedWeekHourlyPage(host,group,week,records,month,date,c
  available.forEach(f=>selector.add(new Option(f.course.name,f.course.id)));
  label.append(selector);selectorWrap.append(label);host.append(selectorWrap);
  const detail=node("div");host.append(detail);
- const renderCourse=()=>{
+ const renderCourse=async()=>{
   detail.replaceChildren();
   const forecast=available.find(f=>f.course.id===selector.value)||available[0];
   const teeHour=9;
-  const hourlyRecords=makeSelectedWeekHourlyRecords(forecast,date,teeHour);
-  if(!hourlyRecords.length){detail.append(node("p","此球場在所選日期沒有 09:00–15:00 的完整逐時資料。","risk-summary"));return}
-  const note=node("p","已選日期："+date+"｜球場："+forecast.course.name+"｜預報時段：09:00–15:00","data-note");
+  const rawRecords=makeSelectedWeekHourlyRecords(forecast,date,teeHour);
+  if(!rawRecords.length){detail.append(node("p","此球場在所選日期沒有 09:00–15:00 的完整逐時資料。","risk-summary"));return}
+  const loading=node("p","正在整合 Open-Meteo、Visual Crossing 與 Foreca…","data-note");detail.append(loading);
+  let snapshot=null;
+  try{
+   const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(forecast.course.id)+".json",import.meta.url),{cache:"no-store"});
+   if(response.ok)snapshot=await response.json();
+  }catch(error){}
+  const hourlyRecords=snapshot?fuseHourlyCourseRecords(rawRecords,snapshot,date):rawRecords;
+  detail.replaceChildren();
+  const note=node("p","已選日期："+date+"｜球場："+forecast.course.name+"｜預報時段：09:00–15:00｜"+(snapshot?"三來源融合":"多來源快照暫不可用，顯示 Open-Meteo 資料"),"data-note");
   detail.append(note);
   renderTaiwanPwaHourly(detail,forecast.course,date,hourlyRecords);
  };
- selector.addEventListener("change",renderCourse);
+ selector.addEventListener("change",()=>renderCourse());
  renderCourse();
  host.scrollIntoView({behavior:"smooth",block:"start"});
 }
