@@ -48,7 +48,7 @@ export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 6,
     temporalResolution: "3-hourly",
     intervalsReturned: selected.length,
     expectedIntervals: expectedSlots,
-    daytimeRainfallMm: rainAmounts.length === selected.length
+    daytimeRainfallMm: selected.length === expectedSlots && rainAmounts.length === expectedSlots
       ? Number(rainAmounts.reduce((sum, value) => sum + value, 0).toFixed(1)) : null,
     daytimeRainProbabilityReferencePct: probabilities.length
       ? Math.max(...probabilities) : null,
