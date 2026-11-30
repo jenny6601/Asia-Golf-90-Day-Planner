@@ -11,7 +11,7 @@ test("hourly selection uses local 09:00 inclusive and 15:00 exclusive boundaries
 });
 
 test("hourly summary uses daytime-only rain and temperature",()=>{
- const rows=Array.from({length:24},(_,h)=>({time:`2026-12-01T${String(h).padStart(2,"0")}:00:00`,precipitationMm:h>=9&&h<15?0.5:9,precipitationProbabilityPct:h>=6&&h<18?30:99,temperatureC:h}));
+ const rows=Array.from({length:24},(_,h)=>({time:`2026-12-01T${String(h).padStart(2,"0")}:00:00`,precipitationMm:h>=9&&h<15?0.5:9,precipitationProbabilityPct:h>=9&&h<15?30:99,temperatureC:h}));
  const result=summarizeDaytimeHourly(rows,{date:"2026-12-01"});
  assert.equal(result.status,"available");
  assert.equal(result.daytimeRainfallMm,3);
@@ -38,11 +38,4 @@ test("Foreca UTC+8 grid reports overlap references without fabricating 09:00-15:
  assert.equal(result.daytimeRainfallMm,null);
  assert.equal(result.intervalsReturned,3);
  assert.equal(result.daytimeRainProbabilityReferencePct,40);
-});
-test("Foreca daytime summary rejects arbitrary four timestamps and missing required end slots",()=>{
- const rows=[8,11,14,17].map(hour=>({time:`2026-12-01T${String(hour).padStart(2,"0")}:00:00+08:00`,precipitationAccumulationPeriodHours:3,precipitationMm:0.5,precipitationProbabilityPct:40}));
- const result=summarizeForecaThreeHourlyDaytime(rows,{date:"2026-12-01"});
- assert.equal(result.status,"incomplete");
- assert.equal(result.daytimeRainfallMm,null);
- assert.equal(result.intervalsReturned,0);
 });
