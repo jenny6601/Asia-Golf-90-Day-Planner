@@ -1,0 +1,114 @@
+name: Top 3 single-file release rehearsal (no deployment)
+
+on:
+  push:
+    branches:
+      - release/top3-deploy-guard-candidate
+    paths:
+      - ".github/workflows/top3-single-file-release-rehearsal.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: top3-single-file-release-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  package-single-file-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated candidate branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/top3-deploy-guard-candidate
+
+      - name: Download exact validated candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-top3-release-candidate-validated
+          path: candidate-package
+          run-id: 46333051203
+          github-token: ${{ github.token }}
+
+      - name: Verify current live baseline and candidate data
+        shell: bash
+        run: |
+          set -euo pipefail
+          LIVE_URL="https://jenny6601.github.io/Asia-Golf-90-Day-Planner/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json?release-rehearsal=${GITHUB_RUN_ID}"
+          mkdir -p rehearsal/payload/asia-eight-country/public/data
+          curl --fail --silent --show-error --location --retry 3 -H "Cache-Control: no-cache" "$LIVE_URL" -o rehearsal/live-baseline.json
+          echo "239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527  rehearsal/live-baseline.json" | sha256sum --check -
+          CANDIDATE="candidate-package/data/asia-80-region-monthly-top3-display-policy.json"
+          test -s "$CANDIDATE"
+          echo "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8  $CANDIDATE" | sha256sum --check -
+
+      - name: Build exact one-file payload and release manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp candidate-package/data/asia-80-region-monthly-top3-display-policy.json rehearsal/payload/asia-eight-country/public/data/
+          OLD_SHA="$(sha256sum rehearsal/live-baseline.json | cut -d' ' -f1)"
+          NEW_SHA="$(sha256sum rehearsal/payload/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json | cut -d' ' -f1)"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = {
+            schemaVersion: 1,
+            status: 'rehearsal-only-not-deployed',
+            release: { sequence: 2, id: 'asia-top3-2026-11-30-r2' },
+            productionBaseline: {
+              path: 'asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json',
+              sha256: process.env.OLD_SHA,
+              expectedSha256: '239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527'
+            },
+            candidate: {
+              sourceRunId: 46333051203,
+              sourceArtifactId: 15338244216,
+              sha256: process.env.NEW_SHA,
+              expectedSha256: '6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8',
+              countries: 8, regions: 80, monthlyBuckets: 240, recommendations: 534
+            },
+            payload: ['asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json'],
+            safeguards: { modifyMain: false, merge: false, deploy: false, changeUi: false }
+          };
+          if (manifest.productionBaseline.sha256 !== manifest.productionBaseline.expectedSha256) throw new Error('Live baseline mismatch');
+          if (manifest.candidate.sha256 !== manifest.candidate.expectedSha256) throw new Error('Candidate checksum mismatch');
+          fs.writeFileSync('rehearsal/release-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+          NODE
+        env:
+          OLD_SHA: ${{ env.OLD_SHA }}
+          NEW_SHA: ${{ env.NEW_SHA }}
+
+      - name: Enforce exact two-file rehearsal package
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILES="$(find rehearsal/payload -type f | wc -l | tr -d ' ')"
+          test "$FILES" = "1"
+          test "$(find rehearsal/payload -type f | head -n1)" = "rehearsal/payload/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json"
+          test -s rehearsal/release-manifest.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const m = JSON.parse(fs.readFileSync('rehearsal/release-manifest.json', 'utf8'));
+          if (m.status !== 'rehearsal-only-not-deployed' || m.release.sequence !== 2) throw new Error('Release manifest status/sequence mismatch');
+          if (m.payload.length !== 1 || m.safeguards.deploy !== false || m.safeguards.modifyMain !== false) throw new Error('Release guard mismatch');
+          console.log(JSON.stringify({status:m.status,release:m.release,payload:m.payload,baseline:m.productionBaseline.sha256,candidate:m.candidate.sha256,safeguards:m.safeguards},null,2));
+          NODE
+
+      - name: Upload one-file rehearsal package only
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-golf-top3-single-file-release-rehearsal
+          path: |
+            rehearsal/payload/asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
+            rehearsal/release-manifest.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Confirm no deployment action exists
+        run: |
+          ! grep -Eq 'actions/deploy-pages|gh-pages|git push origin main' .github/workflows/top3-single-file-release-rehearsal.yml
+          echo "No deployment or production write command is present."
