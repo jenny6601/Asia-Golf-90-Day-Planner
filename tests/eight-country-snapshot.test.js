@@ -26,7 +26,7 @@ const base = {
     monthly: { time: ["2026-12-01"], precipitation_mean: [4] }
   },
   historicalDays: [{ date: "2026-12-17", rainFrequency: 20, rainMean: 1, highMean: 18, lowMean: 9, snowfallMeanCm: 0.1, snowfallDayFrequency: 2 }],
-  outlook: [{ date: "2026-12-17", lead: 18, band: "D17-D45", highEstimate: 18, lowEstimate: 9, rainEstimate: 1, rainChanceEstimate: 20, sourceType: "seasonal-plus-historical-estimate", historical: { rainSampleYears: 30, temperatureSampleYears: 30 } }]
+  outlook: [{ date: "2026-12-17", lead: 18, band: "D17-D45", highEstimate: 18, lowEstimate: 9, rainEstimate: 1, rainChanceEstimate: 20, rainP10Estimate: 0.2, rainP90Estimate: 8, temperatureUncertainty: { high: { low: 16.5, high: 19.5 }, low: { low: 7.8, high: 10.2 }, wideningFactor: 1, method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval" }, confidenceScoreMeaning: "資料來源與樣本覆蓋指標，不代表經驗證的逐日預報準確率", sourceType: "seasonal-plus-historical-estimate", historical: { rainSampleYears: 30, temperatureSampleYears: 30 } }]
 };
 
 test("Japan/Korea snapshot retains snow fields and missing values as null", () => {
@@ -121,4 +121,15 @@ test("Japan and Korea require a forecast weather code before grading a daily for
   const date=time[15],month=record.monthlyAssessment.find(x=>x.month===date.slice(0,7));
   assert.equal(month.dailyGrades.some(day=>day.date===date),false,countryCode+" must not assume missing snow code means no snow");
  }
+});
+
+
+test("snapshot preserves long-range uncertainty ranges and confidence meaning",()=>{
+ const record=buildEightCountrySnapshotRecord(base);
+ const row=record.longRangeEstimate.days[0];
+ assert.equal(row.rainP10Estimate,0.2);
+ assert.equal(row.rainP90Estimate,8);
+ assert.deepEqual(row.temperatureUncertainty.high,{low:16.5,high:19.5});
+ assert.equal(row.temperatureUncertainty.wideningFactor,1);
+ assert.match(row.confidenceScoreMeaning,/不代表經驗證/);
 });

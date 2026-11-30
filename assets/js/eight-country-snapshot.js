@@ -92,6 +92,15 @@ export function buildEightCountrySnapshotRecord({
     lowEstimate: finite(row.lowEstimate) ? row.lowEstimate : null,
     rainEstimate: finite(row.rainEstimate) ? row.rainEstimate : null,
     rainChanceEstimate: finite(row.rainChanceEstimate) ? row.rainChanceEstimate : null,
+    rainP10Estimate: finite(row.rainP10Estimate) ? row.rainP10Estimate : null,
+    rainP90Estimate: finite(row.rainP90Estimate) ? row.rainP90Estimate : null,
+    temperatureUncertainty: row.temperatureUncertainty && typeof row.temperatureUncertainty === "object" ? {
+      high: row.temperatureUncertainty.high ?? null,
+      low: row.temperatureUncertainty.low ?? null,
+      wideningFactor: finite(row.temperatureUncertainty.wideningFactor) ? row.temperatureUncertainty.wideningFactor : null,
+      method: row.temperatureUncertainty.method || "not-available"
+    } : null,
+    confidenceScoreMeaning: row.confidenceScoreMeaning || "資料來源與樣本覆蓋指標，不代表經驗證的逐日預報準確率",
     sourceType: row.sourceType,
     historicalRainSampleYears: historicalRow.rainSampleYears ?? null,
     historicalTemperatureSampleYears: historicalRow.temperatureSampleYears ?? null,
