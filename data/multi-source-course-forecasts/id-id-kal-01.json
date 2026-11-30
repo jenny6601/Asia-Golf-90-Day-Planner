@@ -9,7 +9,7 @@
     "longitude": 116.8693,
     "timezone": "Asia/Makassar"
   },
-  "generatedAt": "2026-11-30T10:27:05.037Z",
+  "generatedAt": "2026-11-30T10:28:03.237Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T10:27:04.693Z",
+      "retrievedAt": "2026-11-30T10:28:02.894Z",
       "timezone": "Asia/Makassar",
       "latitude": -1.2706,
       "longitude": 116.8693,
@@ -307,11 +307,11 @@
         },
         {
           "time": "2026-11-30T17:00:00",
-          "temperature": 28.1,
-          "feelsLike": 32.7,
+          "temperature": 30,
+          "feelsLike": 37.3,
           "precipitation": 0.4,
           "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
+          "conditions": "Rain, Partially cloudy",
           "icon": "rain"
         },
         {
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T10:27:05.037Z",
+      "retrievedAt": "2026-11-30T10:28:03.237Z",
       "timezone": "Asia/Makassar",
       "latitude": -1.2706,
       "longitude": 116.8693,
@@ -6521,15 +6521,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-11-30T17:00:00",
-          "temperature": 28.1,
-          "feelsLike": 32.7,
+          "temperature": 30,
+          "feelsLike": 37.3,
           "precipitation": 0.4,
           "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
+          "conditions": "Rain, Partially cloudy",
           "icon": "rain"
         }
       },
-      "temperatureMean": 28.1,
+      "temperatureMean": 30,
       "temperatureSpread": null,
       "rainProbabilityMean": 100,
       "availableSources": 1
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}\n
+}

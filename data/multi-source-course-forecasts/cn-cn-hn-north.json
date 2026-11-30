@@ -9,7 +9,7 @@
     "longitude": 110.322778,
     "timezone": "Asia/Shanghai"
   },
-  "generatedAt": "2026-11-30T10:26:43.634Z",
+  "generatedAt": "2026-11-30T10:27:43.909Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T10:26:43.164Z",
+      "retrievedAt": "2026-11-30T10:27:43.550Z",
       "timezone": "Asia/Shanghai",
       "latitude": 19.913184,
       "longitude": 110.322778,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T10:26:43.634Z",
+      "retrievedAt": "2026-11-30T10:27:43.909Z",
       "timezone": "Asia/Shanghai",
       "latitude": 19.913184,
       "longitude": 110.322778,
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}\n
+}

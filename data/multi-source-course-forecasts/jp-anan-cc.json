@@ -9,7 +9,7 @@
     "longitude": 134.65131,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-11-30T10:27:10.387Z",
+  "generatedAt": "2026-11-30T10:28:08.095Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T10:27:09.946Z",
+      "retrievedAt": "2026-11-30T10:28:07.735Z",
       "timezone": "Asia/Tokyo",
       "latitude": 33.875869,
       "longitude": 134.65131,
@@ -325,12 +325,12 @@
         },
         {
           "time": "2026-11-30T19:00:00",
-          "temperature": 12,
-          "feelsLike": 12,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-11-30T20:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T10:27:10.387Z",
+      "retrievedAt": "2026-11-30T10:28:08.095Z",
       "timezone": "Asia/Tokyo",
       "latitude": 33.875869,
       "longitude": 134.65131,
@@ -6557,12 +6557,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-11-30T19:00:00",
-          "temperature": 12,
-          "feelsLike": 12,
+          "temperature": 10.7,
+          "feelsLike": 10.7,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-11-30T19:00+09:00",
@@ -6574,8 +6574,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 11,
-      "temperatureSpread": 2,
+      "temperatureMean": 10.35,
+      "temperatureSpread": 0.6999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}\n
+}

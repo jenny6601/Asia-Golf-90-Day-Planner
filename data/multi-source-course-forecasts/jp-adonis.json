@@ -9,7 +9,7 @@
     "longitude": 137.45991731575117,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-11-30T10:27:08.611Z",
+  "generatedAt": "2026-11-30T10:28:06.461Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T10:27:08.139Z",
+      "retrievedAt": "2026-11-30T10:28:06.132Z",
       "timezone": "Asia/Tokyo",
       "latitude": 35.31468298028144,
       "longitude": 137.45991731575117,
@@ -316,12 +316,12 @@
         },
         {
           "time": "2026-11-30T18:00:00",
-          "temperature": 3.9,
-          "feelsLike": 3.9,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-11-30T19:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T10:27:08.611Z",
+      "retrievedAt": "2026-11-30T10:28:06.461Z",
       "timezone": "Asia/Tokyo",
       "latitude": 35.31468298028144,
       "longitude": 137.45991731575117,
@@ -6539,15 +6539,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-11-30T18:00:00",
-          "temperature": 3.9,
-          "feelsLike": 3.9,
+          "temperature": 11,
+          "feelsLike": 11,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 3.9,
+      "temperatureMean": 11,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}\n
+}

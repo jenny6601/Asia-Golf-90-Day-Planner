@@ -9,7 +9,7 @@
     "longitude": 140.74876,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-11-30T10:27:10.414Z",
+  "generatedAt": "2026-11-30T10:28:08.080Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T10:27:09.936Z",
+      "retrievedAt": "2026-11-30T10:28:07.721Z",
       "timezone": "Asia/Tokyo",
       "latitude": 40.73722,
       "longitude": 140.74876,
@@ -325,10 +325,10 @@
         },
         {
           "time": "2026-11-30T19:00:00",
-          "temperature": 7.4,
-          "feelsLike": 4.6,
+          "temperature": 6,
+          "feelsLike": 2.8,
           "precipitation": 0,
-          "precipitationProbability": 42,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T10:27:10.414Z",
+      "retrievedAt": "2026-11-30T10:28:08.080Z",
       "timezone": "Asia/Tokyo",
       "latitude": 40.73722,
       "longitude": 140.74876,
@@ -6557,10 +6557,10 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-11-30T19:00:00",
-          "temperature": 7.4,
-          "feelsLike": 4.6,
+          "temperature": 6,
+          "feelsLike": 2.8,
           "precipitation": 0,
-          "precipitationProbability": 42,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -6574,9 +6574,9 @@
           "symbol": "n300"
         }
       },
-      "temperatureMean": 6.7,
-      "temperatureSpread": 1.4000000000000004,
-      "rainProbabilityMean": 50,
+      "temperatureMean": 6,
+      "temperatureSpread": 0,
+      "rainProbabilityMean": 29,
       "availableSources": 2
     },
     {
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}\n
+}

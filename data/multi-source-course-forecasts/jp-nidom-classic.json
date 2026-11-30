@@ -9,7 +9,7 @@
     "longitude": 141.655636,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-11-30T10:27:15.728Z",
+  "generatedAt": "2026-11-30T10:28:12.947Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T10:27:15.253Z",
+      "retrievedAt": "2026-11-30T10:28:12.562Z",
       "timezone": "Asia/Tokyo",
       "latitude": 42.716198,
       "longitude": 141.655636,
@@ -325,10 +325,10 @@
         },
         {
           "time": "2026-11-30T19:00:00",
-          "temperature": 4.1,
-          "feelsLike": 1.6,
+          "temperature": 0.2,
+          "feelsLike": -2.4,
           "precipitation": 0,
-          "precipitationProbability": 3,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T10:27:15.728Z",
+      "retrievedAt": "2026-11-30T10:28:12.947Z",
       "timezone": "Asia/Tokyo",
       "latitude": 42.716198,
       "longitude": 141.655636,
@@ -6557,10 +6557,10 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-11-30T19:00:00",
-          "temperature": 4.1,
-          "feelsLike": 1.6,
+          "temperature": 0.2,
+          "feelsLike": -2.4,
           "precipitation": 0,
-          "precipitationProbability": 3,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -6574,9 +6574,9 @@
           "symbol": "n300"
         }
       },
-      "temperatureMean": 4.05,
-      "temperatureSpread": 0.09999999999999964,
-      "rainProbabilityMean": 12,
+      "temperatureMean": 2.1,
+      "temperatureSpread": 3.8,
+      "rainProbabilityMean": 10.5,
       "availableSources": 2
     },
     {
@@ -14214,4 +14214,4 @@
   ],
   "errors": {},
   "sourceCount": 2
-}\n
+}
