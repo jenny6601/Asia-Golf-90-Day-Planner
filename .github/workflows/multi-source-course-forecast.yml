@@ -8,6 +8,12 @@ on:
         default: vn-vn-north-01
   schedule:
     - cron: "15 */6 * * *"
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "assets/js/multi-source-weather.js"
+      - "scripts/refresh-multisource-course-forecast.mjs"
+      - ".github/workflows/multi-source-course-forecast.yml"
 permissions:
   contents: write
 concurrency:
