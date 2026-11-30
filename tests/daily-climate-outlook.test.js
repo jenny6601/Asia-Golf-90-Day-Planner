@@ -102,8 +102,8 @@ test("usable weekly or monthly seasonal evidence raises long-range confidence wi
 
 test("D17-D45 blends weekly and monthly anomalies with a smooth lead-time fade",()=>{
  const payload={
-  weekly:{time:["2026-12-12"],temperature_2m_anomaly:[2],precipitation_mean:[100],precipitation_anomaly:[50]},
-  monthly:{time:["2026-12-01"],temperature_2m_anomaly:[0],precipitation_mean:[80],precipitation_anomaly:[0]}
+  weekly:{time:["2026-12-12","2027-01-05"],temperature_2m_anomaly:[2,2],precipitation_mean:[100,100],precipitation_anomaly:[50,50]},
+  monthly:{time:["2026-12-01","2027-01-01"],temperature_2m_anomaly:[0,0],precipitation_mean:[80,80],precipitation_anomaly:[0,0]}
  };
  const rows=buildDailyClimateOutlook(payload,[
   history("2026-12-12"),history("2027-01-09")
