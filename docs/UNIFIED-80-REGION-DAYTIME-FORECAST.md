@@ -11,10 +11,11 @@ All primary golf-weather summaries and suitability calculations use local course
 
 ## Foreca three-hourly data
 Foreca 3-hourly precipitation accumulation remains a 3-hour accumulation and must never be relabelled as hourly rainfall.
-- Foreca official 3-hourly forecast timestamps mark the **end** of each accumulation interval. Select periods ending at 09:00, 12:00, 15:00 and 18:00, corresponding to 06:00–09:00, 09:00–12:00, 12:00–15:00 and 15:00–18:00.
-- Sum the four 3-hour accumulation amounts only when all expected intervals are present.
-- Show the maximum precipitation probability among those daytime intervals as a daytime 3-hour interval probability reference.
-- Do not label that maximum as a mathematically combined daily probability or as the probability of rain at any time during the whole day.
+- Each timestamp marks the end of its 3-hour accumulation interval. The interval is calculated as [timestamp - 3 hours, timestamp].
+- The provider's 3-hour grid is not necessarily aligned to local 06:00 and 18:00 boundaries. For example, UTC+9 may return 00/03/06/09/12/15/18/21, UTC+8 may return 02/05/08/11/14/17/20/23, and UTC+7 may return 01/04/07/10/13/16/19/22.
+- Select all 3-hour intervals that overlap the local daytime window [06:00,18:00). Report their interval start/end times and the maximum probability among those overlapping intervals as a reference only.
+- Sum precipitation into a daytime total only when the returned intervals exactly and continuously cover 06:00–18:00. If the provider grid cuts across either boundary, keep the daytime total null; do not sum partial or out-of-window intervals.
+- Do not label the maximum as a mathematically combined daily probability or as the probability of rain at any time during the whole day.
 - Missing intervals or fields remain missing; do not fill from another provider.
 
 ## Provider evidence and scoring
