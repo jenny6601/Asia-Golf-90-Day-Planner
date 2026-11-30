@@ -25,13 +25,15 @@ test("any forecast snow weather code is unsuitable in Japan and Korea regardless
  }
 });
 
-test("snowfall amount or snow depth alone never triggers the snow override",()=>{
+test("any positive actual snowfall triggers the Japan/Korea snow override; snow depth alone does not",()=>{
  for(const countryCode of ["JP","KR"]){
-  for(const input of [{snowfall:0.01},{snowDepth:0.01},{snowfall:10,snowDepth:5}]){
-   const result=assessEnvironmentalUnsuitability({countryCode,lowTemp:4,...input,weatherCodes:[0]});
-   assert.equal(result.snowRisk,false,countryCode+" "+JSON.stringify(input));
-   assert.equal(result.unsuitable,false,countryCode+" "+JSON.stringify(input));
+  for(const snowfall of [0.01,10]){
+   const result=assessEnvironmentalUnsuitability({countryCode,lowTemp:4,snowfall,weatherCodes:[0]});
+   assert.equal(result.snowRisk,true,countryCode+" snowfall="+snowfall);
+   assert.equal(result.unsuitable,true,countryCode+" snowfall="+snowfall);
   }
+  const depthOnly=assessEnvironmentalUnsuitability({countryCode,lowTemp:4,snowDepth:0.01,weatherCodes:[0]});
+  assert.equal(depthOnly.snowRisk,false,countryCode);
  }
 });
 
