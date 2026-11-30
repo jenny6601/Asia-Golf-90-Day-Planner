@@ -45,16 +45,32 @@ export function summarizeMonthlyWeather(days, today, expectedDates = []) {
   if (valid.length && coverage >= 0.5) {
     if (suitableRatio >= 0.7 && poorRatio <= 0.15) {
       label = "整體適打";
-      description = "多數可評估日期降雨風險較低，適合安排球敘。";
+      description = "多數可評估日期的降雨、低溫及降雪風險較低，適合安排球敘。";
     } else if (suitableRatio >= 0.5 && poorRatio <= 0.25) {
       label = "大致適打";
-      description = "整體條件尚可，部分日期仍需留意降雨。";
+      description = "整體條件尚可，部分日期仍需留意降雨或低溫等天氣風險。";
     } else if (suitableRatio >= 0.3) {
-      label = "降雨需留意";
-      description = "適打日期與降雨風險日期交錯，建議挑選較佳時段。";
+      label = "天氣條件需留意";
+      description = "適打日期與不利天氣日期交錯，建議挑選較佳時段。";
     } else {
       label = "不優先安排";
-      description = "較多日期有明顯降雨或其他不利條件。";
+      const freezingDays = valid.filter(day => day.freezingRisk || (Number.isFinite(day.lowTemp) && day.lowTemp <= 0)).length;
+      const forecastSnowDays = valid.filter(day => day.snowAdjusted).length;
+      const historicalSnowValues = valid.map(day => day.historicalSnowFrequency).filter(Number.isFinite);
+      const historicalSnowFrequency = historicalSnowValues.length
+        ? historicalSnowValues.reduce((sum, value) => sum + value, 0) / historicalSnowValues.length
+        : null;
+      const environmentalReasons = [];
+      if (freezingDays) environmentalReasons.push("低溫不利（"+freezingDays+"天最低溫≤0°C）");
+      if (forecastSnowDays) environmentalReasons.push("有"+forecastSnowDays+"天預報降雪訊號");
+      if (Number.isFinite(historicalSnowFrequency) && historicalSnowFrequency >= 30) {
+        environmentalReasons.push("歷史同期降雪日比例約"+Math.round(historicalSnowFrequency)+"%，降雪風險偏高");
+      }
+      const rainPoorDays = valid.filter(day => day.grade === 3 && !day.freezingRisk && !day.snowAdjusted).length;
+      if (rainPoorDays) environmentalReasons.push("另有"+rainPoorDays+"天降雨條件不利");
+      description = environmentalReasons.length
+        ? environmentalReasons.join("；")+"，冬季天候不利，故不優先安排。"
+        : "較多日期未達適打門檻，建議改選其他月份。";
     }
   }
   return { label, description, counts, validDays: valid.length, expectedDays: expected, coverage };
