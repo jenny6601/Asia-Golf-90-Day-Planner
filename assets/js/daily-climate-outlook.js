@@ -223,7 +223,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const rainEstimate = finite(rainMean) ? Math.max(0, rainMean * multiplier.value) : null;
     const wetDayRainEstimate = finite(rainEstimate) && finite(rainChance) && rainChance > 0
       ? rainEstimate / (rainChance / 100) : null;
-    const uncertaintyWidening = 1 + 0.5 * clamp((lead - 17) / 73, 0, 1);
+    const uncertaintyWidening = 1 + 0.5 * clamp((lead - 17) / 72, 0, 1);
     const highSpread = finite(h.highStd) ? h.highStd * uncertaintyWidening : null;
     const lowSpread = finite(h.lowStd) ? h.lowStd * uncertaintyWidening : null;
     const highRange = finite(high) && finite(highSpread) ? {
