@@ -62,6 +62,11 @@ jobs:
           assert 'const DATA_URL = "./data/short-range-80-regions.json";' in app
           print("Standalone preview package: 80 regions / 3 providers / same-origin data: PASS")
           PY
+      - name: Run real browser smoke test across all eight countries
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/browser_test_three_provider_app_preview.mjs
       - name: Upload standalone preview package
         uses: actions/upload-artifact@v4
         with:
