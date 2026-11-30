@@ -15,13 +15,16 @@ test("minimal Top 3 release remains staging-only", () => {
 });
 
 test("runtime integration changes exactly one data file", () => {
-  assert.equal(plan.integrationDelta.length, 2);
-  assert.equal(plan.integrationDelta[0].action, "replace-data-file-only");
+  const replacements = plan.integrationDelta.filter(item => item.action === "replace-data-file-only");
+  const retained = plan.integrationDelta.filter(item => item.action === "retain-unchanged");
+  const excluded = plan.integrationDelta.filter(item => item.action === "do-not-copy-to-production-without-separate-contract-approval");
+  assert.equal(replacements.length, 1);
   assert.equal(
-    plan.integrationDelta[0].path,
+    replacements[0].path,
     "asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json"
   );
-  assert.equal(plan.integrationDelta[1].action, "retain-unchanged");
+  assert.equal(retained.length, 1);
+  assert.equal(excluded.length, 1);
   assert.ok(plan.runtime.codeChangesRequired === false);
   assert.ok(plan.runtime.uiChangesRequired === false);
 });
