@@ -6,7 +6,10 @@ const representatives=courses.filter(c=>c.regionalRepresentative===true && Numbe
 const selected=requestedId==="all"?representatives:representatives.filter(c=>c.id===requestedId);
 if(!selected.length)throw new Error("No regional representative found for COURSE_ID="+requestedId);
 const now=new Date(),addDays=n=>new Date(now.getTime()+n*86400000).toISOString().slice(0,10);
-const startDate=addDays(0),endDate=addDays(15),dir=new URL("../data/multi-source-course-forecasts/",import.meta.url);\nconst runStamp=new Date().toISOString().replace(/[:.]/g,"-");\nconst historyDir=new URL("history/"+startDate+"/",dir);\nawait fs.mkdir(historyDir,{recursive:true});
+const startDate=addDays(0),endDate=addDays(15),dir=new URL("../data/multi-source-course-forecasts/",import.meta.url);
+const runStamp=new Date().toISOString().replace(/[:.]/g,"-");
+const historyDir=new URL("history/"+startDate+"/",dir);
+await fs.mkdir(historyDir,{recursive:true});
 await fs.mkdir(dir,{recursive:true});
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),results=[];
 for(let i=0;i<selected.length;i+=3){
@@ -20,7 +23,8 @@ for(let i=0;i<selected.length;i+=3){
   const names=["visualCrossing","foreca"],sources={},errors={};
   outcomes.forEach((x,j)=>{if(x.status==="fulfilled")sources[names[j]]=x.value;else errors[names[j]]=String(x.reason?.message||x.reason)});
   const output={schemaVersion:1,course:{id:selectedCourse.id,name:selectedCourse.name,countryCode:selectedCourse.countryCode,subregionId:selectedCourse.subregionId,latitude:selectedCourse.latitude,longitude:selectedCourse.longitude,timezone:selectedCourse.timezone},generatedAt:new Date().toISOString(),range:{startDate,endDate},sources,comparison:buildMultiSourceComparison(sources),errors,sourceCount:Object.keys(sources).length};
-  const serialized=JSON.stringify(output,null,2)+"\n";
+  const serialized=JSON.stringify(output,null,2)+"
+";
   await fs.writeFile(new URL(selectedCourse.id+".json",dir),serialized);
   await fs.writeFile(new URL(selectedCourse.id+"-"+runStamp+".json",historyDir),serialized);
   return {courseId:selectedCourse.id,countryCode:selectedCourse.countryCode,subregionId:selectedCourse.subregionId,sourceCount:output.sourceCount,vcRows:sources.visualCrossing?.hourly?.length||0,foreca3hRows:sources.foreca?.threeHourly?.length||0,errors};
@@ -29,7 +33,9 @@ for(let i=0;i<selected.length;i+=3){
  if(i+3<selected.length)await sleep(1200);
 }
 const summary={schemaVersion:1,generatedAt:new Date().toISOString(),range:{startDate,endDate},requestedCourseId:requestedId,total:selected.length,success:results.filter(x=>x.sourceCount===2).length,partial:results.filter(x=>x.sourceCount===1).length,failed:results.filter(x=>x.sourceCount===0).length,results};
-await fs.writeFile(new URL("multi-source-refresh-summary.json",dir),JSON.stringify(summary,null,2)+"\n");
-await fs.writeFile(new URL("summary-"+runStamp+".json",historyDir),JSON.stringify(summary,null,2)+"\n");
+await fs.writeFile(new URL("multi-source-refresh-summary.json",dir),JSON.stringify(summary,null,2)+"
+");
+await fs.writeFile(new URL("summary-"+runStamp+".json",historyDir),JSON.stringify(summary,null,2)+"
+");
 console.log("FINAL "+JSON.stringify({total:summary.total,success:summary.success,partial:summary.partial,failed:summary.failed}));
 if(summary.success===0)process.exitCode=1;
