@@ -5,7 +5,7 @@ import {fetchCourseForecast} from "./weather-api.js";
 import {fetchCourseSeasonalForecast,fetchCourseHistoricalMonthlyClimate,fetchCourseHistoricalWeekNormals} from "./long-range-api.js?v=era5-static-80-region-r7";
 import {buildDailyClimateOutlook} from "./daily-climate-outlook.js";
 import {buildFiveDayWindows,pickRecommendedFiveDayWindows} from "./recommendation-windows.js";
-import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric} from "./monthly-weather-summary.js";
+import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric,medianAvailableMetric} from "./monthly-weather-summary.js";
 import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
@@ -923,7 +923,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   if(closure)return {date,valid:true,grade:3,status:"冬季休場",playable:false,winterClosure:true,winterClosureCourse:closure.courseName,winterClosureStartDate:closure.startDate,winterClosureEndDate:closure.endDate,chance:null,amount:null,highTemp:null,lowTemp:null,freezingRisk:false,snowfall:null,snowDepth:null,snowAdjusted:false,source:"官方球場休場公告"};
   // Resolve each metric independently: a partially populated source must not
   // block a valid value from the next-best source.
-  const actualChance=mean(actual,"prob"),actualAmount=mean(actual,"rain"),actualHigh=mean(actual,"high"),actualLow=mean(actual,"low");
+  const actualChance=medianAvailableMetric(actual.map(x=>x.prob)),actualAmount=medianAvailableMetric(actual.map(x=>x.rain)),actualHigh=medianAvailableMetric(actual.map(x=>x.high)),actualLow=medianAvailableMetric(actual.map(x=>x.low));
   const seasonalChance=mean(seasonal,"rainChanceEstimate"),seasonalAmount=mean(seasonal,"rainEstimate"),seasonalHigh=mean(seasonal,"highEstimate"),seasonalLow=mean(seasonal,"lowEstimate");
   const historicalChance=mean(historical,"rainFrequency"),historicalAmount=mean(historical,"rainMean"),historicalHigh=mean(historical,"highMean"),historicalLow=mean(historical,"lowMean");
   const rainChance=firstAvailableMetric(actualChance,seasonalChance,historicalChance);
