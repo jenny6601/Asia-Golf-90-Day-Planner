@@ -699,7 +699,7 @@ async function openMonthlyDateSevenDayReport(host,group,month,seasonalRecords,hi
  finally{loading.remove()}
  host.scrollIntoView({behavior:"smooth",block:"start"});
 }
-async async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historicalRecords,openWeekAnalysis=false){
+async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historicalRecords,openWeekAnalysis=false){
  let monthlyDailyAssessmentForWeeks=[];
  const host=$("region-report");host.replaceChildren();
  const back=()=>renderRegionMonths(group.country,group.rootRegion,group.months||monthOptions(),group.courses,group.subregion||"");
