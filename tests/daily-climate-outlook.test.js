@@ -149,3 +149,31 @@ test("D46-D90 interpolates monthly anomalies smoothly between monthly midpoints"
  assert.equal(jan.seasonal.weeklyWeight,0);
  assert.equal(feb.seasonal.weeklyWeight,0);
 });
+
+
+test("uncertainty envelopes widen with lead time and remain distinct from forecast confidence",()=>{
+ const rows=buildDailyClimateOutlook({},[
+  history("2026-12-13",{highStd:1.5,lowStd:1.2,rainP10:0.2,rainP90:8}),
+  history("2027-02-23",{highStd:1.5,lowStd:1.2,rainP10:0.2,rainP90:8})
+ ],today,90);
+ const near=rows.find(row=>row.lead===17);
+ const far=rows.find(row=>row.lead===90);
+ assert.equal(near.temperatureUncertainty.wideningFactor,1);
+ assert.equal(far.temperatureUncertainty.wideningFactor,1.5);
+ assert.ok((far.temperatureUncertainty.high.high-far.temperatureUncertainty.high.low) >
+  (near.temperatureUncertainty.high.high-near.temperatureUncertainty.high.low));
+ assert.equal(near.rainP10Estimate,0.2);
+ assert.equal(near.rainP90Estimate,8);
+ assert.match(near.temperatureUncertainty.method,/not_calibrated_forecast_interval/);
+ assert.match(near.confidenceScoreMeaning,/不代表經驗證/);
+});
+
+test("uncertainty bounds stay null when historical spread is unavailable",()=>{
+ const row=buildDailyClimateOutlook({},[
+  history("2026-12-13",{highStd:null,lowStd:null,rainP10:null,rainP90:null})
+ ],today,90).find(item=>item.lead===17);
+ assert.equal(row.temperatureUncertainty.high,null);
+ assert.equal(row.temperatureUncertainty.low,null);
+ assert.equal(row.rainP10Estimate,null);
+ assert.equal(row.rainP90Estimate,null);
+});
