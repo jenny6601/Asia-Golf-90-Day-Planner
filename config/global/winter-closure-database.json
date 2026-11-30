@@ -69,14 +69,24 @@
       "sourceType": "official_operator",
       "sourceUrl": "https://www.appi.co.jp/agc-reopen-nov14-2026/",
       "sourceNote": "官方公告 2026/11/15 為本季最後營業日；下一季開放日尚未公告。"
+    },
+    {
+      "id": "JP-AOMORI-CC-2026-27",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-AOMORI-AKITA",
+      "courseId": "jp-aomori-cc",
+      "courseName": "Aomori Country Club",
+      "startDate": "2026-11-30",
+      "endDate": null,
+      "reopenDate": null,
+      "status": "confirmed_reopen_pending",
+      "scope": "representative_course",
+      "sourceType": "official_operator",
+      "sourceUrl": "https://www.acc-gl.co.jp/information/完全クローズのお知らせ-3/",
+      "sourceNote": "官方公告 2026/11/29 結束令和8年度營業；因此 11/30 起列為休場。2027 重新開放日期未公告，不預填日期。"
     }
   ],
   "pendingRegions": [
-    {
-      "countryCode": "JP",
-      "subregionId": "JP-THK-AOMORI-AKITA",
-      "reason": "尚未取得此分區代表球場 2026–27 明確休場日期；不以其他青森球場日期代替。"
-    },
     {
       "countryCode": "JP",
       "subregionId": "JP-THK-MIYAGI-SENDAI",
