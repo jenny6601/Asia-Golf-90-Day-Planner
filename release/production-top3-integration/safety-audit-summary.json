@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "source": {
+    "workflowRunId": 46326007756,
+    "artifactId": 15336181127,
+    "artifactName": "latest-80-region-safety-veto-audit"
+  },
+  "scope": {
+    "countries": 8,
+    "regions": 80,
+    "recommendedDaysChecked": 1602
+  },
+  "results": {
+    "totalRecommendations": 534,
+    "missingSafetyEvidence": 0,
+    "freezingViolations": 0,
+    "snowViolations": 0
+  },
+  "rules": {
+    "minimumTemperatureAtOrBelowZeroCelsius": "veto-all-eight-countries",
+    "forecastSnowfall": "veto-japan-and-korea-only"
+  }
+}
