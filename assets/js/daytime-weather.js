@@ -93,12 +93,12 @@ export function summarizeDaytimeHourly(records, {date, startHour = 9, endHour = 
 
 export function selectForecaDaytimeIntervals(records, {date, startHour = 9, endHour = 15} = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
   const startWindow = startHour * 60;
   const endWindow = endHour * 60;
   return records.filter(record => {
     if (record?.precipitationAccumulationPeriodHours !== 3 || typeof record.time !== "string") return false;
-    const match = record.time.match(/^(\\d{4}-\\d{2}-\\d{2})T(\\d{2}):(\\d{2})/);
+    const match = record.time.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
     if (!match || match[1] !== date) return false;
     const end = Number(match[2]) * 60 + Number(match[3]);
     const start = end - 180;
@@ -107,7 +107,7 @@ export function selectForecaDaytimeIntervals(records, {date, startHour = 9, endH
 }
 
 export function formatForecaIntervalLabel(timestamp) {
-  const match = String(timestamp ?? "").match(/T(\\d{2}):(\\d{2})/);
+  const match = String(timestamp ?? "").match(/T(\d{2}):(\d{2})/);
   if (!match) return "—";
   const end = Number(match[1]) * 60 + Number(match[2]);
   const start = end - 180;
