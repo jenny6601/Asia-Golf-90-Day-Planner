@@ -1,0 +1,56 @@
+name: Eight-Country Daily Forecast Archive
+
+# GitHub scheduled workflows run from the repository's default branch.
+# The actual application code and archive data remain on the development branch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 20 * * *" # 04:30 Asia/Taipei
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eight-country-daily-forecast-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run unit tests
+        run: npm test
+      - name: Collect daily and seasonal forecasts for 75 non-Okinawa regions
+        run: node scripts/archive-eight-country-daily-forecasts.mjs
+      - name: Commit complete daily forecast snapshot to development branch
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/eight-country-forecast-snapshots/
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "Archive eight-country daily forecast snapshot"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          fi
+      - name: Upload snapshot for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eight-country-daily-forecast-snapshot
+          path: data/eight-country-forecast-snapshots/
+          if-no-files-found: warn
+          retention-days: 90
