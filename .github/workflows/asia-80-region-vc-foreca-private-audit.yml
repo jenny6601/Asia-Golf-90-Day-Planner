@@ -26,18 +26,30 @@ jobs:
           points = load_representative_points("config/global/weather-subregions.json")
           print({"regions": len(points), "countries": sorted({p["country_code"] for p in points})})
           PY
-      - name: Collect Visual Crossing, Foreca and Open-Meteo daytime forecasts
+      - name: Collect Visual Crossing, Foreca and Open-Meteo forecasts
         env:
           VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
           FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
           ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca,open_meteo
         run: python scripts/collect_asia_short_range_sources.py config/global/weather-subregions.json /tmp/asia-short-range-sources
-      - name: Compare matched local daytime timestamps
-        run: python scripts/compare_asia_short_range_sources.py /tmp/asia-short-range-sources
+      - name: Compare providers only when all three cover all 80 regions
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          root = pathlib.Path("/tmp/asia-short-range-sources")
+          coverage = json.loads((root / "coverage-report.json").read_text())
+          if coverage.get("all_providers_complete"):
+              subprocess.run([sys.executable, "scripts/compare_asia_short_range_sources.py", str(root)], check=True)
+          else:
+              print("Provider coverage incomplete; agreement comparison skipped. Coverage report will still be uploaded.")
+          PY
       - name: Upload aggregate audit only
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: asia-80-region-daytime-provider-agreement
-          path: /tmp/asia-short-range-sources/three-source-agreement-report.json
+          name: asia-80-region-daytime-provider-audit
+          path: |
+            /tmp/asia-short-range-sources/coverage-report.json
+            /tmp/asia-short-range-sources/three-source-agreement-report.json
           retention-days: 3
-          if-no-files-found: error
+          if-no-files-found: warn
