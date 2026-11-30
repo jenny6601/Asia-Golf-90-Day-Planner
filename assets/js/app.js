@@ -562,7 +562,6 @@ function renderSubregionMenu(country,region){
 }
 
 function initClimateExplorer(){
- mountValidationPanel($("validation-panel"));
  const overview=$("asia-overview"),cc=$("climate-country");
  for(const c of S.directory.countries){
   const count=S.directory.courses.filter(x=>x.countryCode===c.code&&x.enabled&&Number.isFinite(x.latitude)&&Number.isFinite(x.longitude)).length;
@@ -1246,5 +1245,27 @@ async function initDepartureCalendar(){
  prev.addEventListener("click",()=>{const d=new Date(month+"T12:00:00Z");d.setUTCMonth(d.getUTCMonth()-1);month=d.toISOString().slice(0,7)+"-01";draw()});next.addEventListener("click",()=>{const d=new Date(month+"T12:00:00Z");d.setUTCMonth(d.getUTCMonth()+1);month=d.toISOString().slice(0,7)+"-01";draw()});cancel.addEventListener("click",()=>overlay.remove());confirm.addEventListener("click",()=>{input.value=shown;overlay.remove()});overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove()});draw()};
  input.addEventListener("click",open);
 }
-async function init(){try{S.directory=await fetchAsiaGolfDirectory();fillCountries();initClimateExplorer();const t=today();$("departure").min=t;$("departure").max=add(t,89);$("departure").value=t;initDepartureCalendar();$("country").addEventListener("change",fillRegions);$("region").addEventListener("change",fillCourses);$("course").addEventListener("change",()=>{S.course=S.directory.courses.find(c=>c.id===$("course").value);$("run").disabled=!S.course});$("run").addEventListener("click",run);setStatus("請選擇出發日期及球場。")}catch(e){console.error("Asia Golf Climate initialization failed:",e);const status=$("climate-status");if(status){status.hidden=false;status.textContent="系統初始化失敗："+(e?.message||String(e))+"；請重新整理，若持續發生請回報此訊息。"}const validation=$("validation-panel");if(validation&&!validation.querySelector(".validation-disclosure"))mountValidationPanel(validation);setStatus("球場清單讀取失敗："+(e?.message||String(e)))}}
+async function init(){
+ const validation=$("validation-panel"),status=$("climate-status");
+ if(status){status.hidden=false;status.textContent="正在載入亞洲八國球場與分區資料…"}
+ if(validation)mountValidationPanel(validation).catch(error=>console.error("Validation panel initialization failed:",error));
+ try{
+  let timeoutId;
+  try{
+   S.directory=await Promise.race([
+    fetchAsiaGolfDirectory(),
+    new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("球場資料載入逾時（20 秒）。請檢查網路或資料檔案路徑。")),20000)})
+   ]);
+  }finally{clearTimeout(timeoutId)}
+  fillCountries();initClimateExplorer();
+  const t=today();$("departure").min=t;$("departure").max=add(t,89);$("departure").value=t;initDepartureCalendar();
+  $("country").addEventListener("change",fillRegions);$("region").addEventListener("change",fillCourses);
+  $("course").addEventListener("change",()=>{S.course=S.directory.courses.find(c=>c.id===$("course").value);$("run").disabled=!S.course});
+  $("run").addEventListener("click",run);setStatus("請選擇出發日期及球場。");
+ }catch(e){
+  console.error("Asia Golf Climate initialization failed:",e);
+  if(status){status.hidden=false;status.textContent="系統初始化失敗："+(e?.message||String(e))+"；驗證報告仍可獨立查看。"}
+  setStatus("球場清單讀取失敗："+(e?.message||String(e)));
+ }
+}
 init();
