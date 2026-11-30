@@ -133,7 +133,7 @@ def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> di
         raise ValueError(f"VC coverage insufficient: {len(normalized)} dates / {count} hourly rows")
     return {
         "source_id": "VISUAL_CROSSING", "subregion_id": point["subregion_id"],
-        "timezone": payload.get("timezone") or point["timezone"],
+        "timezone": point["timezone"], "provider_timezone": payload.get("timezone"),
         "resolved_address": payload.get("resolvedAddress"),
         "date_count": len(normalized), "hour_count": count, "days": normalized,
     }
@@ -159,7 +159,7 @@ def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
         raise ValueError(f"Foreca coverage insufficient: {len(three_hourly)} three-hourly / {len(daily)} daily rows")
     return {
         "source_id": "FORECA", "subregion_id": point["subregion_id"],
-        "timezone": point["timezone"], "temporal_resolution": "3-hourly",
+        "timezone": point["timezone"], "provider_timezone": point["timezone"], "temporal_resolution": "3-hourly",
         "three_hourly_count": len(three_hourly),
         "daily_count": len(daily), "three_hourly": three_hourly, "daily": daily,
     }
@@ -202,7 +202,7 @@ def fetch_open_meteo(point: dict, api_key: str = "", request=request_json) -> di
         })
     return {
         "source_id": "OPEN_METEO", "subregion_id": point["subregion_id"],
-        "timezone": payload.get("timezone") or point["timezone"],
+        "timezone": point["timezone"], "provider_timezone": payload.get("timezone"),
         "latitude": payload.get("latitude"), "longitude": payload.get("longitude"),
         "hour_count": len(rows), "hourly": rows
     }
