@@ -217,7 +217,7 @@ def collect(points: list[dict], provider: str, api_key: str, fetcher) -> dict:
             try:
                 results[point["subregion_id"]] = future.result()
             except Exception as exc:
-                errors.append({"subregion_id": point["subregion_id"], "error": str(exc)})
+                errors.append({"subregion_id": point["subregion_id"], "error_type": type(exc).__name__})
     return {
         "schema_version": 1, "provider": provider,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -257,9 +257,16 @@ def main() -> None:
         summary = {k: report[k] for k in ("provider", "expected_regions", "successful_regions", "failed_regions", "generated_at")}
         summaries.append(summary)
         print(json.dumps(summary, ensure_ascii=False))
-        if report["successful_regions"] != 80:
-            raise SystemExit(f"{provider} incomplete; do not consume partial provider coverage")
+    coverage = {
+        "schema_version": 1,
+        "scope": "eight-countries-80-regional-representative-points",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "providers": summaries,
+        "all_providers_complete": all(x["successful_regions"] == 80 and x["failed_regions"] == 0 for x in summaries),
+    }
     (output / "summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output / "coverage-report.json").write_text(json.dumps(coverage, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"coverage_report": str(output / "coverage-report.json"), "all_providers_complete": coverage["all_providers_complete"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
