@@ -128,3 +128,13 @@ test("the other six countries do not require a snow weather code",()=>{
   assert.equal(hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:4,weatherCodes:[null],actualForecast:true}),true,countryCode);
  }
 });
+
+test("positive snowfall amount triggers Japan and Korea safety override",()=>{
+ assert.equal(assessEnvironmentalUnsuitability({countryCode:"JP",lowTemp:4,snowfall:0.1}).snowRisk,true);
+ assert.equal(assessEnvironmentalUnsuitability({countryCode:"KR",lowTemp:4,snowfall:0.1}).unsuitable,true);
+ assert.equal(assessEnvironmentalUnsuitability({countryCode:"TH",lowTemp:4,snowfall:0.1}).snowRisk,false);
+});
+test("zero and subzero daily minimum temperatures are unsuitable",()=>{
+ assert.equal(assessEnvironmentalUnsuitability({countryCode:"JP",lowTemp:0}).freezingRisk,true);
+ assert.equal(assessEnvironmentalUnsuitability({countryCode:"ID",lowTemp:-0.1}).unsuitable,true);
+});
