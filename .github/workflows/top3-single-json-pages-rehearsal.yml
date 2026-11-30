@@ -43,6 +43,11 @@ jobs:
         run: |
           set -euo pipefail
           TARGET='asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json'
+          # GitHub Pages artifacts are wrapped as artifact.tar; unpack before file-level comparison.
+          if [ -f /tmp/pages-baseline/artifact.tar ]; then
+            mkdir -p /tmp/pages-baseline/site
+            tar -xf /tmp/pages-baseline/artifact.tar -C /tmp/pages-baseline/site
+          fi
           EXPECTED_BASELINE='239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527'
           EXPECTED_CANDIDATE='6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8'
 
