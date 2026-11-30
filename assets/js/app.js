@@ -1,6 +1,6 @@
 import { summarizeDaytimeHourly, summarizeForecaThreeHourlyDaytime, selectForecaDaytimeIntervals, formatForecaIntervalLabel } from "./daytime-weather.js";
 
-const DATA_URL = "https://raw.githubusercontent.com/jenny6601/Asia-Golf-90-Day-Planner/asia-forecast-data/data/short-range-80-regions.json";
+const DATA_URL = "./data/short-range-80-regions.json";
 const catalogResponse = await fetch(new URL("../../config/global/weather-subregions.json", import.meta.url));
 if (!catalogResponse.ok) throw new Error(`無法讀取八國分區目錄：HTTP ${catalogResponse.status}`);
 const catalog = await catalogResponse.json();
