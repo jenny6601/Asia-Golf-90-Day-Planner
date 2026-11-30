@@ -22,8 +22,8 @@ test("Japan and Korea daily cards show snow only when evidence is available",asy
 
 test("empty recommendation dates use the compact no-result label",async()=>{
  const source=await readFile(new URL("../assets/js/app.js",import.meta.url),"utf8");
- assert.match(source,/const datesText=best\.length\?best\.map\(x=>Number\(x\.date\.slice\(8,10\)\)+"日"\)\.join\("、"\):"無"/);
- assert.match(source,/:playableDates\.length\?playableDates\.map\(x=>Number\(x\.slice\(8,10\)\)\+"日"\)\.join\("、"\):"無"/);
+ assert.ok(source.includes('const datesText=best.length?best.map(x=>Number(x.date.slice(8,10))+"日").join("、"):"無"'));
+ assert.ok(source.includes('const allPlayableDatesText=playableDates.length?playableDates.map(x=>Number(x.slice(8,10))+"日").join("、"):"無"'));
  assert.match(source,/:preferredWindow\?Number\(preferredWindow\.days\[0\]\.date\.slice\(5,7\)\)/);
  assert.match(source,/const modelDescription="資料不足"/);
  assert.doesNotMatch(source,/最低溫 ≤0°C｜不適打/);
