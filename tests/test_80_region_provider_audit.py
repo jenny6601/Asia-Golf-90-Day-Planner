@@ -56,7 +56,7 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 90)
         self.assertEqual(kr["status"], "incomplete")
         self.assertIsNone(kr["daytime_rainfall_mm"])
-        self.assertIsNone(kr["daytime_three_hour_probability_reference_pct")
+        self.assertIsNone(kr["daytime_three_hour_probability_reference_pct"])
 
 
 if __name__ == "__main__":
