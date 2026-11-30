@@ -248,7 +248,7 @@ def build_foreca_daytime_precipitation(doc):
             "timezone": region.get("timezone"),
             "temporal_resolution": "3-hourly",
             "daytime_window": "09:00-15:00",
-            "aggregation_policy": "Only sum precipitation when 3-hour intervals exactly cover 06:00-18:00; otherwise report overlapping interval references without a daytime total.",
+            "aggregation_policy": "Only sum precipitation when 3-hour intervals exactly cover 09:00-15:00; otherwise report overlapping interval references without a daytime total.",
             "source_row_count": len(source_rows),
             "source_first_timestamp": min(source_times) if source_times else None,
             "source_last_timestamp": max(source_times) if source_times else None,
@@ -274,7 +274,7 @@ def build_report(root: str | Path):
         "schema_version": 2,
         "scope": "80 regions; local daytime 09:00-15:00 (end exclusive); exact matching timestamps only",
         "interpretation": "Provider agreement only, not forecast accuracy. Temperature, feels-like, humidity and wind are compared at exact shared timestamps; Foreca contributes 3-hourly timestamp samples, not hourly precipitation probabilities.",
-        "timestamp_policy": "Normalize timestamp formatting only; keep each region IANA timezone; filter local timestamps [06:00,18:00); compare condition samples only at exact shared timestamps; do not shift timezones or interpolate missing values.",
+        "timestamp_policy": "Normalize timestamp formatting only; keep each region IANA timezone; filter local timestamps [09:00,15:00); compare condition samples only at exact shared timestamps; do not shift timezones or interpolate missing values.",
         "precipitation_amount_comparison": "excluded_pending_accumulation_window_semantics",
         "sources": {
             source: {
