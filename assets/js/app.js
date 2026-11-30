@@ -214,7 +214,7 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
     : "本週資料以歷史同期統計為主，以下只能反映季節氣候傾向，不能視為實際七天天氣預報。";
    assessment.append(node("p",overview));
    const suitability=node("div",undefined,"departure-suitability-list");
-   const teeHour=Number($("tee").value||10);
+   const teeHour=9;
    const hourly=S.forecast?.courses?.find(x=>x.course.id===course.id)?.hourly;
    rows.slice(1,4).forEach((r,idx)=>{
     const historicalDay=!r.actual;
@@ -319,7 +319,7 @@ async function renderDepartureDayDetails(host,course,row,departureDate){
   forecast=result.courses?.find(x=>x.course.id===course.id);
  }
  if(!forecast?.hourly?.time?.length){card.append(node("p","球場逐時預報資料尚未取得，請稍後重試。","risk-summary"));return}
- const hourly=forecast.hourly,teeHour=Number($("tee").value||10),endHour=teeHour+6,indices=hourly.time.map((t,i)=>String(t).slice(0,10)===row.date&&Number(String(t).slice(11,13))>=teeHour&&Number(String(t).slice(11,13))<endHour?i:-1).filter(i=>i>=0);
+ const hourly=forecast.hourly,teeHour=9,endHour=15,indices=hourly.time.map((t,i)=>String(t).slice(0,10)===row.date&&Number(String(t).slice(11,13))>=teeHour&&Number(String(t).slice(11,13))<endHour?i:-1).filter(i=>i>=0);
  if(!indices.length){card.append(node("p",`此日期未取得 ${String(teeHour).padStart(2,"0")}:00–${String(endHour).padStart(2,"0")}:00 逐時預報。`,"risk-summary"));return}
  const records=indices.map(i=>({
   time:String(hourly.time[i]).slice(11,16),
@@ -1259,9 +1259,9 @@ async function renderSelectedWeekHourlyPage(host,group,week,records,month,date,c
  const renderCourse=()=>{
   detail.replaceChildren();
   const forecast=available.find(f=>f.course.id===selector.value)||available[0];
-  const teeHour=Number($("tee")?.value||10);
+  const teeHour=9;
   const hourlyRecords=makeSelectedWeekHourlyRecords(forecast,date,teeHour);
-  if(!hourlyRecords.length){detail.append(node("p","此球場在所選日期沒有 "+String(teeHour).padStart(2,"0")+":00 起六小時的逐時資料。","risk-summary"));return}
+  if(!hourlyRecords.length){detail.append(node("p","此球場在所選日期沒有 09:00–15:00 的完整逐時資料。","risk-summary"));return}
   const note=node("p","已選日期："+date+"｜球場："+forecast.course.name+"｜開球時間："+String(teeHour).padStart(2,"0")+":00（顯示開球後六小時）","data-note");
   detail.append(note);
   renderTaiwanPwaHourly(detail,forecast.course,date,hourlyRecords);
