@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.collect_asia_short_range_sources import load_representative_points, collect
-from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map, build_foreca_daytime_precipitation, compare_pair
+from scripts.compare_asia_short_range_sources import canonical_local_hour, timestamp_map, build_foreca_daytime_precipitation, compare_pair
 
 
 class UnifiedProviderAuditTests(unittest.TestCase):
@@ -32,8 +32,8 @@ class UnifiedProviderAuditTests(unittest.TestCase):
             {"time": "2026-12-01T06:00", "temperature": 2},
             {"time": "2026-12-01T09:00", "temperature": 4},
         ]}
-        self.assertEqual(list(hourly_map(vc, "VISUAL_CROSSING")), ["2026-12-01T06:00"])
-        self.assertEqual(list(hourly_map(foreca, "FORECA")), ["2026-12-01T06:00", "2026-12-01T09:00"])
+        self.assertEqual(list(timestamp_map(vc, "VISUAL_CROSSING")), ["2026-12-01T06:00"])
+        self.assertEqual(list(timestamp_map(foreca, "FORECA")), ["2026-12-01T06:00", "2026-12-01T09:00"])
 
     def test_foreca_three_hour_rain_uses_end_times_and_requires_all_four_periods(self):
         doc = {"provider": "Foreca", "generated_at": "2026-12-01T00:00:00Z", "regions": {
