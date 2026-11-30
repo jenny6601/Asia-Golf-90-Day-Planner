@@ -48,6 +48,34 @@ function monthlySignal(monthly, date) {
     sunshineAnomaly: get("sunshine_duration_anomaly")
   };
 }
+function shiftMonth(date, offset) {
+  const d = new Date(date.slice(0, 7) + "-15T12:00:00Z");
+  d.setUTCMonth(d.getUTCMonth() + offset);
+  return d.toISOString().slice(0, 10);
+}
+function interpolatedMonthlySignal(monthly, date) {
+  const current = monthlySignal(monthly, date);
+  if (!current) return null;
+  const dayOfMonth = Number(date.slice(8, 10));
+  const useNext = dayOfMonth >= 15;
+  const neighborDate = shiftMonth(date, useNext ? 1 : -1);
+  const neighbor = monthlySignal(monthly, neighborDate);
+  if (!neighbor) return current;
+  const anchor = new Date(date.slice(0, 7) + "-15T12:00:00Z").getTime();
+  const neighborAnchor = new Date(neighborDate.slice(0, 7) + "-15T12:00:00Z").getTime();
+  const target = Date.parse(date + "T12:00:00Z");
+  const t = useNext
+    ? clamp((target - anchor) / (neighborAnchor - anchor), 0, 1)
+    : clamp((target - neighborAnchor) / (anchor - neighborAnchor), 0, 1);
+  const keys = ["precipitationMean","precipitationAnomaly","temperatureAnomaly","windMean","windAnomaly","cloudAnomaly","sunshineAnomaly"];
+  const result = {};
+  for (const key of keys) {
+    const a = current[key];
+    const b = neighbor[key];
+    result[key] = finite(a) && finite(b) ? (useNext ? a + (b - a) * t : b + (a - b) * t) : finite(a) ? a : finite(b) ? b : null;
+  }
+  return result;
+}
 function weeklySignal(weekly, date) {
   const hit = indexedSignal(weekly, date);
   if (!hit) return null;
@@ -177,7 +205,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const date = addDays(today, lead);
     const h = history.get(date) || {};
     const w = lead <= 44 ? weeklySignal(weekly, date) : null;
-    const m = monthlySignal(monthly, date);
+    const m = day >= 46 ? interpolatedMonthlySignal(monthly, date) : monthlySignal(monthly, date);
     const samples = finite(h.sampleYears) ? h.sampleYears : 0;
     const rainSamples = finite(h.rainSampleYears) ? h.rainSampleYears : samples;
     const tempSamples = finite(h.temperatureSampleYears) ? h.temperatureSampleYears : samples;
