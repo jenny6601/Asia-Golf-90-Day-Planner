@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from scripts.collect_asia_short_range_sources import load_representative_points
-from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map
+from scripts.compare_asia_short_range_sources import canonical_local_hour, hourly_map, build_foreca_daytime_precipitation
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +33,30 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         ]}
         self.assertEqual(list(hourly_map(vc, "VISUAL_CROSSING")), ["2026-12-01T06:00"])
         self.assertEqual(list(hourly_map(foreca, "FORECA")), ["2026-12-01T06:00", "2026-12-01T09:00"])
+
+    def test_foreca_three_hour_rain_uses_end_times_and_requires_all_four_periods(self):
+        doc = {"provider": "Foreca", "generated_at": "2026-12-01T00:00:00Z", "regions": {
+            "JP-TEST": {"timezone": "Asia/Tokyo", "three_hourly": [
+                {"time": "2026-12-01T09:00+09:00", "precipAccum": 0.1, "precipProb": 10},
+                {"time": "2026-12-01T12:00+09:00", "precipAccum": 0.2, "precipProb": 30},
+                {"time": "2026-12-01T15:00+09:00", "precipAccum": 0.3, "precipProb": 60},
+                {"time": "2026-12-01T18:00+09:00", "precipAccum": 0.4, "precipProb": 90},
+            ]},
+            "KR-TEST": {"timezone": "Asia/Seoul", "three_hourly": [
+                {"time": "2026-12-01T09:00+09:00", "precipAccum": 0.1, "precipProb": 10},
+                {"time": "2026-12-01T12:00+09:00", "precipAccum": 0.2, "precipProb": 30},
+                {"time": "2026-12-01T15:00+09:00", "precipAccum": 0.3, "precipProb": 60},
+            ]},
+        }}
+        result = build_foreca_daytime_precipitation(doc)
+        jp = result["regions"]["JP-TEST"]["days"][0]
+        kr = result["regions"]["KR-TEST"]["days"][0]
+        self.assertEqual(jp["interval_end_hours"], [9, 12, 15, 18])
+        self.assertEqual(jp["daytime_rainfall_mm"], 1.0)
+        self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 90)
+        self.assertEqual(kr["status"], "incomplete")
+        self.assertIsNone(kr["daytime_rainfall_mm"])
+        self.assertIsNone(kr["daytime_three_hour_probability_reference_pct")
 
 
 if __name__ == "__main__":
