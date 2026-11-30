@@ -1,0 +1,35 @@
+name: Monthly Top 3 preview browser smoke test
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - "preview/app-data-preview/**"
+      - "assets/js/monthly-top3-*.js"
+      - "public/data/asia-80-region-monthly-top3-display-policy.json"
+      - "config/global/weather-subregions.json"
+      - "tests/monthly-top3-preview-browser-smoke.mjs"
+      - ".github/workflows/monthly-top3-preview-browser-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Exercise all 80 regions and published months in Chromium
+        run: node tests/monthly-top3-preview-browser-smoke.mjs
