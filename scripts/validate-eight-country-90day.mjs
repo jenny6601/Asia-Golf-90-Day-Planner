@@ -10,6 +10,7 @@ const countryOrder=["JP","KR","CN","VN","TH","MY","SG","ID"];
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const add=(date,n)=>new Date(Date.parse(date+"T12:00:00Z")+n*86400000).toISOString().slice(0,10);
 const finite=x=>typeof x==="number"&&Number.isFinite(x);
+const median=values=>{const sorted=values.filter(finite).sort((a,b)=>a-b);if(!sorted.length)return null;const mid=Math.floor(sorted.length/2);return sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;};
 const referenceDate=today();
 const dates=Array.from({length:74},(_,i)=>add(referenceDate,16+i)); // D17-D90
 const fetchWithTimeout=async(url,options={})=>{
@@ -67,6 +68,8 @@ for(const subregion of liveSubregions){
    fetchCourseHistoricalWeekNormals(representativeCourse,dates,fetchWithTimeout)
   ]);
   const actualDaily=shortForecast.courses?.[0]?.daily||{};
+  let multiSourceSnapshot=null;
+  try{multiSourceSnapshot=JSON.parse(await fs.readFile(new URL("../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),"utf8"));}catch{}
   const estimates=buildDailyClimateOutlook(seasonal,history.days,referenceDate,90);
   const summarize=rows=>({
    days:rows.length,
@@ -102,10 +105,13 @@ for(const subregion of liveSubregions){
     const lead=Math.round((Date.parse(date+"T12:00:00Z")-Date.parse(referenceDate+"T12:00:00Z"))/86400000);
     if(lead>=0&&lead<=15){
      const i=(actualDaily.time||[]).indexOf(date);
-     if(i>=0){
-      const classification=classifyMonthlyDay({rainFrequency:actualDaily.precipitation_probability_max?.[i],rainAmount:actualDaily.precipitation_sum?.[i],highTemp:actualDaily.temperature_2m_max?.[i]});
-      return classification?{date,grade:classification.grade}:null;
-     }
+     const vc=multiSourceSnapshot?.sources?.visualCrossing?.daily?.find(x=>x.date===date);
+     const foreca=multiSourceSnapshot?.sources?.foreca?.daily?.find(x=>x.date===date);
+     const rainFrequency=median([i>=0?actualDaily.precipitation_probability_max?.[i]:null,vc?.precipitationProbability,foreca?.precipitationProbability]);
+     const rainAmount=median([i>=0?actualDaily.precipitation_sum?.[i]:null,vc?.precipitation,foreca?.precipitation]);
+     const highTemp=median([i>=0?actualDaily.temperature_2m_max?.[i]:null,vc?.high,foreca?.high]);
+     const classification=classifyMonthlyDay({rainFrequency,rainAmount,highTemp});
+     return classification?{date,grade:classification.grade,sourceCount:[i>=0?actualDaily.precipitation_sum?.[i]:null,vc?.precipitation,foreca?.precipitation].filter(finite).length}:null;
     }
     const e=estimates.find(x=>x.date===date);
     if(lead>=16&&lead<=89&&e){
@@ -132,7 +138,7 @@ const countrySummary=countryOrder.map(code=>{
  const rows=results.filter(x=>x.countryCode===code);
  return {countryCode:code,countryNameZh:rows[0]?.countryNameZh||code,subregions:rows.length,passed:rows.filter(x=>x.pass).length,failed:rows.filter(x=>!x.pass).length,meanD17D45Coverage:rows.length?rows.reduce((s,x)=>s+(x.d17D45?.combined||0),0)/(rows.length*29):0,meanD46D90Coverage:rows.length?rows.reduce((s,x)=>s+(x.d46D90?.combined||0),0)/(rows.length*45):0};
 });
-const report={generatedAt:new Date().toISOString(),referenceDate,horizon:"D17-D90 (74 days)",scope:"All eight countries; live forecast validation covers all 80 regional representative points, including all five Okinawa subregions. Each point is paired with the Open-Meteo model forecast, ECMWF seasonal signal plus historical baseline, and the monthly VC + Foreca snapshots where available.",method:"For each representative point, validate D01-D16 with the live daily forecast, D17-D90 with ECMWF seasonal signals plus ERA5 1991-2020 same-calendar-day normals, and monthly summaries with the production per-metric fallback and production classifier. This validates data completeness and rule consistency, not forecast skill.",countrySummary,subregionResults:results,scopeCounts:{configuredSubregions:subregions.length,liveValidationSubregions:liveSubregions.length,excludedOkinawaSubregions:excludedOkinawaSubregions.length},excludedByScope:excludedOkinawaSubregions.map(x=>({countryCode:x.countryCode,subregionId:x.id,label:x.label||x.subregion||x.id})),allPass:results.length===80&&excludedOkinawaSubregions.length===0&&results.every(x=>x.pass),limitations:["ERA5 is reanalysis, not on-course observations.","ECMWF seasonal weekly/monthly fields are anomaly context, not deterministic daily forecasts.","rainChanceEstimate is adjusted historical wet-day frequency, not calibrated daily precipitation probability.","A passing data-completeness gate does not establish forecast accuracy; archived forecast-versus-observation pairs are needed for skill verification.","Monthly sample checks use the same production classifier and do not alter UI or thresholds."]};
+const report={generatedAt:new Date().toISOString(),referenceDate,horizon:"D17-D90 (74 days)",scope:"All eight countries; live forecast validation covers all 80 regional representative points, including all five Okinawa subregions. Each point is paired with the Open-Meteo model forecast, ECMWF seasonal signal plus historical baseline, and the monthly VC + Foreca snapshots where available.",method:"For each representative point, validate D01-D16 with Open-Meteo plus available Visual Crossing and Foreca daily snapshots using the production median-per-metric aggregation and classifier; validate D17-D90 with ECMWF seasonal signals plus ERA5 1991-2020 same-calendar-day normals. This validates data completeness and rule consistency, not forecast skill.",countrySummary,subregionResults:results,scopeCounts:{configuredSubregions:subregions.length,liveValidationSubregions:liveSubregions.length,excludedOkinawaSubregions:excludedOkinawaSubregions.length},excludedByScope:excludedOkinawaSubregions.map(x=>({countryCode:x.countryCode,subregionId:x.id,label:x.label||x.subregion||x.id})),allPass:results.length===80&&excludedOkinawaSubregions.length===0&&results.every(x=>x.pass),limitations:["ERA5 is reanalysis, not on-course observations.","ECMWF seasonal weekly/monthly fields are anomaly context, not deterministic daily forecasts.","rainChanceEstimate is adjusted historical wet-day frequency, not calibrated daily precipitation probability.","A passing data-completeness gate does not establish forecast accuracy; archived forecast-versus-observation pairs are needed for skill verification.","Monthly sample checks use the same production classifier and do not alter UI or thresholds."]};
 await fs.mkdir("artifacts/eight-country-validation",{recursive:true});
 await fs.writeFile("artifacts/eight-country-validation/eight-country-90day-validation.json",JSON.stringify(report,null,2));
 const lines=["# Eight-Country D17-D90 and Monthly Engine Validation","",`Generated: ${report.generatedAt}`,`Reference date (Asia/Taipei): ${referenceDate}`,"",`**Live validation:** ${results.length}/80 regional points including Okinawa; **excluded:** ${excludedOkinawaSubregions.length}; **overall:** ${report.allPass?"PASS":"FAIL"}`,"","| Country | Subregions | Passed | Failed | D17-D45 combined coverage | D46-D90 combined coverage |","|---|---:|---:|---:|---:|---:|",...countrySummary.map(x=>`| ${x.countryNameZh} | ${x.subregions} | ${x.passed} | ${x.failed} | ${(x.meanD17D45Coverage*100).toFixed(1)}% | ${(x.meanD46D90Coverage*100).toFixed(1)}% |`),"","## Per-subregion result","", "| Country | Subregion | Representative | D17-D45 | D46-D90 | Missing core fields | Error | Result |","|---|---|---|---:|---:|---:|---|---|",...results.map(x=>`| ${x.countryNameZh||x.countryCode} | ${x.subregion||x.subregionId} | ${x.representativeCourseName||"—"} | ${x.d17D45?.combined??0}/29 | ${x.d46D90?.combined??0}/45 | ${(x.total?.missingHigh||0)+(x.total?.missingLow||0)+(x.total?.missingRainAmount||0)+(x.total?.missingRainFrequency||0)} | ${(x.error||"—").replaceAll("|","/")} | ${x.pass?"PASS":"FAIL"} |`),"","## Limitations",...report.limitations.map(x=>"- "+x)];
