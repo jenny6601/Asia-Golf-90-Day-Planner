@@ -101,3 +101,27 @@ test("poor winter month verdict explains freezing and historical snowfall rather
   assert.match(result.description, /歷史同期降雪日比例約51%，降雪風險偏高/);
   assert.doesNotMatch(result.description, /明顯降雨/);
 });
+
+test("a fully closed representative course is labelled winter closure", () => {
+  const days = Array.from({ length: 28 }, (_, i) => ({
+    date: `2027-02-${String(i + 1).padStart(2, "0")}`,
+    grade: 3,
+    status: "冬季休場",
+    winterClosure: true
+  }));
+  const result = summarizeMonthlyWeather(days, "2027-02-01", days.map(day => day.date));
+  assert.equal(result.label, "冬季休場");
+  assert.equal(result.winterClosureDays, 28);
+  assert.match(result.description, /代表球場本月全月處於官方公告的冬季休場期間/);
+});
+
+test("partial winter closure is disclosed in the monthly assessment", () => {
+  const days = Array.from({ length: 10 }, (_, i) => ({
+    date: `2027-02-${String(i + 1).padStart(2, "0")}`,
+    grade: i < 4 ? 3 : 0,
+    winterClosure: i < 4
+  }));
+  const result = summarizeMonthlyWeather(days, "2027-02-01", days.map(day => day.date));
+  assert.equal(result.winterClosureDays, 4);
+  assert.match(result.description, /另有 4 天為代表球場官方冬季休場日期/);
+});
