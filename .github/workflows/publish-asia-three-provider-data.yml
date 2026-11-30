@@ -48,6 +48,8 @@ jobs:
           PY
       - name: Build sanitized public data
         run: python scripts/build_public_short_range_forecast.py /tmp/asia-short-range-sources /tmp/asia-public-data/short-range-80-regions.json
+      - name: Validate public data contract against the App catalog
+        run: python tests/test_published_forecast_contract.py /tmp/asia-public-data/short-range-80-regions.json config/global/weather-subregions.json
       - name: Publish sanitized JSON to the dedicated data branch
         env:
           GH_TOKEN: ${{ github.token }}
