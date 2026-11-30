@@ -9,6 +9,7 @@ import {classifyMonthlyDay,summarizeMonthlyWeather,firstAvailableMetric,medianAv
 import {assessEnvironmentalUnsuitability,assessDailyEnvironmentalUnsuitability,hasRequiredEnvironmentalSafetyData} from "./playability-rules.js";
 import {renderTaiwanPwaHourly} from "./taiwan-hourly-renderer.js";
 import {fuseHourlyCourseRecords} from "./multi-source-hourly-fusion.js";
+import {assessSixHourDataCompleteness} from "./six-hour-data-completeness.js";
 import {orderCoursesByPriority,normalizeDepartureRegion} from "./departure-course-order.js";
 import {loadWinterClosureDatabase,findWinterClosure} from "./winter-closure-database.js";
 const $=id=>document.getElementById(id),S={};
@@ -255,18 +256,21 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
      const wet=thunder||(maxProb!==null&&maxProb>=60)||(totalRain!==null&&totalRain>=3);
      const caution=(maxProb!==null&&maxProb>=30)||(totalRain!==null&&totalRain>=1)||rainCode;
      const environmentalRisk=assessEnvironmentalUnsuitability({countryCode:course.countryCode,lowTemp:r.low,snowfall:r.snowfall,snowDepth:r.snowDepth,weatherCodes:[r.code,...codes]});
+     const dataCheck=assessSixHourDataCompleteness(fusedHourlyRecords,6);
      if(environmentalRisk.unsuitable){
       status="不適打";
       const safetyReasons=[];
       if(environmentalRisk.freezingRisk)safetyReasons.push("當日最低溫 "+(Number.isFinite(r.low)?r.low.toFixed(1)+"°C":"≤0°C"));
       if(environmentalRisk.snowRisk)safetyReasons.push("降雪／積雪訊號");
       reason="安全限制優先："+safetyReasons.join("、")+"；此日期不列為適打核心日。";
+     }else if(!dataCheck.complete){
+      status="資料不足";
+      const missing=dataCheck.missingMetrics.length?dataCheck.missingMetrics.join("、"):"逐時資料";
+      reason=`預報時段（09:00–15:00）${dataCheck.validHours}/6 小時資料完整；缺少${missing}，不以不完整資料推定適打。`;
      }else{
       status=wet?"較不適合":caution?"可打但需留意":"較適合打球";
       const windowLabel=String(teeHour).padStart(2,"0")+":00–"+String(teeHour+6).padStart(2,"0")+":00";
-      reason=fusedHourlyRecords.length
-       ? `預報時段（${windowLabel}）：最高降雨機率 ${maxProb!==null?maxProb.toFixed(0)+"%":"資料不足"}，累積預報雨量 ${totalRain!==null?totalRain.toFixed(1)+" mm":"資料不足"}，氣溫 ${minTemp!==null&&maxTemp!==null?minTemp.toFixed(0)+"–"+maxTemp.toFixed(0)+"°C":"資料不足"}。`
-       : `預報時段（${windowLabel}）逐時資料不足，暫無法判斷適打性。`;
+      reason=`預報時段（${windowLabel}）：最高降雨機率 ${maxProb.toFixed(0)}%，累積預報雨量 ${totalRain.toFixed(1)} mm，氣溫 ${minTemp.toFixed(0)}–${maxTemp.toFixed(0)}°C。`;
      }
     }
     const item=node("article",undefined,"departure-suitability-item");
