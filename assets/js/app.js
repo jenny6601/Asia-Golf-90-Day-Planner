@@ -349,7 +349,7 @@ async function renderMultiSourceForecastComparison(host,course,date,startHour,en
   const rows=[];
   for(let hour=startHour;hour<endHour;hour++){
    const time=date+"T"+String(hour).padStart(2,"0");
-   const pick=(source)=>source?.hourly?.find(x=>String(x.time||"").slice(0,13)===time);
+   const pick=(source)=>source?.hourly?.find(x=>String(x.time||"").slice(0,13)===time)||source?.threeHourly?.find(x=>String(x.time||"").slice(0,13)===time);
    const v=pick(vc),f=pick(fc),om=openMeteoRecords.find(x=>x.time===String(hour).padStart(2,"0")+":00");
    rows.push({time:String(hour).padStart(2,"0")+":00",om:om?{temperature:om.temp,feelsLike:om.feel,precipitation:om.mm,precipitationProbability:om.rain}:null,vc:v,fc:f});
   }
