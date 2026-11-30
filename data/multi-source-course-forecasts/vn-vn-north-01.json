@@ -3,11 +3,13 @@
   "course": {
     "id": "vn-vn-north-01",
     "name": "BRG Kings Island Golf Resort",
+    "countryCode": "VN",
+    "subregionId": "VN-NORTH-01",
     "latitude": 21.060953,
     "longitude": 105.472269,
     "timezone": "Asia/Ho_Chi_Minh"
   },
-  "generatedAt": "2026-11-30T09:52:53.122Z",
+  "generatedAt": "2026-11-30T09:56:02.872Z",
   "range": {
     "startDate": "2026-11-30",
     "endDate": "2026-12-15"
@@ -15,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-11-30T09:52:52.772Z",
+      "retrievedAt": "2026-11-30T09:56:02.271Z",
       "timezone": "Asia/Bangkok",
       "latitude": 21.060953,
       "longitude": 105.472269,
@@ -3394,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-11-30T09:52:53.122Z",
+      "retrievedAt": "2026-11-30T09:56:02.872Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 21.060953,
       "longitude": 105.472269,
