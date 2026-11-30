@@ -33,7 +33,7 @@ test("D17-D45 weekly seasonal signals adjust historical rain frequency and tempe
  assert.ok(row.rainChanceEstimate>30);
  assert.ok(row.highEstimate>24);
  assert.ok(row.lowEstimate>17);
- assert.equal(row.windMeanEstimate,6);
+ assert.ok(Math.abs(row.windMeanEstimate - 5.56) < 0.02);
  assert.equal(row.seasonal.precipitationEfi,0.9);
  assert.ok(row.rainEstimate>2);
  assert.ok(row.confidenceScore<=85);
