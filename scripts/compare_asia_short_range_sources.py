@@ -25,10 +25,6 @@ FIELDS = {
     "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct"),
     "wind_speed_kmh": ("wind_speed_kmh", "windSpeed", "wind_speed_kmh"),
     "wind_gust_kmh": ("wind_gust_kmh", "windGust", "wind_gust_kmh"),
-    "precipitation_probability_pct": (
-        "precipitation_probability_pct", "precipProb",
-        "precipitation_probability_pct",
-    ),
 }
 PAIRS = [
     ("VISUAL_CROSSING", "FORECA"),
@@ -69,6 +65,8 @@ def hourly_map(region, source):
     if source == "VISUAL_CROSSING":
         rows = [hour for day in region.get("days", [])
                 for hour in day.get("hours", [])]
+    elif source == "FORECA":
+        rows = region.get("three_hourly", [])
     else:
         rows = region.get("hourly", [])
     result = {}
@@ -155,6 +153,53 @@ def compare_pair(left, right, docs):
     }
 
 
+def build_foreca_daytime_precipitation(doc):
+    """Summarize four 3-hour precipitation periods ending at 09, 12, 15 and 18 local time."""
+    expected_end_hours = (9, 12, 15, 18)
+    regions = {}
+    for region_id, region in sorted(doc.get("regions", {}).items()):
+        by_date = defaultdict(dict)
+        for row in region.get("three_hourly", []):
+            stamp = str(row.get("time") or "")
+            if len(stamp) < 16:
+                continue
+            try:
+                hour = int(stamp[11:13])
+            except ValueError:
+                continue
+            if hour in expected_end_hours:
+                by_date[stamp[:10]][hour] = row
+        daily_rows = []
+        for date, slots in sorted(by_date.items()):
+            selected = [slots[h] for h in expected_end_hours if h in slots]
+            rain = [row.get("precipAccum") for row in selected]
+            probability = [row.get("precipProb") for row in selected]
+            rain_complete = len(selected) == 4 and all(numeric(v) for v in rain)
+            probability_complete = len(selected) == 4 and all(numeric(v) for v in probability)
+            daily_rows.append({
+                "local_date": date,
+                "interval_end_hours": [h for h in expected_end_hours if h in slots],
+                "intervals_returned": len(selected),
+                "expected_intervals": 4,
+                "status": "available" if rain_complete else "incomplete",
+                "daytime_rainfall_mm": round(sum(rain), 1) if rain_complete else None,
+                "daytime_three_hour_probability_reference_pct": max(probability) if probability_complete else None,
+                "probability_interpretation": "白天三小時區間降雨機率最高值；不是整日事件機率",
+            })
+        regions[region_id] = {
+            "timezone": region.get("timezone"),
+            "temporal_resolution": "3-hourly",
+            "daytime_window": "06:00-18:00",
+            "interval_end_hours": list(expected_end_hours),
+            "days": daily_rows,
+        }
+    return {
+        "provider": doc.get("provider"),
+        "generated_at": doc.get("generated_at"),
+        "regions": regions,
+    }
+
+
 def build_report(root: str | Path):
     root = Path(root)
     docs = {
@@ -176,6 +221,7 @@ def build_report(root: str | Path):
             for source, doc in docs.items()
         },
         "pairs": {},
+        "foreca_daytime_precipitation": build_foreca_daytime_precipitation(docs["FORECA"]),
         "region_count": 80,
     }
     for left, right in PAIRS:
