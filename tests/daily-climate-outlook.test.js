@@ -125,3 +125,27 @@ test("D17-D45 still uses monthly seasonal values when weekly signals are unavail
  assert.equal(row.seasonal.weeklyWeight,0);
  assert.ok(row.highEstimate>24);
 });
+
+
+test("D46-D90 interpolates monthly anomalies smoothly between monthly midpoints",()=>{
+ const payload={monthly:{
+  time:["2027-01-01","2027-02-01","2027-03-01"],
+  temperature_2m_anomaly:[0,2,4],
+  precipitation_mean:[80,120,160],
+  precipitation_anomaly:[0,20,40]
+ }};
+ const rows=buildDailyClimateOutlook(payload,[
+  history("2027-01-20"),history("2027-02-10")
+ ],today,90);
+ const jan=rows.find(row=>row.date==="2027-01-20");
+ const feb=rows.find(row=>row.date==="2027-02-10");
+ assert.equal(jan.band,"D46–D90");
+ assert.equal(feb.band,"D46–D90");
+ assert.ok(jan.seasonal.temperatureAnomaly>0);
+ assert.ok(jan.seasonal.temperatureAnomaly<2);
+ assert.ok(feb.seasonal.temperatureAnomaly>jan.seasonal.temperatureAnomaly);
+ assert.ok(feb.seasonal.temperatureAnomaly<2);
+ assert.ok(feb.seasonal.precipitationAnomaly>jan.seasonal.precipitationAnomaly);
+ assert.equal(jan.seasonal.weeklyWeight,0);
+ assert.equal(feb.seasonal.weeklyWeight,0);
+});
