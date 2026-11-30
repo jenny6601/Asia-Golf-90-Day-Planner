@@ -11,14 +11,14 @@ All primary golf-weather summaries and suitability calculations use local course
 
 ## Foreca three-hourly data
 Foreca 3-hourly precipitation accumulation remains a 3-hour accumulation and must never be relabelled as hourly rainfall.
-- Select periods beginning at 06:00, 09:00, 12:00 and 15:00.
+- Foreca official 3-hourly forecast timestamps mark the **end** of each accumulation interval. Select periods ending at 09:00, 12:00, 15:00 and 18:00, corresponding to 06:00–09:00, 09:00–12:00, 12:00–15:00 and 15:00–18:00.
 - Sum the four 3-hour accumulation amounts only when all expected intervals are present.
 - Show the maximum precipitation probability among those daytime intervals as a daytime 3-hour interval probability reference.
 - Do not label that maximum as a mathematically combined daily probability or as the probability of rain at any time during the whole day.
 - Missing intervals or fields remain missing; do not fill from another provider.
 
 ## Provider evidence and scoring
-VC, Foreca and Open-Meteo remain independent evidence. Align local timestamps, units and accumulation periods before comparison. A provider missing a field is incomplete for that metric. No synthetic values and no silent fallback.
+VC, Foreca and Open-Meteo remain independent evidence. The private audit workflow reads the canonical 80-region directory, compares only exact matching local daytime timestamps, and uploads aggregate agreement metrics only; raw provider payloads and API credentials are not published. Foreca 3-hour precipitation is summarized separately from hourly provider values. Align local timestamps and units before comparison. A provider missing a field is incomplete for that metric. No synthetic values and no silent fallback.
 
 ## Long-range horizon
 17–90 day regional outlook remains a separate evidence tier from short-range hourly forecasts. It is not expanded into invented hourly data.
