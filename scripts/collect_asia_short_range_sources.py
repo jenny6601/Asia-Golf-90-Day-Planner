@@ -150,16 +150,17 @@ def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
         })
         return request(f"{FORECA_BASE}/{endpoint}/{location}?{query}", headers=headers)
 
-    hourly_doc = get("hourly", 169)
+    three_hourly_doc = get("3hourly", 113)
     daily_doc = get("daily", 15)
-    hourly = hourly_doc.get("forecast") or []
+    three_hourly = three_hourly_doc.get("forecast") or []
     daily = daily_doc.get("forecast") or []
-    if len(hourly) < 48 or len(daily) < 7:
-        raise ValueError(f"Foreca coverage insufficient: {len(hourly)} hourly / {len(daily)} daily rows")
+    if len(three_hourly) < 24 or len(daily) < 7:
+        raise ValueError(f"Foreca coverage insufficient: {len(three_hourly)} three-hourly / {len(daily)} daily rows")
     return {
         "source_id": "FORECA", "subregion_id": point["subregion_id"],
-        "timezone": point["timezone"], "hourly_count": len(hourly),
-        "daily_count": len(daily), "hourly": hourly, "daily": daily,
+        "timezone": point["timezone"], "temporal_resolution": "3-hourly",
+        "three_hourly_count": len(three_hourly),
+        "daily_count": len(daily), "three_hourly": three_hourly, "daily": daily,
     }
 
 
