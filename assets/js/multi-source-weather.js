@@ -31,6 +31,11 @@ export async function fetchForeca(course,{apiKey,fetchImpl=readJson,periods=169}
   url.searchParams.set("periods",String(Math.min(169,Math.max(1,periods))));
   url.searchParams.set("tz",course.timezone||"UTC");
   const payload=await fetchImpl(url,{headers:{Authorization:"Bearer "+apiKey}});
+  const dailyUrl=new URL(FORECA_ENDPOINT+"/forecast/daily/"+location);
+  dailyUrl.searchParams.set("periods","15");
+  dailyUrl.searchParams.set("tz",course.timezone||"UTC");
+  dailyUrl.searchParams.set("dataset","full");
+  const dailyPayload=await fetchImpl(dailyUrl,{headers:{Authorization:"Bearer "+apiKey}});
   const hours=(payload.forecast||[]).map(h=>({
     time:h.time,
     temperature:finite(h.temperature)?h.temperature:null,
@@ -40,7 +45,8 @@ export async function fetchForeca(course,{apiKey,fetchImpl=readJson,periods=169}
     conditions:h.symbolPhrase||h.symbol||null,
     symbol:h.symbol||null
   }));
-  return {provider:"Foreca",retrievedAt:new Date().toISOString(),timezone:course.timezone,latitude:course.latitude,longitude:course.longitude,hourly:hours};
+  const daily=(dailyPayload.forecast||[]).map(d=>({date:d.date,high:finite(d.maxTemp)?d.maxTemp:null,low:finite(d.minTemp)?d.minTemp:null,feelsLikeHigh:finite(d.maxFeelsLikeTemp)?d.maxFeelsLikeTemp:null,precipitation:finite(d.precipAccum)?d.precipAccum:null,precipitationProbability:finite(d.precipProb)?d.precipProb:null,conditions:d.symbolPhrase||d.symbol||null,confidence:d.confidence||null}));
+  return {provider:"Foreca",retrievedAt:new Date().toISOString(),timezone:course.timezone,latitude:course.latitude,longitude:course.longitude,hourly:hours,daily};
 }
 export function buildMultiSourceComparison(sources) {
   const byTime=new Map();
