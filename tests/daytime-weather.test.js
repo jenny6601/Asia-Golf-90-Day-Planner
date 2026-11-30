@@ -40,6 +40,7 @@ test("Foreca UTC+8 grid reports overlap references without fabricating 09:00-15:
  assert.equal(result.daytimeRainProbabilityReferencePct,40);
 });
 
+// Regression coverage for Foreca 3-hour periods that cross the daytime boundaries.
 test("Foreca App display keeps only 3-hour intervals overlapping 09:00-15:00",()=>{
  const rows=[2,5,8,11,14,17,20].map(hour=>({
   time:`2026-12-01T${String(hour).padStart(2,"0")}:00:00+08:00`,
