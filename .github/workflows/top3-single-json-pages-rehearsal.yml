@@ -52,6 +52,7 @@ jobs:
           test -n "$CANDIDATE_FILE"
 
           BASELINE_ROOT="${BASELINE_FILE%/$TARGET}"
+          export BASELINE_ROOT
           CANDIDATE_SHA="$(sha256sum "$CANDIDATE_FILE" | awk '{print $1}')"
           BASELINE_SHA="$(sha256sum "$BASELINE_FILE" | awk '{print $1}')"
           test "$BASELINE_SHA" = "$EXPECTED_BASELINE"
@@ -95,8 +96,6 @@ jobs:
               json.dumps(report, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, indent=2))
           PY
-        env:
-          BASELINE_ROOT: ${{ env.BASELINE_ROOT }}
 
       - name: Upload rehearsal package only
         uses: actions/upload-artifact@v4
