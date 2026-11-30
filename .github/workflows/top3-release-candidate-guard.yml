@@ -9,6 +9,7 @@ on:
       - "release/production-top3-integration/**"
       - ".github/workflows/top3-release-candidate-guard.yml"
       - "tests/production-top3-package-browser-smoke.mjs"
+      - "tests/top3-minimal-integration-plan.test.mjs"
       - "tests/release-version-gate.test.mjs"
       - "scripts/release-version-gate.mjs"
       - "release/production-top3-integration/production-baseline.json"
@@ -83,6 +84,9 @@ jobs:
             release/production-top3-integration/production-baseline.json \
             release/production-top3-integration/manifest.json \
             release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json
+
+      - name: Verify minimum integration plan contract
+        run: node --test tests/top3-minimal-integration-plan.test.mjs
 
       - name: Install Node.js and browser dependencies
         uses: actions/setup-node@v4
