@@ -1,7 +1,8 @@
+import { summarizeDaytimeHourly } from "./daytime-weather.js";
+
 const catalogResponse = await fetch(new URL("../../config/global/weather-subregions.json", import.meta.url));
 if (!catalogResponse.ok) throw new Error(`無法讀取八國分區目錄：HTTP ${catalogResponse.status}`);
 const catalog = await catalogResponse.json();
-import { summarizeDaytimeHourly } from "./daytime-weather.js";
 
 const $ = id => document.getElementById(id);
 const state = { country: null, region: null, payload: null };
@@ -59,7 +60,7 @@ function renderDaily(data, timezone) {
     cell(data.daily.precipitation_sum?.[i], " mm"),
     `${cell(data.daily.temperature_2m_min?.[i], "°C")} / ${cell(data.daily.temperature_2m_max?.[i], "°C")}`
   ]);
-  card.append(renderTable(["日期","日最高降雨機率","日累積雨量","最低／最高溫"], rows));
+  card.append(renderTable(["日期","日最高降雨機率","日累積雨量","最低／最高溫"], rows, "weather-table daily-table"));
   host.append(card);
 }
 function renderDaytime(date) {
@@ -81,7 +82,7 @@ function renderDaytime(date) {
   ]);
   const host = $("hourly-results"); host.replaceChildren();
   const card = document.createElement("article"); card.className = "weather-card";
-  card.append(renderTable(["當地時間","降雨機率","小時雨量","氣溫"], rows, "weather-table hourly-table"));
+  card.append(renderTable(["當地時間","降雨機率","小時雨量","氣溫"], rows, "weather-table daytime-table"));
   host.append(card);
 }
 async function loadForecast() {
