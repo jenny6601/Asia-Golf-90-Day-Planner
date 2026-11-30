@@ -16,24 +16,24 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertEqual({p["country_code"] for p in points}, {"JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"})
         self.assertTrue(all(p["timezone"] for p in points))
 
-    def test_local_daytime_window_is_06_inclusive_18_exclusive(self):
+    def test_local_daytime_window_is_09_inclusive_15_exclusive(self):
         self.assertIsNone(canonical_local_hour("2026-12-01T08:00"))
-        self.assertEqual(canonical_local_hour("2026-12-01T09:00"), "2026-12-01T06:00")
-        self.assertEqual(canonical_local_hour("2026-12-01T14:00"), "2026-12-01T17:00")
+        self.assertEqual(canonical_local_hour("2026-12-01T09:00"), "2026-12-01T09:00")
+        self.assertEqual(canonical_local_hour("2026-12-01T14:00"), "2026-12-01T14:00")
         self.assertIsNone(canonical_local_hour("2026-12-01T15:00"))
 
     def test_visual_crossing_and_foreca_use_exact_local_timestamps(self):
         vc = {"days": [{"hours": [
-            {"time_local": "2026-12-01T05:00", "temperature_c": 1},
-            {"time_local": "2026-12-01T06:00", "temperature_c": 2},
-            {"time_local": "2026-12-01T18:00", "temperature_c": 3},
+            {"time_local": "2026-12-01T08:00", "temperature_c": 1},
+            {"time_local": "2026-12-01T09:00", "temperature_c": 2},
+            {"time_local": "2026-12-01T15:00", "temperature_c": 3},
         ]}]}
         foreca = {"three_hourly": [
-            {"time": "2026-12-01T06:00", "temperature": 2},
-            {"time": "2026-12-01T09:00", "temperature": 4},
+            {"time": "2026-12-01T09:00", "temperature": 2},
+            {"time": "2026-12-01T12:00", "temperature": 4},
         ]}
-        self.assertEqual(list(timestamp_map(vc, "VISUAL_CROSSING")), ["2026-12-01T06:00"])
-        self.assertEqual(list(timestamp_map(foreca, "FORECA")), ["2026-12-01T06:00", "2026-12-01T09:00"])
+        self.assertEqual(list(timestamp_map(vc, "VISUAL_CROSSING")), ["2026-12-01T09:00"])
+        self.assertEqual(list(timestamp_map(foreca, "FORECA")), ["2026-12-01T09:00", "2026-12-01T12:00"])
 
     def test_foreca_three_hour_rain_uses_end_times_and_requires_all_four_periods(self):
         doc = {"provider": "Foreca", "generated_at": "2026-12-01T00:00:00Z", "regions": {
@@ -72,13 +72,13 @@ class UnifiedProviderAuditTests(unittest.TestCase):
 
     def test_provider_agreement_counts_exact_shared_timestamps_not_hours(self):
         vc = {"regions": {"JP-TEST": {"timezone": "Asia/Tokyo", "days": [{"hours": [
-            {"time_local": "2026-12-01T06:00", "temperature_c": 10, "feels_like_c": 9, "humidity_pct": 50, "wind_speed_kmh": 3, "wind_gust_kmh": 5},
+            {"time_local": "2026-12-01T09:00", "temperature_c": 10, "feels_like_c": 9, "humidity_pct": 50, "wind_speed_kmh": 3, "wind_gust_kmh": 5},
             {"time_local": "2026-12-01T09:00", "temperature_c": 12, "feels_like_c": 11, "humidity_pct": 48, "wind_speed_kmh": 4, "wind_gust_kmh": 6},
-            {"time_local": "2026-12-01T18:00", "temperature_c": 15, "feels_like_c": 14, "humidity_pct": 45, "wind_speed_kmh": 4, "wind_gust_kmh": 6},
+            {"time_local": "2026-12-01T15:00", "temperature_c": 15, "feels_like_c": 14, "humidity_pct": 45, "wind_speed_kmh": 4, "wind_gust_kmh": 6},
         ]}]}}}
         foreca = {"regions": {"JP-TEST": {"timezone": "Asia/Tokyo", "three_hourly": [
-            {"time": "2026-12-01T06:00+09:00", "temperature": 10, "feelsLikeTemp": 9, "relHumidity": 50, "windSpeed": 3, "windGust": 5},
-            {"time": "2026-12-01T09:00+09:00", "temperature": 13, "feelsLikeTemp": 12, "relHumidity": 48, "windSpeed": 4, "windGust": 6},
+            {"time": "2026-12-01T09:00+09:00", "temperature": 10, "feelsLikeTemp": 9, "relHumidity": 50, "windSpeed": 3, "windGust": 5},
+            {"time": "2026-12-01T12:00+09:00", "temperature": 13, "feelsLikeTemp": 12, "relHumidity": 48, "windSpeed": 4, "windGust": 6},
         ]}}}
         report = compare_pair("VISUAL_CROSSING", "FORECA", {"VISUAL_CROSSING": vc, "FORECA": foreca})
         region = report["regions"][0]
