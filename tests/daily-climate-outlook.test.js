@@ -98,3 +98,30 @@ test("usable weekly or monthly seasonal evidence raises long-range confidence wi
  assert.ok(withSignal.confidenceScore<=75);
  assert.notEqual(withSignal.confidence,"高");
 });
+
+
+test("D17-D45 blends weekly and monthly anomalies with a smooth lead-time fade",()=>{
+ const payload={
+  weekly:{time:["2026-12-12"],temperature_2m_anomaly:[2],precipitation_mean:[100],precipitation_anomaly:[50]},
+  monthly:{time:["2026-12-01"],temperature_2m_anomaly:[0],precipitation_mean:[80],precipitation_anomaly:[0]}
+ };
+ const rows=buildDailyClimateOutlook(payload,[
+  history("2026-12-12"),history("2027-01-09")
+ ],today,45);
+ const early=rows.find(row=>row.date==="2026-12-12");
+ const later=rows.find(row=>row.date==="2027-01-09");
+ assert.ok(early.seasonal.temperatureAnomaly>later.seasonal.temperatureAnomaly);
+ assert.ok(early.seasonal.temperatureAnomaly<2);
+ assert.ok(later.seasonal.temperatureAnomaly>0);
+ assert.ok(early.seasonal.weeklyWeight>later.seasonal.weeklyWeight);
+ assert.ok(early.seasonal.precipitationAnomaly>later.seasonal.precipitationAnomaly);
+});
+
+test("D17-D45 still uses monthly seasonal values when weekly signals are unavailable",()=>{
+ const payload={monthly:{time:["2026-12-01"],temperature_2m_anomaly:[1],precipitation_mean:[120],precipitation_anomaly:[20]}};
+ const row=buildDailyClimateOutlook(payload,[history("2026-12-14")],today,45)
+  .find(item=>item.date==="2026-12-14");
+ assert.equal(row.seasonal.temperatureAnomaly,1);
+ assert.equal(row.seasonal.weeklyWeight,0);
+ assert.ok(row.highEstimate>24);
+});
