@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-11-30",
+  "purpose": "Verified golf-course winter closure intervals for monthly suitability assessment. Only confirmed date ranges for the selected representative course are applied automatically; historical or pending notices are never projected into a new season.",
+  "rules": [
+    "Closure dates are course-specific, not automatically generalized to every course in the same prefecture.",
+    "A cluster assessment uses the closure status of its configured representative course.",
+    "A null endDate means the course has announced season closure but has not yet published a reopening date.",
+    "Prior-season intervals are historical references only and must never be applied to a later winter.",
+    "Weather suitability and course operating status are separate; an official winter closure overrides playability for the affected dates."
+  ],
+  "activeClosures": [
+    {
+      "id": "JP-SAPPORO-TEINE-2026-27",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-SAPPORO",
+      "courseId": "jp-sapporo-teine",
+      "courseName": "Sapporo Teine Golf Club",
+      "startDate": "2026-11-04",
+      "endDate": "2027-04-23",
+      "reopenDate": "2027-04-24",
+      "status": "confirmed",
+      "scope": "representative_course",
+      "sourceType": "official_operator",
+      "sourceUrl": "https://sapporo-teine.com/golf/business-information/",
+      "sourceNote": "官方營運資料：2026 球季 4/25–11/3；11/3 球季結束，2027 預定 4/24 開放。"
+    },
+    {
+      "id": "JP-NISEKO-VILLAGE-2026-27",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-NISEKO",
+      "courseId": "jp-niseko-village-golf",
+      "courseName": "Niseko Village Golf Course",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "reopenDate": null,
+      "status": "confirmed_reopen_pending",
+      "scope": "representative_course",
+      "sourceType": "official_operator",
+      "sourceUrl": "https://www.562-489.jp/websystem/top/index?golf_id=166&grp_id=166",
+      "sourceNote": "官方訂位公告：Niseko Village Golf Course 2026 球季於 9/30 結束；2027 開放日期尚未公布。"
+    },
+    {
+      "id": "JP-NIDOM-2026-27",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
+      "courseId": "jp-nidom-classic",
+      "courseName": "Nidom Classic Course",
+      "startDate": "2026-12-14",
+      "endDate": "2027-03-19",
+      "reopenDate": "2027-03-20",
+      "status": "published_schedule",
+      "scope": "representative_course",
+      "sourceType": "official_and_booking_schedule",
+      "sourceUrl": "https://www.nidomcc.jp/newsandevents/newsandevents-936/",
+      "secondarySourceUrl": "https://reserve.golfdigest.co.jp/golf-course/114203/",
+      "sourceNote": "2026 官方營運季至 12/13；預訂資料列出 2027 預定 3/20 開放。實際日期仍可能因積雪融雪調整。"
+    },
+    {
+      "id": "JP-APPI-2026-27",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-IWATE-APPI",
+      "courseId": "jp-appi-kogen",
+      "courseName": "Appi Kogen Golf Club",
+      "startDate": "2026-11-16",
+      "endDate": null,
+      "reopenDate": null,
+      "status": "confirmed_reopen_pending",
+      "scope": "representative_course",
+      "sourceType": "official_operator",
+      "sourceUrl": "https://www.appi.co.jp/agc-reopen-nov14-2026/",
+      "sourceNote": "官方公告 2026/11/15 為本季最後營業日；下一季開放日尚未公告。"
+    }
+  ],
+  "pendingRegions": [
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-THK-AOMORI-AKITA",
+      "reason": "尚未取得此分區代表球場 2026–27 明確休場日期；不以其他青森球場日期代替。"
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-THK-MIYAGI-SENDAI",
+      "reason": "尚未取得代表球場本季冬季休場日期。"
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-THK-FUKUSHIMA-YAMAGATA",
+      "reason": "尚未取得代表球場本季冬季休場日期。"
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-NAGANO-KARUIZAWA",
+      "reason": "已找到長野、輕井澤其他球場的季末公告，但尚未核實至本分區代表球場；暫不套用他場日期。"
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-GW-01",
+      "courseId": "kr-kr-gw-01",
+      "courseName": "Whistling Rock Country Club",
+      "reason": "截至 2026-11-30 尚未找到代表球場 2026–27 明確休場區間；等待球場公告。",
+      "historicalPeriods": [
+        {
+          "startDate": "2025-12-22",
+          "endDate": "2026-02-20",
+          "season": "2025-26",
+          "sourceType": "Korea Golf Course Management Association",
+          "sourceUrl": "https://kgba.co.kr/bbs/board.php?bo_table=02sub03&page=4&wr_id=339",
+          "sourceNote": "韓國高爾夫球場經營協會 2025-26 冬季休場名單；僅供歷史參考，不套用於 2026-27。"
+        }
+      ]
+    }
+  ],
+  "sourceNotes": [
+    {
+      "region": "北海道",
+      "course": "Niseko Village Golf Course",
+      "url": "https://www.562-489.jp/websystem/top/index?golf_id=166&grp_id=166"
+    },
+    {
+      "region": "東北",
+      "course": "Appi Kogen Golf Club",
+      "url": "https://www.appi.co.jp/agc-reopen-nov14-2026/"
+    },
+    {
+      "region": "韓國江原道",
+      "course": "Whistling Rock Country Club",
+      "url": "https://www.whistlingrockcc.com/Board/NewsEventList"
+    },
+    {
+      "region": "長野",
+      "course": "Karuizawa 72 / Nagano Country Club",
+      "url": "https://www.princehotels.co.jp/golf/karu72/south/"
+    }
+  ]
+}
