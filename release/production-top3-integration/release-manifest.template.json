@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "manifestType": "production-release",
+  "status": "candidate-not-approved-not-deployed",
+  "release": {
+    "sequence": 2,
+    "id": "asia-top3-2026-11-30-r2",
+    "previousSequence": 1,
+    "previousId": "production-pages-run-46280540422"
+  },
+  "provenance": {
+    "sourceBranch": "phase1-station-independent-multisource",
+    "sourceCommit": "1b3ffcf28f150ac6fb4663cabc1482efe161a977",
+    "candidateBranch": "release/top3-deploy-guard-candidate",
+    "candidateValidationRunId": 46331999653,
+    "preflightRunId": 46332128125
+  },
+  "dataset": {
+    "path": "data/asia-80-region-monthly-top3-display-policy.json",
+    "sha256": "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8",
+    "gitBlobSha": "116d7c531932aff5cafb49129b604da2365d819f",
+    "countries": 8,
+    "regions": 80,
+    "regionMonthBuckets": 240,
+    "recommendations": 534,
+    "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02"
+    ]
+  },
+  "registry": {
+    "path": "data/weather-subregions.json",
+    "gitBlobSha": "b53315db040165dd2b55cb80af62e451fa10a799",
+    "countries": 8,
+    "subregions": 80
+  },
+  "safetyAudit": {
+    "workflowRunId": 46326007756,
+    "artifactId": 15336181127,
+    "passed": true,
+    "regions": 80,
+    "recommendedDaysChecked": 1602,
+    "missingSafetyEvidence": 0,
+    "freezingViolations": 0,
+    "snowViolations": 0,
+    "recommendationsChecked": 534
+  },
+  "bootstrapBaseline": {
+    "sequence": 1,
+    "id": "production-pages-run-46280540422",
+    "datasetGitBlobSha": "7f8d1299d772169abaccc4d8656217d385c5d387",
+    "datasetSha256": null,
+    "sha256Status": "must-be-measured-from-live-production-bytes-before-first-publication"
+  },
+  "publication": {
+    "target": "GitHub Pages",
+    "branch": "main",
+    "requiresHumanApproval": true,
+    "environmentName": "production",
+    "publishDataOnly": true,
+    "modifyUi": false,
+    "deployAuthorized": false
+  }
+}
