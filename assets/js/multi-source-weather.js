@@ -36,6 +36,10 @@ export async function fetchForeca(course,{apiKey,fetchImpl=readJson,periods=169}
   dailyUrl.searchParams.set("tz",course.timezone||"UTC");
   dailyUrl.searchParams.set("dataset","full");
   const dailyPayload=await fetchImpl(dailyUrl,{headers:{Authorization:"Bearer "+apiKey}});
+  const threeHourlyUrl=new URL(FORECA_ENDPOINT+"/forecast/3hourly/"+location);
+  threeHourlyUrl.searchParams.set("periods","113");
+  threeHourlyUrl.searchParams.set("tz",course.timezone||"UTC");
+  const threeHourlyPayload=await fetchImpl(threeHourlyUrl,{headers:{Authorization:"Bearer "+apiKey}});
   const hours=(payload.forecast||[]).map(h=>({
     time:h.time,
     temperature:finite(h.temperature)?h.temperature:null,
@@ -45,8 +49,9 @@ export async function fetchForeca(course,{apiKey,fetchImpl=readJson,periods=169}
     conditions:h.symbolPhrase||h.symbol||null,
     symbol:h.symbol||null
   }));
+  const threeHourly=(threeHourlyPayload.forecast||[]).map(h=>({time:h.time,temperature:finite(h.temperature)?h.temperature:null,feelsLike:finite(h.feelsLikeTemp)?h.feelsLikeTemp:null,precipitation:finite(h.precipAccum)?h.precipAccum:null,precipitationProbability:finite(h.precipProb)?h.precipProb:null,conditions:h.symbolPhrase||h.symbol||null,symbol:h.symbol||null,resolutionHours:3}));
   const daily=(dailyPayload.forecast||[]).map(d=>({date:d.date,high:finite(d.maxTemp)?d.maxTemp:null,low:finite(d.minTemp)?d.minTemp:null,feelsLikeHigh:finite(d.maxFeelsLikeTemp)?d.maxFeelsLikeTemp:null,precipitation:finite(d.precipAccum)?d.precipAccum:null,precipitationProbability:finite(d.precipProb)?d.precipProb:null,conditions:d.symbolPhrase||d.symbol||null,confidence:d.confidence||null}));
-  return {provider:"Foreca",retrievedAt:new Date().toISOString(),timezone:course.timezone,latitude:course.latitude,longitude:course.longitude,hourly:hours,daily};
+  return {provider:"Foreca",retrievedAt:new Date().toISOString(),timezone:course.timezone,latitude:course.latitude,longitude:course.longitude,hourly:hours,threeHourly,daily};
 }
 export function buildMultiSourceComparison(sources) {
   const byTime=new Map();
