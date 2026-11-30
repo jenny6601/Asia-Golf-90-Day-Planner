@@ -20,4 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm test
+      - name: Run Node.js tests
+        run: npm test
+      - name: Validate Python provider-audit modules
+        run: |
+          python -m py_compile scripts/collect_asia_short_range_sources.py scripts/compare_asia_short_range_sources.py tests/test_80_region_provider_audit.py
+          python tests/test_80_region_provider_audit.py
