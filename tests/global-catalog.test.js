@@ -6,7 +6,7 @@ const root = new URL("../config/global/", import.meta.url);
 const countries = JSON.parse(await fs.readFile(new URL("countries.json", root), "utf8"));
 const courses = JSON.parse(await fs.readFile(new URL("courses.json", root), "utf8"));
 const regions = JSON.parse(await fs.readFile(new URL("weather-subregions.json", root), "utf8"));
-const providerConfig = JSON.parse(await fs.readFile(new URL("providers.json", root), "utf8));
+const providerConfig = JSON.parse(await fs.readFile(new URL("providers.json", root), "utf8"));
 
 test("shared country registry enables all eight markets", () => {
   assert.deepEqual(countries.map(x => x.code), ["JP","KR","CN","VN","TH","MY","SG","ID"]);
