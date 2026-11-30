@@ -24,9 +24,10 @@ jobs:
         run: |
           node --check assets/js/app.js
           node --check assets/js/daytime-weather.js
+          node --check assets/js/app.js
           npm test
       - name: Validate Python provider-audit modules
         run: |
-          python -m py_compile scripts/collect_asia_short_range_sources.py scripts/compare_asia_short_range_sources.py scripts/build_public_short_range_forecast.py tests/test_80_region_provider_audit.py tests/test_public_short_range_publisher.py
+          python -m py_compile scripts/collect_asia_short_range_sources.py scripts/compare_asia_short_range_sources.py scripts/build_public_short_range_forecast.py tests/test_80_region_provider_audit.py tests/test_public_short_range_publisher.py tests/test_published_forecast_contract.py
           python tests/test_80_region_provider_audit.py
           python tests/test_public_short_range_publisher.py
