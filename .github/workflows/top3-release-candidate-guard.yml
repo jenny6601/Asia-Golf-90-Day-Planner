@@ -59,6 +59,16 @@ jobs:
           console.log(JSON.stringify({countries: registry.countries.length, regions: regionCount, monthlyBuckets: data.monthlyRegionBuckets, recommendations: data.totalRecommendations, months: manifest.dataset.months, status: manifest.status}, null, 2));
           NODE
 
+      - name: Run monotonic version gate tests
+        run: node --test tests/release-version-gate.test.mjs
+
+      - name: Reject rollback, duplicate-version mutation, or checksum mismatch
+        run: |
+          node scripts/release-version-gate.mjs \
+            release/production-top3-integration/production-baseline.json \
+            release/production-top3-integration/manifest.json \
+            release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json
+
       - name: Install Node.js and browser dependencies
         uses: actions/setup-node@v4
         with:
