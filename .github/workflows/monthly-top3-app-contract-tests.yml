@@ -1,6 +1,7 @@
 name: Monthly Top 3 App contract unit tests
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - phase1-station-independent-multisource
