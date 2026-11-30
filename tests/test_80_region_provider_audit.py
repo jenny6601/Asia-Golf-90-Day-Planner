@@ -27,7 +27,7 @@ class UnifiedProviderAuditTests(unittest.TestCase):
             {"time_local": "2026-12-01T06:00", "temperature_c": 2},
             {"time_local": "2026-12-01T18:00", "temperature_c": 3},
         ]}]}
-        foreca = {"hourly": [
+        foreca = {"three_hourly": [
             {"time": "2026-12-01T06:00", "temperature": 2},
             {"time": "2026-12-01T09:00", "temperature": 4},
         ]}
