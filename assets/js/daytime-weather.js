@@ -28,15 +28,19 @@ export function selectDaytimeHourly(records, {startHour = 6, endHour = 18} = {})
 export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 6, endHour = 18} = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
-  const selected = records.filter(record => {
-    if (typeof record?.time !== "string" || !record.time.startsWith(date)) return false;
+  const expectedSlots = Math.ceil((endHour - startHour) / 3);
+  const expectedEndHours = Array.from({length: expectedSlots}, (_, index) => startHour + (index + 1) * 3);
+  const byEndHour = new Map();
+  for (const record of records) {
+    if (typeof record?.time !== "string" || !record.time.startsWith(date)) continue;
     const hour = hourOf(record.time);
-    return hour !== null && hour > startHour && hour <= endHour &&
-      record.precipitationAccumulationPeriodHours === 3;
-  });
+    if (expectedEndHours.includes(hour) && record.precipitationAccumulationPeriodHours === 3 && !byEndHour.has(hour)) {
+      byEndHour.set(hour, record);
+    }
+  }
+  const selected = expectedEndHours.map(hour => byEndHour.get(hour)).filter(Boolean);
   const probabilities = selected.map(x => x.precipitationProbabilityPct).filter(finite);
   const rainAmounts = selected.map(x => x.precipitationMm).filter(finite);
-  const expectedSlots = Math.ceil((endHour - startHour) / 3);
   return {
     status: selected.length === expectedSlots ? "available" : "incomplete",
     date,
