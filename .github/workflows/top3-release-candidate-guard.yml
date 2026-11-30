@@ -1,0 +1,101 @@
+name: Validate Top 3 release candidate (no deployment)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - release/top3-deploy-guard-candidate
+    paths:
+      - "release/production-top3-integration/**"
+      - ".github/workflows/top3-release-candidate-guard.yml"
+      - "tests/production-top3-package-browser-smoke.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: top3-release-candidate-guard
+  cancel-in-progress: false
+
+jobs:
+  validate-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated release candidate branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/top3-deploy-guard-candidate
+          fetch-depth: 0
+
+      - name: Verify branch isolation and pinned dataset integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF_NAME}" = "release/top3-deploy-guard-candidate"
+          test "${GITHUB_REF_NAME}" != "main"
+          test -s release/production-top3-integration/manifest.json
+          test -s release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json
+          test -s release/production-top3-integration/data/weather-subregions.json
+
+          DATA="release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json"
+          REGISTRY="release/production-top3-integration/data/weather-subregions.json"
+          MANIFEST="release/production-top3-integration/manifest.json"
+
+          test "$(sha256sum "$DATA" | cut -d' ' -f1)" = "6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8"
+          test "$(git hash-object "$DATA")" = "116d7c531932aff5cafb49129b604da2365d819f"
+          test "$(git hash-object "$REGISTRY")" = "b53315db040165dd2b55cb80af62e451fa10a799"
+
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync(process.env.MANIFEST ?? 'release/production-top3-integration/manifest.json', 'utf8'));
+          const data = JSON.parse(fs.readFileSync('release/production-top3-integration/data/asia-80-region-monthly-top3-display-policy.json', 'utf8'));
+          const registry = JSON.parse(fs.readFileSync('release/production-top3-integration/data/weather-subregions.json', 'utf8'));
+          const regionCount = registry.countries.reduce((n, c) => n + (c.subregions?.length ?? 0), 0);
+          if (manifest.status !== 'research-only-not-deployed') throw new Error('Candidate manifest status is not research-only');
+          if (manifest.constraints?.modifyMain !== false || manifest.constraints?.deploy !== false || manifest.constraints?.changeUi !== false) throw new Error('Production safety constraints are not explicit');
+          if (registry.countries.length !== 8 || regionCount !== 80) throw new Error('Expected exactly 8 countries and 80 subregions');
+          if (data.totalRegions !== 80 || data.monthlyRegionBuckets !== 240 || data.totalRecommendations !== 534) throw new Error('Dataset counts do not match the validated release');
+          console.log(JSON.stringify({countries: registry.countries.length, regions: regionCount, monthlyBuckets: data.monthlyRegionBuckets, recommendations: data.totalRecommendations, months: manifest.dataset.months, status: manifest.status}, null, 2));
+          NODE
+
+      - name: Install Node.js and browser dependencies
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run GitHub Pages base-path browser acceptance test
+        run: node tests/production-top3-package-browser-smoke.mjs
+
+      - name: Assemble immutable data-only candidate artifact
+        run: |
+          mkdir -p release-candidate
+          cp -a release/production-top3-integration/. release-candidate/
+          cat > release-candidate/DEPLOYMENT-GUARD.md <<'EOF'
+          # Deployment guard requirements — not an authorization to deploy
+
+          This artifact is research-validated only. It must not be deployed by this workflow.
+
+          Any future production deployment workflow must:
+          1. Consume an immutable candidate artifact identified by its exact workflow run and SHA-256, never a hard-coded historical run ID.
+          2. Require the candidate's source commit, dataset Git blob SHA, SHA-256, 8-country/80-region/240-bucket counts, and safety audit to match this manifest.
+          3. Compare the candidate release sequence/version with the currently deployed release manifest; reject older versions and reject same-version/different-hash packages.
+          4. Serialize deployments and re-check the current deployed version immediately before publishing.
+          5. Preserve the existing production UI and publish only the approved data assets.
+          6. Require a separate explicit approval before any merge to main or GitHub Pages deployment.
+
+          No deploy-pages action is present in this workflow.
+          EOF
+
+      - name: Upload validated candidate (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: asia-golf-top3-release-candidate-validated
+          path: release-candidate/
+          if-no-files-found: error
+          retention-days: 30
