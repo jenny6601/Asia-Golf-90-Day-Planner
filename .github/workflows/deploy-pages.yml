@@ -63,6 +63,31 @@ jobs:
           test -s asia-eight-country/assets/js/app.js
           test -s asia-eight-country/assets/js/playability-rules.js
           test -s asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json
+      - name: Checkout isolated three-provider preview source
+        uses: actions/checkout@v4
+        with:
+          ref: feature/unified-80-region-daytime-forecast
+          path: three-provider-source
+      - name: Checkout validated public 80-region forecast data
+        uses: actions/checkout@v4
+        with:
+          repository: jenny6601/Asia-Golf-90-Day-Planner
+          ref: asia-forecast-data
+          path: three-provider-source/forecast-data
+      - name: Set up Python for preview assembly
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build isolated three-provider preview under its own URL path
+        run: |
+          cd three-provider-source
+          python scripts/build_three_provider_app_preview.py
+          test -s preview-dist/index.html
+          test -s preview-dist/data/short-range-80-regions.json
+          mkdir -p ../three-provider-preview
+          cp -a preview-dist/. ../three-provider-preview/
+          test -s ../three-provider-preview/index.html
+          test -s ../three-provider-preview/data/short-range-80-regions.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload stable site plus eight-country App
