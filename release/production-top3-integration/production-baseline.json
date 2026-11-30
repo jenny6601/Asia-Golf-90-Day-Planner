@@ -1,18 +1,30 @@
 {
   "schemaVersion": 1,
   "kind": "production-baseline-bootstrap",
-  "source": "currently deployed GitHub Pages package",
+  "source": "artifact bytes used by the latest verified successful GitHub Pages deployment",
   "verifiedAt": "2026-11-30",
+  "verification": {
+    "productionDeploymentRunId": 46320485706,
+    "productionDeploymentRunUrl": "https://github.com/jenny6601/Asia-Golf-90-Day-Planner/actions/runs/46320485706",
+    "productionDeploymentHeadSha": "35caa8408a647403ffa2f9916e5c9a8bfa478a85",
+    "sourceArtifactRunId": 46280540422,
+    "sourceArtifactId": 15317513862,
+    "sourceArtifactName": "asia-golf-90-app-data-integration-preview",
+    "sourceArtifactDigest": "sha256:0b77852e0ee9b0768ed5251689afb34079778da4dc52ae22c707ab638d877065",
+    "deployedDatasetPath": "asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json",
+    "verificationMethod": "Downloaded the exact artifact consumed by the successful production deployment; verified the deploy workflow copies full-app contents unchanged into asia-eight-country before publishing."
+  },
   "release": {
     "sequence": 1,
     "id": "production-pages-run-46280540422"
   },
   "dataset": {
     "gitBlobSha": "7f8d1299d772169abaccc4d8656217d385c5d387",
-    "sha256": null,
+    "sha256": "239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527",
+    "bytes": 3089052,
     "regions": 80,
     "monthlyBuckets": 240,
     "recommendations": 720
   },
-  "note": "The deployed package predates the candidate release manifest; its SHA-256 was not retained in the inspected deployment record. The Git blob SHA is the available immutable identifier. After the first approved release, the deployed release-manifest.json must become the authoritative baseline."
+  "note": "This bootstrap baseline is tied to the exact artifact used by the latest verified successful production Pages deployment (run 46320485706). After the first approved release, the deployed release-manifest.json becomes the authoritative baseline."
 }
