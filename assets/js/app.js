@@ -138,6 +138,8 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
  const report=section(host,"出發日 7 天摘要");report.classList.add("departure-week-summary");
 
  const daily=S.forecast?.courses?.find(x=>x.course.id===course.id)?.daily;
+ const winterClosureSubregionId=course.regionalClimate?.subregionId||course.regionalSubregionId||course.subregionId||"";
+ const winterClosureDatabase=await loadWinterClosureDatabase().catch(()=>null);
  let historical=[],seasonal=[];
  if(monthlyContext){
   historical=monthlyContext.historicalNormals?.flatMap(x=>x.days||[])||[];
@@ -189,6 +191,12 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
   const tooHot=Number.isFinite(r.high)&&r.high>33;
   const adjustedGrade=environmentalRisk.unsuitable?3:grade;
   r.playabilityStatus=tooHot||adjustedGrade===3?"不適":adjustedGrade===2?"可打":"適打";
+  const closure=findWinterClosure(winterClosureDatabase,winterClosureSubregionId,r.date);
+  if(closure){
+   r.winterClosure=true;
+   r.winterClosureCourse=closure.courseName;
+   r.playabilityStatus="冬季休場";
+  }
  });
  renderSevenDayVisual(report,rows.map(r=>({...r,clickable:r.actual})),rows.every(r=>!r.actual),date=>{const selected=rows.find(r=>r.date===date);if(selected)renderDepartureDayPage(host,course,selected,onBack)});
  const assessment=node("section",undefined,"departure-week-analysis");
@@ -205,7 +213,10 @@ async function renderCourseSevenDayReport(host,course,startDate,onBack=null,mont
    rows.slice(1,4).forEach((r,idx)=>{
     const historicalDay=!r.actual;
     let status,reason;
-    if(historicalDay){
+    if(r.winterClosure){
+     status="冬季休場";
+     reason=r.winterClosureCourse+" 已公告於 "+r.date+" 休場；不論天氣條件如何，均不列為可打日期。";
+    }else if(historicalDay){
      if(r.freezingRisk||r.snowRisk){
       status="不適打";
       const safetyReasons=[];
