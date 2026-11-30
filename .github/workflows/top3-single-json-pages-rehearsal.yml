@@ -1,0 +1,109 @@
+name: Top 3 single-JSON Pages rehearsal (no deploy)
+
+on:
+  push:
+    branches:
+      - release/top3-deploy-guard-candidate
+    paths:
+      - ".github/workflows/top3-single-json-pages-rehearsal.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: top3-single-json-pages-rehearsal
+  cancel-in-progress: true
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download last verified GitHub Pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: /tmp/pages-baseline
+          repository: ${{ github.repository }}
+          run-id: 46320485706
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download approved single-file candidate payload
+        uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-top3-single-file-release-rehearsal
+          path: /tmp/top3-candidate
+          repository: ${{ github.repository }}
+          run-id: 46334182000
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify baseline and build one-file-only rehearsal
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET='asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json'
+          EXPECTED_BASELINE='239fa9a6bcb258d18775b9a2fab5e97fae9ccc72d232764bcbe53b6ec6372527'
+          EXPECTED_CANDIDATE='6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8'
+
+          BASELINE_FILE="$(find /tmp/pages-baseline -type f -path "*/$TARGET" -print -quit)"
+          CANDIDATE_FILE="$(find /tmp/top3-candidate -type f -path "*/$TARGET" -print -quit)"
+          test -n "$BASELINE_FILE"
+          test -n "$CANDIDATE_FILE"
+
+          BASELINE_ROOT="${BASELINE_FILE%/$TARGET}"
+          CANDIDATE_SHA="$(sha256sum "$CANDIDATE_FILE" | awk '{print $1}')"
+          BASELINE_SHA="$(sha256sum "$BASELINE_FILE" | awk '{print $1}')"
+          test "$BASELINE_SHA" = "$EXPECTED_BASELINE"
+          test "$CANDIDATE_SHA" = "$EXPECTED_CANDIDATE"
+
+          mkdir -p /tmp/top3-pages-rehearsal
+          cp -a "$BASELINE_ROOT/." /tmp/top3-pages-rehearsal/
+          install -D "$CANDIDATE_FILE" "/tmp/top3-pages-rehearsal/$TARGET"
+
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, sys
+          base = pathlib.Path(os.environ.get("BASELINE_ROOT", "/tmp/pages-baseline"))
+          staged = pathlib.Path("/tmp/top3-pages-rehearsal")
+          target = "asia-eight-country/public/data/asia-80-region-monthly-top3-display-policy.json"
+          def files(root):
+              return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in root.rglob("*") if p.is_file()}
+          original = files(base)
+          result = files(staged)
+          if set(original) != set(result):
+              missing, added = sorted(set(original)-set(result)), sorted(set(result)-set(original))
+              raise SystemExit(f"File inventory changed; missing={missing[:10]}, added={added[:10]}")
+          changed = sorted(k for k in original if original[k] != result[k])
+          if changed != [target]:
+              raise SystemExit(f"Expected exactly one changed file ({target}); got {changed}")
+          payload = json.loads((staged / target).read_text(encoding="utf-8"))
+          report = {
+              "status": "rehearsal-only-not-deployed",
+              "baseline_run_id": 46320485706,
+              "candidate_payload_run_id": 46334182000,
+              "changed_files": changed,
+              "file_count": len(result),
+              "candidate_json_sha256": result[target],
+              "all_other_files_identical": True,
+              "production_write": False,
+              "pages_deploy": False
+          }
+          (staged / "TOP3-SINGLE-JSON-REHEARSAL-MANIFEST.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          pathlib.Path("/tmp/top3-rehearsal-report.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          PY
+        env:
+          BASELINE_ROOT: ${{ env.BASELINE_ROOT }}
+
+      - name: Upload rehearsal package only
+        uses: actions/upload-artifact@v4
+        with:
+          name: top3-single-json-pages-rehearsal
+          path: |
+            /tmp/top3-pages-rehearsal/
+            /tmp/top3-rehearsal-report.json
+          if-no-files-found: error
+          retention-days: 7
