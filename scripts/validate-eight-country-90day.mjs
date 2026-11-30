@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import {fileURLToPath} from "node:url";
 import {fetchCourseSeasonalForecast,fetchCourseHistoricalWeekNormals} from "../assets/js/long-range-api.js";
 import {fetchCourseForecast} from "../assets/js/weather-api.js";
 import {buildDailyClimateOutlook} from "../assets/js/daily-climate-outlook.js";
@@ -11,7 +12,30 @@ const add=(date,n)=>new Date(Date.parse(date+"T12:00:00Z")+n*86400000).toISOStri
 const finite=x=>typeof x==="number"&&Number.isFinite(x);
 const referenceDate=today();
 const dates=Array.from({length:74},(_,i)=>add(referenceDate,16+i)); // D17-D90
-const fetchWithTimeout=(url,options={})=>fetch(url,{...options,signal:AbortSignal.timeout(60000)});
+const fetchWithTimeout=async(url,options={})=>{
+ const target=url instanceof URL?url:new URL(String(url));
+ if(target.protocol==="file:"){
+  const bytes=await fs.readFile(fileURLToPath(target));
+  return new Response(bytes,{status:200,headers:{"content-type":target.pathname.endsWith(".json")?"application/json":"application/octet-stream"}});
+ }
+ let lastError;
+ for(let attempt=0;attempt<4;attempt++){
+  try{
+   const response=await fetch(target,{...options,signal:AbortSignal.timeout(60000)});
+   if(response.ok)return response;
+   const retryable=response.status===429||response.status>=500;
+   if(!retryable||attempt===3)throw new Error(`HTTP ${response.status} at ${target.hostname}`);
+   const retryAfter=Number(response.headers.get("retry-after"));
+   await sleep(Number.isFinite(retryAfter)&&retryAfter>0?Math.min(retryAfter*1000,15000):1000*Math.pow(2,attempt));
+  }catch(error){
+   lastError=error;
+   const retryable=error instanceof TypeError||/timeout|fetch failed|network/i.test(String(error));
+   if(!retryable||attempt===3)throw new Error(`Request failed at ${target.hostname}: ${String(error)}`,{cause:error});
+   await sleep(1000*Math.pow(2,attempt));
+  }
+ }
+ throw lastError;
+};
 const [countries,courses,registry]=await Promise.all([
  fs.readFile(new URL("../config/global/countries.json",import.meta.url),"utf8").then(JSON.parse),
  fs.readFile(new URL("../config/global/courses.json",import.meta.url),"utf8").then(JSON.parse),
@@ -99,7 +123,7 @@ for(const subregion of liveSubregions){
    monthlyChecks.push({month,expectedDays:summary.expectedDays,validDays:summary.validDays,coverage:summary.coverage,label:summary.label,counts:summary.counts,pass:summary.validDays<=summary.expectedDays});
   }
   result.monthlyChecks=monthlyChecks;
- }catch(error){result.error=String(error);result.pass=false;result.fetchFailureStage="seasonal/history/short forecast combined request";}
+ }catch(error){result.error=String(error);result.cause=error?.cause?String(error.cause):null;result.pass=false;result.fetchFailureStage=/archive-api/.test(String(error))?"historical ERA5 archive":/seasonal-api/.test(String(error))?"ECMWF seasonal API":/api.open-meteo.com/.test(String(error))?"Open-Meteo forecast API":/file:/.test(String(error))?"local static climatology file":"request/configuration (see endpoint hostname in error)";}
  results.push(result);
  if(results.length%5===0)console.log("Validated subregions:",results.length,"/",subregions.length);
  await sleep(250);
