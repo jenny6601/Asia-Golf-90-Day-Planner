@@ -26,7 +26,7 @@ function populateRegions() {
   const country = selectedCountry(), select = $("region-select");
   select.replaceChildren();
   (country?.subregions ?? []).forEach(region => addOption(select, region.label, region.id));
-  select.addEventListener("change", updateRegionMeta, {once:true});
+  select.onchange = updateRegionMeta;
   updateRegionMeta();
 }
 function updateRegionMeta() {
