@@ -54,7 +54,7 @@ class UnifiedProviderAuditTests(unittest.TestCase):
         self.assertTrue(jp["exact_daytime_coverage"])
         self.assertEqual(jp["daytime_rainfall_mm"], 0.5)
         self.assertEqual(jp["daytime_three_hour_probability_reference_pct"], 60)
-        self.assertEqual(kr["status"], "incomplete")
+        self.assertEqual(kr["status"], "interval_reference_only")
         self.assertIsNone(kr["daytime_rainfall_mm"])
         self.assertEqual(kr["daytime_three_hour_probability_reference_pct"], 30)
 
