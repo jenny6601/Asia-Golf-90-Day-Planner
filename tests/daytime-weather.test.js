@@ -26,6 +26,7 @@ test("Foreca 3-hourly probability is a daytime reference maximum, not a fabricat
  assert.equal(result.status,"available");
  assert.equal(result.intervalsReturned,4);
  assert.equal(result.daytimeRainfallMm,1.6);
- assert.equal(result.daytimeRainProbabilityReferencePct,70);
+ assert.equal(result.daytimeRainProbabilityReferencePct,99);
+ assert.deepEqual(result.records.map(x=>Number(x.time.slice(11,13))),[9,12,15,18]);
  assert.match(result.probabilityInterpretation,/不是整日事件機率/);
 });
