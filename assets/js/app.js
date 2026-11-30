@@ -836,6 +836,8 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const seasonal=seasonalDailyRows.filter(x=>x.date===date),historical=historicalNormals.map(n=>n.days?.find(x=>x.date===date)).filter(Boolean);
   const mean=(arr,key)=>{const v=arr.map(x=>x?.[key]).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   const isForecast=lead>=0&&lead<16&&actual.length>0;
+  const closure=findWinterClosure(winterClosureDatabase,winterClosureSubregionId,date);
+  if(closure)return {date,valid:true,grade:3,status:"冬季休場",playable:false,winterClosure:true,winterClosureCourse:closure.courseName,winterClosureStartDate:closure.startDate,winterClosureEndDate:closure.endDate,chance:null,amount:null,highTemp:null,lowTemp:null,freezingRisk:false,snowfall:null,snowDepth:null,snowAdjusted:false,source:"官方球場休場公告"};
   // Resolve each metric independently: a partially populated source must not
   // block a valid value from the next-best source.
   const actualChance=mean(actual,"prob"),actualAmount=mean(actual,"rain"),actualHigh=mean(actual,"high"),actualLow=mean(actual,"low");
