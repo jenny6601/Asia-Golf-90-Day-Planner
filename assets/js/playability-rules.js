@@ -1,6 +1,6 @@
 // Shared daily safety overrides for all eight supported countries.
-// Snow is a hard override only for Japan and Korea, based solely on an
-// actual forecast snow weather code; snowfall amount and snow depth are ignored.
+// Snow is a hard override only for Japan and Korea, based on an actual
+// forecast snow weather code or any positive daily snowfall amount.
 const SNOW_COUNTRIES=new Set(["JP","KR"]);
 const SNOW_WEATHER_CODES=new Set([71,73,75,77,85,86]);
 export function assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes,snowfall}={}){
@@ -11,7 +11,7 @@ export function assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCod
 }
 
 /**
- * Only actual daily forecast weather codes can trigger snow unsuitability.
+ * Only actual daily forecast snow codes or positive snowfall can trigger unsuitability.
  * Historical/seasonal snowfall normals are context, not a daily forecast.
  * Temperature safety applies to forecasts and long-range daily estimates.
  */
