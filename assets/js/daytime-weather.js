@@ -7,7 +7,7 @@
 const finite = value => typeof value === "number" && Number.isFinite(value);
 const hourOf = timestamp => {
   if (typeof timestamp !== "string") return null;
-  const match = timestamp.match(/T(\\d{2}):\\d{2}/);
+  const match = timestamp.match(/T(\d{2}):\d{2}/);
   return match ? Number(match[1]) : null;
 };
 const localDateTime = (date, hour) => Date.UTC(
@@ -27,13 +27,13 @@ export function selectDaytimeHourly(records, {startHour = 9, endHour = 15} = {})
 
 export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 9, endHour = 15} = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
   const windowStart = localDateTime(date, startHour);
   const windowEnd = localDateTime(date, endHour);
   const intervals = [];
   for (const record of records) {
     if (record?.precipitationAccumulationPeriodHours !== 3 || typeof record.time !== "string") continue;
-    const match = record.time.match(/^(\\d{4}-\\d{2}-\\d{2})T(\\d{2}):(\\d{2})/);
+    const match = record.time.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
     if (!match) continue;
     const end = localDateTime(match[1], Number(match[2])) + Number(match[3]) * 60_000;
     const start = end - 3 * 60 * 60_000;
@@ -70,7 +70,7 @@ export function summarizeForecaThreeHourlyDaytime(records, {date, startHour = 9,
 
 export function summarizeDaytimeHourly(records, {date, startHour = 9, endHour = 15} = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new TypeError("date must be YYYY-MM-DD");
   const selected = selectDaytimeHourly(records.filter(x => x?.time?.startsWith(date)), {startHour, endHour});
   const values = key => selected.map(x => x[key]).filter(finite);
   const rainfall = values("precipitationMm");
