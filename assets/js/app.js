@@ -335,6 +335,44 @@ async function renderDepartureDayDetails(host,course,row,departureDate){
   uv:hourly.uv_index?.[i]??null
  }));
  renderTaiwanPwaHourly(card,course,row.date,records);
+ await renderMultiSourceForecastComparison(card,course,row.date,teeHour,endHour);
+}
+
+async function renderMultiSourceForecastComparison(host,course,date,startHour,endHour){
+ const panel=section(host,"多來源預報交叉分析｜Open-Meteo × Visual Crossing × Foreca");
+ panel.append(node("p","三來源使用相同球場座標及當地時區；來源原始值分開呈現，不以缺值補值，也不直接平均成單一預報。","data-note"));
+ try{
+  const response=await fetch(new URL("../../data/multi-source-course-forecasts/"+encodeURIComponent(course.id)+".json",import.meta.url),{cache:"no-store"});
+  if(!response.ok)throw new Error("尚未發布此球場的多來源快照");
+  const snapshot=await response.json();
+  const vc=snapshot.sources?.visualCrossing,fc=snapshot.sources?.foreca;
+  const rows=[];
+  for(let hour=startHour;hour<endHour;hour++){
+   const time=date+"T"+String(hour).padStart(2,"0");
+   const pick=(source)=>source?.hourly?.find(x=>String(x.time||"").slice(0,13)===time);
+   const v=pick(vc),f=pick(fc);
+   rows.push({time:String(hour).padStart(2,"0")+":00",om:null,vc:v,fc:f});
+  }
+  const table=node("div",undefined,"table-scroll");
+  const grid=node("table");const head=node("thead");const hr=node("tr");
+  ["時間","Open-Meteo","Visual Crossing","Foreca"].forEach(x=>hr.append(node("th",x)));
+  head.append(hr);grid.append(head);const body=node("tbody");
+  for(const row of rows){
+   const tr=node("tr");tr.append(node("th",row.time));
+   for(const item of [row.om,row.vc,row.fc]){
+    const temp=Number.isFinite(item?.temperature)?item.temperature.toFixed(1)+"°C":"—";
+    const feel=Number.isFinite(item?.feelsLike)?item.feelsLike.toFixed(1)+"°C":"";
+    const rain=Number.isFinite(item?.precipitationProbability)?item.precipitationProbability+"%":"";
+    const mm=Number.isFinite(item?.precipitation)?item.precipitation.toFixed(1)+"mm":"";
+    tr.append(node("td",[temp,feel,rain,mm].filter(Boolean).join(" / ")||"尚無資料"));
+   }
+   body.append(tr);
+  }
+  grid.append(body);table.append(grid);panel.append(table);
+  const errors=Object.entries(snapshot.errors||{}).map(([k,v])=>k+": "+v);
+  if(errors.length)panel.append(node("p","來源取得狀態："+errors.join("；"),"risk-summary"));
+  panel.append(node("p","資料更新："+new Date(snapshot.generatedAt).toLocaleString("zh-TW")+"｜來源有效數："+snapshot.sourceCount+"/2。Open-Meteo 仍使用上方即時逐時資料；此表顯示已發布的 VC／Foreca 後端快照。","data-note"));
+ }catch(error){panel.append(node("p","多來源快照尚未發布："+(error?.message||String(error))+"。請先執行 GitHub Actions 的 Multi-source course forecast refresh。","risk-summary"));}
 }
 
 async function run(){
