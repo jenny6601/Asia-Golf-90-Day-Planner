@@ -21,7 +21,7 @@ def main() -> None:
     copy_file("assets/js/app.js", "assets/js/app.js")
     copy_file("assets/js/daytime-weather.js", "assets/js/daytime-weather.js")
     copy_file("assets/css/style.css", "assets/css/style.css")
-    copy_file("data/short-range-80-regions.json", "data/short-range-80-regions.json")
+    copy_file("forecast-data/data/short-range-80-regions.json", "data/short-range-80-regions.json")
     print(f"Built standalone preview at {OUT}")
 if __name__ == "__main__":
     main()
