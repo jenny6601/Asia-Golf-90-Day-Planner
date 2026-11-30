@@ -9,7 +9,7 @@ on:
       candidate_run_id:
         description: Successful candidate validation workflow run ID
         required: true
-        default: "46331999653"
+        default: "46333016427"
         type: string
       expected_dataset_sha256:
         description: Expected SHA-256 of the candidate dataset
@@ -38,7 +38,7 @@ jobs:
       - name: Verify source run is a successful candidate validation run
         env:
           GH_TOKEN: ${{ github.token }}
-          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id || '46331999653' }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id || '46333016427' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -58,7 +58,7 @@ jobs:
         with:
           name: asia-golf-top3-release-candidate-validated
           path: candidate-package
-          run-id: ${{ inputs.candidate_run_id || '46331999653' }}
+          run-id: ${{ inputs.candidate_run_id || '46333016427' }}
           github-token: ${{ github.token }}
 
       - name: Verify artifact contents, provenance, safety evidence, and checksum
@@ -113,7 +113,7 @@ jobs:
           cat > preflight-report/RESULT.md <<EOF
           # Top 3 release preflight
 
-          - Candidate run: ${{ inputs.candidate_run_id || '46331999653' }}
+          - Candidate run: ${{ inputs.candidate_run_id || '46333016427' }}
           - Candidate release: asia-top3-2026-11-30-r2 (sequence 2)
           - Dataset SHA-256: ${{ inputs.expected_dataset_sha256 || '6ffb0bacc50fcb7b14f9d761c80513efd9ec09a6c30413858398f9e5d2f38da8' }}
           - Scope: 8 countries / 80 regions / 240 region-month buckets
