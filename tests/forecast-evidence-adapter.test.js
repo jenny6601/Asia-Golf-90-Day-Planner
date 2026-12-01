@@ -183,3 +183,13 @@ test("Open-Meteo unit mismatches do not create normalized temperature anomalies"
   assert.equal(mapped.monthlySignals.length, 1);
   assert.equal(mapped.monthlySignals[0].temperatureAnomalyC, null);
 });
+
+test("Open-Meteo course response camel-case unit metadata is accepted", () => {
+  const mapped = normalizeOpenMeteoSeasonalPayload({
+    model: "ecmwf_seasonal_seamless",
+    monthly: { time: ["2027-03-01"], temperature_2m_anomaly: [0.6] },
+    monthlyUnits: { temperature_2m_anomaly: "°C" }
+  });
+  assert.equal(mapped.monthlySignals.length, 1);
+  assert.equal(mapped.monthlySignals[0].temperatureAnomalyC, 0.6);
+});
