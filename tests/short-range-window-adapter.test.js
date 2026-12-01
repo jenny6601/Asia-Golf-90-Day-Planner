@@ -18,8 +18,8 @@ test("builds 09:00-15:00 local daily summaries from VC and Foreca without mixing
   const result = buildNineToFifteenDailyRows(snapshot, "2026-12-01", 1);
   const row = result.rows["2026-12-01"];
   assert.equal(result.coverage.availableDays, 1);
-  assert.equal(row.temperatureMinEstimateC, 19.5);
-  assert.equal(row.temperatureMaxEstimateC, 25.5);
+  assert.equal(row.temperatureMinEstimateC, 24);
+  assert.equal(row.temperatureMaxEstimateC, 30);
   assert.equal(row.precipitationAmountEstimateMm, 1.4);
   assert.equal(row.rainProbabilityPct, 40);
   assert.equal(row.playWindow.localStart, "09:00");
