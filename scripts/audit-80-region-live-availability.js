@@ -241,7 +241,8 @@ try {
   report.qualityStatus = report.summary.unavailable > 0 ||
     report.summary.weeklyCoverage100 < EXPECTED_REGIONS ||
     report.summary.monthlyCoverage100 < EXPECTED_REGIONS ||
-    report.availabilityFlags.length > 0
+    report.availabilityFlags.length > 0 ||
+    report.provenanceFlags.length > 0
       ? "review-required" : "pass";
   report.status = results.every(row => row.status === "complete") ? "complete" : "partial";
 } catch (error) {
