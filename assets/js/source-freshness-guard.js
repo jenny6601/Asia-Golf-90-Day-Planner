@@ -117,3 +117,39 @@ export function assessRegionalLanePublication({
     regionId, model: expectedModel
   };
 }
+
+
+/**
+ * B2.13.22 regional lane update transition.
+ * A failed, stale, incomplete, duplicate, or older update must never erase
+ * the last known-good lane record. This is an audit/policy helper only.
+ */
+export function resolveRegionalLaneUpdate({
+  requestStatus, sourceAssessment, currentRecord = null, incomingRecord = null
+}) {
+  const hasCurrent = parseTime(currentRecord?.modelInitialisedAt) !== null &&
+    parseTime(currentRecord?.modelModifiedAt) !== null;
+  const retain = reason => ({
+    decision: hasCurrent ? "retain-current" : "hold",
+    publishEligible: false,
+    retainCurrent: hasCurrent,
+    reason
+  });
+
+  if (requestStatus !== "success") return retain("incoming-request-not-successful");
+  if (!sourceAssessment?.publishEligible) return retain("incoming-source-not-publishable");
+
+  const order = comparePublicationOrder(currentRecord, incomingRecord);
+  if (order.decision === "publish") {
+    return { ...order, retainCurrent: false };
+  }
+  if (order.decision === "retain-current") {
+    return { ...order, retainCurrent: hasCurrent };
+  }
+  return {
+    decision: hasCurrent ? "retain-current" : "hold",
+    publishEligible: false,
+    retainCurrent: hasCurrent,
+    reason: order.reason
+  };
+}
