@@ -51,6 +51,9 @@ for (const regionId of manifest.completedRegionIds) {
     assert(archive.recordType === "regional-daily-analog-history" && archive.regionId === regionId,
       regionId + ": archive identity mismatch");
     const daily = archive.daily ?? {};
+    assert(archive.quality?.dateAxisComplete === true && archive.quality?.observedDays === EXPECTED_DAYS &&
+      archive.quality?.missingPrecipitationDays === 0 && archive.quality?.missingTemperatureDays === 0,
+      regionId + ": archive quality metadata is incomplete");
     const fields = ["time", "precipitationMm", "temperatureMinC", "temperatureMaxC"];
     for (const field of fields) assert(Array.isArray(daily[field]) && daily[field].length === EXPECTED_DAYS,
       regionId + ": invalid " + field + " length");
@@ -59,12 +62,14 @@ for (const regionId of manifest.completedRegionIds) {
     const seen = new Set();
     for (let i = 0; i < EXPECTED_DAYS; i++) {
       const date = dates[i];
+      const expectedNext = i > 0 ? new Date(Date.parse(dates[i - 1] + "T00:00:00Z") + 86400000).toISOString().slice(0, 10) : null;
       if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-          (i > 0 && date <= dates[i - 1])) invalid++;
+          (i > 0 && date !== expectedNext)) invalid++;
       if (seen.has(date)) duplicateDates++;
       seen.add(date);
       if (![daily.precipitationMm[i], daily.temperatureMinC[i], daily.temperatureMaxC[i]]
-        .every(value => typeof value === "number" && Number.isFinite(value))) invalid++;
+        .every(value => typeof value === "number" && Number.isFinite(value)) ||
+        daily.precipitationMm[i] < 0 || daily.temperatureMinC[i] > daily.temperatureMaxC[i]) invalid++;
     }
     assert(invalid === 0 && duplicateDates === 0, regionId + ": invalid or non-chronological daily rows (" + invalid + ")");
     const wetFlags = daily.precipitationMm.map(mm => mm >= 1);
