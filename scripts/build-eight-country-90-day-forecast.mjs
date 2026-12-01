@@ -311,6 +311,7 @@ async function main() {
         status: row.status,
         dailyEstimateOrigin: row.dailyEstimateOrigin ?? null,
         weather: row.weather,
+        dailyWeatherPattern: row.dailyWeatherPattern ?? null,
         confidenceByVariable: row.confidenceByVariable,
         uncertainty: row.uncertainty ?? null,
         missingInputs: row.missingInputs,
