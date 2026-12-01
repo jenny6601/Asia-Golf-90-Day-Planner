@@ -84,9 +84,12 @@ export function buildEightCountry90DayForecast({
     const seasonal = seasonalByRegion.get(region.id) ?? {};
     let climateNormals = [];
     let climateNormalError = null;
+    const climateNormalRegionId = region.id === "JP-OKI-MIYAKO"
+      ? "JP-OKI-OUTER-ISLANDS"
+      : region.id;
     try {
       climateNormals = normalizeStoredEra5RegionDailyNormals(
-        climateNormalsDataset, region.id, dates.slice(16)
+        climateNormalsDataset, climateNormalRegionId, dates.slice(16)
       );
     } catch (error) {
       climateNormalError = error instanceof Error ? error.message : String(error);
@@ -120,6 +123,7 @@ export function buildEightCountry90DayForecast({
       status: plan.status,
       counts: plan.counts,
       climateNormalError,
+      climateNormalSourceRegionId: climateNormals.length ? climateNormalRegionId : null,
       seasonalEvidenceStatus: seasonal.status ?? "not-supplied",
       plan
     };
