@@ -143,6 +143,10 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch, m
       monthlyModel: fetched.modelId?.monthly ?? null,
       weeklyIssuedAt: fetched.sourceEvidence?.weekly?.issuedAt ?? null,
       monthlyIssuedAt: fetched.sourceEvidence?.monthly?.issuedAt ?? null,
+      weeklyRequestStatus: fetched.sourceEvidence?.weekly?.requestStatus ?? "unknown",
+      monthlyRequestStatus: fetched.sourceEvidence?.monthly?.requestStatus ?? "unknown",
+      weeklyRequestError: fetched.sourceEvidence?.weekly?.error ?? null,
+      monthlyRequestError: fetched.sourceEvidence?.monthly?.error ?? null,
       weeklyUsable: normalized.weeklySignals.length,
       monthlyUsable: normalized.monthlySignals.length
     },
@@ -174,6 +178,28 @@ export async function fetchRegionalSeasonalBatch(regions, {
           model: null,
           modelId: null,
           fetchedAt: null,
+          sourceEvidence: {
+            weekly: {
+              requestedModel: "ecmwf_ec46",
+              requestStatus: "failed",
+              requestStartedAt: null,
+              fetchedAt: null,
+              issuedAt: null,
+              responseModel: null,
+              error: error instanceof Error ? error.message : String(error),
+              globalModelMetadata: metadataSnapshot?.ec46 ?? null
+            },
+            monthly: {
+              requestedModel: "ecmwf_seas5",
+              requestStatus: "failed",
+              requestStartedAt: null,
+              fetchedAt: null,
+              issuedAt: null,
+              responseModel: null,
+              error: error instanceof Error ? error.message : String(error),
+              globalModelMetadata: metadataSnapshot?.seas5 ?? null
+            }
+          },
           status: "unavailable",
           weeklySignals: [],
           monthlySignals: [],
