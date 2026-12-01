@@ -1,0 +1,181 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { fetchRegionalSeasonalBundle } from "../assets/js/regional-seasonal-provider.js";
+import { buildNineToFifteenDailyRows } from "../assets/js/short-range-window-adapter.js";
+import { buildEightCountry90DayForecast } from "../assets/js/eight-country-90-day-engine.js";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const OUTPUT = resolve(ROOT, "public/data/long-range/asia-eight-country-90-day-v1.json");
+const CACHE_DIR = resolve(ROOT, "data/multi-source-course-forecasts");
+const CACHE_MAX_AGE_HOURS = 36;
+const CONCURRENCY = 4;
+
+const readJson = async path => JSON.parse(await readFile(path, "utf8"));
+const localDateAt = (timezone, instant = new Date()) => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(instant);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + "-" + values.month + "-" + values.day;
+};
+const finite = value => typeof value === "number" && Number.isFinite(value);
+
+async function readShortRangeCache(region, referenceDate) {
+  const path = resolve(CACHE_DIR, encodeURIComponent(region.representativeCourseId) + ".json");
+  try {
+    const snapshot = await readJson(path);
+    const ageHours = (Date.now() - Date.parse(snapshot.generatedAt)) / 3600000;
+    if (!Number.isFinite(ageHours) || ageHours < -1 || ageHours > CACHE_MAX_AGE_HOURS) {
+      return { rows: {}, status: "stale-or-invalid", ageHours: Number.isFinite(ageHours) ? ageHours : null };
+    }
+    const result = buildNineToFifteenDailyRows(snapshot, referenceDate, 16);
+    return {
+      rows: result.rows,
+      status: "available",
+      generatedAt: snapshot.generatedAt,
+      ageHours: Math.round(ageHours * 10) / 10,
+      sourceCoverage: result.coverage
+    };
+  } catch (error) {
+    return { rows: {}, status: "missing-or-invalid", error: String(error) };
+  }
+}
+
+async function main() {
+  const [registry, climateNormalsDataset] = await Promise.all([
+    readJson(resolve(ROOT, "config/global/weather-subregions.json")),
+    readJson(resolve(ROOT, "public/data/long-range/era5-1991-2020-normals.json"))
+  ]);
+  const regions = registry.countries.flatMap(country =>
+    country.subregions.map(region => ({ ...region, countryCode: country.countryCode }))
+  );
+  if (regions.length !== 80) throw new Error("Expected exactly 80 subregions; found " + regions.length);
+
+  const now = new Date();
+  const referenceDate = localDateAt("Asia/Taipei", now);
+  const referenceDateByRegion = Object.fromEntries(regions.map(region =>
+    [region.id, localDateAt(region.candidateCoordinates.timezone, now)]
+  ));
+
+  console.log("Fetching fresh global EC46 / SEAS5 model metadata and 80 regional signals...");
+  const seasonalBundle = await fetchRegionalSeasonalBundle(regions, {
+    concurrency: CONCURRENCY,
+    auditNow: now.toISOString()
+  });
+  if (!seasonalBundle.regionalRequestsStarted || seasonalBundle.status === "metadata-preflight-blocked") {
+    throw new Error("Seasonal model metadata preflight blocked regional requests: " +
+      JSON.stringify(seasonalBundle.preflight));
+  }
+  if (seasonalBundle.requestedRegions !== 80 || seasonalBundle.results.length !== 80) {
+    throw new Error("Seasonal evidence bundle is not complete for all 80 regions");
+  }
+
+  const shortRangeDailyByRegion = {};
+  const shortRangeCoverage = {};
+  for (const region of regions) {
+    const referenceDateLocal = referenceDateByRegion[region.id];
+    const cache = await readShortRangeCache(region, referenceDateLocal);
+    shortRangeDailyByRegion[region.id] = cache.rows;
+    shortRangeCoverage[region.id] = {
+      status: cache.status,
+      generatedAt: cache.generatedAt ?? null,
+      ageHours: cache.ageHours ?? null,
+      sourceCoverage: cache.sourceCoverage ?? null,
+      error: cache.error ?? null
+    };
+  }
+
+  const forecast = buildEightCountry90DayForecast({
+    regionRegistry: registry,
+    referenceDate,
+    referenceDateByRegion,
+    climateNormalsDataset,
+    shortRangeDailyByRegion,
+    seasonalEvidenceByRegion: seasonalBundle.results
+  });
+
+  const seasonalByRegion = Object.fromEntries(seasonalBundle.results.map(row => [
+    row.region.id,
+    {
+      status: row.status,
+      weekly: row.laneStatus?.weekly ?? null,
+      monthly: row.laneStatus?.monthly ?? null,
+      weeklySignals: row.weeklySignals?.length ?? 0,
+      monthlySignals: row.monthlySignals?.length ?? 0
+    }
+  ]));
+  const countrySummary = registry.countries.map(country => {
+    const rows = forecast.regionPlans.filter(row => row.countryCode === country.countryCode);
+    const counts = rows.reduce((total, row) => {
+      for (const [status, count] of Object.entries(row.counts)) total[status] = (total[status] ?? 0) + count;
+      return total;
+    }, {});
+    return {
+      countryCode: country.countryCode,
+      countryNameZh: country.countryNameZh,
+      regions: rows.length,
+      counts,
+      shortRangeFreshCacheRegions: rows.filter(row => shortRangeCoverage[row.regionId].status === "available").length,
+      seasonalCompleteRegions: rows.filter(row => row.seasonalEvidenceStatus === "complete").length,
+      seasonalPartialRegions: rows.filter(row => row.seasonalEvidenceStatus === "partial").length,
+      seasonalUnavailableRegions: rows.filter(row => row.seasonalEvidenceStatus === "unavailable").length
+    };
+  });
+
+  const output = {
+    schemaVersion: 1,
+    recordType: "asia-eight-country-90-day-daily-forecast",
+    generatedAt: new Date().toISOString(),
+    referenceDate,
+    timezonePolicy: "each region uses its own registered local timezone and local D1",
+    sourcePolicy: {
+      shortRange: "Existing Visual Crossing + Foreca cached hourly data summarized over 09:00-15:00 local time; cache must be <=36 hours old",
+      extendedRange: "Fresh Open-Meteo ECMWF EC46 weekly signals + stored ERA5 1991-2020 daily climate baseline",
+      seasonalRange: "Fresh Open-Meteo ECMWF SEAS5 monthly signals + stored ERA5 1991-2020 daily climate baseline",
+      gap: "D42-D45 are explicit null rows",
+      historicalSource: climateNormalsDataset.provider + " / " + climateNormalsDataset.model,
+      historicalReferencePeriod: climateNormalsDataset.referencePeriod,
+      historicalDataIsSupplementOnly: true,
+      era5LandUsed: false,
+      seas5HindcastUsed: false,
+      stationDataUsed: false,
+      numericDailyRainProbabilityForLongRange: false
+    },
+    seasonalBundle: {
+      status: seasonalBundle.status,
+      createdAt: seasonalBundle.createdAt,
+      metadata: seasonalBundle.metadata,
+      preflight: seasonalBundle.preflight,
+      counts: seasonalBundle.counts,
+      laneSummary: seasonalBundle.laneSummary,
+      provenanceSummary: seasonalBundle.provenanceSummary,
+      regions: seasonalByRegion
+    },
+    shortRangeCoverage,
+    countrySummary,
+    forecast
+  };
+
+  await mkdir(dirname(OUTPUT), { recursive: true });
+  await writeFile(OUTPUT, JSON.stringify(output) + "\n");
+  const summary = {
+    status: forecast.regionPlans.length === 80 && forecast.expectedDailyRecords === 7200 ? "generated" : "invalid",
+    output: "public/data/long-range/asia-eight-country-90-day-v1.json",
+    generatedAt: output.generatedAt,
+    regionCount: forecast.regionCount,
+    expectedDailyRecords: forecast.expectedDailyRecords,
+    recordCounts: forecast.counts,
+    seasonalBundleStatus: seasonalBundle.status,
+    seasonalLaneSummary: seasonalBundle.laneSummary,
+    freshShortRangeRegions: Object.values(shortRangeCoverage).filter(row => row.status === "available").length,
+    countries: countrySummary
+  };
+  console.log(JSON.stringify(summary, null, 2));
+  if (summary.status !== "generated") throw new Error("Forecast output contract failed");
+}
+
+main().catch(error => {
+  console.error(error instanceof Error ? error.stack : String(error));
+  process.exitCode = 1;
+});
