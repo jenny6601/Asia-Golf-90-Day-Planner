@@ -1,0 +1,49 @@
+name: Download ERA5-Land Okinawa Four-Region Pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: era5-land-okinawa-pilot-download
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Verify CDS credentials are configured
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          if [ -z "$CDSAPI_KEY" ]; then
+            echo "::error::Missing repository secret CDSAPI_KEY. Add your Copernicus CDS API personal access token in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CDS API client
+        run: python -m pip install --upgrade "cdsapi>=0.7.7,<1"
+      - name: Download Okinawa north, central, south and Miyakojima
+        env:
+          CDSAPI_URL: https://cds.climate.copernicus.eu/api
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          python scripts/download_era5land_okinawa_pilot.py
+      - name: Upload raw data and resumable audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: era5land-okinawa-four-region-pilot
+          path: artifacts/era5land-okinawa-pilot/
+          if-no-files-found: warn
+          retention-days: 30
