@@ -1,9 +1,58 @@
 import { FORECAST_COUNTRIES } from "./forecast-engine.js";
 import { fetchCourseSeasonalForecast } from "./long-range-api.js";
 import { normalizeOpenMeteoSeasonalPayload } from "./forecast-evidence-adapter.js";
+import { fetchBothModelMetadata } from "./open-meteo-model-metadata.js";
+import { assessSourceFreshness } from "./source-freshness-guard.js";
+import { summarizeRegionalSeasonalProvenance } from "./regional-provenance-binding.js";
 
 const DEFAULT_CONCURRENCY = 4;
 const finite = value => typeof value === "number" && Number.isFinite(value);
+const MODEL_FRESHNESS_POLICY = Object.freeze({
+  ec46: { model: "ecmwf_ec46", graceSeconds: 43200 },
+  seas5: { model: "ecmwf_seas5", graceSeconds: 604800 }
+});
+
+function validateRegionalBatchInput(regions, concurrency) {
+  if (!Array.isArray(regions) || !regions.length) {
+    throw new TypeError("regions must be a non-empty array");
+  }
+  if (regions.length > 80) throw new RangeError("batch cannot exceed the registered 80 regions");
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8) {
+    throw new RangeError("concurrency must be an integer from 1 to 8");
+  }
+  const normalized = regions.map(normalizeRegion);
+  const ids = normalized.map(region => region.id);
+  if (new Set(ids).size !== ids.length) throw new TypeError("duplicate region IDs are not allowed");
+  return normalized;
+}
+
+function assessMetadataPreflight(metadata, auditNow) {
+  const lanes = Object.entries(MODEL_FRESHNESS_POLICY).map(([lane, policy]) => {
+    const snapshot = metadata?.[lane] ?? null;
+    const freshness = snapshot?.status === "available"
+      ? assessSourceFreshness({
+          requestedModel: policy.model,
+          expectedModel: policy.model,
+          modelInitialisedAt: snapshot.lastRunInitialisationTime,
+          modelModifiedAt: snapshot.lastRunModificationTime,
+          fetchedAt: snapshot.fetchedAt,
+          updateIntervalSeconds: snapshot.updateIntervalSeconds,
+          graceSeconds: policy.graceSeconds,
+          now: auditNow
+        })
+      : {
+          status: "review-required",
+          publishEligible: false,
+          flags: ["global-model-metadata-unavailable"]
+        };
+    return { lane, model: policy.model, status: freshness.status, freshness };
+  });
+  return {
+    status: lanes.every(row => row.status === "fresh") ? "ready" : "blocked",
+    lanes,
+    regionalRequestsAllowed: lanes.every(row => row.status === "fresh")
+  };
+}
 
 function normalizeRegion(region) {
   if (!region || typeof region !== "object" || typeof region.id !== "string" || !region.id.trim()) {
@@ -106,17 +155,7 @@ export async function fetchRegionalSeasonalBatch(regions, {
   concurrency = DEFAULT_CONCURRENCY,
   metadataSnapshot = null
 } = {}) {
-  if (!Array.isArray(regions) || !regions.length) {
-    throw new TypeError("regions must be a non-empty array");
-  }
-  if (regions.length > 80) throw new RangeError("batch cannot exceed the registered 80 regions");
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8) {
-    throw new RangeError("concurrency must be an integer from 1 to 8");
-  }
-
-  const normalized = regions.map(normalizeRegion);
-  const ids = normalized.map(region => region.id);
-  if (new Set(ids).size !== ids.length) throw new TypeError("duplicate region IDs are not allowed");
+  const normalized = validateRegionalBatchInput(regions, concurrency);
 
   const results = new Array(regions.length);
   let cursor = 0;
@@ -173,46 +212,62 @@ export async function fetchRegionalSeasonalBatch(regions, {
 export async function fetchRegionalSeasonalBundle(regions, {
   fetchImpl = fetch,
   concurrency = DEFAULT_CONCURRENCY,
-  metadataOptions = {}
+  metadataOptions = {},
+  auditNow = new Date().toISOString()
 } = {}) {
-  const { fetchBothModelMetadata } = await import("./open-meteo-model-metadata.js");
+  // Reject malformed input before spending calls on global metadata endpoints.
+  validateRegionalBatchInput(regions, concurrency);
+  if (typeof fetchImpl !== "function") throw new TypeError("fetchImpl must be a function");
+
   const metadata = await fetchBothModelMetadata({
     ...metadataOptions,
     fetchImpl
   });
-  if (metadata.status !== "available") {
+  const preflight = assessMetadataPreflight(metadata, auditNow);
+  if (metadata.status !== "available" || !preflight.regionalRequestsAllowed) {
     return {
       schemaVersion: 1,
       bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
       status: "metadata-preflight-blocked",
+      createdAt: auditNow,
       metadata,
-      requestedRegions: Array.isArray(regions) ? regions.length : 0,
+      preflight,
+      requestedRegions: regions.length,
       regionalRequestsStarted: false,
       counts: { complete: 0, partial: 0, unavailable: 0 },
       results: [],
+      provenanceSummary: null,
       activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
     };
   }
+
+  const metadataSnapshot = { ec46: metadata.ec46, seas5: metadata.seas5 };
   const batch = await fetchRegionalSeasonalBatch(regions, {
     fetchImpl,
     concurrency,
-    metadataSnapshot: { ec46: metadata.ec46, seas5: metadata.seas5 }
+    metadataSnapshot
   });
+  const results = batch.results.map(row => ({
+    ...row,
+    sourceEvidence: {
+      ...row.sourceEvidence,
+      metadataSnapshotFetchedBeforeRegionalRequests: true
+    }
+  }));
+  const provenanceSummary = summarizeRegionalSeasonalProvenance(results, { auditNow });
+
   return {
     schemaVersion: 1,
     bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
     status: batch.status,
+    createdAt: auditNow,
     metadata,
+    preflight,
     requestedRegions: batch.requestedRegions,
     regionalRequestsStarted: true,
     counts: batch.counts,
-    results: batch.results.map(row => ({
-      ...row,
-      sourceEvidence: {
-        ...row.sourceEvidence,
-        metadataSnapshotFetchedBeforeRegionalRequests: true
-      }
-    })),
+    results,
+    provenanceSummary,
     activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
   };
 }
