@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { fetchRegionalSeasonalBatch } from "../assets/js/regional-seasonal-provider.js";
+import { restoreSeasonalAuditBatch } from "../assets/js/seasonal-audit-cache.js";
 
 const registry = JSON.parse(await readFile(
   new URL("../config/global/weather-subregions.json", import.meta.url), "utf8"
@@ -173,7 +173,7 @@ const report = {
 };
 try {
   if (regions.length !== 80) throw new Error("Expected exactly 80 registered regions; found " + regions.length);
-  const batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 4 });
+  const sourceAudit = JSON.parse(await readFile(\n    new URL("../artifacts/b2-13/ec46-seas5-80-region-audit.json", import.meta.url), "utf8"\n  ));\n  const batch = restoreSeasonalAuditBatch(sourceAudit);
   const summarized = batch.results.map(summarizeRegion);
   report.status = batch.status;
   report.statusCounts = batch.counts;
