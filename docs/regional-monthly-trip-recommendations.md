@@ -35,3 +35,14 @@ This is a data and recommendation-engine integration only. It does not alter the
 ## Interpretation of monthly rankings
 
 The Top 3 is a shortlist of representative five-day trip windows, not a claim that rank 1 is materially better than rank 2 or 3. If the score spread among selected windows is at most 3 points, all windows are marked as having no clear difference from the best candidate. If the spread is larger, only candidates more than 3 points behind are marked as relatively weaker. Long-range forecast uncertainty remains explicit.
+
+
+## Daily weather-pattern layer (V1)
+
+- D17-D90 receives a daily pattern annotation derived from each region's calendar-day climate normal and the existing EC46/SEAS5 broad signal.
+- Wetness is compared with the same region's same-month median, so the normal seasonal wet/dry cycle is not automatically called a forecast anomaly.
+- Each day is classified as above-seasonal, near-seasonal, or below-seasonal wetness background; temperature is similarly classified relative to that month's daily baseline.
+- Consecutive same-class days are identified as persistent background patterns. These are pattern descriptions, not claims that rain will occur on a particular day.
+- Wet-day frequency remains a climatological frequency estimate, never a daily rain probability. No daily rainfall amount, daily rain event, or weather code is synthesized.
+- This is a first-stage pattern-classification layer, **not yet an analog-year sequence model**. The current stored climate file contains 365 calendar-day normals, not the underlying 1991-2020 daily weather sequences needed to estimate observed wet/dry transition probabilities.
+- Eight countries and all 79 active regions share the same method. Okinawa north/central/south and Miyakojima remain included; Yaeyama remains excluded.
