@@ -58,7 +58,7 @@ test("long-range outlook does not label adjusted wet-day frequency as rain proba
       highEstimate: 21, lowEstimate: 14, confidence: "偏低" },
     historical: { rainFrequency: 42, rainMean: 1.9, highMean: 20, lowMean: 13, sampleYears: 10 }
   });
-  assert.equal(result.band, "D17-D45");
+  assert.equal(result.band, "D17-D41");
   assert.equal(result.sourceType, "seasonal-plus-historical-climate-estimate");
   assert.equal(result.weatherEvidence.rainProbabilityPct, null);
   assert.equal(result.weatherEvidence.wetDayFrequencyEstimatePct, 48);
