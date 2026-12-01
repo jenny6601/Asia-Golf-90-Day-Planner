@@ -197,3 +197,32 @@ test("wet travel lead-in followed by three persistent dry golf days receives a t
   assert.equal(window.patternSummary, "前段偏濕、打球日連續偏乾");
   assert.equal(window.patternContribution, -6);
 });
+
+test("daily pattern ranking weight decreases with forecast horizon and requires V2", () => {
+  const records = makeRecords({ wet: 40 });
+  const attach = (leadDay, version = 2, sequenceState = "persistent-drier-background") => {
+    const row = records.find(item => item.leadDay === leadDay);
+    row.dailyWeatherPattern = {
+      version, wetnessClass: "below-seasonal-background",
+      sequenceState, consecutiveDaysInPattern: 5
+    };
+  };
+  attach(20, 2);
+  attach(44, 2);
+  attach(60, 2);
+  attach(65, 1);
+  const result = recommendRegionalMonthlyTrips({
+    asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+  });
+  const assessment = leadDay => result.dailyAssessment.find(day => day.leadDay === leadDay);
+  assert.equal(assessment(20).patternAdjustment, -4);
+  assert.equal(assessment(44).patternAdjustment, -3);
+  assert.equal(assessment(60).patternAdjustment, -2);
+  assert.equal(assessment(65).pattern, null);
+  assert.equal(assessment(65).patternAdjustment, 0);
+  assert.deepEqual(result.policy.patternWeightsByHorizon, {
+    "D17-D41": { persistentDry: -4, persistentWet: 4, wetLeadInThenDryGolf: -2 },
+    "D42-D45-BRIDGE": { persistentDry: -3, persistentWet: 3, wetLeadInThenDryGolf: -1.5 },
+    "D46-D90": { persistentDry: -2, persistentWet: 2, wetLeadInThenDryGolf: -1 }
+  });
+});
