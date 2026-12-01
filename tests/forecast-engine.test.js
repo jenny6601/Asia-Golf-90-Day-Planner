@@ -52,27 +52,30 @@ test("D17 and D18 are included in the weekly extended-range band", () => {
   assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === 2.4));
 });
 
-test("D41, D42-D45 gap and D46 use strictly separated evidence bands", () => {
+test("D41 to D46 uses a weighted EC46-to-SEAS5 transition without a four-day gap", () => {
   const dates = ["2027-01-10","2027-01-11","2027-01-12","2027-01-13","2027-01-14","2027-01-15"];
   const result = buildForecastPlan({
-    ...base, dates, dailyEstimates: dates.map(estimate), weeklySignals: weekly,
+    ...base, dates, weeklySignals: weekly,
     monthlySignals: monthly, climateNormals: dates.map(climate)
   });
   assert.equal(result.records[0].leadDay, 41);
   assert.equal(result.records[0].horizonBand, "D17-D41");
   assert.ok(result.records[0].evidence.weeklySignal);
-  for (const row of result.records.slice(1,5)) {
-    assert.equal(row.horizonBand, "D42-D45-GAP");
-    assert.equal(row.status, "boundary-gap");
-    assert.equal(row.weather.temperatureMaxEstimateC, null);
-    assert.deepEqual(row.missingInputs, ["intentional-D42-D45-gap"]);
+  const expected = [[1,0],[0.75,0.25],[0.5,0.5],[0.25,0.75]];
+  for (const [index, row] of result.records.slice(1,5).entries()) {
+    assert.equal(row.horizonBand, "D42-D45-BRIDGE");
+    assert.equal(row.status, "available");
+    assert.ok(row.evidence.bridgeSignal);
+    assert.equal(row.evidence.bridgeSignal.blendWeights.weekly, expected[index][0]);
+    assert.equal(row.evidence.bridgeSignal.blendWeights.monthly, expected[index][1]);
+    assert.equal(row.policy.dailyRainProbabilityPct, null);
+    assert.equal(row.weather.precipitationAmountEstimateMm, null);
   }
   assert.equal(result.records[5].leadDay, 46);
   assert.equal(result.records[5].horizonBand, "D46-D90");
   assert.equal(result.records[5].evidence.weeklySignal, null);
   assert.ok(result.records[5].evidence.monthlySignal);
 });
-
 test("D90 is included and D91 is explicitly out of range", () => {
   const result = buildForecastPlan({
     ...base, dates: ["2027-02-28", "2027-03-01"]
