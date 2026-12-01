@@ -49,8 +49,8 @@ jobs:
           if (data.sourcePolicy.era5LandUsed !== false) throw new Error('ERA5-Land is prohibited');
           if (data.sourcePolicy.seas5HindcastUsed !== false) throw new Error('SEAS5 hindcast is prohibited');
           for (const region of data.forecast.regionPlans) {
-            if (region.plan.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
-            for (const row of region.plan.records.slice(41, 45)) {
+            if (region.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
+            for (const row of region.records.slice(41, 45)) {
               if (row.status !== 'boundary-gap' || row.weather.temperatureMaxEstimateC !== null) {
                 throw new Error('D42-D45 must remain explicit null gap rows: ' + region.regionId);
               }
