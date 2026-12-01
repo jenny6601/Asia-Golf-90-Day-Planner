@@ -9,6 +9,8 @@ on:
       - "scripts/build-eight-country-90-day-forecast.mjs"
       - "tests/regional-monthly-trip-recommendation.test.js"
       - "assets/js/eight-country-90-day-engine.js"
+      - "assets/js/daily-weather-pattern-engine.js"
+      - "tests/daily-weather-pattern-engine.test.js"
       - "assets/js/short-range-window-adapter.js"
       - "assets/js/forecast-engine.js"
       - "assets/js/regional-monthly-trip-recommendation.js"
@@ -77,6 +79,20 @@ jobs:
 
           for (const region of data.forecast.regionPlans) {
             if (region.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
+            for (const row of region.records.slice(16)) {
+              const pattern = row.dailyWeatherPattern;
+              if (!pattern || pattern.version !== 1 || pattern.analogSequenceUsed !== false ||
+                  pattern.wetDayFrequencyIsNotDailyRainProbability !== true ||
+                  pattern.dailyRainfallAmountGenerated !== false || pattern.dailyRainProbabilityGenerated !== false) {
+                throw new Error('Daily pattern metadata or no-fabrication contract failed: ' + region.regionId + ' ' + row.dateLocal);
+              }
+              if (row.weather.rainProbabilityPct !== null || row.weather.precipitationAmountEstimateMm !== null) {
+                throw new Error('Long-range daily rain probability/amount must remain null: ' + region.regionId + ' ' + row.dateLocal);
+              }
+            }
+            if (region.records.slice(0, 16).some(row => row.dailyWeatherPattern !== null)) {
+              throw new Error('Pattern engine must not alter D01-D16 operational forecast rows: ' + region.regionId);
+            }
             for (const [index, row] of region.records.slice(41, 45).entries()) {
               const expectedWeights = [[1, 0], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75]][index];
               if (row.horizonBand !== 'D42-D45-BRIDGE' || row.status !== 'available' ||
