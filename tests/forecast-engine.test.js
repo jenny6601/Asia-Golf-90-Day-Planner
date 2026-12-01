@@ -182,3 +182,19 @@ test("D01-D16 preserves the 09:00-15:00 source window and rain probability", () 
   assert.deepEqual(row.weather.playWindow, playWindow);
   assert.equal(row.weather.wetDayFrequencyEstimatePct, null);
 });
+
+test("missing D42-D45 transition evidence degrades to unavailable instead of aborting the regional build", () => {
+  const row = buildForecastPlan({
+    ...base,
+    dates: ["2027-01-11"],
+    climateNormals: [climate("2027-01-11")],
+    weeklySignals: [],
+    monthlySignals: []
+  }).records[0];
+  assert.equal(row.leadDay, 42);
+  assert.equal(row.horizonBand, "D42-D45-BRIDGE");
+  assert.equal(row.status, "unavailable");
+  assert.equal(row.weather.temperatureMaxEstimateC, null);
+  assert.ok(row.missingInputs.includes("daily-estimate"));
+  assert.ok(row.missingInputs.includes("weekly-monthly-transition-signals"));
+});
