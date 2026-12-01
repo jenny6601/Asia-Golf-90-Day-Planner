@@ -9,7 +9,8 @@ const regions = registry.countries.flatMap(country =>
 );
 const runAt = new Date().toISOString();
 const DAY_MS = 86400000;
-const FIELDS = ["temperatureAnomalyC", "precipitationAnomaly", "precipitationEfi"];
+const WEEKLY_FIELDS = ["temperatureAnomalyC", "precipitationAnomaly", "precipitationEfi"];
+const MONTHLY_FIELDS = ["temperatureAnomalyC", "precipitationAnomaly"];
 
 function localDateAt(timezone, instant) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -53,18 +54,18 @@ function summarizeRegion(result) {
       .toISOString().slice(0, 10);
     return monthEnd >= leadDate(referenceDate, 46) && monthStart <= leadDate(referenceDate, 90);
   });
-  const summarize = rows => ({
+  const summarize = (rows, fields) => ({
     periods: rows.length,
-    fields: Object.fromEntries(FIELDS.map(field => [field, {
+    fields: Object.fromEntries(fields.map(field => [field, {
       ...stats(rows, field),
       units: unitCounts(rows, field)
     }]))
   });
-  const weekly = summarize(weeklyTarget);
-  const monthly = summarize(monthlyTarget);
+  const weekly = summarize(weeklyTarget, WEEKLY_FIELDS);
+  const monthly = summarize(monthlyTarget, MONTHLY_FIELDS);
   const flags = [];
   for (const [horizon, block] of [["weekly", weekly], ["monthly", monthly]]) {
-    for (const field of FIELDS) {
+    for (const field of Object.keys(block.fields)) {
       if (!block.fields[field].validValues) flags.push(horizon + "-no-" + field);
       if (field === "precipitationAnomaly" &&
           Object.keys(block.fields[field].units).some(unit => unit === "missing")) {
