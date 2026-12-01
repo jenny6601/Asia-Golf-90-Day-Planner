@@ -173,7 +173,10 @@ const report = {
 };
 try {
   if (regions.length !== 80) throw new Error("Expected exactly 80 registered regions; found " + regions.length);
-  const sourceAudit = JSON.parse(await readFile(\n    new URL("../artifacts/b2-13/ec46-seas5-80-region-audit.json", import.meta.url), "utf8"\n  ));\n  const batch = restoreSeasonalAuditBatch(sourceAudit);
+  const sourceAudit = JSON.parse(await readFile(
+    new URL("../artifacts/b2-13/ec46-seas5-80-region-audit.json", import.meta.url), "utf8"
+  ));
+  const batch = restoreSeasonalAuditBatch(sourceAudit);
   const summarized = batch.results.map(summarizeRegion);
   report.status = batch.status;
   report.statusCounts = batch.counts;
