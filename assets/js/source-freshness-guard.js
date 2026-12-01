@@ -239,3 +239,83 @@ export function auditRegionalLaneCoverage({
     invalid: [...new Set(invalid)]
   };
 }
+
+
+
+/**
+ * B2.13.25 read-only real-evidence readiness summary.
+ * Keeps aggregate evidence aggregate: it never invents per-region provider
+ * response details when the upstream immutable artifact exposes counts only.
+ */
+export function auditRealRegionalPublicationReadiness({
+  expectedRegionIds = [], models = [], regionalEvidence = {}, globalFreshnessByModel = {}
+}) {
+  const regionIds = [...new Set(expectedRegionIds.filter(
+    value => typeof value === "string" && value.trim()
+  ).map(value => value.trim()))];
+  const modelIds = [...new Set(models.filter(
+    value => typeof value === "string" && value.trim()
+  ).map(value => value.trim()))];
+  const expectedRegions = regionIds.length;
+  const expectedLanes = expectedRegions * modelIds.length;
+  const boundedCount = value => Number.isInteger(value) && value >= 0 && value <= expectedRegions ? value : null;
+  const completeRegions = boundedCount(regionalEvidence.completeRegions);
+  const modelMatchRegions = boundedCount(regionalEvidence.modelMatchRegions);
+  const validFetchRegions = boundedCount(regionalEvidence.validRegionalFetchTimeRegions);
+  const byModel = {};
+  let globallyFreshLanes = 0;
+  let staleOrUnverifiedGlobalLanes = 0;
+  let missingResponseModelLanes = 0;
+  let missingIssuedAtLanes = 0;
+  for (const model of modelIds) {
+    const key = model.includes("ec46") ? "ec46" : model.includes("seas5") ? "seas5" : model;
+    const responseMissing = boundedCount(regionalEvidence[`missing${key === "ec46" ? "Ec46" : key === "seas5" ? "Seas5" : ""}ResponseModel`]);
+    const issuedMissing = boundedCount(regionalEvidence[`missing${key === "ec46" ? "Ec46" : key === "seas5" ? "Seas5" : ""}IssuedAt`]);
+    const freshness = globalFreshnessByModel[model];
+    const globallyFresh = freshness?.publishEligible === true;
+    if (globallyFresh) globallyFreshLanes += expectedRegions;
+    else staleOrUnverifiedGlobalLanes += expectedRegions;
+    if (responseMissing !== null) missingResponseModelLanes += responseMissing;
+    if (issuedMissing !== null) missingIssuedAtLanes += issuedMissing;
+    byModel[model] = {
+      globalFreshness: globallyFresh ? "fresh" : "stale-or-unverified",
+      globallyFreshRegions: globallyFresh ? expectedRegions : 0,
+      missingProviderResponseModelRegions: responseMissing,
+      missingProviderIssuedAtRegions: issuedMissing
+    };
+  }
+  const aggregateEvidenceValid = completeRegions !== null &&
+    modelMatchRegions !== null && validFetchRegions !== null &&
+    modelIds.every(model => byModel[model].missingProviderResponseModelRegions !== null &&
+      byModel[model].missingProviderIssuedAtRegions !== null);
+  const regionalRequestCoverageLanes = aggregateEvidenceValid ? completeRegions * modelIds.length : null;
+  const regionalProvenanceCompleteLanes = aggregateEvidenceValid
+    ? modelIds.reduce((sum, model) => sum + Math.max(0,
+      expectedRegions - byModel[model].missingProviderResponseModelRegions -
+      byModel[model].missingProviderIssuedAtRegions), 0)
+    : null;
+  const eligible = aggregateEvidenceValid && modelMatchRegions === expectedRegions &&
+    validFetchRegions === expectedRegions && globallyFreshLanes === expectedLanes &&
+    missingResponseModelLanes === 0 && missingIssuedAtLanes === 0
+      ? expectedLanes : 0;
+  return {
+    complete: aggregateEvidenceValid,
+    expectedRegionCount: expectedRegions,
+    expectedModelCount: modelIds.length,
+    expectedLaneCount: expectedLanes,
+    aggregateEvidenceOnly: true,
+    regionRequestCoverage: {
+      completeRegions, modelMatchRegions, validRegionalFetchTimeRegions: validFetchRegions,
+      completeRequestLanes: regionalRequestCoverageLanes
+    },
+    globalFreshness: { freshLanes: globallyFreshLanes, staleOrUnverifiedLanes: staleOrUnverifiedGlobalLanes },
+    providerProvenance: {
+      missingResponseModelLanes: missingResponseModelLanes || null,
+      missingIssuedAtLanes: missingIssuedAtLanes || null,
+      completeLanes: regionalProvenanceCompleteLanes
+    },
+    eligibleLanes: eligible,
+    heldLanes: expectedLanes - eligible,
+    byModel
+  };
+}
