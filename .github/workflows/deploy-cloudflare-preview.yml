@@ -20,6 +20,10 @@ on:
       - "scripts/audit-monthly-trends-80-regions.js"
       - "tests/seasonal-monthly-interpretation.test.js"
       - ".github/workflows/b2-13-6-monthly-trends.yml"
+      - "assets/js/seasonal-monthly-quality.js"
+      - "scripts/audit-monthly-quality-80-regions.js"
+      - "tests/seasonal-monthly-quality.test.js"
+      - ".github/workflows/b2-13-7-monthly-quality.yml"
   workflow_dispatch:
 
 permissions:
