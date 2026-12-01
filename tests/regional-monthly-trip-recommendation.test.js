@@ -116,3 +116,31 @@ test("monthly list may include travel dates from the prior month when all golf d
     window.golfDates.join(",") === "2027-01-01,2027-01-02,2027-01-03"
   ));
 });
+
+test("near-identical monthly conditions are grouped as equal-tier recommendations", () => {
+  const records = makeRecords({ wet: 34 });
+  const result = recommendRegionalMonthlyTrips({
+    asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+  });
+  const windows = result.monthlyTop3["2027-01"];
+  assert.equal(windows.length, 3);
+  assert.ok(windows.every(window => window.recommendationTier === "同級推薦"));
+  assert.ok(windows.every(window => window.rankingConfidence === "差異不明顯"));
+  const anchorDays = windows.map(window => Number(window.golfDates[1].slice(8, 10)));
+  assert.ok(anchorDays.some(day => day <= 10));
+  assert.ok(anchorDays.some(day => day >= 11 && day <= 20));
+  assert.ok(anchorDays.some(day => day >= 21));
+  assert.ok(windows.every(window => window.scoreGapFromBest <= 3));
+});
+
+test("material score differences are not flattened into the same recommendation tier", () => {
+  const records = makeRecords({ wet: 20 });
+  for (const row of records) {
+    if (row.leadDay >= 50 && row.leadDay <= 65) row.weather.wetDayFrequencyEstimatePct = 75;
+  }
+  const result = recommendRegionalMonthlyTrips({
+    asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+  });
+  const windows = result.monthlyTop3["2027-01"];
+  assert.ok(windows.some(window => window.recommendationTier === "條件相對較弱"));
+});
