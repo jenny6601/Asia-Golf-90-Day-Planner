@@ -133,6 +133,20 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch, m
     fetchedAt: fetched.fetchedAt,
     sourceEvidence: fetched.sourceEvidence,
     status,
+    laneStatus: {
+      weekly: {
+        model: "ecmwf_ec46",
+        requestStatus: fetched.sourceEvidence?.weekly?.requestStatus ?? "unknown",
+        dataStatus: normalized.weeklySignals.length ? "available" : "no-usable-signals",
+        signalCount: normalized.weeklySignals.length
+      },
+      monthly: {
+        model: "ecmwf_seas5",
+        requestStatus: fetched.sourceEvidence?.monthly?.requestStatus ?? "unknown",
+        dataStatus: normalized.monthlySignals.length ? "available" : "no-usable-signals",
+        signalCount: normalized.monthlySignals.length
+      }
+    },
     weeklySignals: normalized.weeklySignals,
     monthlySignals: normalized.monthlySignals,
     quality: {
@@ -201,6 +215,10 @@ export async function fetchRegionalSeasonalBatch(regions, {
             }
           },
           status: "unavailable",
+          laneStatus: {
+            weekly: { model: "ecmwf_ec46", requestStatus: "failed", dataStatus: "unavailable", signalCount: 0 },
+            monthly: { model: "ecmwf_seas5", requestStatus: "failed", dataStatus: "unavailable", signalCount: 0 }
+          },
           weeklySignals: [],
           monthlySignals: [],
           quality: { reason: error instanceof Error ? error.message : String(error) },
@@ -215,11 +233,24 @@ export async function fetchRegionalSeasonalBatch(regions, {
     acc[row.status] = (acc[row.status] ?? 0) + 1;
     return acc;
   }, {});
+  const laneSummary = ["weekly", "monthly"].reduce((summary, lane) => {
+    const rows = results.map(row => row.laneStatus?.[lane] ?? {});
+    summary[lane] = {
+      model: lane === "weekly" ? "ecmwf_ec46" : "ecmwf_seas5",
+      requestSucceeded: rows.filter(row => row.requestStatus === "success").length,
+      requestFailed: rows.filter(row => row.requestStatus === "failed").length,
+      dataAvailable: rows.filter(row => row.dataStatus === "available").length,
+      noUsableSignals: rows.filter(row => row.dataStatus === "no-usable-signals").length,
+      signalCount: rows.reduce((sum, row) => sum + (Number.isInteger(row.signalCount) ? row.signalCount : 0), 0)
+    };
+    return summary;
+  }, {});
   return {
     schemaVersion: 1,
     batchId: "ASIA_EIGHT_COUNTRY_SEASONAL_EVIDENCE",
     requestedRegions: regions.length,
     counts,
+    laneSummary,
     status: results.every(row => row.status === "complete") ? "complete" :
       results.some(row => row.status === "complete" || row.status === "partial") ? "partial" : "unavailable",
     results,
@@ -292,6 +323,7 @@ export async function fetchRegionalSeasonalBundle(regions, {
     requestedRegions: batch.requestedRegions,
     regionalRequestsStarted: true,
     counts: batch.counts,
+    laneSummary: batch.laneSummary,
     results,
     provenanceSummary,
     activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
