@@ -1,0 +1,42 @@
+name: B2.13.5 Regional Seasonal Signal Stability Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-5-signal-stability.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-5-signal-stability
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check B2.13.5 audit
+        run: node --check scripts/audit-seasonal-signal-stability-80-regions.js
+      - name: Run unit tests
+        run: npm test
+      - name: Audit seasonal signal stability across 80 regions
+        run: node scripts/audit-seasonal-signal-stability-80-regions.js
+      - name: Upload immutable signal stability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-5-seasonal-signal-stability-80-region-audit
+          path: artifacts/b2-13/seasonal-signal-stability-80-region-audit.json
+          if-no-files-found: warn
+          retention-days: 30
