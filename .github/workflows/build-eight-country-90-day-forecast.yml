@@ -39,6 +39,12 @@ jobs:
         run: node scripts/build-eight-country-90-day-forecast.mjs
       - name: Verify generated forecast contract
         run: |
+          SIZE=$(wc -c < public/data/long-range/asia-eight-country-90-day-v1.json)
+          echo "Generated forecast JSON size: $SIZE bytes"
+          if [ "$SIZE" -gt 20971520 ]; then
+            echo "Forecast JSON must stay below 20 MiB for reliable Pages delivery."
+            exit 1
+          fi
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const path = 'public/data/long-range/asia-eight-country-90-day-v1.json';
@@ -73,5 +79,7 @@ jobs:
             echo "Generated forecast data is unchanged; no commit required."
           else
             git commit -m "Build live eight-country 90-day forecast data"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
             git push origin HEAD:asia-eight-country-shared-engine
           fi
