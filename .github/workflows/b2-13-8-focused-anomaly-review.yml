@@ -1,0 +1,44 @@
+name: B2.13.8 Focused Monthly Anomaly Review
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-8-focused-anomaly-review.yml"
+      - "scripts/audit-focused-monthly-anomalies.js"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-8-focused-anomaly-review
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check focused review
+        run: node --check scripts/audit-focused-monthly-anomalies.js
+      - name: Run existing unit tests
+        run: npm test
+      - name: Fetch focused monthly raw evidence
+        run: node scripts/audit-focused-monthly-anomalies.js
+      - name: Upload focused review report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-8-focused-monthly-anomaly-review
+          path: artifacts/b2-13/focused-anomaly-review.json
+          if-no-files-found: warn
+          retention-days: 30
