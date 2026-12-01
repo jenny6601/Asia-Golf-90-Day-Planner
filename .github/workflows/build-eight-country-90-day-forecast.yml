@@ -7,9 +7,11 @@ on:
       - asia-eight-country-shared-engine
     paths:
       - "scripts/build-eight-country-90-day-forecast.mjs"
+      - "tests/regional-monthly-trip-recommendation.test.js"
       - "assets/js/eight-country-90-day-engine.js"
       - "assets/js/short-range-window-adapter.js"
       - "assets/js/forecast-engine.js"
+      - "assets/js/regional-monthly-trip-recommendation.js"
       - "assets/js/regional-seasonal-provider.js"
       - ".github/workflows/build-eight-country-90-day-forecast.yml"
 
@@ -55,6 +57,24 @@ jobs:
           if (data.sourcePolicy.era5LandUsed !== false) throw new Error('ERA5-Land is prohibited');
           if (data.sourcePolicy.seas5HindcastUsed !== false) throw new Error('SEAS5 hindcast is prohibited');
           if (data.forecast.regionPlans.some(region => region.regionId === 'JP-OKI-YAEYAMA')) throw new Error('Yaeyama/Kohama must be excluded');
+          if (!data.tripRecommendations || data.tripRecommendations.regionCount !== 79) throw new Error('Expected monthly trip recommendations for all 79 active regions');
+          if (data.tripRecommendationCoverage?.missingRegionIds?.length) throw new Error('Missing regional trip recommendations: ' + data.tripRecommendationCoverage.missingRegionIds.join(','));
+          if (data.tripRecommendationCoverage?.excludedRegionPresent) throw new Error('Yaeyama/Kohama must not receive trip recommendations');
+          if (data.tripRecommendations.policy?.crossCountryAggregateRanking !== false) throw new Error('Cross-country aggregate ranking is prohibited');
+          if (data.tripRecommendations.policy?.era5LandUsed !== false || data.tripRecommendations.policy?.seas5HindcastUsed !== false) throw new Error('Prohibited source policy mismatch');
+          for (const region of data.tripRecommendations.results) {
+            if (!region.asOf || !region.monthlyTop3) throw new Error('Regional recommendation metadata missing: ' + region.regionId);
+            for (const [month, windows] of Object.entries(region.monthlyTop3)) {
+              if (!Array.isArray(windows) || windows.length > 3) throw new Error('Invalid monthly Top 3 list: ' + region.regionId + ' ' + month);
+              for (const window of windows) {
+                if (window.golfDates?.length !== 3 || !window.startDate.startsWith(month) || !window.endDate.startsWith(month)) {
+                  throw new Error('Trip recommendation must contain three golf days within its calendar month: ' + region.regionId + ' ' + month);
+                }
+                if (window.confidence === 'high') throw new Error('Uncalibrated first-version model cannot label recommendations high confidence');
+              }
+            }
+          }
+
           for (const region of data.forecast.regionPlans) {
             if (region.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
             for (const [index, row] of region.records.slice(41, 45).entries()) {
@@ -72,6 +92,7 @@ jobs:
             regions: data.forecast.regionCount,
             dailyRecords: data.forecast.expectedDailyRecords,
             counts: data.forecast.counts,
+            tripRecommendationCoverage: data.tripRecommendationCoverage,
             seasonal: data.seasonalBundle.laneSummary
           }, null, 2));
           NODE
