@@ -6,6 +6,9 @@ on:
       - asia-eight-country-shared-engine
     paths:
       - ".github/workflows/b2-13-5-signal-stability.yml"
+      - "assets/js/seasonal-signal-confidence.js"
+      - "scripts/audit-seasonal-signal-stability-80-regions.js"
+      - "tests/seasonal-signal-confidence.test.js"
   workflow_dispatch:
 
 permissions:
