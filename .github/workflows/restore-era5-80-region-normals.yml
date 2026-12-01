@@ -1,4 +1,5 @@
 name: Restore verified 80-region ERA5 normals from retained preview artifact
+# Recovery validator expects regions as an object keyed by region ID.
 
 on:
   push:
