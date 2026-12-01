@@ -75,8 +75,9 @@ async function main() {
       const rows = results.map(row => row.laneStatus?.[lane] ?? {});
       return [lane, {
         model: lane === "weekly" ? "ecmwf_ec46" : "ecmwf_seas5",
-        requestSucceeded: rows.filter(row => row.requestStatus === "last-known-good").length,
+        requestSucceeded: 0,
         requestFailed: 0,
+        lastKnownGoodReused: rows.filter(row => row.requestStatus === "last-known-good").length,
         dataAvailable: rows.filter(row => row.dataStatus === "available").length,
         noUsableSignals: rows.filter(row => row.dataStatus === "unavailable").length,
         signalCount: rows.reduce((sum, row) => sum + (Number.isInteger(row.signalCount) ? row.signalCount : 0), 0)
