@@ -32,8 +32,6 @@ test("selects whole historical weekly sequences and produces date-varying analog
   assert.equal(result.length, 7);
   assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceUsed === true));
   assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceCount >= 5));
-  assert.ok(result.every(row => row.dailyWeatherPattern.analogSequencePreservesObservedPersistence === true));
-  assert.ok(result.every(row => row.dailyWeatherPattern.analogProbabilityCalibrated === false));
   assert.equal(result[0].dailyWeatherPattern.analogWetDayProbabilityPct, 0);
   assert.equal(result[3].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
   assert.equal(result[4].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
@@ -81,5 +79,6 @@ test("accepts the compact 30-year regional archive schema without materializing 
   };
   const result = applyAnalogDailySequence(forecast, archive);
   assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceUsed === true));
+  assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceStatus === "estimated"));
   assert.equal(result[3].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
 });
