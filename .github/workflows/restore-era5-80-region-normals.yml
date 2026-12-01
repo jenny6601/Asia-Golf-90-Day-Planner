@@ -30,7 +30,7 @@ jobs:
         run: |
           test -s recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json
           echo "a2ea550553ccbfcd6533a9895795666c63bdf57ea1c060974eb58d6d82f7cff2  recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json" | sha256sum -c -
-          node --input-type=module -e 'import fs from "node:fs"; const p="recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); if(d.regionCount!==80 || !Array.isArray(d.regions) || d.regions.length!==80) throw new Error("Expected exactly 80 regions"); for(const r of d.regions){if(r.status!=="complete" || !Array.isArray(r.daily) || r.daily.length!==365) throw new Error("Incomplete region: "+r.regionId)} console.log("Validated 80 regions x 365 days");'
+          node --input-type=module -e 'import fs from "node:fs"; const p="recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); if(d.regionCount!==80 || !d.regions || typeof d.regions!=="object" || Object.keys(d.regions).length!==80) throw new Error("Expected exactly 80 keyed regions"); for(const [id,r] of Object.entries(d.regions)){if(r.status!=="complete" || !Array.isArray(r.daily) || r.daily.length!==365) throw new Error("Incomplete region: "+id)} console.log("Validated 80 regions x 365 days");'
       - name: Restore the verified historical normals
         run: |
           mkdir -p public/data/long-range
