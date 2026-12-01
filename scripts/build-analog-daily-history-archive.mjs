@@ -86,8 +86,8 @@ function validateArchive(archive, region) {
     throw new Error("Archive date boundaries invalid: " + region.id);
   }
   for (let i = 1; i < daily.time.length; i++) {
-    if (daily.time[i] !== expectedDays(daily.time[i - 1], daily.time[i - 1])[0] &&
-        Date.parse(daily.time[i] + "T12:00:00Z") - Date.parse(daily.time[i - 1] + "T12:00:00Z") !== 86400000) {
+    if (Date.parse(daily.time[i] + "T12:00:00Z") -
+        Date.parse(daily.time[i - 1] + "T12:00:00Z") !== 86400000) {
       throw new Error("Archive contains a date gap: " + region.id + " at " + i);
     }
   }
@@ -216,9 +216,19 @@ function commitBatch(batchIndex) {
     console.log("No new archive files to commit for batch", batchIndex + 1);
     return;
   }
-  execFileSync("git", ["fetch", "origin", BRANCH], { stdio: "inherit" });
-  execFileSync("git", ["rebase", "origin/" + BRANCH], { stdio: "inherit" });
-  execFileSync("git", ["push", "origin", "HEAD:" + BRANCH], { stdio: "inherit" });
+  let pushed = false;
+  for (let attempt = 0; attempt < 4 && !pushed; attempt++) {
+    execFileSync("git", ["fetch", "origin", BRANCH], { stdio: "inherit" });
+    execFileSync("git", ["rebase", "origin/" + BRANCH], { stdio: "inherit" });
+    try {
+      execFileSync("git", ["push", "origin", "HEAD:" + BRANCH], { stdio: "inherit" });
+      pushed = true;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      console.warn("Branch advanced during checkpoint push; retrying after fetch/rebase", attempt + 1);
+      await sleep(2500 * (attempt + 1));
+    }
+  }
   console.log("Committed historical sequence checkpoint after batch", batchIndex + 1);
 }
 
