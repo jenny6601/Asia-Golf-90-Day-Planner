@@ -34,7 +34,20 @@ const weightedQuantile = (items, valueKey, q) => {
 
 function normalizeHistory(records) {
   const byDate = new Map();
-  for (const row of Array.isArray(records) ? records : []) {
+  let sourceRows = Array.isArray(records) ? records : [];
+  if (!Array.isArray(records) && records?.daily &&
+      Array.isArray(records.daily.time) &&
+      Array.isArray(records.daily.precipitationMm) &&
+      Array.isArray(records.daily.temperatureMinC) &&
+      Array.isArray(records.daily.temperatureMaxC)) {
+    sourceRows = records.daily.time.map((date, index) => ({
+      date,
+      precipitationMm: records.daily.precipitationMm[index],
+      temperatureMinC: records.daily.temperatureMinC[index],
+      temperatureMaxC: records.daily.temperatureMaxC[index]
+    }));
+  }
+  for (const row of sourceRows) {
     if (!row || typeof row.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) continue;
     if (!finite(row.precipitationMm) || !finite(row.temperatureMinC) || !finite(row.temperatureMaxC)) continue;
     byDate.set(row.date, {
@@ -98,7 +111,11 @@ export function applyAnalogDailySequence(records = [], historicalDailyRecords = 
   minimumAnalogYears = 5
 } = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
-  if (!Array.isArray(historicalDailyRecords)) throw new TypeError("historicalDailyRecords must be an array");
+  const archiveShape = historicalDailyRecords && typeof historicalDailyRecords === "object" &&
+    historicalDailyRecords.daily && Array.isArray(historicalDailyRecords.daily.time);
+  if (!Array.isArray(historicalDailyRecords) && !archiveShape) {
+    throw new TypeError("historicalDailyRecords must be an array or a validated regional daily archive");
+  }
   if (!Number.isInteger(blockLength) || blockLength < 3 || blockLength > 14) throw new RangeError("blockLength must be 3..14");
   const history = normalizeHistory(historicalDailyRecords);
   if (!history.rows.length) return records.map(row => ({
