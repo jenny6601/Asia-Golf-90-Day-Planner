@@ -28,8 +28,12 @@ jobs:
           node-version: 20
       - name: Install no dependencies
         run: node --version
-      - name: Syntax-check temporal continuity audit
-        run: node --check scripts/audit-ec46-seas5-temporal-continuity-80-regions.js
+      - name: Syntax-check all cached seasonal audit scripts
+        run: |
+          node --check scripts/audit-seasonal-80-regions.js
+          node --check scripts/audit-seasonal-signal-quality-80-regions.js
+          node --check scripts/audit-seasonal-consistency-80-regions.js
+          node --check scripts/audit-ec46-seas5-temporal-continuity-80-regions.js
       - name: Run unit tests
         run: npm test
       - name: Fetch real EC46 and SEAS5 data for all 80 regions
