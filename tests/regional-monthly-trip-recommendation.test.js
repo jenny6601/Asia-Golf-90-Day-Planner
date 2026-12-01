@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { recommendRegionalMonthlyTrips } from "../assets/js/regional-monthly-trip-recommendation.js";
+import { recommendRegionalMonthlyTrips, recommendAllRegionalMonthlyTrips } from "../assets/js/regional-monthly-trip-recommendation.js";
 
 const asOf = "2026-12-01";
 const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
@@ -78,4 +78,17 @@ test("region filtering, duplicate dates, and invalid countries fail safely", () 
   assert.ok(result.monthlyTop3["2026-12"].every(x => x.regionId === "JP-OKI-MAIN-NORTH"));
   assert.throws(() => recommendRegionalMonthlyTrips({ asOf, countryCode: "US", regionId: "x", records }), /countryCode/);
   assert.throws(() => recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records: [...makeRecords(), makeRecords()[0]] }), /Duplicate regional date/);
+});
+
+test("batch adapter consumes forecast-engine regionPlans and excludes Yaeyama", () => {
+  const records = makeRecords({ regionId: "JP-OKI-MAIN-NORTH" });
+  const snapshot = { regionPlans: [
+    { regionId: "JP-OKI-MAIN-NORTH", countryCode: "JP", plan: { records } },
+    { regionId: "JP-OKI-YAEYAMA", countryCode: "JP", plan: { records: makeRecords({ regionId: "JP-OKI-YAEYAMA" }) } },
+    { regionId: "TH-BANGKOK", countryCode: "TH", plan: { records: makeRecords({ regionId: "TH-BANGKOK", countryCode: "TH" }) } }
+  ] };
+  const result = recommendAllRegionalMonthlyTrips({ asOf, forecastSnapshot: snapshot });
+  assert.equal(result.regionCount, 2);
+  assert.deepEqual(result.results.map(x => x.regionId), ["JP-OKI-MAIN-NORTH", "TH-BANGKOK"]);
+  assert.equal(result.policy.crossCountryAggregateRanking, false);
 });
