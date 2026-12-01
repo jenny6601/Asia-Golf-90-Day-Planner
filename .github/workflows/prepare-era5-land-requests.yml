@@ -1,0 +1,76 @@
+name: Prepare ERA5-Land 80-Region Request Manifest
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "scripts/build_eight_country_era5land_requests.py"
+      - "scripts/build_eight_country_climate_registry.py"
+      - "config/global/countries.json"
+      - "config/global/weather-subregions.json"
+      - "config/global/courses.json"
+      - ".github/workflows/prepare-era5-land-requests.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prepare-era5-land-80-region-manifest
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate ERA5-Land request planner
+        run: python -m unittest tests/test_eight_country_era5land_requests.py
+      - name: Build 80-region 1991-2020 ERA5-Land manifest
+        run: python scripts/build_eight_country_era5land_requests.py --start-year 1991 --end-year 2020 --write
+      - name: Verify manifest is preflight-only and complete
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/era5-land-eight-country-1991-2020/production-request-manifest.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          assert data["dataset"] == "reanalysis-era5-land"
+          assert data["pointCount"] == 80
+          assert data["pendingSubregionCount"] == 0
+          assert data["requestCount"] == 240
+          assert all(row["status"] == "prepared-not-submitted" for row in data["requests"])
+          assert data["activation"]["downloadPerformed"] is False
+          assert data["activation"]["climateBaselineEnabled"] is False
+          assert data["activation"]["forecastEnabled"] is False
+          print(json.dumps({
+              "dataset": data["dataset"],
+              "regions": data["pointCount"],
+              "requests": data["requestCount"],
+              "referencePeriod": data["referencePeriod"],
+              "downloadPerformed": False,
+              "status": data["status"]
+          }, ensure_ascii=False, indent=2))
+          PY
+      - name: Commit request manifest to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/era5-land-eight-country-1991-2020/production-request-manifest.json
+          if git diff --cached --quiet; then
+            echo "ERA5-Land request manifest is unchanged."
+          else
+            git commit -m "Prepare 80-region ERA5-Land request manifest"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          fi
