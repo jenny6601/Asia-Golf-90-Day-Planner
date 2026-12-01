@@ -149,3 +149,30 @@ test("non-Japan/Korea regions do not request or expose snowfall normals",async()
  assert.equal(calls.some(url=>url.includes("snow-normals")),false);
  assert.equal(result.days[0].snowfallDayFrequency,null);
 });
+
+test("weekly EC46 time axis derives inclusive seven-day periods only for verified Monday cadence",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  model:"ecmwf_seasonal_seamless",
+  weekly:{
+   time:["2026-12-14","2026-12-21","2026-12-28"],
+   temperature_2m_anomaly:[0.5,0.7,0.3]
+  },
+  monthly:{time:["2027-01-01"],temperature_2m_anomaly:[0.2]}
+ })});
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.deepEqual(result.weekly.validTo,["2026-12-20","2026-12-27","2027-01-03"]);
+ assert.equal(result.weekly.periodEndDerivation,"open-meteo-documented-weekly-7-day-axis");
+ assert.equal(result.seasonalQuality.weekly.periods,3);
+});
+
+test("weekly axis with non-Monday starts or irregular intervals is not assigned guessed period ends",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  weekly:{time:["2026-12-15","2026-12-22","2027-01-01"],temperature_2m_anomaly:[0.5,0.7,0.3]},
+  monthly:{time:["2027-01-01"],temperature_2m_anomaly:[0.2]}
+ })});
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.equal(result.weekly.validTo,undefined);
+ assert.equal(result.seasonalQuality.weekly.reason,"unverified-weekly-cadence");
+});
