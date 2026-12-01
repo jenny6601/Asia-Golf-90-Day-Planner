@@ -22,9 +22,13 @@ export function classifyLeadDay(leadDaysAhead) {
     return { leadDaysAhead, leadDayNumber, band: "D01-D16", maturity: "short-range-daily-forecast",
       dailyForecastEligible: true, description: "短期逐日預報" };
   }
+  if (leadDaysAhead <= 40) {
+    return { leadDaysAhead, leadDayNumber, band: "D17-D41", maturity: "extended-range-seasonal-trend",
+      dailyForecastEligible: false, description: "延伸期：EC46 週尺度訊號結合歷史同期逐日基準的估算，非確定性逐日預報" };
+  }
   if (leadDaysAhead <= 44) {
-    return { leadDaysAhead, leadDayNumber, band: "D17-D45", maturity: "extended-range-seasonal-trend",
-      dailyForecastEligible: false, description: "延伸期：歷史同期基準加週尺度季節趨勢估計，非確定性逐日預報" };
+    return { leadDaysAhead, leadDayNumber, band: "D42-D45-GAP", maturity: "intentional-seasonal-boundary-gap",
+      dailyForecastEligible: false, description: "資料空缺：不補值、不插值" };
   }
   if (leadDaysAhead <= 89) {
     return { leadDaysAhead, leadDayNumber, band: "D46-D90", maturity: "seasonal-climatology-outlook",
@@ -73,6 +77,11 @@ export function buildMaturityEvidence({ date, today, forecastDaily = null, weekl
       historicalReference: null,
       rankingInputEligible: false
     };
+  }
+
+  if (maturity.band === "D42-D45-GAP") {
+    return { date, ...maturity, sourceType: "intentional-boundary-gap", status: "boundary-gap",
+      weatherEvidence: null, confidence: null, historicalReference: null, rankingInputEligible: false };
   }
 
   const outlook = seasonalOutlook && typeof seasonalOutlook === "object" ? seasonalOutlook : null;
