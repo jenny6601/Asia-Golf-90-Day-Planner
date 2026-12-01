@@ -130,6 +130,11 @@ export function estimateRegionalDailyOutlook({
     dailyRainProbabilityPct: null,
     wetDayFrequencyEstimatePct: wetFrequency,
     precipitationTendency,
+    transitionBlend: bridgeSignal ? {
+      weeklyWeight: bridgeSignal.blendWeights?.weekly ?? null,
+      monthlyWeight: bridgeSignal.blendWeights?.monthly ?? null,
+      sourceCoverage: bridgeSignal.sourceCoverage ?? null
+    } : null,
     weatherCode: null,
     weatherTendency: null,
     confidenceByVariable: variableConfidence,
