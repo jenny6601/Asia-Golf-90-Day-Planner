@@ -1,0 +1,40 @@
+name: B2.13.14 80-Region Publication Gate Simulation
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-14-80-region-publication-simulation.yml"
+      - "scripts/simulate-80-region-publication-gate.js"
+      - "assets/js/source-freshness-guard.js"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-14-80-region-publication-simulation
+  cancel-in-progress: true
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check simulation
+        run: node --check scripts/simulate-80-region-publication-gate.js
+      - name: Simulate 80 regions, source lanes, timezone and horizon boundaries
+        run: node scripts/simulate-80-region-publication-gate.js
+      - name: Run publication gate scenario tests
+        run: node --test tests/publication-gate-scenarios.test.js
+      - name: Run source freshness guard tests
+        run: node --test tests/source-freshness-guard.test.js
+      - name: Run full regression suite
+        run: npm test
