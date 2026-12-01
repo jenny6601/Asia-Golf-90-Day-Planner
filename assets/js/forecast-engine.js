@@ -239,7 +239,8 @@ export function buildForecastPlan({
       ? buildTransitionSignal(weeklySignals, monthlySignals, date, leadDay) : null;
     const requiredSignal = maturity.band === "D17-D41" ? weekly :
       maturity.band === "D42-D45-BRIDGE" ? bridge : monthly;
-    const generatedEstimate = !suppliedEstimate && normal
+    const canEstimate = maturity.band !== "D42-D45-BRIDGE" || !!bridge;
+    const generatedEstimate = !suppliedEstimate && normal && canEstimate
       ? estimateRegionalDailyOutlook({
           dateLocal: date,
           leadDay,
