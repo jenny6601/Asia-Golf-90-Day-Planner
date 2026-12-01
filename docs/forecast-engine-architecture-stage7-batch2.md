@@ -14,7 +14,7 @@ Status: architecture baseline / development branch only / not production activat
 
 ## Canonical pipeline
 
-`provider adapters → source normalization → regional daily evidence → horizon strategy → daily estimate assembly → playability advisory → snapshot/archive → verification`
+`provider adapters → source normalization → regional daily evidence → horizon strategy → `eight-country-90-day-engine.js` → daily estimate assembly → playability advisory → snapshot/archive → verification`
 
 The engine is a pure decision-support layer. Network acquisition, storage, UI rendering, and station observations stay outside it.
 
@@ -23,16 +23,16 @@ The engine is a pure decision-support layer. Network acquisition, storage, UI re
 | Lead | Evidence resolution | Daily output contract | Interpretation |
 |---|---|---|---|
 | D01–D16 | Existing operational daily/hourly forecast | Preserve current provider records and behavior unchanged | Short-range forecast |
-| D17–D45 | Extended-range weekly signals, ensemble/member spread where available, plus same-calendar-day regional climate distributions | One distinct estimated record per local date; derive coherent daily sequences conditioned on overlapping weekly signals | Daily estimates, not deterministic daily forecasts |
+| D17–D41 | Extended-range weekly signals, ensemble/member spread where available, plus same-calendar-day regional climate distributions | One distinct estimated record per local date; derive coherent daily sequences conditioned on overlapping weekly signals | Daily estimates, not deterministic daily forecasts |
 | D46–D90 | Monthly/seasonal multi-model signals, tercile probabilities/model agreement where available, plus regional daily climate distributions | One distinct estimated record per local date; daily sequence is a scenario distribution conditioned on monthly signals | Seasonal daily outlook, not a specific-day forecast |
 
-D17–D18 are explicitly part of the D17–D45 transition band. They must not be filled by carrying forward D16.
+D17–D18 are explicitly part of the D17–D41 transition band. They must not be filled by carrying forward D16.
 
 ## Module ownership
 
 | Layer | Existing module(s) | Responsibility / required boundary |
 |---|---|---|
-| Forecast maturity | `forecast-maturity.js` | Canonical lead-band classification. Align all other modules to D01–D16, D17–D45, D46–D90. |
+| Forecast maturity | `forecast-maturity.js` | Canonical lead-band classification: D01–D16, D17–D41, D42–D45 explicit gap, D46–D90. |\n| Eight-country assembly | `eight-country-90-day-engine.js` | Assemble 90 local-date rows for all 80 subregions from short-range feed, normalized EC46/SEAS5 signals and stored daily climate normals. |
 | Source adapters | `long-range-api.js`, `weather-api.js`, future provider adapters | Fetch only; return raw payload + provider/model/run/valid-period metadata. Must not rank dates. |
 | Snapshot normalization | `forecast-snapshot-schema.js`, `eight-country-snapshot.js` | Validate dates, units, time zones, field alignment, region identity, null preservation and provenance. |
 | Daily evidence | `regional-daily-evidence.js` | Canonical per-region/per-date input record. Keep observed forecast, weekly signal, seasonal signal and climate prior in separate fields. |
@@ -68,7 +68,7 @@ Numeric daily rain/playability probabilities remain withheld until date-level hi
 
 ## Integration and activation gates
 
-- The engine remains disconnected from production UI and production ranking while this architecture is being built.
+- The engine remains disconnected from production UI and production ranking while this architecture is being built. The first-version assembler is `assets/js/eight-country-90-day-engine.js`; it emits 90 rows per region and preserves the four-day D42–D45 gap.
 - D01–D16 output, UI, interactions, and current formal ranking weights remain unchanged.
 - A single orchestrator should call the maturity classifier, horizon-specific estimator, confidence adapter and playability rules, then emit the canonical daily record.
 - Archive each forecast vintage before it can be evaluated; never overwrite an older run with a newer run.
@@ -77,10 +77,10 @@ Numeric daily rain/playability probabilities remain withheld until date-level hi
 
 ## Known implementation conflicts to resolve before orchestration
 
-1. `forecast-maturity.js` classifies D17–D45 as weekly-trend estimates, while the current `regional-daily-evidence.js` can emit only trend-only evidence when the historical/seasonal fields are absent. It does not yet guarantee a complete daily estimate record.
+1. `forecast-maturity.js` classifies D17–D41 as weekly-trend estimates, while the current `regional-daily-evidence.js` can emit only trend-only evidence when the historical/seasonal fields are absent. It does not yet guarantee a complete daily estimate record.
 2. `daily-climate-outlook.js` and `seasonal-daily-engine.js` overlap in D17–D90 daily generation but use different input/output semantics. Select one canonical estimator interface and keep the other as a source adapter or retire it only after tests prove equivalence.
 3. `long-range-api.js` is Okinawa-specific in its exported regional points and uses the Open-Meteo seasonal seamless endpoint. It is not an eight-country provider abstraction.
-4. `confidence-engine.js` has horizon wording/boundaries that do not match the D17–D45 / D46–D90 policy. Align it with the canonical classifier; do not raise confidence merely because data fields are present.
+4. `confidence-engine.js` has horizon wording/boundaries that do not match the D17–D41 / D46–D90 policy. Align it with the canonical classifier; do not raise confidence merely because data fields are present.
 5. `horizon-integration.js` contains an Okinawa-specific source description. Replace it with region/provider-neutral provenance only when the adapter contract is ready.
 6. The current App imports the Okinawa-oriented daily climate path directly. Keep the new orchestrator in shadow/test mode until all eight-country contract tests pass; do not change the UI or formal App wiring in this architecture step.
 
