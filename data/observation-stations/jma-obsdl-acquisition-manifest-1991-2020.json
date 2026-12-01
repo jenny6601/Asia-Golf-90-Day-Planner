@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "status": "jma-obsdl-primary-station-download-manifest-ready-manual-official-csv-required",
+  "source": "Japan Meteorological Agency Past Weather Data Download (ObsDL), station candidates cross-checked against official amdmaster.index4 history metadata",
+  "period": {
+    "start": "1991-01-01",
+    "end": "2020-12-31",
+    "calendarDays": 10958
+  },
+  "requiredElements": [
+    "daily precipitation total (PRCP)",
+    "daily maximum temperature (TMAX)",
+    "daily minimum temperature (TMIN)"
+  ],
+  "acquisitionPolicy": [
+    "Download only the listed primary station CSVs first; do not bulk scrape JMA.",
+    "Use the official ObsDL portal and preserve each element's value, quality code and homogeneity number.",
+    "Do not count quality codes other than 8 as strict valid observations.",
+    "Do not approve a station from metadata coverage alone; daily CSV audit and geographic representativeness review are mandatory.",
+    "Historical Okinawa records in this manifest are for climate/forecast verification only; no Okinawa live verification is authorized."
+  ],
+  "summary": {
+    "japanSubregionsCovered": 37,
+    "primaryStations": 36,
+    "primaryStationsWithFull1991_2020PrecipitationMetadata": 36,
+    "primaryStationsWithFull1991_2020TemperatureMetadata": 36,
+    "primaryStationsWithNoMetadataDiscontinuityFlags": 36,
+    "dailyCsvDownloaded": 0,
+    "dailyQualityAudited": 0,
+    "stationsApproved": 0,
+    "weatherIngestionEnabled": 0
+  },
+  "downloadPortal": "https://www.data.jma.go.jp/risk/obsdl/",
+  "fileNaming": "<stationId>.csv",
+  "stations": [
+    {
+      "stationId": "14116",
+      "officialNameJa": "山口",
+      "assignedSubregions": [
+        "JP-HKD-SAPPORO"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "16206",
+      "officialNameJa": "蘭越",
+      "assignedSubregions": [
+        "JP-HKD-NISEKO"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "21187",
+      "officialNameJa": "苫小牧",
+      "assignedSubregions": [
+        "JP-HKD-CHITOSE-TOMAKOMAI"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "23226",
+      "officialNameJa": "北斗",
+      "assignedSubregions": [
+        "JP-HKD-HAKODATE"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "31312",
+      "officialNameJa": "青森",
+      "assignedSubregions": [
+        "JP-THK-AOMORI-AKITA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "32126",
+      "officialNameJa": "鷹巣",
+      "assignedSubregions": [
+        "JP-THK-AKITA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "33226",
+      "officialNameJa": "岩手松尾",
+      "assignedSubregions": [
+        "JP-THK-IWATE-APPI"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "34331",
+      "officialNameJa": "塩釜",
+      "assignedSubregions": [
+        "JP-THK-MIYAGI-SENDAI"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "36291",
+      "officialNameJa": "二本松",
+      "assignedSubregions": [
+        "JP-THK-FUKUSHIMA-YAMAGATA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "40281",
+      "officialNameJa": "下妻",
+      "assignedSubregions": [
+        "JP-KNT-IBARAKI-TSUKUBA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "40426",
+      "officialNameJa": "龍ケ崎",
+      "assignedSubregions": [
+        "JP-KNT-CHIBA-NARITA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "41181",
+      "officialNameJa": "塩谷",
+      "assignedSubregions": [
+        "JP-KNT-TOCHIGI-NASU"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "43171",
+      "officialNameJa": "鳩山",
+      "assignedSubregions": [
+        "JP-KNT-GUNMA-SAITAMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "44112",
+      "officialNameJa": "八王子",
+      "assignedSubregions": [
+        "JP-KNT-TOKYO-KANAGAWA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "48331",
+      "officialNameJa": "軽井沢",
+      "assignedSubregions": [
+        "JP-CHB-NAGANO-KARUIZAWA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "49251",
+      "officialNameJa": "河口湖",
+      "assignedSubregions": [
+        "JP-CHB-FUJI-YAMANASHI"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "50281",
+      "officialNameJa": "網代",
+      "assignedSubregions": [
+        "JP-CHB-SHIZUOKA-FUJI-IZU",
+        "JP-KNT-IZU-OSHIMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "50506",
+      "officialNameJa": "稲取",
+      "assignedSubregions": [
+        "JP-CHB-SHIZUOKA-FUJI-IZU",
+        "JP-KNT-IZU-OSHIMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "51071",
+      "officialNameJa": "稲武",
+      "assignedSubregions": [
+        "JP-CHB-NAGOYA-GIFU"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "53091",
+      "officialNameJa": "亀山",
+      "assignedSubregions": [
+        "JP-CHB-MIE-ISE"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "56176",
+      "officialNameJa": "羽咋",
+      "assignedSubregions": [
+        "JP-CHB-HOKURIKU"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "61286",
+      "officialNameJa": "京都",
+      "assignedSubregions": [
+        "JP-KNS-KYOTO-SHIGA-NARA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "63411",
+      "officialNameJa": "三田",
+      "assignedSubregions": [
+        "JP-KNS-OSAKA-HYOGO"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "65121",
+      "officialNameJa": "清水",
+      "assignedSubregions": [
+        "JP-KNS-WAKAYAMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "67461",
+      "officialNameJa": "竹原",
+      "assignedSubregions": [
+        "JP-CHG-SANYO"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "69076",
+      "officialNameJa": "米子",
+      "assignedSubregions": [
+        "JP-CHG-SANIN"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "71231",
+      "officialNameJa": "蒲生田",
+      "assignedSubregions": [
+        "JP-SHK-KAGAWA-TOKUSHIMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "74187",
+      "officialNameJa": "後免",
+      "assignedSubregions": [
+        "JP-SHK-EHIME-KOCHI"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "82046",
+      "officialNameJa": "宗像",
+      "assignedSubregions": [
+        "JP-KYS-FUKUOKA-SAGA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "83137",
+      "officialNameJa": "日田",
+      "assignedSubregions": [
+        "JP-KYS-OITA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "84561",
+      "officialNameJa": "口之津",
+      "assignedSubregions": [
+        "JP-KYS-NAGASAKI-KUMAMOTO"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "87376",
+      "officialNameJa": "宮崎",
+      "assignedSubregions": [
+        "JP-KYS-MIYAZAKI-KAGOSHIMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "91107",
+      "officialNameJa": "名護",
+      "assignedSubregions": [
+        "JP-OKI-MAIN-NORTH",
+        "JP-OKI-MAIN-CENTRAL"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "91241",
+      "officialNameJa": "糸数",
+      "assignedSubregions": [
+        "JP-OKI-MAIN-NORTH",
+        "JP-OKI-MAIN-CENTRAL",
+        "JP-OKI-MAIN-SOUTH"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "93041",
+      "officialNameJa": "宮古島",
+      "assignedSubregions": [
+        "JP-OKI-OUTER-ISLANDS"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    },
+    {
+      "stationId": "94101",
+      "officialNameJa": "大原",
+      "assignedSubregions": [
+        "JP-OKI-YAEYAMA"
+      ],
+      "precipitationMetadataCoveragePct": 100,
+      "temperatureMetadataCoveragePct": 100,
+      "precipitationStatisticalBreakCount": 0,
+      "temperatureStatisticalBreakCount": 0,
+      "historyIntervalMismatch": false,
+      "dailyDataVerified": false,
+      "stationApproved": false
+    }
+  ]
+}
