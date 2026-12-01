@@ -80,7 +80,7 @@ test("temperature anomaly is bounded and uncertainty expands with lead time", ()
     weeklySignal: { temperatureAnomalyC: 99 }
   });
   const d45 = estimateRegionalDailyOutlook({
-    dateLocal: "2027-01-14", leadDay: 45, climateNormal: normal,
+    dateLocal: "2027-01-10", leadDay: 41, climateNormal: normal,
     weeklySignal: { temperatureAnomalyC: 99 }
   });
   assert.equal(d17.highEstimate, 29);
