@@ -62,7 +62,7 @@ test("seasonal test fixtures normalize into distinct EC46 weekly and SEAS5 month
   assert.equal(seasonal.quality.weeklyRejectedMissingValidTo, 0);
 });
 
-test("all 79 active regions preserve the four-day gap and integrate seasonal signals on 70 long-range dates", () => {
+test("all 79 active regions integrate seasonal signals across all 74 long-range dates with a four-day transition", () => {
   assert.equal(regions.length, 79);
   assert.deepEqual(registry.countries.map(row => row.countryCode).sort(), [...FORECAST_COUNTRIES].sort());
   let totalLongRangeRows = 0;
@@ -94,8 +94,8 @@ test("all 79 active regions preserve the four-day gap and integrate seasonal sig
 
     assert.equal(plan.records.length, 90, region.id);
     assert.equal(plan.counts.unavailable, 16, region.id);
-    assert.equal(plan.counts.available, 70, region.id);
-    assert.equal(plan.counts["boundary-gap"], 4, region.id);
+    assert.equal(plan.counts.available, 74, region.id);
+    assert.equal(plan.counts["boundary-gap"] ?? 0, 0, region.id);
     assert.equal(plan.status, "partial", region.id);
 
     const weeklyRows = plan.records.slice(16, 41);
@@ -103,7 +103,7 @@ test("all 79 active regions preserve the four-day gap and integrate seasonal sig
     const monthlyRows = plan.records.slice(45, 90);
     assert.equal(weeklyRows.length, 25, region.id);
     assert.equal(gapRows.length, 4, region.id);
-    assert.ok(gapRows.every(row => row.status === "boundary-gap" && row.weather.temperatureMaxEstimateC === null), region.id);
+    assert.ok(gapRows.every((row, index) => row.status === "available" && row.horizonBand === "D42-D45-BRIDGE" && row.evidence.bridgeSignal && row.policy.transitionBlendWeights.weekly === [1, 0.75, 0.5, 0.25][index]), region.id);
     assert.equal(monthlyRows.length, 45, region.id);
 
     for (const row of weeklyRows) {
@@ -137,7 +137,7 @@ test("all 79 active regions preserve the four-day gap and integrate seasonal sig
   assert.equal(totalLongRangeRows, 5846);
 });
 
-test("the four active Okinawa regions preserve the D42-D45 gap and exclude Yaeyama", () => {
+test("the four active Okinawa regions use the D42-D45 transition and exclude Yaeyama", () => {
   const okinawa = regions.filter(region => region.id.startsWith("JP-OKI-"));
   assert.equal(okinawa.length, 4);
   assert.ok(okinawa.some(region => region.id === "JP-OKI-OUTER-ISLANDS"));
@@ -156,7 +156,7 @@ test("the four active Okinawa regions preserve the D42-D45 gap and exclude Yaeya
       weeklySignals: seasonal.weeklySignals,
       monthlySignals: seasonal.monthlySignals
     });
-    assert.equal(plan.counts.available, 70, region.id);
-    assert.equal(plan.counts["boundary-gap"], 4, region.id);
+    assert.equal(plan.counts.available, 74, region.id);
+    assert.equal(plan.counts["boundary-gap"] ?? 0, 0, region.id);
   }
 });
