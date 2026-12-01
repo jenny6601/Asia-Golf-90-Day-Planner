@@ -173,7 +173,13 @@ test("persistent dry patterns improve ranking over persistent wet patterns witho
 
 test("wet travel lead-in followed by three persistent dry golf days receives a transition advantage", () => {
   const records = makeRecords({ wet: 40 });
+  // Keep only one five-day candidate with complete daily risk evidence.
   for (const row of records) {
+    if (row.leadDay < 19 || row.leadDay > 23) {
+      row.weather.rainProbabilityPct = null;
+      row.weather.precipitationAmountEstimateMm = null;
+      row.weather.wetDayFrequencyEstimatePct = null;
+    }
     if (row.leadDay >= 17 && row.leadDay <= 19) row.dailyWeatherPattern = {
       version: 2, wetnessClass: "above-seasonal-background",
       sequenceState: "persistent-wetter-background", consecutiveDaysInPattern: 3
