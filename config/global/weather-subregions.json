@@ -1729,8 +1729,8 @@
           "regionDisplayName": "沖繩"
         },
         {
-          "id": "JP-OKI-MIYAKO",
-          "golfClusterId": "JP-OKI-MIYAKO",
+          "id": "JP-OKI-OUTER-ISLANDS",
+          "golfClusterId": "JP-OKI-OUTER-ISLANDS",
           "region": "沖繩",
           "subregion": "宮古島球場群",
           "label": "沖繩・宮古島球場群",
@@ -2209,7 +2209,7 @@
             "JP-OKI-MAIN-NORTH",
             "JP-OKI-MAIN-CENTRAL",
             "JP-OKI-MAIN-SOUTH",
-            "JP-OKI-MIYAKO"
+            "JP-OKI-OUTER-ISLANDS"
           ],
           "subregionCount": 4,
           "courseIds": [
