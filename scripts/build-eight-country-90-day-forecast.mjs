@@ -399,6 +399,15 @@ async function main() {
       JSON.stringify(tripRecommendationCoverage));
   }
 
+  const dailyPatternCoverage = {
+    expectedRegions: 79,
+    analogHistoryRegions: analogHistory.completedRegions,
+    regionsWithAnalogOutput: forecast.regionPlans.filter(region =>
+      region.plan.records.some(row => row.dailyWeatherPattern?.analogSequenceUsed)).length,
+    analogDays: forecast.regionPlans.reduce((sum, region) =>
+      sum + region.plan.records.filter(row => row.dailyWeatherPattern?.analogSequenceUsed).length, 0)
+  };
+
   const output = {
     schemaVersion: 1,
     recordType: "asia-eight-country-90-day-daily-forecast",
@@ -473,6 +482,7 @@ async function main() {
     countrySummary,
     tripRecommendations,
     tripRecommendationCoverage,
+    dailyPatternCoverage,
     forecast: compactForecast
   };
 
@@ -491,12 +501,7 @@ async function main() {
     freshShortRangeRegions: Object.values(shortRangeCoverage).filter(row => row.status === "available").length,
     countries: countrySummary,
     tripRecommendationCoverage,
-    dailyPatternCoverage: {
-      expectedRegions: 79,
-      analogHistoryRegions: analogHistory.completedRegions,
-      regionsWithAnalogOutput: forecast.regionPlans.filter(region => region.plan.records.some(row => row.dailyWeatherPattern?.analogSequenceUsed)).length,
-      analogDays: forecast.regionPlans.reduce((sum, region) => sum + region.plan.records.filter(row => row.dailyWeatherPattern?.analogSequenceUsed).length, 0)
-    }
+    dailyPatternCoverage
   };
   console.log(JSON.stringify(summary, null, 2));
   if (summary.status !== "generated") throw new Error("Forecast output contract failed");
