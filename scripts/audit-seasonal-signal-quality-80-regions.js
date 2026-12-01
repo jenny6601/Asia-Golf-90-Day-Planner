@@ -38,7 +38,9 @@ function stats(rows, field) {
 function unitCounts(rows, field) {
   const units = rows.map(row => field === "precipitationAnomaly"
     ? row.precipitationAnomalyUnit ?? "missing"
-    : field === "temperatureAnomalyC" ? "°C" : "dimensionless");
+    : field === "temperatureAnomalyC"
+      ? row.sourceEvidence?.temperatureAnomalyInputUnit ?? "missing"
+      : "dimensionless");
   return Object.fromEntries([...new Set(units)].sort().map(unit =>
     [unit, units.filter(value => value === unit).length]
   ));
@@ -54,19 +56,25 @@ function summarizeRegion(result) {
       .toISOString().slice(0, 10);
     return monthEnd >= leadDate(referenceDate, 46) && monthStart <= leadDate(referenceDate, 90);
   });
-  const summarize = (rows, fields) => ({
+  const summarize = (rows, fields, periodKey) => ({
     periods: rows.length,
-    fields: Object.fromEntries(fields.map(field => [field, {
-      ...stats(rows, field),
-      units: unitCounts(rows, field)
-    }]))
+    fields: Object.fromEntries(fields.map(field => {
+      const fieldStats = stats(rows, field);
+      return [field, {
+        ...fieldStats,
+        units: unitCounts(rows, field),
+        missingPeriods: rows.filter(row => row[field] === null || row[field] === undefined)
+          .map(row => row[periodKey])
+      }];
+    }))
   });
-  const weekly = summarize(weeklyTarget, WEEKLY_FIELDS);
-  const monthly = summarize(monthlyTarget, MONTHLY_FIELDS);
+  const weekly = summarize(weeklyTarget, WEEKLY_FIELDS, "validFrom");
+  const monthly = summarize(monthlyTarget, MONTHLY_FIELDS, "month");
   const flags = [];
   for (const [horizon, block] of [["weekly", weekly], ["monthly", monthly]]) {
     for (const field of Object.keys(block.fields)) {
       if (!block.fields[field].validValues) flags.push(horizon + "-no-" + field);
+      else if (block.fields[field].missingValues > 0) flags.push(horizon + "-partial-" + field);
       if (field === "precipitationAnomaly" &&
           Object.keys(block.fields[field].units).some(unit => unit === "missing")) {
         flags.push(horizon + "-precipitation-unit-missing");
@@ -144,6 +152,7 @@ try {
   report.qualityFlags = summarized.flatMap(row =>
     row.flags.map(flag => ({ regionId: row.region.id, flag }))
   );
+  report.qualityStatus = report.qualityFlags.length ? "review-required" : "pass";
 } catch (error) {
   report.status = "failed";
   report.error = error instanceof Error ? error.message : String(error);
