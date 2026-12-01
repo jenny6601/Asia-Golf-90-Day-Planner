@@ -19,7 +19,7 @@ test("fresh source inside update interval is publish eligible", () => {
 });
 
 test("source older than update interval plus grace is stale", () => {
-  const result = assessSourceFreshness({ ...base, modelModifiedAt: "2026-11-29T00:00:00Z" });
+  const result = assessSourceFreshness({ ...base, modelInitialisedAt: "2026-11-28T00:00:00Z", modelModifiedAt: "2026-11-29T00:00:00Z" });
   assert.equal(result.status, "stale");
   assert.equal(result.publishEligible, false);
 });
@@ -73,7 +73,7 @@ test("missing incoming ordering evidence requires review", () => {
 });
 
 test("stale source cannot be published even when its version order is newer", () => {
-  const source = assessSourceFreshness({ ...base, modelModifiedAt: "2026-11-28T00:00:00Z" });
+  const source = assessSourceFreshness({ ...base, modelInitialisedAt: "2026-11-27T00:00:00Z", modelModifiedAt: "2026-11-28T00:00:00Z" });
   const current = { modelInitialisedAt: "2026-11-30T00:00:00Z", modelModifiedAt: "2026-11-30T06:00:00Z" };
   const incoming = { modelInitialisedAt: "2026-12-01T00:00:00Z", modelModifiedAt: "2026-12-01T06:00:00Z" };
   const result = assessPublicationCandidate(source, current, incoming);
