@@ -1,0 +1,40 @@
+name: B2.13 Real EC46 and SEAS5 80-Region Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-real-seasonal-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install no dependencies
+        run: node --version
+      - name: Run unit tests
+        run: npm test
+      - name: Fetch real EC46 and SEAS5 data for all 80 regions
+        run: node scripts/audit-seasonal-80-regions.js
+      - name: Upload immutable audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-ec46-seas5-80-region-audit
+          path: artifacts/b2-13/ec46-seas5-80-region-audit.json
+          if-no-files-found: warn
+          retention-days: 30
