@@ -89,7 +89,8 @@ function aggregate(rows, countryCode = null) {
   const merge = horizon => {
     const periodCount = selected.reduce((sum, row) => sum + row[horizon].periods, 0);
     const fields = {};
-    for (const field of FIELDS) {
+    const fieldNames = horizon === "weekly" ? WEEKLY_FIELDS : MONTHLY_FIELDS;
+    for (const field of fieldNames) {
       const source = selected.map(row => row[horizon].fields[field]);
       const values = source.filter(item => item.validValues > 0);
       const weightedCount = source.reduce((sum, item) => sum + item.validValues, 0);
