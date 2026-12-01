@@ -10,6 +10,7 @@ on:
       - "scripts/audit-seasonal-80-regions.js"
       - "scripts/audit-seasonal-signal-quality-80-regions.js"
       - "scripts/audit-seasonal-consistency-80-regions.js"
+      - "scripts/audit-ec46-seas5-temporal-continuity-80-regions.js"
   workflow_dispatch:
 
 permissions:
