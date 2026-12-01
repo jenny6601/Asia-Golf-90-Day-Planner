@@ -1,0 +1,35 @@
+name: Seasonal high-low anomaly field pilot
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - scripts/probe_seasonal_extrema_anomalies.mjs
+      - .github/workflows/seasonal-extrema-anomaly-pilot.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Probe weekly and monthly separate high-low anomaly fields in eight countries
+        run: node scripts/probe_seasonal_extrema_anomalies.mjs
+      - name: Upload read-only field coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-extrema-anomaly-pilot
+          path: artifacts/seasonal-extrema-anomaly-pilot.json
+          if-no-files-found: error
+          retention-days: 14
