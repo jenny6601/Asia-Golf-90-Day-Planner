@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   normalizeDailyClimateNormal, normalizeWeeklySignal, normalizeMonthlySignal,
-  normalizeForecastEvidence
+  normalizeForecastEvidence, normalizeOpenMeteoSeasonalPayload
 } from "../assets/js/forecast-evidence-adapter.js";
 
 const source = { source: "regional-climate-provider", sourceVersion: "v1" };
@@ -119,4 +119,67 @@ test("normalized evidence can feed the D17-D90 orchestrator without reinterpreta
   assert.equal(record.weather.wetDayFrequencyEstimatePct, 38);
   assert.equal(record.weather.precipitationAmountEstimateMm, null);
   assert.equal(record.policy.dailyRainProbabilityPct, null);
+});
+
+test("Open-Meteo monthly temperature anomaly uses returned units and explicit month keys", () => {
+  const mapped = normalizeOpenMeteoSeasonalPayload({
+    model: "ecmwf_seasonal_seamless",
+    monthly: {
+      time: ["2027-01-01", "2027-02-01"],
+      temperature_2m_anomaly: [1.1, -0.4],
+      precipitation_anomaly: [12, -5],
+      precipitation_efi: [0.7, -0.2]
+    },
+    monthly_units: {
+      temperature_2m_anomaly: "°C",
+      precipitation_anomaly: "mm"
+    }
+  });
+  assert.equal(mapped.monthlySignals.length, 2);
+  assert.equal(mapped.monthlySignals[0].month, "2027-01");
+  assert.equal(mapped.monthlySignals[0].temperatureAnomalyC, 1.1);
+  assert.equal(mapped.monthlySignals[0].sourceEvidence.modelFamily, "ECMWF-SEAS5");
+  assert.equal(mapped.monthlySignals[0].precipitationAnomaly, 12);
+  assert.equal(mapped.monthlySignals[0].precipitationEfi, 0.7);
+  assert.equal(mapped.monthlySignals[0].wetDayFrequencyAnomalyPp, null);
+});
+
+test("Open-Meteo weekly rows without explicit validTo are rejected rather than assigned guessed periods", () => {
+  const mapped = normalizeOpenMeteoSeasonalPayload({
+    weekly: {
+      time: ["2027-01-01", "2027-01-08"],
+      temperature_2m_anomaly: [0.8, 1.2],
+      precipitation_anomaly: [5, 10]
+    },
+    weekly_units: { temperature_2m_anomaly: "°C", precipitation_anomaly: "mm" }
+  });
+  assert.equal(mapped.weeklySignals.length, 0);
+  assert.equal(mapped.quality.weeklyRejectedMissingValidTo, 2);
+});
+
+test("Open-Meteo weekly rows are accepted only when explicit validTo is supplied", () => {
+  const mapped = normalizeOpenMeteoSeasonalPayload({
+    weekly: {
+      time: ["2027-01-01"],
+      validTo: ["2027-01-07"],
+      temperature_2m_anomaly: [0.8],
+      precipitation_anomaly: [5],
+      precipitation_efi: [0.6]
+    },
+    weekly_units: { temperature_2m_anomaly: "°C", precipitation_anomaly: "mm" }
+  });
+  assert.equal(mapped.weeklySignals.length, 1);
+  assert.equal(mapped.weeklySignals[0].validFrom, "2027-01-01");
+  assert.equal(mapped.weeklySignals[0].validTo, "2027-01-07");
+  assert.equal(mapped.weeklySignals[0].sourceEvidence.modelFamily, "ECMWF-EC46");
+  assert.equal(mapped.weeklySignals[0].precipitationEfi, 0.6);
+});
+
+test("Open-Meteo unit mismatches do not create normalized temperature anomalies", () => {
+  const mapped = normalizeOpenMeteoSeasonalPayload({
+    monthly: { time: ["2027-01-01"], temperature_2m_anomaly: [1.4] },
+    monthly_units: { temperature_2m_anomaly: "°F" }
+  });
+  assert.equal(mapped.monthlySignals.length, 1);
+  assert.equal(mapped.monthlySignals[0].temperatureAnomalyC, null);
 });
