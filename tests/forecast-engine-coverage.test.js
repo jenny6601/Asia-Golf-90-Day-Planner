@@ -43,18 +43,16 @@ test("every registered subregion emits a continuous 90-day record sequence witho
   }
 });
 
-test("all 80 subregions preserve the exact D01-D16, D17-D45 and D46-D90 boundaries", () => {
+test("all 80 subregions preserve D01-D16, D17-D41, D42-D45 gap and D46-D90 boundaries", () => {
   for (const region of subregions) {
     const rows = buildForecastPlan({
-      countryCode: region.countryCode,
-      subregionId: region.id,
-      timezone: "Asia/Tokyo",
-      referenceDate,
-      dates: dates90
+      countryCode: region.countryCode, subregionId: region.id, timezone: "Asia/Tokyo",
+      referenceDate, dates: dates90
     }).records;
-    assert.ok(rows.slice(0, 16).every(x => x.horizonBand === "D01-D16"), region.id);
-    assert.ok(rows.slice(16, 45).every(x => x.horizonBand === "D17-D45"), region.id);
-    assert.ok(rows.slice(45, 90).every(x => x.horizonBand === "D46-D90"), region.id);
+    assert.ok(rows.slice(0,16).every(x => x.horizonBand === "D01-D16"), region.id);
+    assert.ok(rows.slice(16,41).every(x => x.horizonBand === "D17-D41"), region.id);
+    assert.ok(rows.slice(41,45).every(x => x.horizonBand === "D42-D45-GAP" && x.status === "boundary-gap"), region.id);
+    assert.ok(rows.slice(45,90).every(x => x.horizonBand === "D46-D90"), region.id);
   }
 });
 
@@ -84,13 +82,13 @@ test("D17-D90 missing evidence remains explicitly unavailable with no daily rain
 });
 
 
-test("all 80 regions generate D17-D90 daily estimates from matched daily normals and horizon signals", () => {
+test("all 80 regions generate D17-D41 and D46-D90 estimates while retaining the four-day gap", () => {
   const climateNormals = dates90.map(date => ({
     date, highMeanC: 25, lowMeanC: 18, highStdC: 2, lowStdC: 1.8,
     wetDayFrequencyPct: 42, sampleYears: 20
   }));
   const weeklySignals = [{
-    validFrom: dates90[16], validTo: dates90[44],
+    validFrom: dates90[16], validTo: dates90[40],
     temperatureAnomalyC: 1.1, wetDayFrequencyAnomalyPp: 6
   }];
   const monthKeys = [...new Set(dates90.slice(45).map(date => date.slice(0, 7)))];
@@ -111,12 +109,16 @@ test("all 80 regions generate D17-D90 daily estimates from matched daily normals
     });
     const longRows = plan.records.slice(16);
     assert.equal(longRows.length, 74, region.id);
-    assert.ok(longRows.every(row => row.status === "available"), region.id);
-    assert.ok(longRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
-    assert.ok(longRows.slice(0, 29).every(row => row.weather.temperatureMinEstimateC === 19.1), region.id);
-    assert.ok(longRows.slice(0, 29).every(row => row.weather.temperatureMaxEstimateC === 26.1), region.id);
-    assert.ok(longRows.slice(29).every(row => row.weather.temperatureMinEstimateC === 17.4), region.id);
-    assert.ok(longRows.slice(29).every(row => row.weather.temperatureMaxEstimateC === 24.4), region.id);
+    const weeklyRows = longRows.slice(0,25), gapRows = longRows.slice(25,29), monthlyRows = longRows.slice(29);
+    assert.ok(weeklyRows.every(row => row.status === "available" && row.horizonBand === "D17-D41"), region.id);
+    assert.ok(weeklyRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
+    assert.ok(weeklyRows.every(row => row.weather.temperatureMinEstimateC === 19.1), region.id);
+    assert.ok(weeklyRows.every(row => row.weather.temperatureMaxEstimateC === 26.1), region.id);
+    assert.ok(gapRows.every(row => row.status === "boundary-gap" && row.weather.temperatureMaxEstimateC === null), region.id);
+    assert.ok(monthlyRows.every(row => row.status === "available" && row.horizonBand === "D46-D90"), region.id);
+    assert.ok(monthlyRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
+    assert.ok(monthlyRows.every(row => row.weather.temperatureMinEstimateC === 17.4), region.id);
+    assert.ok(monthlyRows.every(row => row.weather.temperatureMaxEstimateC === 24.4), region.id);
     assert.ok(longRows.every(row => row.weather.dailyRainProbabilityPct === undefined), region.id);
     assert.ok(longRows.every(row => row.weather.precipitationAmountEstimateMm === null), region.id);
     assert.ok(longRows.every(row => row.policy.dailyRainProbabilityPct === null), region.id);
