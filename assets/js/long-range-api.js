@@ -125,14 +125,20 @@ export async function fetchCourseSeasonalForecast(course, fetchImpl = fetch, {
  // Separate model requests preserve the exact model lane. Global metadata is
  // supplied by the caller before regional requests; it is never inferred from
  // the forecast response or replaced by an older cached cycle.
- const [ec46Request, seas5Request] = await Promise.all([
+ const [ec46Result, seas5Result] = await Promise.allSettled([
   requestModel("ecmwf_ec46", { weekly: WEEKLY }),
   requestModel("ecmwf_seas5", { monthly: MONTHLY })
  ]);
- const ec46 = ec46Request.payload;
- const seas5 = seas5Request.payload;
- const weeklyValidated = validateSeasonalSection(ec46.weekly, "weekly");
- const monthlyValidated = validateSeasonalSection(seas5.monthly, "monthly");
+ const ec46Request = ec46Result.status === "fulfilled" ? ec46Result.value : null;
+ const seas5Request = seas5Result.status === "fulfilled" ? seas5Result.value : null;
+ const ec46 = ec46Request?.payload ?? null;
+ const seas5 = seas5Request?.payload ?? null;
+ const weeklyValidated = ec46
+  ? validateSeasonalSection(ec46.weekly, "weekly")
+  : { data: null, validCount: 0, fieldCount: 0, reason: "regional-request-failed" };
+ const monthlyValidated = seas5
+  ? validateSeasonalSection(seas5.monthly, "monthly")
+  : { data: null, validCount: 0, fieldCount: 0, reason: "regional-request-failed" };
  const metadataFor = (model, lane) => {
   const snapshot = metadataSnapshot?.[lane] ?? null;
   return snapshot && snapshot.model === model && snapshot.status === "available"
@@ -148,51 +154,52 @@ export async function fetchCourseSeasonalForecast(course, fetchImpl = fetch, {
      }
    : null;
  };
+ const errorText = result => result?.status === "rejected"
+  ? (result.reason instanceof Error ? result.reason.message : String(result.reason))
+  : null;
+ const laneEvidence = (model, request, result, lane) => ({
+  provider: "Open-Meteo Seasonal Forecast API",
+  requestedModel: model,
+  responseModel: request?.payload?.model ?? null,
+  requestStartedAt: request?.requestedAt ?? null,
+  fetchedAt: request?.fetchedAt ?? null,
+  requestStatus: request ? "success" : "failed",
+  error: errorText(result),
+  issuedAt: null,
+  generationTimeMs: Number.isFinite(request?.payload?.generationtime_ms)
+   ? request.payload.generationtime_ms : null,
+  globalModelMetadata: metadataFor(model, lane)
+ });
+ const fetchedTimes = [ec46Request?.fetchedAt, seas5Request?.fetchedAt].filter(Boolean).sort();
  return {
   course,
   provider: "Open-Meteo Seasonal Forecast API",
   model: "ECMWF EC46 + ECMWF SEAS5 (separate model requests)",
   modelId: { weekly: "ecmwf_ec46", monthly: "ecmwf_seas5" },
-  fetchedAt: new Date().toISOString(),
+  fetchedAt: fetchedTimes.at(-1) ?? null,
   sourceEvidence: {
-   weekly: {
-    provider: "Open-Meteo Seasonal Forecast API",
-    requestedModel: "ecmwf_ec46",
-    responseModel: ec46.model ?? null,
-    requestStartedAt: ec46Request.requestedAt,
-    fetchedAt: ec46Request.fetchedAt,
-    issuedAt: null,
-    generationTimeMs: Number.isFinite(ec46.generationtime_ms) ? ec46.generationtime_ms : null,
-    globalModelMetadata: metadataFor("ecmwf_ec46", "ec46")
-   },
-   monthly: {
-    provider: "Open-Meteo Seasonal Forecast API",
-    requestedModel: "ecmwf_seas5",
-    responseModel: seas5.model ?? null,
-    requestStartedAt: seas5Request.requestedAt,
-    fetchedAt: seas5Request.fetchedAt,
-    issuedAt: null,
-    generationTimeMs: Number.isFinite(seas5.generationtime_ms) ? seas5.generationtime_ms : null,
-    globalModelMetadata: metadataFor("ecmwf_seas5", "seas5")
-   }
+   weekly: laneEvidence("ecmwf_ec46", ec46Request, ec46Result, "ec46"),
+   monthly: laneEvidence("ecmwf_seas5", seas5Request, seas5Result, "seas5")
   },
-  timezone: ec46.timezone || seas5.timezone || timezone,
+  timezone: ec46?.timezone || seas5?.timezone || timezone,
   weekly: weeklyValidated.data,
   monthly: monthlyValidated.data,
-  weeklyUnits: ec46.weekly_units ?? null,
-  monthlyUnits: seas5.monthly_units ?? null,
+  weeklyUnits: ec46?.weekly_units ?? null,
+  monthlyUnits: seas5?.monthly_units ?? null,
   seasonalQuality: {
    weekly: {
     valid: !!weeklyValidated.data, periods: weeklyValidated.validCount,
-    signalFields: weeklyValidated.fieldCount, reason: weeklyValidated.reason
+    signalFields: weeklyValidated.fieldCount, reason: weeklyValidated.reason,
+    requestStatus: ec46Request ? "success" : "failed"
    },
    monthly: {
     valid: !!monthlyValidated.data, periods: monthlyValidated.validCount,
-    signalFields: monthlyValidated.fieldCount, reason: monthlyValidated.reason
+    signalFields: monthlyValidated.fieldCount, reason: monthlyValidated.reason,
+    requestStatus: seas5Request ? "success" : "failed"
    }
   },
-  daily: ec46.daily ?? null,
-  hourly: ec46.hourly ?? null
+  daily: ec46?.daily ?? null,
+  hourly: ec46?.hourly ?? null
  };
 }
 
