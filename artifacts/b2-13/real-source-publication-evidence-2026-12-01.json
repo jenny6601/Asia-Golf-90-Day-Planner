@@ -1,96 +1,76 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "evidenceDate": "2026-12-01",
-  "evidenceType": "immutable-real-source-audit-summary",
-  "availabilityAudit": {
-    "auditId": "B2.13.10-80-REGION-LIVE-DATA-AVAILABILITY",
-    "runAt": "2026-12-01T06:10:00.269Z",
+  "evidenceType": "latest immutable real-source audit evidence",
+  "latestRealAudit": {
+    "auditId": "B2.13.1-REAL-EC46-SEAS5-80-REGIONS",
+    "runId": 46596455642,
+    "runAt": "2026-12-01T07:12:31.848Z",
+    "artifactId": 15462585092,
+    "artifactSha256": "203edb071555ac35ad24cdc148aa3d1bcc29eceb4cbc50fc3a3781f919a1c7f9",
     "status": "complete",
-    "qualityStatus": "review-required",
-    "artifactId": 15457677168,
-    "artifactSha256": "07e9b8d4321c5d23e849a9e5b977df38a8f31edf4c342d9aff0082a06e01c077",
-    "summary": {
-      "regions": 80,
-      "complete": 80,
-      "partial": 0,
-      "unavailable": 0,
-      "weeklyCoverage100": 80,
-      "monthlyCoverage100": 80,
-      "regionsWithAvailabilityFlags": 0,
-      "regionsWithProvenanceFlags": 80
+    "statusCounts": {
+      "complete": 80
+    },
+    "requestedRegions": 80,
+    "requestedProviderCalls": 160,
+    "requestedModels": {
+      "weekly": "ecmwf_ec46",
+      "monthly": "ecmwf_seas5"
     },
     "modelMetadata": {
       "ec46": {
         "model": "ecmwf_ec46",
-        "status": "available",
-        "fetchedAt": "2026-12-01T06:10:00.465Z",
-        "lastRunInitialisationTime": "2026-11-30T00:00:00.000Z",
-        "lastRunModificationTime": "2026-11-30T20:56:05.000Z",
-        "lastRunAvailabilityTime": "2026-11-30T20:56:05.000Z",
-        "updateIntervalSeconds": 86400,
-        "temporalResolutionSeconds": 21600
+        "status": "unavailable",
+        "fetchedAt": "2026-12-01T07:12:42.397Z",
+        "error": "fetch failed"
       },
       "seas5": {
         "model": "ecmwf_seas5",
-        "status": "available",
-        "fetchedAt": "2026-12-01T06:10:00.481Z",
-        "lastRunInitialisationTime": "2026-11-01T00:00:00.000Z",
-        "lastRunModificationTime": "2026-11-05T13:05:06.000Z",
-        "lastRunAvailabilityTime": "2026-11-05T13:05:06.000Z",
-        "updateIntervalSeconds": 2678400,
-        "temporalResolutionSeconds": 21600
+        "status": "unavailable",
+        "fetchedAt": "2026-12-01T07:12:42.397Z",
+        "error": "fetch failed"
       }
+    },
+    "regionalEvidence": {
+      "modelMatchRegions": 80,
+      "validRegionalFetchTimeRegions": 80,
+      "completeRegions": 80,
+      "missingEc46ResponseModel": 80,
+      "missingEc46IssuedAt": 80,
+      "missingSeas5ResponseModel": 80,
+      "missingSeas5IssuedAt": 80
+    },
+    "byCountry": {
+      "JP": 37,
+      "KR": 6,
+      "CN": 7,
+      "VN": 6,
+      "TH": 7,
+      "MY": 8,
+      "SG": 1,
+      "ID": 8
     }
   },
-  "provenanceAudit": {
-    "auditId": "B2.13.11-80-REGION-SOURCE-PROVENANCE",
-    "completedAt": "2026-12-01T06:36:08.882Z",
+  "priorCoverageAudit": {
+    "auditId": "B2.13.10-80-REGION-LIVE-DATA-AVAILABILITY",
+    "runAt": "2026-12-01T06:10:00.269Z",
+    "artifactId": 15457677168,
+    "artifactSha256": "07e9b8d4321c5d23e849a9e5b977df38a8f31edf4c342d9aff0082a06e01c077",
     "status": "complete",
-    "qualityStatus": "review-required",
-    "artifactId": 15458489710,
-    "artifactSha256": "a5ee229e64a6624d20eed31b6f081787994d1b815714a9c3efb14a70e7e7b778",
     "summary": {
       "regions": 80,
       "complete": 80,
-      "requestedModelMatch": 80,
-      "regionalFetchTimeValid": 80,
-      "withMissingProviderProvenance": 80
-    },
-    "provenanceFlagCount": 320,
-    "missingByModelAndField": {
-      "ec46ResponseModel": 80,
-      "ec46IssuedAt": 80,
-      "seas5ResponseModel": 80,
-      "seas5IssuedAt": 80
-    },
-    "modelMetadata": {
-      "ec46": {
-        "model": "ecmwf_ec46",
-        "status": "available",
-        "fetchedAt": "2026-12-01T06:36:03.021Z",
-        "lastRunInitialisationTime": "2026-11-30T00:00:00.000Z",
-        "lastRunModificationTime": "2026-11-30T20:56:05.000Z",
-        "lastRunAvailabilityTime": "2026-11-30T20:56:05.000Z",
-        "updateIntervalSeconds": 86400,
-        "temporalResolutionSeconds": 21600
-      },
-      "seas5": {
-        "model": "ecmwf_seas5",
-        "status": "available",
-        "fetchedAt": "2026-12-01T06:36:03.020Z",
-        "lastRunInitialisationTime": "2026-11-01T00:00:00.000Z",
-        "lastRunModificationTime": "2026-11-05T13:05:06.000Z",
-        "lastRunAvailabilityTime": "2026-11-05T13:05:06.000Z",
-        "updateIntervalSeconds": 2678400,
-        "temporalResolutionSeconds": 21600
-      }
+      "weeklyCoverage100": 80,
+      "monthlyCoverage100": 80,
+      "regionsWithAvailabilityFlags": 0
     }
   },
   "policy": {
+    "ec46UpdateIntervalSeconds": 86400,
     "ec46GraceSeconds": 43200,
+    "seas5UpdateIntervalSeconds": 2678400,
     "seas5GraceSeconds": 604800,
-    "auditNow": "2026-12-01T07:00:00.000Z",
-    "perRegionResponseModelRequired": true,
-    "perRegionIssuedAtRequired": true
+    "auditNow": "2026-12-01T07:14:00.000Z"
   }
 }
