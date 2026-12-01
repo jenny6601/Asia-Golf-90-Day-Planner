@@ -182,3 +182,92 @@ export function normalizeOpenMeteoSeasonalPayload(payload, {
     quality: { weeklyRejectedMissingValidTo, monthlyRejectedInvalidMonth }
   };
 }
+
+
+const storedEra5DayNumber = date => {
+  const year = Number(date.slice(0, 4));
+  const month = Number(date.slice(5, 7));
+  const day = Number(date.slice(8, 10));
+  if (month === 2 && day === 29) return null;
+  const ordinal = Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86400000) + 1;
+  return ordinal - (month > 2 && ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 1 : 0);
+};
+
+const meanFinite = values => {
+  const valid = values.filter(finite);
+  return valid.length ? valid.reduce((sum, value) => sum + value, 0) / valid.length : null;
+};
+
+/**
+ * Convert the repository's audited ERA5 365-day regional normal into the
+ * canonical daily-estimator input contract. This is a deterministic
+ * calendar lookup, not a forecast or interpolation of weekly/monthly signals.
+ *
+ * Unit profile is intentionally restricted to this known dataset schema:
+ * highMean/lowMean are °C, rainFrequency is %, and rain quantiles are mm.
+ * The dataset does not contain highStd/lowStd; these remain null.
+ */
+export function normalizeStoredEra5RegionDailyNormals(dataset, regionId, dates) {
+  if (!dataset || dataset.provider !== "Open-Meteo Historical Weather API" ||
+      dataset.model !== "ERA5 reanalysis" || dataset.referencePeriod !== "1991-2020" ||
+      !dataset.generatedAt || !dataset.regions || typeof dataset.regions !== "object") {
+    throw new TypeError("Unsupported or incomplete stored ERA5 climate dataset");
+  }
+  if (typeof regionId !== "string" || !regionId.trim()) {
+    throw new TypeError("regionId is required");
+  }
+  if (!Array.isArray(dates) || !dates.length || !dates.every(validDate)) {
+    throw new TypeError("dates must be a non-empty array of valid YYYY-MM-DD dates");
+  }
+  const region = dataset.regions[regionId];
+  if (!region || region.id !== regionId || region.status !== "complete" ||
+      !Array.isArray(region.daily) || region.daily.length !== 365) {
+    throw new TypeError("Stored ERA5 daily normals are unavailable for region " + regionId);
+  }
+  for (let i = 0; i < 365; i++) {
+    const row = region.daily[i];
+    if (!row || row.dayOfYear !== i + 1 ||
+        !finite(row.highMean) || !finite(row.lowMean) ||
+        !finite(row.rainFrequency) || row.rainFrequency < 0 || row.rainFrequency > 100 ||
+        !Number.isInteger(row.rainSampleYears) || row.rainSampleYears < 1 ||
+        !Number.isInteger(row.temperatureSampleYears) || row.temperatureSampleYears < 1) {
+      throw new TypeError("Invalid stored ERA5 daily row " + regionId + " day " + (i + 1));
+    }
+  }
+
+  return dates.map(date => {
+    let sourceRows;
+    if (date.slice(5, 10) === "02-29") {
+      sourceRows = [region.daily[58], region.daily[59]];
+    } else {
+      sourceRows = [region.daily[storedEra5DayNumber(date) - 1]];
+    }
+    const sampleYears = Math.min(...sourceRows.flatMap(row =>
+      [row.rainSampleYears, row.temperatureSampleYears]));
+    return {
+      date,
+      highMeanC: meanFinite(sourceRows.map(row => row.highMean)),
+      lowMeanC: meanFinite(sourceRows.map(row => row.lowMean)),
+      highStdC: null,
+      lowStdC: null,
+      wetDayFrequencyPct: meanFinite(sourceRows.map(row => row.rainFrequency)),
+      sampleYears,
+      sourceEvidence: {
+        source: dataset.provider,
+        sourceVersion: dataset.generatedAt,
+        model: dataset.model,
+        referencePeriod: dataset.referencePeriod,
+        regionId,
+        leapDayPolicy: date.slice(5, 10) === "02-29" ? "mean-of-Feb-28-and-Mar-01" : "365-day-calendar-lookup",
+        unavailableFields: ["highStdC", "lowStdC"]
+      },
+      units: {
+        highMeanC: "°C",
+        lowMeanC: "°C",
+        highStdC: null,
+        lowStdC: null,
+        wetDayFrequencyPct: "%"
+      }
+    };
+  });
+}
