@@ -16,8 +16,8 @@ const estimate = date => ({
   weather: "晴時多雲", confidenceByVariable: { precipitation: "low", temperature: "low" },
   uncertainty: { precipitationRangeMm: [0, 8] }
 });
-const weekly = [{ validFrom: "2026-12-15", validTo: "2027-01-14", precipitationEfi: 0.2, temperatureAnomaly: 0.4 }];
-const monthly = [{ month: "2027-01", precipitationAnomaly: 3, temperatureAnomaly: 0.5 }];
+const weekly = [{ validFrom: "2026-12-15", validTo: "2027-01-14", temperatureAnomalyC: 0.4 }];
+const monthly = [{ month: "2027-01", temperatureAnomalyC: 0.5 }];
 
 test("exports the fixed eight-country scope", () => {
   assert.deepEqual(FORECAST_COUNTRIES, ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]);
