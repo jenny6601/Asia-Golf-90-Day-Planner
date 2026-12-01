@@ -44,6 +44,41 @@ async function readShortRangeCache(region, referenceDate) {
   }
 }
 
+
+async function loadAnalogHistoryArchives(regions) {
+  const directory = resolve(ROOT, "public/data/long-range/analog-daily-history");
+  try {
+    const manifest = await readJson(resolve(directory, "manifest.json"));
+    const expectedIds = regions.map(region => region.id).sort();
+    const completedIds = [...(manifest.completedRegionIds ?? [])].sort();
+    if (manifest.status !== "complete" || manifest.expectedRegions !== 79 ||
+        manifest.expectedDaysPerRegion !== 10958 ||
+        JSON.stringify(completedIds) !== JSON.stringify(expectedIds)) {
+      return { recordsByRegion: {}, status: "incomplete", completedRegions: completedIds.length };
+    }
+    const recordsByRegion = {};
+    for (const region of regions) {
+      const archive = await readJson(resolve(directory, region.id + ".json"));
+      if (archive.recordType !== "regional-daily-analog-history" ||
+          archive.regionId !== region.id ||
+          archive.source?.provider !== "Open-Meteo Historical Weather API" ||
+          archive.source?.model !== "ERA5 reanalysis" ||
+          archive.source?.referencePeriod !== "1991-2020" ||
+          archive.daily?.time?.length !== 10958 ||
+          archive.daily?.precipitationMm?.length !== 10958 ||
+          archive.daily?.temperatureMinC?.length !== 10958 ||
+          archive.daily?.temperatureMaxC?.length !== 10958) {
+        throw new Error("Invalid daily analog history archive for " + region.id);
+      }
+      recordsByRegion[region.id] = archive;
+    }
+    return { recordsByRegion, status: "complete", completedRegions: 79 };
+  } catch (error) {
+    if (error.code === "ENOENT") return { recordsByRegion: {}, status: "not-yet-acquired", completedRegions: 0 };
+    throw error;
+  }
+}
+
 async function main() {
   const [registry, climateNormalsDataset] = await Promise.all([
     readJson(resolve(ROOT, "config/global/weather-subregions.json")),
@@ -56,6 +91,9 @@ async function main() {
   if (configuredRegions.length !== 80 || regions.length !== 79) {
     throw new Error("Expected 80 configured subregions and 79 active forecast regions; found " + configuredRegions.length + " / " + regions.length);
   }
+
+  const analogHistory = await loadAnalogHistoryArchives(regions);
+  console.log("Regional historical daily sequence archive:", analogHistory.status, analogHistory.completedRegions + "/79");
 
   const now = new Date();
   const referenceDate = localDateAt("Asia/Taipei", now);
@@ -240,7 +278,8 @@ async function main() {
     referenceDateByRegion,
     climateNormalsDataset,
     shortRangeDailyByRegion,
-    seasonalEvidenceByRegion: seasonalBundle.results
+    seasonalEvidenceByRegion: seasonalBundle.results,
+    historicalDailyRecordsByRegion: analogHistory.recordsByRegion
   });
 
   const seasonalByRegion = Object.fromEntries(seasonalBundle.results.map(row => [
@@ -377,7 +416,10 @@ async function main() {
       era5LandUsed: false,
       seas5HindcastUsed: false,
       stationDataUsed: false,
-      numericDailyRainProbabilityForLongRange: false
+      numericDailyRainProbabilityForLongRange: false,
+      dailyAnalogHistory: analogHistory.status,
+      dailyAnalogHistoryRegions: analogHistory.completedRegions,
+      dailyAnalogModel: "signal-conditioned whole-week analog sequences; uncalibrated; not ranking eligible"
     },
     seasonalBundle: {
       status: seasonalBundle.status,
@@ -448,7 +490,13 @@ async function main() {
     seasonalLaneSummary: seasonalBundle.laneSummary,
     freshShortRangeRegions: Object.values(shortRangeCoverage).filter(row => row.status === "available").length,
     countries: countrySummary,
-    tripRecommendationCoverage
+    tripRecommendationCoverage,
+    dailyPatternCoverage: {
+      expectedRegions: 79,
+      analogHistoryRegions: analogHistory.completedRegions,
+      regionsWithAnalogOutput: forecast.regionPlans.filter(region => region.plan.records.some(row => row.dailyWeatherPattern?.analogSequenceUsed)).length,
+      analogDays: forecast.regionPlans.reduce((sum, region) => sum + region.plan.records.filter(row => row.dailyWeatherPattern?.analogSequenceUsed).length, 0)
+    }
   };
   console.log(JSON.stringify(summary, null, 2));
   if (summary.status !== "generated") throw new Error("Forecast output contract failed");
