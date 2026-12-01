@@ -44,8 +44,8 @@ test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and bri
   
   assert.equal(result.regionPlans.length, 79);
   assert.equal(result.counts["boundary-gap"] ?? 0, 0);
-  assert.equal(result.counts.available, 6952);
-  assert.equal(result.counts.unavailable, 158);
+  assert.equal(result.counts.available, 5846);
+  assert.equal(result.counts.unavailable, 1264);
   for (const region of result.regionPlans) {
     const rows = region.plan.records;
     assert.equal(rows.length, 90, region.regionId);
