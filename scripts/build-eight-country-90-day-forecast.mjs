@@ -59,13 +59,95 @@ async function main() {
   ));
 
   console.log("Fetching fresh global EC46 / SEAS5 model metadata and 80 regional signals...");
-  const seasonalBundle = await fetchRegionalSeasonalBundle(regions, {
+  let seasonalBundle = await fetchRegionalSeasonalBundle(regions, {
     concurrency: CONCURRENCY,
     auditNow: now.toISOString()
   });
+
+  const recoverLastKnownGood = previous => {
+    if (!previous?.generatedAt || !previous?.forecast?.regionPlans) return null;
+    const ageHours = (Date.now() - Date.parse(previous.generatedAt)) / 3600000;
+    if (!Number.isFinite(ageHours) || ageHours < 0 || ageHours > 48) return null;
+    const plans = new Map(previous.forecast.regionPlans.map(row => [row.regionId, row]));
+    const regionResults = regions.map(region => {
+      const plan = plans.get(region.id)?.plan;
+      const records = plan?.records ?? [];
+      const weekly = new Map();
+      const monthly = new Map();
+      let weeklyProvenance = null;
+      let monthlyProvenance = null;
+      for (const record of records) {
+        const weeklySignal = record.evidence?.weeklySignal;
+        if (weeklySignal?.validFrom && weeklySignal?.validTo) {
+          weekly.set(weeklySignal.validFrom + "|" + weeklySignal.validTo, weeklySignal);
+          weeklyProvenance ??= record.provenance?.weeklySignal ?? null;
+        }
+        const monthlySignal = record.evidence?.monthlySignal;
+        if (monthlySignal?.month) {
+          monthly.set(monthlySignal.month, monthlySignal);
+          monthlyProvenance ??= record.provenance?.monthlySignal ?? null;
+        }
+      }
+      const weeklySignals = [...weekly.values()];
+      const monthlySignals = [...monthly.values()];
+      const status = weeklySignals.length && monthlySignals.length ? "complete" :
+        weeklySignals.length || monthlySignals.length ? "partial" : "unavailable";
+      return {
+        schemaVersion: 1,
+        recordType: "regional-seasonal-evidence",
+        region: {
+          id: region.id,
+          countryCode: region.countryCode,
+          timezone: region.candidateCoordinates.timezone,
+          latitude: region.candidateCoordinates.latitude,
+          longitude: region.candidateCoordinates.longitude
+        },
+        provider: "Open-Meteo Seasonal Forecast API",
+        model: "ECMWF EC46 + ECMWF SEAS5 (last-known-good)",
+        modelId: { weekly: "ecmwf_ec46", monthly: "ecmwf_seas5" },
+        fetchedAt: previous.generatedAt,
+        sourceEvidence: { weekly: weeklyProvenance, monthly: monthlyProvenance },
+        status,
+        laneStatus: {
+          weekly: { model: "ecmwf_ec46", requestStatus: "last-known-good", dataStatus: weeklySignals.length ? "available" : "unavailable", signalCount: weeklySignals.length },
+          monthly: { model: "ecmwf_seas5", requestStatus: "last-known-good", dataStatus: monthlySignals.length ? "available" : "unavailable", signalCount: monthlySignals.length }
+        },
+        weeklySignals,
+        monthlySignals,
+        quality: { reusedLastKnownGood: true, ageHours }
+      };
+    });
+    if (regionResults.length !== 80 || regionResults.some(row => row.status !== "complete")) return null;
+    return {
+      schemaVersion: 1,
+      bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
+      status: "last-known-good-reused",
+      createdAt: previous.seasonalBundle?.createdAt ?? previous.generatedAt,
+      lastKnownGoodAgeHours: Math.round(ageHours * 10) / 10,
+      metadata: previous.seasonalBundle?.metadata ?? null,
+      preflight: seasonalBundle.preflight ?? null,
+      requestedRegions: 80,
+      regionalRequestsStarted: false,
+      counts: { complete: 80, partial: 0, unavailable: 0 },
+      laneSummary: previous.seasonalBundle?.laneSummary ?? null,
+      provenanceSummary: previous.seasonalBundle?.provenanceSummary ?? null,
+      results: regionResults
+    };
+  };
+
   if (!seasonalBundle.regionalRequestsStarted || seasonalBundle.status === "metadata-preflight-blocked") {
-    throw new Error("Seasonal model metadata preflight blocked regional requests: " +
-      JSON.stringify(seasonalBundle.preflight));
+    let previous = null;
+    try {
+      previous = await readJson(OUTPUT);
+    } catch {}
+    const restored = recoverLastKnownGood(previous);
+    if (!restored) {
+      throw new Error("Seasonal model metadata preflight blocked and no complete last-known-good 80-region bundle is available: " +
+        JSON.stringify(seasonalBundle.preflight));
+    }
+    console.warn("Live metadata preflight blocked; reusing complete last-known-good EC46/SEAS5 evidence from " +
+      restored.createdAt + " (" + restored.lastKnownGoodAgeHours + " hours old).");
+    seasonalBundle = restored;
   }
   if (seasonalBundle.requestedRegions !== 80 || seasonalBundle.results.length !== 80) {
     throw new Error("Seasonal evidence bundle is not complete for all 80 regions");
@@ -194,6 +276,7 @@ async function main() {
     seasonalBundle: {
       status: seasonalBundle.status,
       createdAt: seasonalBundle.createdAt,
+      lastKnownGoodAgeHours: seasonalBundle.lastKnownGoodAgeHours ?? null,
       metadata: Object.fromEntries(["ec46", "seas5"].map(key => {
         const row = seasonalBundle.metadata?.[key] ?? {};
         return [key, { model: row.model, status: row.status, fetchedAt: row.fetchedAt, lastRunInitialisationTime: row.lastRunInitialisationTime, lastRunModificationTime: row.lastRunModificationTime, lastRunAvailabilityTime: row.lastRunAvailabilityTime, updateIntervalSeconds: row.updateIntervalSeconds }];
@@ -203,6 +286,19 @@ async function main() {
       laneSummary: seasonalBundle.laneSummary,
       provenanceSummary: seasonalBundle.provenanceSummary,
       regions: seasonalByRegion
+    },
+    seasonalEvidence: {
+      createdAt: seasonalBundle.createdAt,
+      regions: seasonalBundle.results.map(row => ({
+        regionId: row.region.id,
+        countryCode: row.region.countryCode,
+        status: row.status,
+        weeklySignals: row.weeklySignals,
+        monthlySignals: row.monthlySignals,
+        sourceEvidence: row.sourceEvidence,
+        modelId: row.modelId,
+        fetchedAt: row.fetchedAt
+      }))
     },
     shortRangeCoverage,
     leadDayCoverage,
