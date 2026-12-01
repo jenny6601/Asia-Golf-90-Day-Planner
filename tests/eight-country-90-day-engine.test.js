@@ -12,7 +12,7 @@ const addDays = (date, offset) => {
   return value.toISOString().slice(0, 10);
 };
 const dates = Array.from({ length: 90 }, (_, index) => addDays(referenceDate, index));
-const monthKeys = [...new Set(dates.slice(45).map(date => date.slice(0, 7)))];
+const monthKeys = [...new Set(dates.slice(41).map(date => date.slice(0, 7)))];
 const seasonal = registry.countries.flatMap(country => country.subregions.map(region => ({
   region: { id: region.id },
   status: "complete",
@@ -27,7 +27,7 @@ const seasonal = registry.countries.flatMap(country => country.subregions.map(re
   }))
 })));
 
-test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and preserves the D42-D45 gap", () => {
+test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and bridges D42-D45", () => {
   const result = buildEightCountry90DayForecast({
     regionRegistry: registry,
     referenceDate,
@@ -43,18 +43,20 @@ test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and pre
   assert.equal(miyakoPlan.climateNormalSourceRegionId, "JP-OKI-OUTER-ISLANDS");
   
   assert.equal(result.regionPlans.length, 79);
-  assert.equal(result.counts["boundary-gap"], 316);
-  assert.equal(result.counts.available, 5530);
-  assert.equal(result.counts.unavailable, 1264);
+  assert.equal(result.counts["boundary-gap"] ?? 0, 0);
+  assert.equal(result.counts.available, 6952);
+  assert.equal(result.counts.unavailable, 158);
   for (const region of result.regionPlans) {
     const rows = region.plan.records;
     assert.equal(rows.length, 90, region.regionId);
     assert.deepEqual(rows.map(row => row.dateLocal), dates, region.regionId);
     assert.ok(rows.slice(16, 41).every(row =>
       row.horizonBand === "D17-D41" && row.status === "available"), region.regionId);
-    assert.ok(rows.slice(41, 45).every(row =>
-      row.horizonBand === "D42-D45-GAP" && row.status === "boundary-gap" &&
-      row.weather.temperatureMaxEstimateC === null), region.regionId);
+    assert.ok(rows.slice(41, 45).every((row, index) =>
+      row.horizonBand === "D42-D45-BRIDGE" && row.status === "available" &&
+      row.weather.temperatureMaxEstimateC !== null &&
+      row.policy.transitionBlendWeights.weekly === [1, 0.75, 0.5, 0.25][index] &&
+      row.policy.transitionBlendWeights.monthly === [0, 0.25, 0.5, 0.75][index]), region.regionId);
     assert.ok(rows.slice(45).every(row =>
       row.horizonBand === "D46-D90" && row.status === "available"), region.regionId);
   }
