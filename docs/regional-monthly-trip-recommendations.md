@@ -56,3 +56,13 @@ The Top 3 is a shortlist of representative five-day trip windows, not a claim th
 - Monthly recommendations: 316 region-month lists, 206 non-empty lists, 602 ranked five-day windows.
 - The generated JSON passed the pattern contract: D17-D90 contains pattern metadata; D01-D16 remains untouched; long-range daily rain probability and rainfall amount remain null.
 - The development preview was deployed from the validated source branch. Formal production branch and UI were not changed.
+
+
+## Signal-conditioned analog daily sequences (development module)
+
+- `assets/js/analog-daily-sequence-engine.js` accepts region-specific multi-year daily records and selects whole historical 7-day sequences whose temperature and wet-day-frequency anomalies resemble the current broad EC46/SEAS5 signal.
+- Whole-week sequence weighting preserves observed multi-day wet/dry persistence; the engine does not generate each day independently.
+- The optional input is `historicalDailyRecordsByRegion` on `buildEightCountry90DayForecast`. No historical series are fabricated when a region has no qualifying input.
+- Outputs are explicitly marked uncalibrated analog estimates. They are not deterministic daily forecasts and are not yet eligible for trip ranking.
+- The existing stored 365-day calendar-normal file is not a multi-year daily sequence archive and cannot, by itself, train this analog method. Do not substitute the old ERA5-Land pilot files or SEAS5 hindcast; both remain excluded.
+- The optional analog input is currently not populated for the 79-region production build. The module and tests are in place; region-level historical daily sequence coverage must be sourced and quality-checked before analog estimates can appear in the 90-day output.
