@@ -1,17 +1,6 @@
 name: B2.13.18 Real 80-Region Provenance Binding Audit
 
 on:
-  push:
-    branches:
-      - asia-eight-country-shared-engine
-    paths:
-      - "scripts/audit-real-regional-provenance-binding.js"
-      - ".github/workflows/b2-13-18-real-regional-provenance-binding.yml"
-      - "assets/js/regional-provenance-binding.js"
-      - "assets/js/open-meteo-model-metadata.js"
-      - "assets/js/regional-seasonal-provider.js"
-      - "assets/js/long-range-api.js"
-      - "assets/js/forecast-evidence-adapter.js"
   workflow_dispatch:
 
 permissions:
