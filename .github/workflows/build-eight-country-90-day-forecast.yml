@@ -15,6 +15,7 @@ on:
       - "assets/js/forecast-engine.js"
       - "assets/js/regional-monthly-trip-recommendation.js"
       - "assets/js/regional-seasonal-provider.js"
+      - "scripts/audit-top3-historical-shadow.mjs"
       - ".github/workflows/build-eight-country-90-day-forecast.yml"
 
 permissions:
