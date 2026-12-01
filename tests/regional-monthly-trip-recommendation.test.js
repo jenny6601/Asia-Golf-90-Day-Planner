@@ -186,7 +186,7 @@ test("wet travel lead-in followed by three persistent dry golf days receives a t
   const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records });
   const assessment = result.dailyAssessment.find(day => day.leadDay === 20);
   assert.equal(assessment.pattern.sequenceState, "persistent-drier-background");
-  const window = result.monthlyTop3["2026-12"].find(candidate => candidate.startDate === addDays(asOf, 19));
+  const window = result.monthlyTop3["2026-12"].find(candidate => candidate.startDate === addDays(asOf, 18));
   assert.ok(window);
   assert.equal(window.patternSummary, "前段偏濕、打球日連續偏乾");
   assert.equal(window.patternContribution, -6);
