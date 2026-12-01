@@ -55,23 +55,28 @@ test("80-region batch covers all eight countries with a bounded four-request con
   let active = 0;
   let maxActive = 0;
   let calls = 0;
-  const mock = async () => {
+  const mock = async url => {
     calls++;
     active++;
     maxActive = Math.max(maxActive, active);
     await new Promise(resolve => setTimeout(resolve, 2));
     active--;
-    return { ok: true, json: async () => payload };
+    const model = new URL(url).searchParams.get("models");
+    return { ok: true, json: async () => model === "ecmwf_ec46"
+      ? { ...payload, model, monthly: undefined }
+      : { ...payload, model, weekly: undefined } };
   };
   const result = await fetchRegionalSeasonalBatch(regions, { fetchImpl: mock, concurrency: 4 });
-  assert.equal(calls, 80);
-  assert.equal(maxActive, 4);
+  assert.equal(calls, 160);
+  assert.equal(maxActive, 8);
   assert.equal(result.requestedRegions, 80);
   assert.equal(result.status, "complete");
   assert.equal(result.counts.complete, 80);
   assert.equal(result.results.length, 80);
   assert.equal(result.results.reduce((sum, row) => sum + row.weeklySignals.length, 0), 160);
   assert.equal(result.results.reduce((sum, row) => sum + row.monthlySignals.length, 0), 160);
+  assert.equal(result.results[0].modelId.weekly, "ecmwf_ec46");
+  assert.equal(result.results[0].modelId.monthly, "ecmwf_seas5");
 });
 
 test("regional batch isolates provider failures and keeps failed region evidence unavailable", async () => {
@@ -81,7 +86,10 @@ test("regional batch isolates provider failures and keeps failed region evidence
     if (new URL(url).searchParams.get("latitude") === String(selected[1].candidateCoordinates.latitude)) {
       return { ok: false, status: 503 };
     }
-    return { ok: true, json: async () => payload };
+    const model = new URL(url).searchParams.get("models");
+    return { ok: true, json: async () => model === "ecmwf_ec46"
+      ? { ...payload, model, monthly: undefined }
+      : { ...payload, model, weekly: undefined } };
   };
   const result = await fetchRegionalSeasonalBatch(selected, { fetchImpl: mock, concurrency: 2 });
   assert.equal(result.status, "partial");
