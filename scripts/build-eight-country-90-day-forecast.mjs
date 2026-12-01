@@ -47,10 +47,13 @@ async function main() {
     readJson(resolve(ROOT, "config/global/weather-subregions.json")),
     readJson(resolve(ROOT, "public/data/long-range/era5-1991-2020-normals.json"))
   ]);
-  const regions = registry.countries.flatMap(country =>
+  const configuredRegions = registry.countries.flatMap(country =>
     country.subregions.map(region => ({ ...region, countryCode: country.countryCode }))
   );
-  if (regions.length !== 80) throw new Error("Expected exactly 80 subregions; found " + regions.length);
+  const regions = configuredRegions.filter(region => region.forecastExcluded !== true);
+  if (configuredRegions.length !== 80 || regions.length !== 79) {
+    throw new Error("Expected 80 configured subregions and 79 active forecast regions; found " + configuredRegions.length + " / " + regions.length);
+  }
 
   const now = new Date();
   const referenceDate = localDateAt("Asia/Taipei", now);
@@ -69,7 +72,7 @@ async function main() {
     const ageHours = (Date.now() - Date.parse(previous.generatedAt)) / 3600000;
     if (!Number.isFinite(ageHours) || ageHours < 0 || ageHours > 48) return null;
     const storedSeasonalRegions = previous.seasonalEvidence?.regions;
-    if (Array.isArray(storedSeasonalRegions) && storedSeasonalRegions.length === 80) {
+    if (Array.isArray(storedSeasonalRegions) && storedSeasonalRegions.length === 79) {
       const storedById = new Map(storedSeasonalRegions.map(row => [row.regionId, row]));
       const regionResults = regions.map(region => {
         const stored = storedById.get(region.id);
@@ -108,9 +111,9 @@ async function main() {
           lastKnownGoodAgeHours: Math.round(ageHours * 10) / 10,
           metadata: previous.seasonalBundle?.metadata ?? null,
           preflight: seasonalBundle.preflight ?? null,
-          requestedRegions: 80,
+          requestedRegions: 79,
           regionalRequestsStarted: false,
-          counts: { complete: 80, partial: 0, unavailable: 0 },
+          counts: { complete: 79, partial: 0, unavailable: 0 },
           laneSummary: previous.seasonalBundle?.laneSummary ?? null,
           provenanceSummary: previous.seasonalBundle?.provenanceSummary ?? null,
           results: regionResults
@@ -166,7 +169,7 @@ async function main() {
         quality: { reusedLastKnownGood: true, ageHours }
       };
     });
-    if (regionResults.length !== 80 || regionResults.some(row => row.status !== "complete")) return null;
+    if (regionResults.length !== 79 || regionResults.some(row => row.status !== "complete")) return null;
     return {
       schemaVersion: 1,
       bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
@@ -198,8 +201,8 @@ async function main() {
       restored.createdAt + " (" + restored.lastKnownGoodAgeHours + " hours old).");
     seasonalBundle = restored;
   }
-  if (seasonalBundle.requestedRegions !== 80 || seasonalBundle.results.length !== 80) {
-    throw new Error("Seasonal evidence bundle is not complete for all 80 regions");
+  if (seasonalBundle.requestedRegions !== 79 || seasonalBundle.results.length !== 79) {
+    throw new Error("Seasonal evidence bundle is not complete for all 79 active forecast regions");
   }
 
   const shortRangeDailyByRegion = {};
@@ -377,7 +380,7 @@ async function main() {
   await mkdir(dirname(OUTPUT), { recursive: true });
   await writeFile(OUTPUT, JSON.stringify(output) + "\n");
   const summary = {
-    status: forecast.regionPlans.length === 80 && forecast.expectedDailyRecords === 7200 ? "generated" : "invalid",
+    status: forecast.regionPlans.length === 79 && forecast.expectedDailyRecords === 7110 ? "generated" : "invalid",
     output: "public/data/long-range/asia-eight-country-90-day-v1.json",
     generatedAt: output.generatedAt,
     regionCount: forecast.regionCount,
