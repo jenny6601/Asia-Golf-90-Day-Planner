@@ -23,8 +23,9 @@ The engine is a pure decision-support layer. Network acquisition, storage, UI re
 | Lead | Evidence resolution | Daily output contract | Interpretation |
 |---|---|---|---|
 | D01–D16 | Existing operational daily/hourly forecast | Preserve current provider records and behavior unchanged | Short-range forecast |
-| D17–D41 | Extended-range weekly signals, ensemble/member spread where available, plus same-calendar-day regional climate distributions | One distinct estimated record per local date; derive coherent daily sequences conditioned on overlapping weekly signals | Daily estimates, not deterministic daily forecasts |
-| D46–D90 | Monthly/seasonal multi-model signals, tercile probabilities/model agreement where available, plus regional daily climate distributions | One distinct estimated record per local date; daily sequence is a scenario distribution conditioned on monthly signals | Seasonal daily outlook, not a specific-day forecast |
+| D17–D41 | EC46 weekly signals plus same-calendar-day regional daily climate baseline | One estimated record per local date; trend estimate, not deterministic daily forecast | Extended-range outlook |
+| D42–D45 | No forecast evidence assigned | Keep all four dates in the 90-day table with null weather fields; no interpolation or carry-forward | Explicit data gap |
+| D46–D90 | SEAS5 monthly signals plus same-calendar-day regional daily climate baseline | One estimated record per local date; trend estimate, not deterministic daily forecast | Seasonal outlook |
 
 D17–D18 are explicitly part of the D17–D41 transition band. They must not be filled by carrying forward D16.
 
