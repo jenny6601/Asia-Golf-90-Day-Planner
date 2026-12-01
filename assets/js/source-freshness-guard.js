@@ -1,0 +1,86 @@
+/**
+ * B2.13.12 publication freshness guard.
+ * Standalone policy only: deliberately not wired into production forecast/UI.
+ * Model cycle time and provider modification time are distinct from request fetch time.
+ */
+const parseTime = value => {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+export function assessSourceFreshness({
+  requestedModel, expectedModel, modelInitialisedAt, modelModifiedAt,
+  fetchedAt, updateIntervalSeconds, now = new Date().toISOString(),
+  graceSeconds = 0
+}) {
+  const flags = [];
+  if (!expectedModel || requestedModel !== expectedModel) flags.push("requested-model-mismatch");
+  const init = parseTime(modelInitialisedAt);
+  const modified = parseTime(modelModifiedAt);
+  const fetched = parseTime(fetchedAt);
+  const current = parseTime(now);
+  if (init === null) flags.push("model-initialisation-time-missing-or-invalid");
+  if (modified === null) flags.push("model-modification-time-missing-or-invalid");
+  if (fetched === null) flags.push("fetch-time-missing-or-invalid");
+  if (current === null) flags.push("audit-time-missing-or-invalid");
+  if (!Number.isFinite(updateIntervalSeconds) || updateIntervalSeconds <= 0) flags.push("update-interval-invalid");
+  if (!Number.isFinite(graceSeconds) || graceSeconds < 0) flags.push("grace-period-invalid");
+  if (modified !== null && fetched !== null && modified > fetched + 5 * 60 * 1000) {
+    flags.push("model-modification-after-fetch");
+  }
+  if (init !== null && modified !== null && init > modified) {
+    flags.push("initialisation-after-modification");
+  }
+  const ageSeconds = modified !== null && current !== null ? (current - modified) / 1000 : null;
+  if (ageSeconds !== null && ageSeconds < 0) flags.push("model-modification-in-future");
+  const maxAgeSeconds = Number.isFinite(updateIntervalSeconds) && updateIntervalSeconds > 0 &&
+    Number.isFinite(graceSeconds) && graceSeconds >= 0 ? updateIntervalSeconds + graceSeconds : null;
+  const usable = flags.length === 0 && ageSeconds !== null && maxAgeSeconds !== null;
+  const status = !usable ? "review-required" : ageSeconds <= maxAgeSeconds ? "fresh" : "stale";
+  return {
+    status, publishEligible: status === "fresh", flags,
+    requestedModel: requestedModel ?? null, expectedModel: expectedModel ?? null,
+    modelInitialisedAt: modelInitialisedAt ?? null,
+    modelModifiedAt: modelModifiedAt ?? null, fetchedAt: fetchedAt ?? null,
+    ageSeconds: ageSeconds === null ? null : Number(ageSeconds.toFixed(1)),
+    updateIntervalSeconds: updateIntervalSeconds ?? null,
+    graceSeconds: graceSeconds ?? null, maxAgeSeconds
+  };
+}
+
+/**
+ * Compare incoming evidence with the currently published evidence.
+ * Older model cycles or older modifications can never replace newer records.
+ * Missing ordering timestamps are review-only and cannot be published.
+ */
+export function comparePublicationOrder(current, incoming) {
+  const currentInit = parseTime(current?.modelInitialisedAt);
+  const incomingInit = parseTime(incoming?.modelInitialisedAt);
+  const currentModified = parseTime(current?.modelModifiedAt);
+  const incomingModified = parseTime(incoming?.modelModifiedAt);
+  if (incomingInit === null || incomingModified === null) {
+    return { decision: "review-required", publishEligible: false, reason: "incoming-ordering-timestamp-missing" };
+  }
+  if (currentInit === null || currentModified === null) {
+    return { decision: "publish", publishEligible: true, reason: "no-valid-current-record" };
+  }
+  if (incomingInit < currentInit) {
+    return { decision: "reject", publishEligible: false, reason: "older-model-cycle" };
+  }
+  if (incomingInit === currentInit && incomingModified < currentModified) {
+    return { decision: "reject", publishEligible: false, reason: "older-modification-same-cycle" };
+  }
+  if (incomingInit === currentInit && incomingModified === currentModified) {
+    return { decision: "retain-current", publishEligible: false, reason: "identical-model-version" };
+  }
+  return { decision: "publish", publishEligible: true, reason: "incoming-version-not-older" };
+}
+
+export function assessPublicationCandidate(sourceAssessment, current, incoming) {
+  if (!sourceAssessment?.publishEligible) {
+    return { decision: "hold", publishEligible: false, reason: "source-not-fresh-or-provenance-incomplete" };
+  }
+  const order = comparePublicationOrder(current, incoming);
+  return { ...order, publishEligible: order.publishEligible };
+}
