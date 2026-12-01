@@ -67,7 +67,7 @@ jobs:
             for (const [month, windows] of Object.entries(region.monthlyTop3)) {
               if (!Array.isArray(windows) || windows.length > 3) throw new Error('Invalid monthly Top 3 list: ' + region.regionId + ' ' + month);
               for (const window of windows) {
-                if (window.golfDates?.length !== 3 || !window.startDate.startsWith(month) || !window.endDate.startsWith(month)) {
+                if (window.golfDates?.length !== 3 || !window.golfDates.every(date => date.startsWith(month)) || (Date.parse(window.endDate) - Date.parse(window.startDate)) !== 4 * 86400000) {
                   throw new Error('Trip recommendation must contain three golf days within its calendar month: ' + region.regionId + ' ' + month);
                 }
                 if (window.confidence === 'high') throw new Error('Uncalibrated first-version model cannot label recommendations high confidence');
