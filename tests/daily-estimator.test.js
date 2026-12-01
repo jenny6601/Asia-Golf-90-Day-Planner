@@ -101,17 +101,35 @@ test("EC46 EFI produces only qualitative wet/dry tendency", () => {
   assert.equal(wet.dailyRainProbabilityPct, null);
 });
 
-test("D42-D45 is rejected rather than estimated", () => {
+test("D42-D45 uses a supplied transition signal and keeps low confidence", () => {
+  const bridgeSignal = {
+    temperatureAnomalyC: 0.7,
+    wetDayFrequencyAnomalyPp: 2.75,
+    precipitationEfi: 0.2,
+    blendWeights: { weekly: 0.75, monthly: 0.25 },
+    sourceCoverage: "dual-source"
+  };
+  const row = estimateRegionalDailyOutlook({
+    dateLocal: "2027-01-11", leadDay: 42, climateNormal: normal, bridgeSignal
+  });
+  assert.equal(row.horizonBand, "D42-D45-BRIDGE");
+  assert.equal(row.highEstimate, 24.7);
+  assert.equal(row.lowEstimate, 17.7);
+  assert.equal(row.wetDayFrequencyEstimatePct, 40.8);
+  assert.equal(row.confidence, "low");
+  assert.equal(row.transitionBlend.weeklyWeight, 0.75);
+  assert.equal(row.transitionBlend.monthlyWeight, 0.25);
+  assert.equal(row.dailyRainProbabilityPct, null);
+  assert.equal(row.precipitationAmountEstimateMm, null);
   assert.throws(() => estimateRegionalDailyOutlook({
-    dateLocal: "2027-01-11", leadDay: 42, climateNormal: normal, monthlySignal: monthly
-  }), /D42-D45 is an intentional gap/);
+    dateLocal: "2027-01-11", leadDay: 42, climateNormal: normal
+  }), /bridgeSignal is required/);
 });
-
 test("rejects dates and lead days outside the estimator contract", () => {
   assert.throws(() => estimateRegionalDailyOutlook({
     dateLocal: "2026-02-30", leadDay: 17, climateNormal: normal, weeklySignal: weekly
   }), /valid YYYY-MM-DD/);
   assert.throws(() => estimateRegionalDailyOutlook({
     dateLocal: "2026-12-17", leadDay: 16, climateNormal: normal, weeklySignal: weekly
-  }), /D17-D41 or D46-D90/);
+  }), /D17-D90/);
 });
