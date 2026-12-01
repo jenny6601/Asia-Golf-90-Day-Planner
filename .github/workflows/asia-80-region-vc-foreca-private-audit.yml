@@ -53,6 +53,7 @@ jobs:
       - name: Build source-preserving D01-D16 forecast model
         run: python scripts/build_asia_short_range_engine.py /tmp/asia-short-range-sources
       - name: Upload private comparison artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: asia-80-region-three-source-private-audit
