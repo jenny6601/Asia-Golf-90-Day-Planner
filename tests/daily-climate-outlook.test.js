@@ -6,7 +6,7 @@ const today="2026-11-26";
 const history=(date,overrides={})=>({
  date,sampleYears:10,rainSampleYears:10,temperatureSampleYears:10,
  rainFrequency:30,rainMean:2,rainP10:0,rainP90:8,
- highMean:24,lowMean:17,feelsLikeMinMeanC:14,feelsLikeMaxMeanC:22,highStd:1.5,lowStd:1.2,...overrides
+ highMean:24,lowMean:17,highP90:28,lowP10:13,feelsLikeMinMeanC:14,feelsLikeMaxMeanC:22,highStd:1.5,lowStd:1.2,...overrides
 });
 
 test("builds every daily estimate from D17 through D90 with explicit horizon bands",()=>{
@@ -33,7 +33,7 @@ test("D17-D45 weekly seasonal signals adjust historical rain frequency and tempe
  assert.ok(row.rainChanceEstimate>30);
  assert.ok(row.highEstimate>24);
  assert.ok(row.lowEstimate>17);
- assert.equal(row.windMeanEstimate,6);
+ assert.ok(Math.abs(row.windMeanEstimate - 5.56) < 0.02);
  assert.equal(row.seasonal.precipitationEfi,0.9);
  assert.ok(row.rainEstimate>2);
  assert.ok(row.confidenceScore<=85);
@@ -97,4 +97,111 @@ test("usable weekly or monthly seasonal evidence raises long-range confidence wi
  assert.ok(withSignal.confidenceScore>historicalOnly.confidenceScore);
  assert.ok(withSignal.confidenceScore<=75);
  assert.notEqual(withSignal.confidence,"高");
+});
+
+
+test("D17-D45 blends weekly and monthly anomalies with a smooth lead-time fade",()=>{
+ const payload={
+  weekly:{time:["2026-12-12","2027-01-05"],temperature_2m_anomaly:[2,2],precipitation_mean:[100,100],precipitation_anomaly:[50,50]},
+  monthly:{time:["2026-12-01","2027-01-01"],temperature_2m_anomaly:[0,0],precipitation_mean:[80,80],precipitation_anomaly:[0,0]}
+ };
+ const rows=buildDailyClimateOutlook(payload,[
+  history("2026-12-12"),history("2027-01-09")
+ ],today,45);
+ const early=rows.find(row=>row.date==="2026-12-12");
+ const later=rows.find(row=>row.date==="2027-01-09");
+ assert.ok(early.seasonal.temperatureAnomaly>later.seasonal.temperatureAnomaly);
+ assert.ok(early.seasonal.temperatureAnomaly<2);
+ assert.ok(later.seasonal.temperatureAnomaly>0);
+ assert.ok(early.seasonal.weeklyWeight>later.seasonal.weeklyWeight);
+ assert.ok(early.seasonal.precipitationAnomaly>later.seasonal.precipitationAnomaly);
+});
+
+test("D17-D45 still uses monthly seasonal values when weekly signals are unavailable",()=>{
+ const payload={monthly:{time:["2026-12-01"],temperature_2m_anomaly:[1],precipitation_mean:[120],precipitation_anomaly:[20]}};
+ const row=buildDailyClimateOutlook(payload,[history("2026-12-14")],today,45)
+  .find(item=>item.date==="2026-12-14");
+ assert.equal(row.seasonal.temperatureAnomaly,1);
+ assert.equal(row.seasonal.weeklyWeight,0);
+ assert.ok(row.highEstimate>24);
+});
+
+
+test("D46-D90 interpolates monthly anomalies smoothly between monthly midpoints",()=>{
+ const payload={monthly:{
+  time:["2027-01-01","2027-02-01","2027-03-01"],
+  temperature_2m_anomaly:[0,2,4],
+  precipitation_mean:[80,120,160],
+  precipitation_anomaly:[0,20,40]
+ }};
+ const rows=buildDailyClimateOutlook(payload,[
+  history("2027-01-20"),history("2027-02-10")
+ ],today,90);
+ const jan=rows.find(row=>row.date==="2027-01-20");
+ const feb=rows.find(row=>row.date==="2027-02-10");
+ assert.equal(jan.band,"D46–D90");
+ assert.equal(feb.band,"D46–D90");
+ assert.ok(jan.seasonal.temperatureAnomaly>0);
+ assert.ok(jan.seasonal.temperatureAnomaly<2);
+ assert.ok(feb.seasonal.temperatureAnomaly>jan.seasonal.temperatureAnomaly);
+ assert.ok(feb.seasonal.temperatureAnomaly<2);
+ assert.ok(feb.seasonal.precipitationAnomaly>jan.seasonal.precipitationAnomaly);
+ assert.equal(jan.seasonal.weeklyWeight,0);
+ assert.equal(feb.seasonal.weeklyWeight,0);
+});
+
+
+test("temperature reference envelopes use historical P90/P10 without invented lead-time widening",()=>{
+ const rows=buildDailyClimateOutlook({},[
+  history("2026-12-12",{highStd:1.5,lowStd:1.2,rainP10:0.2,rainP90:8}),
+  history("2027-02-23",{highStd:1.5,lowStd:1.2,rainP10:0.2,rainP90:8})
+ ],today,90);
+ const near=rows.find(row=>row.lead===17);
+ const far=rows.find(row=>row.lead===90);
+ assert.equal(near.temperatureUncertainty.wideningFactor,1);
+ assert.equal(far.temperatureUncertainty.wideningFactor,1);
+ assert.deepEqual(near.temperatureUncertainty.high,{low:24,high:28});
+ assert.deepEqual(far.temperatureUncertainty.high,{low:24,high:28});
+ assert.deepEqual(near.temperatureUncertainty.low,{low:13,high:17});
+ assert.deepEqual(far.temperatureUncertainty.low,{low:13,high:17});
+ assert.equal(near.rainP10Estimate,0.2);
+ assert.equal(near.rainP90Estimate,8);
+ assert.match(near.temperatureUncertainty.method,/historical-percentile-reference-not-probabilistic-forecast-interval/);
+ assert.match(near.confidenceScoreMeaning,/不代表經驗證/);
+});
+
+test("temperature reference bounds stay null when historical percentiles are unavailable",()=>{
+ const row=buildDailyClimateOutlook({},[
+  history("2026-12-12",{highP90:null,lowP10:null,highStd:null,lowStd:null,rainP10:null,rainP90:null})
+ ],today,90).find(item=>item.lead===17);
+ assert.equal(row.temperatureUncertainty.high,null);
+ assert.equal(row.temperatureUncertainty.low,null);
+ assert.equal(row.rainP10Estimate,null);
+ assert.equal(row.rainP90Estimate,null);
+});
+
+
+test("historical temperature P90/P10 references are exposed separately from forecast uncertainty",()=>{
+ const payload={weekly:{time:["2026-12-14"],temperature_2m_anomaly:[1.2]}};
+ const row=buildDailyClimateOutlook(payload,[history("2026-12-14")],today,90)
+  .find(item=>item.date==="2026-12-14");
+ assert.deepEqual(row.temperatureHistoricalReference,{
+  highP90:28,lowP10:13,referencePeriod:"1991-2020",
+  method:"31-day-average-of-daily-era5-climatological-percentiles-not-forecast-interval"
+ });
+ assert.equal(row.highEstimate,25.2);
+ assert.equal(row.lowEstimate,18.2);
+ assert.equal(row.temperatureUncertainty.high.high,29.2);
+ assert.equal(row.temperatureUncertainty.high.low,25.2);
+ assert.equal(row.temperatureUncertainty.low.low,14.2);
+ assert.equal(row.temperatureUncertainty.low.high,18.2);
+ assert.notEqual(row.temperatureHistoricalReference.highP90,row.temperatureUncertainty.high.high);
+});
+
+test("historical temperature percentile references remain null when source values are absent",()=>{
+ const row=buildDailyClimateOutlook({},[
+  history("2026-12-14",{highP90:null,lowP10:null})
+ ],today,90).find(item=>item.date==="2026-12-14");
+ assert.equal(row.temperatureHistoricalReference.highP90,null);
+ assert.equal(row.temperatureHistoricalReference.lowP10,null);
 });
