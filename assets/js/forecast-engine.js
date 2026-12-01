@@ -6,6 +6,7 @@
  * invent daily weather from weekly/monthly aggregates, rank trips, or render UI.
  */
 import { classifyLeadDay } from "./forecast-maturity.js";
+import { estimateRegionalDailyOutlook } from "./daily-estimator.js";
 
 export const FORECAST_COUNTRIES = Object.freeze(["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]);
 export const DAILY_RECORD_SCHEMA_VERSION = 1;
@@ -38,7 +39,9 @@ const signalForDate = (input, date, kind) => {
   });
   return matching.length ? matching[matching.length - 1] : null;
 };
-const hasNumericSignal = value => !!value && Object.values(value).some(finite);
+const hasNumericSignal = value => !!value && (
+  finite(value.temperatureAnomalyC) || finite(value.wetDayFrequencyAnomalyPp)
+);
 const sourceMeta = (provenance, key) => provenance?.[key] ?? null;
 
 function normalizeWeatherValues(row, kind) {
@@ -173,21 +176,34 @@ export function buildForecastPlan({
       };
     }
 
-    const estimate = estimateMap.get(date) ?? null;
+    const suppliedEstimate = estimateMap.get(date) ?? null;
     const normal = normalMap.get(date) ?? null;
     const weekly = maturity.band === "D17-D45" ? signalForDate(weeklySignals, date, "weekly") : null;
     const monthly = maturity.band === "D46-D90" ? signalForDate(monthlySignals, date, "monthly") : null;
     const requiredSignal = maturity.band === "D17-D45" ? weekly : monthly;
+    const generatedEstimate = !suppliedEstimate && normal
+      ? estimateRegionalDailyOutlook({
+          dateLocal: date,
+          leadDay,
+          climateNormal: normal,
+          weeklySignal: weekly,
+          monthlySignal: monthly
+        })
+      : null;
+    const estimate = suppliedEstimate ?? generatedEstimate;
     const weather = normalizeWeatherValues(estimate, "long");
+    const signalAvailable = !!requiredSignal && hasNumericSignal(requiredSignal);
     const missingInputs = [];
     if (!estimate) missingInputs.push("daily-estimate");
-    if (!requiredSignal || !hasNumericSignal(requiredSignal)) missingInputs.push(maturity.band === "D17-D45" ? "weekly-forecast-signal" : "monthly-seasonal-signal");
+    if (!signalAvailable) missingInputs.push(maturity.band === "D17-D45" ? "weekly-forecast-signal" : "monthly-seasonal-signal");
     if (!normal) missingInputs.push("regional-daily-climate-prior");
 
-    const status = recordStatus(weather, !!requiredSignal && hasNumericSignal(requiredSignal), estimate, normal);
+    const status = recordStatus(weather, signalAvailable, estimate, normal);
     return {
       ...base,
       status,
+      dailyEstimateOrigin: suppliedEstimate ? "upstream-daily-estimate" :
+        generatedEstimate ? "regional-daily-estimator-v1" : null,
       weather,
       evidence: {
         forecast: null,
@@ -199,7 +215,8 @@ export function buildForecastPlan({
       confidenceByVariable: estimate?.confidenceByVariable ?? {},
       uncertainty: estimate?.uncertainty ?? null,
       provenance: {
-        dailyEstimate: sourceMeta(provenance, "dailyEstimate"),
+        dailyEstimate: suppliedEstimate ? sourceMeta(provenance, "dailyEstimate") :
+          generatedEstimate ? { method: "regional-daily-estimator-v1" } : null,
         weeklySignal: weekly ? sourceMeta(provenance, "weeklySignal") : null,
         monthlySignal: monthly ? sourceMeta(provenance, "monthlySignal") : null,
         climateNormal: normal ? sourceMeta(provenance, "climateNormal") : null
