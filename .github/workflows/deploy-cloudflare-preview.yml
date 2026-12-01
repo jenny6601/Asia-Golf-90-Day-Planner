@@ -26,6 +26,8 @@ on:
       - ".github/workflows/b2-13-7-monthly-quality.yml"
       - ".github/workflows/b2-13-8-focused-anomaly-review.yml"
       - "scripts/audit-focused-monthly-anomalies.js"
+      - ".github/workflows/b2-13-9-region-registry-acceptance.yml"
+      - "scripts/audit-80-region-registry-acceptance.js"
   workflow_dispatch:
 
 permissions:
