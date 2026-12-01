@@ -123,6 +123,55 @@ async function main() {
     };
   });
 
+  const leadDayCoverage = Array.from({ length: 90 }, (_, index) => {
+    const leadDay = index + 1;
+    const rows = forecast.regionPlans.flatMap(region => region.plan.records.filter(row => row.leadDay === leadDay));
+    return {
+      leadDay,
+      dateRangeLocal: rows.length ? { earliest: rows.map(row => row.dateLocal).sort()[0], latest: rows.map(row => row.dateLocal).sort().at(-1) } : null,
+      available: rows.filter(row => row.status === "available").length,
+      partial: rows.filter(row => row.status === "partial").length,
+      unavailable: rows.filter(row => row.status === "unavailable").length,
+      boundaryGap: rows.filter(row => row.status === "boundary-gap").length
+    };
+  });
+  const compactForecast = {
+    schemaVersion: forecast.schemaVersion,
+    engineId: forecast.engineId,
+    status: forecast.status,
+    referenceDate: forecast.referenceDate,
+    regionCount: forecast.regionCount,
+    expectedDailyRecords: forecast.expectedDailyRecords,
+    counts: forecast.counts,
+    policy: forecast.policy,
+    regionPlans: forecast.regionPlans.map(region => ({
+      regionId: region.regionId,
+      countryCode: region.countryCode,
+      localReferenceDate: region.localReferenceDate,
+      status: region.status,
+      counts: region.counts,
+      climateNormalError: region.climateNormalError,
+      seasonalEvidenceStatus: region.seasonalEvidenceStatus,
+      records: region.plan.records.map(row => ({
+        schemaVersion: row.schemaVersion,
+        geography: row.geography,
+        dateLocal: row.dateLocal,
+        leadDay: row.leadDay,
+        horizonBand: row.horizonBand,
+        recordNature: row.recordNature,
+        maturityDescription: row.maturityDescription,
+        status: row.status,
+        dailyEstimateOrigin: row.dailyEstimateOrigin ?? null,
+        weather: row.weather,
+        confidenceByVariable: row.confidenceByVariable,
+        uncertainty: row.uncertainty ?? null,
+        provenance: row.provenance,
+        missingInputs: row.missingInputs,
+        policy: row.policy ?? null
+      }))
+    }))
+  };
+
   const output = {
     schemaVersion: 1,
     recordType: "asia-eight-country-90-day-daily-forecast",
@@ -145,7 +194,7 @@ async function main() {
     seasonalBundle: {
       status: seasonalBundle.status,
       createdAt: seasonalBundle.createdAt,
-      metadata: seasonalBundle.metadata,
+      metadata: Object.fromEntries(["ec46", "seas5"].map(key => {\n        const row = seasonalBundle.metadata?.[key] ?? {};\n        return [key, { model: row.model, status: row.status, fetchedAt: row.fetchedAt, lastRunInitialisationTime: row.lastRunInitialisationTime, lastRunModificationTime: row.lastRunModificationTime, lastRunAvailabilityTime: row.lastRunAvailabilityTime, updateIntervalSeconds: row.updateIntervalSeconds }];\n      })),
       preflight: seasonalBundle.preflight,
       counts: seasonalBundle.counts,
       laneSummary: seasonalBundle.laneSummary,
@@ -165,7 +214,7 @@ async function main() {
     generatedAt: output.generatedAt,
     regionCount: forecast.regionCount,
     expectedDailyRecords: forecast.expectedDailyRecords,
-    recordCounts: forecast.counts,
+    recordCounts: forecast.counts,\n    leadDayCoverage,
     seasonalBundleStatus: seasonalBundle.status,
     seasonalLaneSummary: seasonalBundle.laneSummary,
     freshShortRangeRegions: Object.values(shortRangeCoverage).filter(row => row.status === "available").length,
