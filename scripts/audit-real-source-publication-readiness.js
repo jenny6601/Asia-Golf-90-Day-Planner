@@ -8,6 +8,7 @@ import {
 const registry = JSON.parse(fs.readFileSync("config/global/weather-subregions.json", "utf8"));
 const evidence = JSON.parse(fs.readFileSync("artifacts/b2-13/real-source-publication-evidence-2026-12-01.json", "utf8"));
 const auditNow = evidence.policy.auditNow;
+const latest = evidence.latestRealAudit;
 const regions = registry.countries.flatMap(country =>
   (country.subregions || []).map(region => ({ ...region, countryCode: country.countryCode }))
 );
@@ -19,55 +20,48 @@ const countryCounts = Object.fromEntries(registry.countries.map(country => [
 assert.equal(regions.length, 80);
 assert.deepEqual(countryCounts, expectedCountryCounts);
 assert.equal(new Set(regions.map(region => region.id)).size, 80);
-assert.equal(evidence.availabilityAudit.summary.complete, 80);
-assert.equal(evidence.availabilityAudit.summary.weeklyCoverage100, 80);
-assert.equal(evidence.availabilityAudit.summary.monthlyCoverage100, 80);
-assert.equal(evidence.availabilityAudit.summary.regionsWithAvailabilityFlags, 0);
-assert.equal(evidence.provenanceAudit.summary.requestedModelMatch, 80);
-assert.equal(evidence.provenanceAudit.summary.regionalFetchTimeValid, 80);
-assert.equal(evidence.provenanceAudit.summary.withMissingProviderProvenance, 80);
-assert.equal(evidence.provenanceAudit.provenanceFlagCount, 320);
-
-for (const [key, expectedModel, graceSeconds] of [
-  ["ec46", "ecmwf_ec46", evidence.policy.ec46GraceSeconds],
-  ["seas5", "ecmwf_seas5", evidence.policy.seas5GraceSeconds]
-]) {
-  const availabilityMeta = evidence.availabilityAudit.modelMetadata[key];
-  const provenanceMeta = evidence.provenanceAudit.modelMetadata[key];
-  assert.equal(availabilityMeta.model, expectedModel);
-  assert.equal(provenanceMeta.model, expectedModel);
-  assert.equal(availabilityMeta.lastRunInitialisationTime, provenanceMeta.lastRunInitialisationTime);
-  assert.equal(availabilityMeta.lastRunModificationTime, provenanceMeta.lastRunModificationTime);
-  assert.equal(availabilityMeta.lastRunAvailabilityTime, provenanceMeta.lastRunAvailabilityTime);
-  assert.equal(availabilityMeta.updateIntervalSeconds, provenanceMeta.updateIntervalSeconds);
-}
+assert.equal(latest.requestedRegions, 80);
+assert.equal(latest.status, "complete");
+assert.equal(latest.statusCounts.complete, 80);
+assert.equal(latest.regionalEvidence.modelMatchRegions, 80);
+assert.equal(latest.regionalEvidence.validRegionalFetchTimeRegions, 80);
+assert.equal(latest.regionalEvidence.completeRegions, 80);
+assert.equal(latest.regionalEvidence.missingEc46ResponseModel, 80);
+assert.equal(latest.regionalEvidence.missingEc46IssuedAt, 80);
+assert.equal(latest.regionalEvidence.missingSeas5ResponseModel, 80);
+assert.equal(latest.regionalEvidence.missingSeas5IssuedAt, 80);
+assert.equal(evidence.priorCoverageAudit.summary.complete, 80);
+assert.equal(evidence.priorCoverageAudit.summary.weeklyCoverage100, 80);
+assert.equal(evidence.priorCoverageAudit.summary.monthlyCoverage100, 80);
 
 const models = [
-  { key: "ec46", model: "ecmwf_ec46", graceSeconds: evidence.policy.ec46GraceSeconds },
-  { key: "seas5", model: "ecmwf_seas5", graceSeconds: evidence.policy.seas5GraceSeconds }
+  { key: "ec46", id: "ecmwf_ec46", interval: evidence.policy.ec46UpdateIntervalSeconds, grace: evidence.policy.ec46GraceSeconds },
+  { key: "seas5", id: "ecmwf_seas5", interval: evidence.policy.seas5UpdateIntervalSeconds, grace: evidence.policy.seas5GraceSeconds }
 ];
 const freshnessResults = {};
 const laneResults = [];
 let timezoneValid = 0;
-let regionalFetchEvidenceValid = 0;
-let eligible = 0;
 let held = 0;
 
 for (const model of models) {
-  const meta = evidence.provenanceAudit.modelMetadata[model.key];
+  const meta = latest.modelMetadata[model.key];
+  assert.equal(meta.model, model.id);
+  assert.equal(meta.status, "unavailable", `${model.key}: use latest run's metadata status, never fall back to an older cycle`);
   const assessment = assessSourceFreshness({
-    requestedModel: model.model,
-    expectedModel: model.model,
-    modelInitialisedAt: meta.lastRunInitialisationTime,
-    modelModifiedAt: meta.lastRunModificationTime,
+    requestedModel: model.id,
+    expectedModel: model.id,
+    modelInitialisedAt: null,
+    modelModifiedAt: null,
     fetchedAt: meta.fetchedAt,
-    updateIntervalSeconds: meta.updateIntervalSeconds,
-    graceSeconds: model.graceSeconds,
+    updateIntervalSeconds: model.interval,
+    graceSeconds: model.grace,
     now: auditNow
   });
   freshnessResults[model.key] = assessment;
-  assert.equal(assessment.status, "fresh", `${model.key} global source metadata must pass its freshness window`);
-  assert.equal(assessment.publishEligible, true);
+  assert.equal(assessment.status, "review-required");
+  assert.equal(assessment.publishEligible, false);
+  assert.ok(assessment.flags.includes("model-initialisation-time-missing-or-invalid"));
+  assert.ok(assessment.flags.includes("model-modification-time-missing-or-invalid"));
 }
 
 for (const region of regions) {
@@ -76,30 +70,19 @@ for (const region of regions) {
   new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date(auditNow));
   timezoneValid += 1;
 
-  // The source audit's 80/80 aggregate confirms a valid per-region fetch timestamp;
-  // the individual timestamp is deliberately not reconstructed from the aggregate.
-  regionalFetchEvidenceValid += 1;
-
   for (const model of models) {
-    const meta = evidence.provenanceAudit.modelMetadata[model.key];
-    const globalFreshness = freshnessResults[model.key];
-    const missingFlags = [
-      `${model.key}-response-model-not-reported`,
-      `${model.key}-issued-at-not-reported`
-    ];
-    // Global model metadata may establish cycle freshness, but cannot fill
-    // per-region responseModel / issuedAt fields that the provider did not return.
+    const meta = latest.modelMetadata[model.key];
+    const globalAssessment = freshnessResults[model.key];
     const regionalAssessment = {
-      ...globalFreshness,
+      ...globalAssessment,
       status: "review-required",
       publishEligible: false,
-      flags: [...globalFreshness.flags, ...missingFlags]
+      flags: [...globalAssessment.flags, "responseModel-not-reported", "issuedAt-not-reported"]
     };
-    const incoming = {
-      modelInitialisedAt: meta.lastRunInitialisationTime,
-      modelModifiedAt: meta.lastRunModificationTime
-    };
-    const decision = assessPublicationCandidate(regionalAssessment, null, incoming);
+    const decision = assessPublicationCandidate(regionalAssessment, null, {
+      modelInitialisedAt: null,
+      modelModifiedAt: null
+    });
     assert.equal(decision.decision, "hold");
     assert.equal(decision.publishEligible, false);
     held += 1;
@@ -107,67 +90,61 @@ for (const region of regions) {
       regionId: region.id,
       countryCode: region.countryCode,
       model: model.key,
-      globalCycleFreshness: globalFreshness.status,
+      globalMetadataStatus: meta.status,
+      globalFreshness: globalAssessment.status,
       regionalProvenance: "incomplete",
       missingFields: ["responseModel", "issuedAt"],
       publicationDecision: decision.decision
     });
   }
 }
-eligible = laneResults.filter(row => row.publicationDecision === "publish").length;
 assert.equal(timezoneValid, 80);
-assert.equal(regionalFetchEvidenceValid, 80);
 assert.equal(laneResults.length, 160);
-assert.equal(eligible, 0);
 assert.equal(held, 160);
 
 const report = {
   auditId: "B2.13.15-REAL-SOURCE-PUBLICATION-READINESS",
   status: "complete-with-publication-block",
-  evidenceType: "real-source-audit-artifacts-snapshot; no live data refetch in this gate",
+  evidenceType: "latest immutable real-source audit artifact; no new provider fetch in this gate",
   auditNow,
-  evidenceReferences: {
-    availability: {
-      auditId: evidence.availabilityAudit.auditId,
-      artifactId: evidence.availabilityAudit.artifactId,
-      sha256: evidence.availabilityAudit.artifactSha256,
-      runAt: evidence.availabilityAudit.runAt
-    },
-    provenance: {
-      auditId: evidence.provenanceAudit.auditId,
-      artifactId: evidence.provenanceAudit.artifactId,
-      sha256: evidence.provenanceAudit.artifactSha256,
-      completedAt: evidence.provenanceAudit.completedAt
-    }
+  evidenceReference: {
+    auditId: latest.auditId,
+    runId: latest.runId,
+    runAt: latest.runAt,
+    artifactId: latest.artifactId,
+    sha256: latest.artifactSha256
+  },
+  priorCoverageEvidence: {
+    auditId: evidence.priorCoverageAudit.auditId,
+    artifactId: evidence.priorCoverageAudit.artifactId,
+    sha256: evidence.priorCoverageAudit.artifactSha256,
+    completeRegions: evidence.priorCoverageAudit.summary.complete,
+    weeklyCoverage100Regions: evidence.priorCoverageAudit.summary.weeklyCoverage100,
+    monthlyCoverage100Regions: evidence.priorCoverageAudit.summary.monthlyCoverage100
   },
   scope: { countries: registry.countries.length, regions: regions.length, countryCounts },
-  realSourceAvailability: {
-    completeRegions: evidence.availabilityAudit.summary.complete,
-    weeklyCoverage100Regions: evidence.availabilityAudit.summary.weeklyCoverage100,
-    monthlyCoverage100Regions: evidence.availabilityAudit.summary.monthlyCoverage100,
-    availabilityFlags: evidence.availabilityAudit.summary.regionsWithAvailabilityFlags
-  },
-  provenance: {
-    requestedModelMatchRegions: evidence.provenanceAudit.summary.requestedModelMatch,
-    validRegionalFetchTimestampRegions: evidence.provenanceAudit.summary.regionalFetchTimeValid,
-    regionsWithMissingProviderProvenance: evidence.provenanceAudit.summary.withMissingProviderProvenance,
-    missingFieldCounts: evidence.provenanceAudit.missingByModelAndField,
-    totalFlags: evidence.provenanceAudit.provenanceFlagCount
+  latestRealSource: {
+    status: latest.status,
+    completeRegions: latest.regionalEvidence.completeRegions,
+    requestedModelMatchRegions: latest.regionalEvidence.modelMatchRegions,
+    validRegionalFetchTimestampRegions: latest.regionalEvidence.validRegionalFetchTimeRegions,
+    metadataEndpointUnavailable: 2,
+    missingRegionalProviderMetadata: latest.regionalEvidence
   },
   globalModelFreshness: Object.fromEntries(models.map(model => [model.key, {
-    status: freshnessResults[model.key].status,
-    ageHours: freshnessResults[model.key].ageSeconds / 3600,
-    maxAgeHours: freshnessResults[model.key].maxAgeSeconds / 3600,
-    modelInitialisedAt: freshnessResults[model.key].modelInitialisedAt,
-    modelModifiedAt: freshnessResults[model.key].modelModifiedAt,
-    fetchedAt: freshnessResults[model.key].fetchedAt
+    metadataStatus: latest.modelMetadata[model.key].status,
+    freshnessStatus: freshnessResults[model.key].status,
+    flags: freshnessResults[model.key].flags,
+    fetchedAt: latest.modelMetadata[model.key].fetchedAt,
+    modelInitialisedAt: null,
+    modelModifiedAt: null
   }])),
   publicationGate: {
     sourceLanes: laneResults.length,
-    globalModelCyclesFresh: 2,
-    eligible: eligible,
-    heldForMissingRegionalProvenance: held,
-    holdReason: "per-region responseModel and issuedAt are absent; global metadata does not substitute for per-region provenance"
+    globallyFreshCycles: 0,
+    eligible: 0,
+    held: held,
+    holdReason: "latest global metadata endpoints failed and all 80 regions lack responseModel and issuedAt; older metadata is not used as fallback"
   },
   protectedScope: {
     dailyEstimateRowsRead: 0,
@@ -188,9 +165,9 @@ console.log(JSON.stringify({
   status: report.status,
   regions: regions.length,
   sourceLanes: laneResults.length,
-  globalModelCyclesFresh: 2,
+  metadataEndpointsUnavailable: 2,
   eligible: report.publicationGate.eligible,
-  heldForMissingRegionalProvenance: report.publicationGate.heldForMissingRegionalProvenance,
-  missingFieldCounts: report.provenance.missingFieldCounts,
+  held: report.publicationGate.held,
+  missingRegionalProviderMetadata: latest.regionalEvidence,
   output: "artifacts/b2-13/real-source-publication-readiness.json"
 }, null, 2));
