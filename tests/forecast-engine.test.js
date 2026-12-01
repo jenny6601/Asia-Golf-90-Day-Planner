@@ -131,7 +131,7 @@ test("un-normalized anomaly fields are not accepted as forecast signals", () => 
   const row = buildForecastPlan({
     ...base,
     dates: ["2026-12-17"],
-    climateNormals: [climate("2026-12-17")],
+    climateNormals: [{ date: "2026-12-17", highMeanC: 22, lowMeanC: 16, wetDayFrequencyPct: 40 }],
     weeklySignals: [{
       validFrom: "2026-12-17", validTo: "2026-12-17",
       temperatureAnomaly: 2,
