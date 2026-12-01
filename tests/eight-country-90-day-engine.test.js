@@ -37,8 +37,8 @@ test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and pre
   assert.equal(result.regionCount, 79);
   assert.equal(result.expectedDailyRecords, 7110);
   assert.ok(!result.regionPlans.some(region => region.regionId === "JP-OKI-YAEYAMA"));
-  assert.ok(result.regionPlans.some(region => region.regionId === "JP-OKI-MIYAKO"));
-  const miyakoPlan = result.regionPlans.find(region => region.regionId === "JP-OKI-MIYAKO");
+  assert.ok(result.regionPlans.some(region => region.regionId === "JP-OKI-OUTER-ISLANDS"));
+  const miyakoPlan = result.regionPlans.find(region => region.regionId === "JP-OKI-OUTER-ISLANDS");
   assert.equal(miyakoPlan.climateNormalError, null);
   assert.equal(miyakoPlan.climateNormalSourceRegionId, "JP-OKI-OUTER-ISLANDS");
   
