@@ -65,3 +65,8 @@ The preview currently uses synthetic demonstration data only. It is not a live f
 ## Historical climate trip-date preview
 
 `scripts/rank_golf_trip_dates.py` ranks complete five-day windows using a computed Japan regional climatology file. A 90-day calendar horizon contains 86 complete windows. Golf days are fixed to the middle three consecutive dates (trip days 2-4); the engine does not cherry-pick three dates from all five days. This remains a historical-climate preview and is not enabled for production booking advice.
+
+
+## Regional monthly trip recommendations
+
+The development-branch 90-day forecast build now writes `tripRecommendations` and `tripRecommendationCoverage` into `public/data/long-range/asia-eight-country-90-day-v1.json`. It produces independent monthly Top 3 lists for each of the 79 active subregions (five days / four nights / three golf rounds). Empty month lists remain empty when no valid window meets the evidence and suitability rules. The excluded `JP-OKI-YAEYAMA` region is never ranked. This output is development-preview data only; the formal UI and production deployment are unchanged.
