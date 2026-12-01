@@ -32,6 +32,9 @@ on:
       - "scripts/audit-80-region-live-availability.js"
       - ".github/workflows/b2-13-11-source-provenance.yml"
       - "scripts/audit-80-region-source-provenance.js"
+      - ".github/workflows/b2-13-12-freshness-guard.yml"
+      - "assets/js/source-freshness-guard.js"
+      - "tests/source-freshness-guard.test.js"
   workflow_dispatch:
 
 permissions:
