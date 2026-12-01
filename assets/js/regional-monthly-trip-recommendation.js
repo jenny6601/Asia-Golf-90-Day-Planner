@@ -204,13 +204,18 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
     });
   }
   return {
-    model: "asia-eight-country-regional-monthly-trip-v1",
+    model: "asia-eight-country-regional-monthly-trip-v2",
     asOf, countryCode, regionId, tripLengthDays: 5, nights: 4, golfRounds: 3,
     monthlyTop3, dailyAssessment: [...byDate.values()],
     policy: {
       monthlyRankingIsRegionalOnly: true,
       noCrossCountryRanking: true,
       longRangeWetDayFrequencyIsDailyRainProbability: false,
+      dailyWeatherPatternV2UsedAsSupplementaryRankingSignal: true,
+      persistentDryPatternAdjustment: -4,
+      persistentWetPatternAdjustment: 4,
+      wetTravelLeadInThenDryGolfWindowAdjustment: -2,
+      patternAdjustmentsAreHeuristicNotCalibrated: true,
       missingEvidenceImputed: false,
       era5LandUsed: false,
       seas5HindcastUsed: false,
@@ -241,7 +246,7 @@ export function recommendAllRegionalMonthlyTrips({ asOf, forecastSnapshot, topN 
     results.push({ ...result, status: "ready" });
   }
   return {
-    model: "asia-eight-country-regional-monthly-trip-batch-v1",
+    model: "asia-eight-country-regional-monthly-trip-batch-v2",
     asOf, regionCount: results.length, results,
     policy: {
       perRegionMonthlyTop3: true,
