@@ -46,9 +46,13 @@ test("rejects artifacts that omit raw weekly or monthly signals", () => {
   assert.throws(() => restoreSeasonalAuditBatch(report), /missing raw weekly\/monthly signals/);
 });
 
-test("preserves unavailable regions as unavailable rather than filling missing values", () => {
-  const batch = restoreSeasonalAuditBatch(makeReport());
+test("preserves unavailable regions as unavailable and does not synthesize signals", () => {
+  const report = makeReport();
+  report.regions[79].weeklySignals = [];
+  report.regions[79].monthlySignals = [];
+  const batch = restoreSeasonalAuditBatch(report);
   const failed = batch.results[79];
   assert.equal(failed.status, "unavailable");
-  assert.deepEqual(failed.weeklySignals, [{ validFrom: "2026-12-14", validTo: "2026-12-20", temperatureAnomalyC: 1.2 }]);
+  assert.deepEqual(failed.weeklySignals, []);
+  assert.deepEqual(failed.monthlySignals, []);
 });
