@@ -112,6 +112,14 @@ jobs:
             seasonal: data.seasonalBundle.laneSummary
           }, null, 2));
           NODE
+      - name: Run Japan Top 3 historical climatology shadow audit
+        run: node scripts/audit-top3-historical-shadow.mjs
+      - name: Upload Top 3 historical shadow audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: japan-top3-historical-shadow-audit
+          path: artifacts/top3-historical-shadow-audit/report.json
+          if-no-files-found: error
       - name: Commit generated preview data to development branch
         run: |
           git config user.name "github-actions[bot]"
