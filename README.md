@@ -70,3 +70,6 @@ The preview currently uses synthetic demonstration data only. It is not a live f
 ## Regional monthly trip recommendations
 
 The development-branch 90-day forecast build now writes `tripRecommendations` and `tripRecommendationCoverage` into `public/data/long-range/asia-eight-country-90-day-v1.json`. It produces independent monthly Top 3 lists for each of the 79 active subregions (five days / four nights / three golf rounds). Empty month lists remain empty when no valid window meets the evidence and suitability rules. The excluded `JP-OKI-YAEYAMA` region is never ranked. This output is development-preview data only; the formal UI and production deployment are unchanged.
+
+
+Monthly trip shortlist interpretation: the recommendation engine keeps up to three non-overlapping five-day windows per region and month, favors early/middle/late-month representation where available, and marks windows within 3 ranking-score points of the best as `同級推薦`. These labels describe relative score separation only; they are not calibrated weather probabilities.
