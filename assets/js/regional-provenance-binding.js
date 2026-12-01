@@ -16,8 +16,8 @@ const parse = value => {
  * This is an audit envelope only; it never authorizes production publication.
  */
 export function bindRegionalModelProvenance({
-  regionId, requestedModel, regionalFetchStatus, regionalFetchedAt,
-  metadata, providerResponseModelEcho = null, providerIssuedAt = null,
+  regionId, requestedModel, regionalFetchStatus, regionalRequestStartedAt = null,
+  regionalFetchedAt, metadata, providerResponseModelEcho = null, providerIssuedAt = null,
   auditNow = new Date().toISOString()
 }) {
   const flags = [];
@@ -25,6 +25,7 @@ export function bindRegionalModelProvenance({
   if (typeof regionId !== "string" || !regionId.trim()) flags.push("region-id-missing");
   if (!policy) flags.push("unsupported-requested-model");
   if (regionalFetchStatus !== "success") flags.push("regional-request-not-successful");
+  const regionalRequestStartMs = parse(regionalRequestStartedAt);
   const regionalFetchMs = parse(regionalFetchedAt);
   const metadataFetchMs = parse(metadata?.fetchedAt);
   const initialisedMs = parse(metadata?.lastRunInitialisationTime);
@@ -36,12 +37,13 @@ export function bindRegionalModelProvenance({
     flags.push("provider-response-model-echo-mismatch");
   }
   if (metadataFetchMs === null) flags.push("global-metadata-fetch-time-missing");
+  if (regionalRequestStartMs === null) flags.push("regional-request-start-time-missing");
   if (regionalFetchMs === null) flags.push("regional-fetch-time-missing");
   if (initialisedMs === null) flags.push("model-initialisation-time-missing");
   if (modifiedMs === null) flags.push("model-modification-time-missing");
   if (availableMs === null) flags.push("model-availability-time-missing");
-  if (metadataFetchMs !== null && regionalFetchMs !== null && metadataFetchMs > regionalFetchMs) {
-    flags.push("metadata-snapshot-after-regional-fetch");
+  if (metadataFetchMs !== null && regionalRequestStartMs !== null && metadataFetchMs > regionalRequestStartMs) {
+    flags.push("metadata-snapshot-after-regional-request-start");
   }
   if (modifiedMs !== null && metadataFetchMs !== null && modifiedMs > metadataFetchMs + 5 * 60 * 1000) {
     flags.push("metadata-modification-after-metadata-fetch");
@@ -67,6 +69,7 @@ export function bindRegionalModelProvenance({
     flags,
     regionalRequest: {
       status: regionalFetchStatus ?? null,
+      startedAt: regionalRequestStartedAt ?? null,
       fetchedAt: regionalFetchedAt ?? null
     },
     globalModelEvidence: {
@@ -111,6 +114,7 @@ export function bindRegionalSeasonalEvidence(record, { auditNow = new Date().toI
       regionId: record.region.id,
       requestedModel: source.requestedModel ?? record.modelId?.[lane] ?? null,
       regionalFetchStatus,
+      regionalRequestStartedAt: source.requestStartedAt ?? null,
       regionalFetchedAt: fetchedAt,
       metadata,
       providerResponseModelEcho: source.responseModel ?? null,
