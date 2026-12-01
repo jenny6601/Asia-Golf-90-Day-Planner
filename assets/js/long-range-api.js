@@ -128,13 +128,15 @@ export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
   course,
   provider:"Open-Meteo Seasonal Forecast API",
   model:"ECMWF EC46 + ECMWF SEAS5 (separate model requests)",
-  modelId:{weekly:ec46.model??"ecmwf_ec46",monthly:seas5.model??"ecmwf_seas5"},
+  modelId:{weekly:"ecmwf_ec46",monthly:"ecmwf_seas5"},
   fetchedAt:new Date().toISOString(),
   sourceEvidence:{
-   weekly:{provider:"Open-Meteo Seasonal Forecast API",model:ec46.model??"ecmwf_ec46",
-    fetchedAt:new Date().toISOString(),issuedAt:null,generationTimeMs:Number.isFinite(ec46.generationtime_ms)?ec46.generationtime_ms:null},
-   monthly:{provider:"Open-Meteo Seasonal Forecast API",model:seas5.model??"ecmwf_seas5",
-    fetchedAt:new Date().toISOString(),issuedAt:null,generationTimeMs:Number.isFinite(seas5.generationtime_ms)?seas5.generationtime_ms:null}
+   weekly:{provider:"Open-Meteo Seasonal Forecast API",requestedModel:"ecmwf_ec46",
+    responseModel:ec46.model??null,fetchedAt:new Date().toISOString(),issuedAt:null,
+    generationTimeMs:Number.isFinite(ec46.generationtime_ms)?ec46.generationtime_ms:null},
+   monthly:{provider:"Open-Meteo Seasonal Forecast API",requestedModel:"ecmwf_seas5",
+    responseModel:seas5.model??null,fetchedAt:new Date().toISOString(),issuedAt:null,
+    generationTimeMs:Number.isFinite(seas5.generationtime_ms)?seas5.generationtime_ms:null}
   },
   timezone:ec46.timezone||seas5.timezone||timezone,
   weekly:weeklyValidated.data,
