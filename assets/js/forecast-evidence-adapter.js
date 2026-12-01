@@ -15,6 +15,8 @@ const validMonth = value => typeof value === "string" && /^\d{4}-(0[1-9]|1[0-2])
 const provenanceValid = row => typeof row?.source === "string" && !!row.source.trim() &&
   typeof row?.sourceVersion === "string" && !!row.sourceVersion.trim();
 const celsius = unit => ["c", "°c", "degc", "celsius"].includes(String(unit ?? "").trim().toLowerCase());
+const temperatureDelta = unit => celsius(unit) ||
+  ["k", "kelvin"].includes(String(unit ?? "").trim().toLowerCase());
 const percentagePoints = unit => ["pp", "percentage_points", "percentage points", "% points"].includes(
   String(unit ?? "").trim().toLowerCase()
 );
@@ -27,7 +29,7 @@ function normalizeCommonSignal(row, period) {
   } else if (!validMonth(row.month)) return null;
 
   const units = row.units ?? {};
-  const temperatureAnomalyC = finite(row.temperatureAnomaly) && celsius(units.temperatureAnomaly)
+  const temperatureAnomalyC = finite(row.temperatureAnomaly) && temperatureDelta(units.temperatureAnomaly)
     ? row.temperatureAnomaly : null;
   const wetDayFrequencyAnomalyPp =
     finite(row.wetDayFrequencyAnomaly) && percentagePoints(units.wetDayFrequencyAnomaly)
@@ -46,6 +48,7 @@ function normalizeCommonSignal(row, period) {
       sourceVersion: row.sourceVersion.trim(),
       ...(row.modelFamily ? { modelFamily: row.modelFamily } : {}),
       ...(row.validToDerivation ? { validToDerivation: row.validToDerivation } : {}),
+      ...(typeof units.temperatureAnomaly === "string" ? { temperatureAnomalyInputUnit: units.temperatureAnomaly } : {}),
       ...(row.issuedAt ? { issuedAt: row.issuedAt } : {})
     },
     units: {
