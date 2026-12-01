@@ -95,7 +95,7 @@ export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
  const params=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),weekly:WEEKLY,monthly:MONTHLY,daily:DAILY,hourly:HOURLY,forecast_days:"90",timezone,wind_speed_unit:"ms",precipitation_unit:"mm",temperature_unit:"celsius",models:"ecmwf_seasonal_seamless"});
  const response=await fetchImpl(ENDPOINT+"?"+params);if(!response.ok)throw new Error("長期趨勢 API HTTP "+response.status);
  const payload=await response.json();const validated=validateSeasonalPayload(payload);
- return {course,provider:"Open-Meteo Seasonal Forecast API",model:payload.model??"ECMWF seasonal seamless",timezone:payload.timezone||timezone,fetchedAt:new Date().toISOString(),weekly:validated.weekly,monthly:validated.monthly,seasonalQuality:validated.quality,daily:payload.daily??null,hourly:payload.hourly??null};
+ return {course,provider:"Open-Meteo Seasonal Forecast API",model:payload.model??"ecmwf_seasonal_seamless",modelId:payload.model??"ecmwf_seasonal_seamless",timezone:payload.timezone||timezone,fetchedAt:new Date().toISOString(),weekly:validated.weekly,monthly:validated.monthly,weeklyUnits:payload.weekly_units??null,monthlyUnits:payload.monthly_units??null,seasonalQuality:validated.quality,daily:payload.daily??null,hourly:payload.hourly??null};
 }
 
 // Resolve every course to its subregion's single approved representative point.
