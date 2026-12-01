@@ -1,0 +1,49 @@
+name: B2.13.16 Global Model Metadata Retry Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/open-meteo-model-metadata.js"
+      - "scripts/audit-global-model-metadata.js"
+      - "tests/open-meteo-model-metadata.test.js"
+      - ".github/workflows/b2-13-16-global-metadata-retry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-16-global-model-metadata-retry
+  cancel-in-progress: true
+
+jobs:
+  metadata-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check metadata retry module and audit
+        run: |
+          node --check assets/js/open-meteo-model-metadata.js
+          node --check scripts/audit-global-model-metadata.js
+      - name: Run focused metadata retry tests
+        run: node --test tests/open-meteo-model-metadata.test.js
+      - name: Run full regression suite
+        run: npm test
+      - name: Query only the two global model metadata endpoints
+        run: node scripts/audit-global-model-metadata.js
+      - name: Upload immutable global metadata retry evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-16-global-model-metadata-retry
+          path: artifacts/b2-13/global-model-metadata-retry-2026-12-01.json
+          if-no-files-found: warn
+          retention-days: 30
