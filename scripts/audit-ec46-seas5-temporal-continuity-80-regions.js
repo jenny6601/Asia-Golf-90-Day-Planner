@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fetchRegionalSeasonalBatch } from "../assets/js/regional-seasonal-provider.js";
+import { restoreSeasonalAuditBatch } from "../assets/js/seasonal-audit-cache.js";
 
 const registry = JSON.parse(await readFile(
   new URL("../config/global/weather-subregions.json", import.meta.url), "utf8"
@@ -241,18 +242,24 @@ const report = {
 };
 try {
   if (regions.length !== 80) throw new Error("Expected exactly 80 registered regions; found " + regions.length);
-  let batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 4 });
+  const sourceAudit = JSON.parse(await readFile(
+    new URL("../artifacts/b2-13/ec46-seas5-80-region-audit.json", import.meta.url), "utf8"
+  ));
+  let batch = restoreSeasonalAuditBatch(sourceAudit);
   let results = [...batch.results];
   const retryLog = [];
   const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
   const statusRank = status => status === "complete" ? 2 : status === "partial" ? 1 : 0;
+  const resultIds = new Set(results.map(row => row.region.id));
+  if (resultIds.size !== 80 || regions.some(region => !resultIds.has(region.id))) {
+    throw new Error("cached first-pass audit does not match the registered 80-region set");
+  }
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const failedRegions = regions.filter((region, index) => results[index].status !== "complete");
+    const failedIds = new Set(results.filter(row => row.status !== "complete").map(row => row.region.id));
+    const failedRegions = regions.filter(region => failedIds.has(region.id));
     if (!failedRegions.length) break;
-    await wait(attempt * 1500);
-    const retry = await fetchRegionalSeasonalBatch(failedRegions, {
-      concurrency: attempt === 1 ? 2 : 1
-    });
+    await wait(attempt * 2000);
+    const retry = await fetchRegionalSeasonalBatch(failedRegions, { concurrency: 1 });
     retry.results.forEach(retried => {
       const index = results.findIndex(existing => existing.region.id === retried.region.id);
       if (index >= 0 && statusRank(retried.status) >= statusRank(results[index].status)) {
@@ -262,6 +269,7 @@ try {
     retryLog.push({
       attempt,
       requestedRegions: failedRegions.length,
+      concurrency: 1,
       retryStatusCounts: retry.counts
     });
   }
