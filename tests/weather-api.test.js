@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {OKINAWA_ZONES,fetchOkinawa16DayForecast,fetchCourseForecast} from "../assets/js/weather-api.js";
+import {OKINAWA_ZONES,fetchOkinawa16DayForecast,fetchCourseForecast,clearCourseForecastCache} from "../assets/js/weather-api.js";
 
 test("Okinawa adapter requests three distinct representative zones", async () => {
   const urls=[];
@@ -82,4 +82,38 @@ test("missing snowfall fields remain missing and are not fabricated as zero",asy
  const daily=result.courses[0].daily;
  assert.equal(daily.snowfall_sum,undefined);
  assert.equal(daily.snow_depth_mean,undefined);
+});
+
+
+test("course forecast reuses the same five-minute snapshot across report views",async()=>{
+ const course={id:"shared-cache-test",name:"Shared Cache",latitude:26.2,longitude:127.7,timezone:"Asia/Taipei"};
+ let requests=0;
+ const mockFetch=async()=>{requests++;return {ok:true,json:async()=>({
+  timezone:"Asia/Taipei",latitude:26.2,longitude:127.7,
+  daily:{time:["2026-12-15"],temperature_2m_max:[19],temperature_2m_min:[12]},
+  hourly:{time:["2026-12-15T09:00"],temperature_2m:[18]}
+ })}};
+ clearCourseForecastCache(mockFetch);
+ const first=await fetchCourseForecast([course],mockFetch);
+ const second=await fetchCourseForecast([course],mockFetch);
+ assert.equal(requests,1);
+ assert.equal(first.courses[0].daily.temperature_2m_max[0],19);
+ assert.equal(second.courses[0].daily.temperature_2m_max[0],19);
+ assert.equal(first.courses[0].fetchedAt,second.courses[0].fetchedAt);
+});
+
+test("course forecast coalesces concurrent requests for the same course",async()=>{
+ const course={id:"shared-inflight-test",name:"Shared Inflight",latitude:26.2,longitude:127.7};
+ let requests=0,release;
+ const gate=new Promise(resolve=>{release=resolve});
+ const mockFetch=async()=>{requests++;await gate;return {ok:true,json:async()=>({
+  timezone:"Asia/Tokyo",latitude:26.2,longitude:127.7,
+  daily:{time:["2026-12-15"]},hourly:{time:["2026-12-15T09:00"]}
+ })}};
+ clearCourseForecastCache(mockFetch);
+ const a=fetchCourseForecast([course],mockFetch),b=fetchCourseForecast([course],mockFetch);
+ await Promise.resolve();
+ release();
+ await Promise.all([a,b]);
+ assert.equal(requests,1);
 });
