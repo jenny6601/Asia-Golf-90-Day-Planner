@@ -46,3 +46,13 @@ The Top 3 is a shortlist of representative five-day trip windows, not a claim th
 - Wet-day frequency remains a climatological frequency estimate, never a daily rain probability. No daily rainfall amount, daily rain event, or weather code is synthesized.
 - This is a first-stage pattern-classification layer, **not yet an analog-year sequence model**. The current stored climate file contains 365 calendar-day normals, not the underlying 1991-2020 daily weather sequences needed to estimate observed wet/dry transition probabilities.
 - Eight countries and all 79 active regions share the same method. Okinawa north/central/south and Miyakojima remain included; Yaeyama remains excluded.
+
+
+## Latest development build verification (2026-12-01)
+
+- Forecast output regenerated successfully after the daily-pattern contract was added.
+- Coverage: 79/79 active regions and 7,110 daily records.
+- Record status: 6,952 available and 158 unavailable; unavailable inputs remain unavailable rather than being fabricated.
+- Monthly recommendations: 316 region-month lists, 206 non-empty lists, 602 ranked five-day windows.
+- The generated JSON passed the pattern contract: D17-D90 contains pattern metadata; D01-D16 remains untouched; long-range daily rain probability and rainfall amount remain null.
+- The development preview was deployed from the validated source branch. Formal production branch and UI were not changed.
