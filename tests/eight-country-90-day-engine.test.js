@@ -52,7 +52,7 @@ test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and bri
     assert.deepEqual(rows.map(row => row.dateLocal), dates, region.regionId);
     assert.ok(rows.slice(16, 41).every(row =>
       row.horizonBand === "D17-D41" && row.status === "available" &&
-      row.dailyWeatherPattern?.version === 1 && row.dailyWeatherPattern.analogSequenceUsed === false), region.regionId);
+      row.dailyWeatherPattern?.version === 2 && row.dailyWeatherPattern.analogSequenceUsed === false), region.regionId);
     assert.ok(rows.slice(41, 45).every((row, index) =>
       row.horizonBand === "D42-D45-BRIDGE" && row.status === "available" &&
       row.weather.temperatureMaxEstimateC !== null &&
@@ -60,7 +60,7 @@ test("assembles 7,110 dated rows for 79 active regions, excludes Yaeyama and bri
       row.policy.transitionBlendWeights.monthly === [0, 0.25, 0.5, 0.75][index]), region.regionId);
     assert.ok(rows.slice(45).every(row =>
       row.horizonBand === "D46-D90" && row.status === "available" &&
-      row.dailyWeatherPattern?.version === 1), region.regionId);
+      row.dailyWeatherPattern?.version === 2), region.regionId);
     assert.ok(rows.slice(0, 16).every(row => row.dailyWeatherPattern === null), region.regionId);
   }
   assert.equal(result.policy.era5LandUsed, false);
