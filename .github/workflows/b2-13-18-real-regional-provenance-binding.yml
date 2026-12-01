@@ -1,0 +1,53 @@
+name: B2.13.18 Real 80-Region Provenance Binding Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "scripts/audit-real-regional-provenance-binding.js"
+      - ".github/workflows/b2-13-18-real-regional-provenance-binding.yml"
+      - "assets/js/regional-provenance-binding.js"
+      - "assets/js/open-meteo-model-metadata.js"
+      - "assets/js/regional-seasonal-provider.js"
+      - "assets/js/long-range-api.js"
+      - "assets/js/forecast-evidence-adapter.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-18-real-regional-provenance-binding
+  cancel-in-progress: false
+
+jobs:
+  real-provenance-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check audit modules
+        run: |
+          node --check assets/js/regional-provenance-binding.js
+          node --check assets/js/open-meteo-model-metadata.js
+          node --check scripts/audit-real-regional-provenance-binding.js
+      - name: Run provenance binding unit tests
+        run: node --test tests/regional-provenance-binding.test.js
+      - name: Fetch latest global metadata and actual 80-region seasonal evidence
+        run: node scripts/audit-real-regional-provenance-binding.js
+      - name: Run full regression suite
+        run: npm test
+      - name: Upload real regional provenance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-18-real-regional-provenance-binding
+          path: artifacts/b2-13/real-regional-provenance-binding-2026-12-01.json
+          if-no-files-found: warn
+          retention-days: 30
