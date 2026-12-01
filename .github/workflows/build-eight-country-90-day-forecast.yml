@@ -35,7 +35,7 @@ jobs:
           node-version: 20
       - name: Run regression suite
         run: npm test
-      - name: Fetch EC46 and SEAS5 and build all 80 regional daily tables
+      - name: Fetch EC46 and SEAS5 and build all 79 active regional daily tables
         run: node scripts/build-eight-country-90-day-forecast.mjs
       - name: Verify generated forecast contract
         run: |
@@ -49,11 +49,12 @@ jobs:
           import fs from 'node:fs';
           const path = 'public/data/long-range/asia-eight-country-90-day-v1.json';
           const data = JSON.parse(fs.readFileSync(path, 'utf8'));
-          if (data.forecast.regionCount !== 80) throw new Error('Expected 80 regions');
-          if (data.forecast.expectedDailyRecords !== 7200) throw new Error('Expected 7,200 daily records');
-          if (data.forecast.counts['boundary-gap'] !== 320) throw new Error('D42-D45 gap must contain 320 null rows');
+          if (data.forecast.regionCount !== 79) throw new Error('Expected 79 active forecast regions');
+          if (data.forecast.expectedDailyRecords !== 7110) throw new Error('Expected 7,110 daily records');
+          if (data.forecast.counts['boundary-gap'] !== 316) throw new Error('D42-D45 gap must contain 316 null rows');
           if (data.sourcePolicy.era5LandUsed !== false) throw new Error('ERA5-Land is prohibited');
           if (data.sourcePolicy.seas5HindcastUsed !== false) throw new Error('SEAS5 hindcast is prohibited');
+          if (data.forecast.regionPlans.some(region => region.regionId === 'JP-OKI-YAEYAMA')) throw new Error('Yaeyama/Kohama must be excluded');
           for (const region of data.forecast.regionPlans) {
             if (region.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
             for (const row of region.records.slice(41, 45)) {
