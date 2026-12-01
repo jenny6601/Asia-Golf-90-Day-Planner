@@ -21,8 +21,9 @@ const validDate = value => {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 };
 
-function selectSignal({ leadDay, weeklySignal, monthlySignal }) {
+function selectSignal({ leadDay, weeklySignal, monthlySignal, bridgeSignal }) {
   if (leadDay >= 17 && leadDay <= 41) return weeklySignal;
+  if (leadDay >= 42 && leadDay <= 45) return bridgeSignal;
   if (leadDay >= 46 && leadDay <= 90) return monthlySignal;
   return null;
 }
@@ -36,23 +37,28 @@ function selectSignal({ leadDay, weeklySignal, monthlySignal }) {
  * @param {object} input.weeklySignal D17-D41 signal, with temperatureAnomalyC
  *   and/or wetDayFrequencyAnomalyPp.
  * @param {object} input.monthlySignal D46-D90 signal, same normalized units.
+ * @param {object} input.bridgeSignal D42-D45 weighted transition signal.
  */
 export function estimateRegionalDailyOutlook({
   dateLocal,
   leadDay,
   climateNormal,
   weeklySignal = null,
-  monthlySignal = null
+  monthlySignal = null,
+  bridgeSignal = null
 } = {}) {
   if (!validDate(dateLocal)) throw new TypeError("dateLocal must be a valid YYYY-MM-DD date");
-  if (!Number.isInteger(leadDay) || !((leadDay >= 17 && leadDay <= 41) || (leadDay >= 46 && leadDay <= 90))) {
-    throw new RangeError("leadDay must be in D17-D41 or D46-D90; D42-D45 is an intentional gap");
+  if (!Number.isInteger(leadDay) || !((leadDay >= 17 && leadDay <= 90))) {
+    throw new RangeError("leadDay must be in D17-D90");
+  }
+  if (leadDay >= 42 && leadDay <= 45 && !bridgeSignal) {
+    throw new TypeError("bridgeSignal is required for D42-D45");
   }
   if (!climateNormal || typeof climateNormal !== "object" || Array.isArray(climateNormal)) {
     throw new TypeError("climateNormal is required");
   }
 
-  const signal = selectSignal({ leadDay, weeklySignal, monthlySignal });
+  const signal = selectSignal({ leadDay, weeklySignal, monthlySignal, bridgeSignal });
   const precipitationAnomalyUnit = String(signal?.precipitationAnomalyUnit ?? "").trim().toLowerCase();
   const hasMillimetrePrecipitationAnomaly = finite(signal?.precipitationAnomaly) &&
     ["mm", "millimeter", "millimeters", "millimetre", "millimetres"].includes(precipitationAnomalyUnit);
@@ -86,7 +92,9 @@ export function estimateRegionalDailyOutlook({
   // not statistically calibrated prediction intervals.
   const leadExpansion = leadDay <= 41
     ? 1.5 + (leadDay - 17) * 0.04
-    : 2.62 + (leadDay - 46) * 0.035;
+    : leadDay <= 45
+      ? 2.5 + (leadDay - 42) * 0.04
+      : 2.62 + (leadDay - 46) * 0.035;
   const highStd = finite(climateNormal.highStdC) ? Math.max(0, climateNormal.highStdC) : null;
   const lowStd = finite(climateNormal.lowStdC) ? Math.max(0, climateNormal.lowStdC) : null;
   const highHalfWidth = finite(highStd) ? round1(Math.max(leadExpansion, highStd)) : null;
@@ -112,7 +120,7 @@ export function estimateRegionalDailyOutlook({
     recordType: "regional-daily-outlook-estimate",
     date: dateLocal,
     leadDay,
-    horizonBand: leadDay <= 41 ? "D17-D41" : "D46-D90",
+    horizonBand: leadDay <= 41 ? "D17-D41" : leadDay <= 45 ? "D42-D45-BRIDGE" : "D46-D90",
     status: (temperatureAvailable || wetAvailable) ? (hasSignal ? "estimated" : "partial") : "unavailable",
     highEstimate: high,
     lowEstimate: low,
@@ -158,7 +166,8 @@ export function estimateRegionalDailyOutlook({
       aggregateSignalWasNotCopiedToDailyWeather: true,
       rainfallAmountNotInvented: true,
       rankingInputEligible: false,
-      productionEnabled: false
+      productionEnabled: false,
+      transitionBridge: leadDay >= 42 && leadDay <= 45
     }
   };
 }
