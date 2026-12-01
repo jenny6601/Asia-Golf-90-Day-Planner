@@ -73,6 +73,8 @@ function summarizeRegion(row) {
     modelId: row.modelId ?? null,
     fetchedAt: row.fetchedAt ?? null,
     sourceEvidence: row.sourceEvidence ?? null,
+    weeklySignals: weekly,
+    monthlySignals: monthly,
     weekly: {
       periodsReturned: weekly.length,
       periods: weekly.map(period => ({ validFrom: period.validFrom, validTo: period.validTo })),
