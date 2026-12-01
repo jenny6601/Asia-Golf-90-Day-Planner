@@ -19,10 +19,7 @@
   "requestsPerSubregion": 3,
   "variables": [
     "2m_temperature",
-    "2m_dewpoint_temperature",
-    "total_precipitation",
-    "10m_u_component_of_wind",
-    "10m_v_component_of_wind"
+    "total_precipitation"
   ],
   "spatialPolicy": "request a tight area around the nearest 0.1-degree candidate grid point; inspect actual returned GRIB coordinates and select the nearest valid land grid point before accepting data",
   "precipitationPolicy": "full ERA5-Land product accumulation semantics must be interpreted according to its product guide; do not apply the experimental time-series de-accumulation rule",
@@ -58,10 +55,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -203,10 +197,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -278,10 +269,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -353,10 +341,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -498,10 +483,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -573,10 +555,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -648,10 +627,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -793,10 +769,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -868,10 +841,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -943,10 +913,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -1088,10 +1055,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -1163,10 +1127,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -1238,10 +1199,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -1383,10 +1341,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -1458,10 +1413,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -1533,10 +1485,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -1678,10 +1627,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -1753,10 +1699,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -1828,10 +1771,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -1973,10 +1913,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -2048,10 +1985,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -2123,10 +2057,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -2268,10 +2199,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -2343,10 +2271,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -2418,10 +2343,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -2563,10 +2485,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -2638,10 +2557,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -2713,10 +2629,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -2858,10 +2771,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -2933,10 +2843,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -3008,10 +2915,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -3153,10 +3057,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -3228,10 +3129,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -3303,10 +3201,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -3448,10 +3343,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -3523,10 +3415,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -3598,10 +3487,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -3743,10 +3629,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -3818,10 +3701,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -3893,10 +3773,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -4038,10 +3915,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -4113,10 +3987,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -4188,10 +4059,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -4333,10 +4201,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -4408,10 +4273,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -4483,10 +4345,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -4628,10 +4487,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -4703,10 +4559,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -4778,10 +4631,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -4923,10 +4773,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -4998,10 +4845,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -5073,10 +4917,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -5218,10 +5059,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -5293,10 +5131,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -5368,10 +5203,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -5513,10 +5345,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -5588,10 +5417,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -5663,10 +5489,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -5808,10 +5631,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -5883,10 +5703,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -5958,10 +5775,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -6103,10 +5917,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -6178,10 +5989,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -6253,10 +6061,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -6398,10 +6203,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -6473,10 +6275,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -6548,10 +6347,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -6693,10 +6489,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -6768,10 +6561,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -6843,10 +6633,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -6988,10 +6775,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -7063,10 +6847,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -7138,10 +6919,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -7283,10 +7061,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -7358,10 +7133,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -7433,10 +7205,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -7578,10 +7347,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -7653,10 +7419,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -7728,10 +7491,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -7873,10 +7633,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -7948,10 +7705,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -8023,10 +7777,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -8168,10 +7919,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -8243,10 +7991,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -8318,10 +8063,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -8463,10 +8205,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -8538,10 +8277,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -8613,10 +8349,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -8758,10 +8491,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -8833,10 +8563,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -8908,10 +8635,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -9053,10 +8777,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -9128,10 +8849,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -9203,10 +8921,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -9348,10 +9063,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -9423,10 +9135,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -9498,10 +9207,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -9643,10 +9349,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -9718,10 +9421,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -9793,10 +9493,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -9938,10 +9635,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -10013,10 +9707,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -10088,10 +9779,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -10233,10 +9921,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -10308,10 +9993,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -10383,10 +10065,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -10528,10 +10207,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -10603,10 +10279,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -10678,10 +10351,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -10823,10 +10493,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -10898,10 +10565,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -10973,10 +10637,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -11118,10 +10779,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -11193,10 +10851,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -11268,10 +10923,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -11413,10 +11065,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -11488,10 +11137,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -11563,10 +11209,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -11708,10 +11351,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -11783,10 +11423,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -11858,10 +11495,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -12003,10 +11637,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -12078,10 +11709,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -12153,10 +11781,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -12298,10 +11923,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -12373,10 +11995,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -12448,10 +12067,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -12593,10 +12209,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -12668,10 +12281,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -12743,10 +12353,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -12888,10 +12495,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -12963,10 +12567,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -13038,10 +12639,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -13183,10 +12781,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -13258,10 +12853,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -13333,10 +12925,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -13478,10 +13067,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -13553,10 +13139,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -13628,10 +13211,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -13773,10 +13353,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -13848,10 +13425,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -13923,10 +13497,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -14068,10 +13639,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -14143,10 +13711,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -14218,10 +13783,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -14363,10 +13925,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -14438,10 +13997,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -14513,10 +14069,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -14658,10 +14211,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -14733,10 +14283,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -14808,10 +14355,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -14953,10 +14497,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -15028,10 +14569,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -15103,10 +14641,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -15248,10 +14783,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -15323,10 +14855,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -15398,10 +14927,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -15543,10 +15069,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -15618,10 +15141,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -15693,10 +15213,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -15838,10 +15355,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -15913,10 +15427,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -15988,10 +15499,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -16133,10 +15641,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -16208,10 +15713,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -16283,10 +15785,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -16428,10 +15927,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -16503,10 +15999,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -16578,10 +16071,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -16723,10 +16213,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -16798,10 +16285,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -16873,10 +16357,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -17018,10 +16499,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -17093,10 +16571,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -17168,10 +16643,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -17313,10 +16785,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -17388,10 +16857,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -17463,10 +16929,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -17608,10 +17071,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -17683,10 +17143,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -17758,10 +17215,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -17903,10 +17357,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -17978,10 +17429,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -18053,10 +17501,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -18198,10 +17643,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -18273,10 +17715,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -18348,10 +17787,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -18493,10 +17929,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -18568,10 +18001,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -18643,10 +18073,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -18788,10 +18215,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -18863,10 +18287,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -18938,10 +18359,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -19083,10 +18501,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -19158,10 +18573,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -19233,10 +18645,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -19378,10 +18787,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -19453,10 +18859,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -19528,10 +18931,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -19673,10 +19073,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -19748,10 +19145,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -19823,10 +19217,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -19968,10 +19359,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -20043,10 +19431,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -20118,10 +19503,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -20263,10 +19645,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -20338,10 +19717,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -20413,10 +19789,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -20558,10 +19931,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -20633,10 +20003,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -20708,10 +20075,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -20853,10 +20217,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -20928,10 +20289,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -21003,10 +20361,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -21148,10 +20503,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -21223,10 +20575,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -21298,10 +20647,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -21443,10 +20789,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -21518,10 +20861,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -21593,10 +20933,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -21738,10 +21075,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -21813,10 +21147,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -21888,10 +21219,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -22033,10 +21361,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -22108,10 +21433,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -22183,10 +21505,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -22328,10 +21647,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -22403,10 +21719,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -22478,10 +21791,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -22623,10 +21933,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -22698,10 +22005,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -22773,10 +22077,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -22918,10 +22219,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -22993,10 +22291,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
@@ -23068,10 +22363,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1991",
@@ -23213,10 +22505,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "1990"
@@ -23288,10 +22577,7 @@
       "request": {
         "variable": [
           "2m_temperature",
-          "2m_dewpoint_temperature",
-          "total_precipitation",
-          "10m_u_component_of_wind",
-          "10m_v_component_of_wind"
+          "total_precipitation"
         ],
         "year": [
           "2021"
