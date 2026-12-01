@@ -77,6 +77,9 @@ function normalizeWeatherValues(row, kind) {
     precipitationRangeMm: row.precipitationRangeMm ?? row.rainRangeMm ?? null,
     precipitationRiskCategory: row.precipitationRiskCategory ?? row.rainRiskCategory ?? null,
     // Long-range wet-day frequency is never represented as a date-specific rain probability.
+    rainProbabilityPct: short ? firstFinite(
+      row.rainProbabilityPct, row.precipitationProbabilityMax, row.precipitationProbability
+    ) : null,
     wetDayFrequencyEstimatePct: short ? null : firstFinite(
       row.wetDayFrequencyEstimatePct, row.rainChanceEstimate, row.rainFrequency
     ),
@@ -96,7 +99,8 @@ function normalizeWeatherValues(row, kind) {
     sunshineTendency: row.sunshineTendency ?? null,
     windSpeedEstimateMs: firstFinite(row.windSpeedEstimateMs, row.windMean, row.wind_speed_10m_mean),
     precipitationTendency: row.precipitationTendency ?? null,
-    dailyGolfConditionsAdvisory: row.dailyGolfConditionsAdvisory ?? row.playability ?? row.suitability ?? null
+    dailyGolfConditionsAdvisory: row.dailyGolfConditionsAdvisory ?? row.playability ?? row.suitability ?? null,
+    playWindow: short ? (row.playWindow ?? null) : null
   };
 }
 
