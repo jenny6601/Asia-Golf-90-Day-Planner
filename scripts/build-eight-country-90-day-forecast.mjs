@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { fetchRegionalSeasonalBundle } from "../assets/js/regional-seasonal-provider.js";
 import { buildNineToFifteenDailyRows } from "../assets/js/short-range-window-adapter.js";
 import { buildEightCountry90DayForecast } from "../assets/js/eight-country-90-day-engine.js";
+import { recommendAllRegionalMonthlyTrips } from "../assets/js/regional-monthly-trip-recommendation.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = resolve(ROOT, "public/data/long-range/asia-eight-country-90-day-v1.json");
@@ -318,6 +319,46 @@ async function main() {
     }))
   };
 
+  const tripRecommendationBatch = recommendAllRegionalMonthlyTrips({
+    asOf: referenceDate,
+    forecastSnapshot: compactForecast,
+    topN: 3
+  });
+  const tripRecommendations = {
+    model: tripRecommendationBatch.model,
+    asOf: referenceDate,
+    regionCount: tripRecommendationBatch.regionCount,
+    policy: tripRecommendationBatch.policy,
+    results: tripRecommendationBatch.results.map(region => ({
+      regionId: region.regionId,
+      countryCode: region.countryCode,
+      asOf: region.asOf,
+      status: region.status,
+      monthlyTop3: Object.fromEntries(Object.entries(region.monthlyTop3 ?? {}).map(([month, windows]) => [
+        month,
+        windows.map(({ daily, ...window }) => window)
+      ]))
+    }))
+  };
+  const tripRecommendationCoverage = {
+    expectedRegions: 79,
+    generatedRegions: tripRecommendationBatch.regionCount,
+    missingRegionIds: regions.map(region => region.id).filter(id =>
+      !tripRecommendationBatch.results.some(result => result.regionId === id)),
+    excludedRegionPresent: tripRecommendationBatch.results.some(result => result.regionId === "JP-OKI-YAEYAMA"),
+    monthlyLists: tripRecommendations.results.reduce((sum, region) => sum + Object.keys(region.monthlyTop3).length, 0),
+    nonEmptyMonthlyLists: tripRecommendations.results.reduce((sum, region) =>
+      sum + Object.values(region.monthlyTop3).filter(windows => windows.length > 0).length, 0),
+    rankedWindows: tripRecommendations.results.reduce((sum, region) =>
+      sum + Object.values(region.monthlyTop3).reduce((count, windows) => count + windows.length, 0), 0)
+  };
+  if (tripRecommendationBatch.regionCount !== 79 ||
+      tripRecommendationCoverage.missingRegionIds.length ||
+      tripRecommendationCoverage.excludedRegionPresent) {
+    throw new Error("Regional monthly trip recommendation coverage contract failed: " +
+      JSON.stringify(tripRecommendationCoverage));
+  }
+
   const output = {
     schemaVersion: 1,
     recordType: "asia-eight-country-90-day-daily-forecast",
@@ -387,6 +428,8 @@ async function main() {
     shortRangeCoverage,
     leadDayCoverage,
     countrySummary,
+    tripRecommendations,
+    tripRecommendationCoverage,
     forecast: compactForecast
   };
 
@@ -403,7 +446,8 @@ async function main() {
     seasonalBundleStatus: seasonalBundle.status,
     seasonalLaneSummary: seasonalBundle.laneSummary,
     freshShortRangeRegions: Object.values(shortRangeCoverage).filter(row => row.status === "available").length,
-    countries: countrySummary
+    countries: countrySummary,
+    tripRecommendationCoverage
   };
   console.log(JSON.stringify(summary, null, 2));
   if (summary.status !== "generated") throw new Error("Forecast output contract failed");
