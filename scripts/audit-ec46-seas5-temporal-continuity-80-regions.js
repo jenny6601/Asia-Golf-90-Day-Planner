@@ -141,7 +141,7 @@ function summarizeRegion(result) {
   const referenceDate = localDateAt(result.region.timezone, new Date(runAt));
   const weeklyStart = leadDate(referenceDate, 17);
   const weeklyEnd = leadDate(referenceDate, 45);
-  const monthlyStart = leadDate(referenceDate, 46);
+  const monthlyStart = leadDate(referenceDate, 17);
   const monthlyEnd = leadDate(referenceDate, 90);
   const weekly = result.weeklySignals.filter(row =>
     row.validTo >= weeklyStart && row.validFrom <= weeklyEnd && row.validTo <= leadDate(referenceDate, 46)
@@ -223,7 +223,7 @@ const report = {
   methodology: {
     purpose: "temporal continuity and cross-horizon directional compatibility screening; not forecast-accuracy validation",
     weeklyWindow: "D17-D45; only complete EC46 periods ending by D46 are evaluated",
-    monthlyWindow: "D46-D90; monthly SEAS5 anomalies are overlap-weighted by calendar days for comparison with EC46 weekly periods",
+    monthlyWindow: "SEAS5 monthly anomalies covering calendar months that overlap D17-D90 are retained; overlap-weighted by calendar days for comparison with EC46 weekly periods, while the user-facing long-range horizon remains D46-D90",
     fields: FIELDS,
     rules: {
       temperatureAnomalyC: "direction tolerance ±0.1°C",
