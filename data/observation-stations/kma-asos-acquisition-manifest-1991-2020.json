@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "status": "kma-asos-station-matching-inputs-specified-official-export-required",
+  "source": "Korea Meteorological Administration (KMA) official Weather Data Service",
+  "period": {
+    "start": "1991-01-01",
+    "end": "2020-12-31",
+    "calendarYears": 30
+  },
+  "requiredElements": [
+    "daily precipitation (PRCP)",
+    "daily maximum temperature (TMAX)",
+    "daily minimum temperature (TMIN)"
+  ],
+  "officialSources": {
+    "stationMetadata": "https://data.kma.go.kr/tmeta/stn/selectStnList.do",
+    "dailyAsos": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do",
+    "annualDailyFileSets": "https://data.kma.go.kr/data/grnd/selectAsosList.do?pgmNo=34"
+  },
+  "officialAccessFacts": {
+    "stationMetadataFields": [
+      "station ID",
+      "station name",
+      "start/end date",
+      "latitude",
+      "longitude",
+      "elevation",
+      "station/network type"
+    ],
+    "dailyCoverage": "1904 onward depending on station and element",
+    "dailyQueryLimitYears": 10,
+    "longPeriodMethod": "Use annual ASOS DAY file-set downloads for the full 1991-2020 period.",
+    "stationCountListed": 105
+  },
+  "requiredInputs": [
+    {
+      "file": "kma-station-inventory.csv",
+      "origin": "Official KMA 관측지점정보 CSV export",
+      "requiredColumns": [
+        "지점번호",
+        "지점명",
+        "시작일",
+        "종료일",
+        "위도",
+        "경도",
+        "노장 해발고도(m)",
+        "지점유형 or 관측망"
+      ],
+      "notes": "Keep station/network type; candidate discovery fails closed if type is missing."
+    },
+    {
+      "file": "kma-asos-day-fileset-catalog.csv",
+      "origin": "Official KMA ASOS annual file-set catalogue export",
+      "requiredFields": [
+        "SURFACE_ASOS_<stationId>_DAY_<startYear>_<endYear>_<generatedYear>.ZIP"
+      ],
+      "notes": "Must include DAY files overlapping 1991-2020."
+    }
+  ],
+  "acquisitionPolicy": [
+    "Only ASOS stations are eligible; do not silently mix AWS or other networks.",
+    "Match station coordinates and historical operating intervals to each regional representative point.",
+    "Use annual DAY file-set coverage to rank candidates, but do not treat file presence as daily element completeness.",
+    "After ranking, audit actual daily PRCP/TMAX/TMIN values, missing days, quality flags, station moves and elevation/exposure.",
+    "No station is approved and no weather-ingestion feature is enabled by this manifest."
+  ],
+  "summary": {
+    "koreaSubregions": 6,
+    "officialInventoryRowsDownloaded": 0,
+    "stationCandidatesGenerated": 0,
+    "dailyRecordsDownloaded": 0,
+    "stationsApproved": 0,
+    "weatherIngestionEnabled": 0
+  },
+  "regions": [
+    {
+      "subregionId": "KR-CAP-01",
+      "subregionLabel": "首爾／京畿／仁川",
+      "representativeCourseId": "kr-kr-cap-01",
+      "representativePoint": {
+        "latitude": 37.37985,
+        "longitude": 126.62439
+      },
+      "candidateRadiusKm": 100,
+      "stationMatchStatus": "pending-official-asos-inventory-csv-and-day-file-catalog",
+      "dailyRecordsDownloaded": false,
+      "stationApproved": false
+    },
+    {
+      "subregionId": "KR-GW-01",
+      "subregionLabel": "江原道／春川",
+      "representativeCourseId": "kr-kr-gw-01",
+      "representativePoint": {
+        "latitude": 37.7701,
+        "longitude": 127.6784
+      },
+      "candidateRadiusKm": 100,
+      "stationMatchStatus": "pending-official-asos-inventory-csv-and-day-file-catalog",
+      "dailyRecordsDownloaded": false,
+      "stationApproved": false
+    },
+    {
+      "subregionId": "KR-CC-01",
+      "subregionLabel": "忠清道",
+      "representativeCourseId": "kr-kr-cc-01",
+      "representativePoint": {
+        "latitude": 36.766741,
+        "longitude": 127.224659
+      },
+      "candidateRadiusKm": 100,
+      "stationMatchStatus": "pending-official-asos-inventory-csv-and-day-file-catalog",
+      "dailyRecordsDownloaded": false,
+      "stationApproved": false
+    },
+    {
+      "subregionId": "KR-YN-01",
+      "subregionLabel": "釜山／慶州／嶺南",
+      "representativeCourseId": "kr-kr-yn-01",
+      "representativePoint": {
+        "latitude": 35.36594,
+        "longitude": 129.19943
+      },
+      "candidateRadiusKm": 100,
+      "stationMatchStatus": "pending-official-asos-inventory-csv-and-day-file-catalog",
+      "dailyRecordsDownloaded": false,
+      "stationApproved": false
+    },
+    {
+      "subregionId": "KR-HN-01",
+      "subregionLabel": "全羅道／湖南",
+      "representativeCourseId": "kr-kr-hn-01",
+      "representativePoint": {
+        "latitude": 34.6979,
+        "longitude": 126.26506
+      },
+      "candidateRadiusKm": 100,
+      "stationMatchStatus": "pending-official-asos-inventory-csv-and-day-file-catalog",
+      "dailyRecordsDownloaded": false,
+      "stationApproved": false
+    },
+    {
+      "subregionId": "KR-JJ-01",
+      "subregionLabel": "濟州島",
+      "representativeCourseId": "kr-kr-jj-01",
+      "representativePoint": {
+        "latitude": 33.3159979,
+        "longitude": 126.387643
+      },
+      "candidateRadiusKm": 100,
+      "stationMatchStatus": "pending-official-asos-inventory-csv-and-day-file-catalog",
+      "dailyRecordsDownloaded": false,
+      "stationApproved": false
+    }
+  ]
+}
