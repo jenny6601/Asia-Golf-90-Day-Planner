@@ -81,7 +81,7 @@ jobs:
             if (region.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
             for (const row of region.records.slice(16)) {
               const pattern = row.dailyWeatherPattern;
-              if (!pattern || pattern.version !== 1 || pattern.analogSequenceUsed !== false ||
+              if (!pattern || pattern.version !== 2 || typeof pattern.analogSequenceUsed !== 'boolean' ||
                   pattern.wetDayFrequencyIsNotDailyRainProbability !== true ||
                   pattern.dailyRainfallAmountGenerated !== false || pattern.dailyRainProbabilityGenerated !== false) {
                 throw new Error('Daily pattern metadata or no-fabrication contract failed: ' + region.regionId + ' ' + row.dateLocal);
