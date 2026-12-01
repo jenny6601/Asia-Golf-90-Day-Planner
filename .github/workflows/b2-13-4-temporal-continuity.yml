@@ -1,0 +1,42 @@
+name: B2.13.4 Standalone EC46-SEAS5 Temporal Continuity Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-4-temporal-continuity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-4-temporal-continuity
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check temporal continuity audit
+        run: node --check scripts/audit-ec46-seas5-temporal-continuity-80-regions.js
+      - name: Run unit tests
+        run: npm test
+      - name: Audit EC46 weekly continuity and SEAS5 monthly compatibility across 80 regions
+        run: node scripts/audit-ec46-seas5-temporal-continuity-80-regions.js
+      - name: Upload immutable temporal continuity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-4-standalone-temporal-continuity-80-region-audit
+          path: artifacts/b2-13/ec46-seas5-temporal-continuity-80-region-audit.json
+          if-no-files-found: warn
+          retention-days: 30
