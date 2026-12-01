@@ -13,7 +13,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -50,6 +50,56 @@ jobs:
       - name: Verify generated daily output
         run: |
           node --input-type=module -e 'import fs from "node:fs"; const p="artifacts/asia-80-region-d17-d90-outlook.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); const q=d.dailyHorizonCoverage; if(d.successfulRegions!==80 || !q || q.expectedRecords!==5920 || q.actualRecords!==5920 || q.regionsWith74Days!==80 || q.D17_D45!==2320 || q.D46_D90!==3600 || q.recordsWithJpKrSnowNormals!==3182 || q.regionsWithJpKrSnowNormals!==43 || q.recordsWithSeparateMonthlyExtremaAnomalies!==3600) throw new Error("Daily output coverage failed: "+JSON.stringify(q)); for(const r of d.regions){if(r.dailyOutlook?.length!==74) throw new Error("Daily rows missing: "+r.subregionId); for(let i=0;i<74;i++){if(r.dailyOutlook[i].lead!==i+17) throw new Error("Lead sequence invalid: "+r.subregionId)}} console.log(JSON.stringify(q));'
+
+      - name: Create compact immutable D17-D90 forecast snapshot
+        run: node scripts/create_d17_d90_forecast_snapshot.mjs artifacts/asia-80-region-d17-d90-outlook.json artifacts/forecast-archive
+      - name: Append snapshot to isolated forecast-archive branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          SNAPSHOT_DIR="artifacts/forecast-archive"
+          ISSUE_DATE="$(node -e 'const m=require("./artifacts/forecast-archive/manifest.json"); process.stdout.write(m.issueDateUTC)')"
+          SNAPSHOT_FILE="$(node -e 'const m=require("./artifacts/forecast-archive/manifest.json"); process.stdout.write(m.fileName)')"
+          ARCHIVE_DIR="$(mktemp -d)"
+          git fetch origin forecast-archive
+          ARCHIVE_SHA="$(git rev-parse FETCH_HEAD)"
+          git worktree add "$ARCHIVE_DIR" "$ARCHIVE_SHA"
+          mkdir -p "$ARCHIVE_DIR/data/d17-d90-snapshots"
+          cp "$SNAPSHOT_DIR/$SNAPSHOT_FILE" "$ARCHIVE_DIR/data/d17-d90-snapshots/$SNAPSHOT_FILE"
+          node --input-type=module - "$ARCHIVE_DIR" "$SNAPSHOT_DIR/manifest.json" <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+          const [archiveDir, incomingPath] = process.argv.slice(2);
+          const incoming = JSON.parse(fs.readFileSync(incomingPath, "utf8"));
+          const manifestPath = path.join(archiveDir, "data/d17-d90-snapshots/manifest.json");
+          let manifest = { schemaVersion: 1, snapshots: [] };
+          if (fs.existsSync(manifestPath)) manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+          const entry = {
+            issueDateUTC: incoming.issueDateUTC,
+            fileName: incoming.fileName,
+            generatedAt: incoming.generatedAt,
+            sha256: incoming.sha256,
+            regionCount: incoming.regionCount,
+            recordCount: incoming.recordCount
+          };
+          manifest.snapshots = (manifest.snapshots || []).filter(item => item.issueDateUTC !== entry.issueDateUTC);
+          manifest.snapshots.push(entry);
+          manifest.snapshots.sort((a, b) => a.issueDateUTC.localeCompare(b.issueDateUTC));
+          manifest.latest = entry;
+          manifest.updatedAt = new Date().toISOString();
+          fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+          NODE
+          cd "$ARCHIVE_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/d17-d90-snapshots/$SNAPSHOT_FILE" "data/d17-d90-snapshots/manifest.json"
+          if git diff --cached --quiet; then
+            echo "Snapshot already archived for $ISSUE_DATE"
+          else
+            git commit -m "Archive D17-D90 forecast snapshot $ISSUE_DATE"
+            git push origin HEAD:forecast-archive
+          fi
+
       - name: Upload validated daily outlook result
         uses: actions/upload-artifact@v4
         with:

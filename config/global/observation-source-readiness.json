@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "ghcnd-daily-record-pilot-completed-national-network-validation-required",
-  "purpose": "Track independent historical station observation options for validating the ERA5-Land regional baseline. Accessible source pages do not imply all 80 subregions have matched stations or downloadable 1991-2020 records.",
+  "purpose": "Track independent historical station observation options for validating the ERA5 1991-2020 regional baseline. Accessible source pages do not imply all 80 subregions have matched stations or downloadable daily records.",
   "rules": [
     "Station observations remain independent from ERA5/ERA5-Land reanalysis.",
     "Match station ID and valid observation date; preserve local observation-day definition, QC flags, station relocation/history, elevation and distance.",
@@ -94,7 +94,7 @@
     "Review JMA station candidates against the original JMA AMeDAS station history ZIP/CSV, including historical station periods and relocation records.",
     "For the closest suitable JMA candidates, retrieve bounded daily PRCP/TMAX/TMIN records from JMA ObsDL while respecting request limits; preserve quality and homogeneity columns.",
     "Match the 6 Korea golf-cluster points to KMA ASOS station IDs and obtain official station metadata before selecting any record series.",
-    "Expand NOAA candidate coverage and compare official national station records against ERA5-Land on matched local observation dates.",
+    "Expand NOAA candidate coverage and compare official national station records against ERA5 1991-2020 daily baseline on matched local observation dates.",
     "Proceed to official China and Vietnam station inventory/access research after Japan and Korea pilot."
   ],
   "lastReviewed": "2026-11-27",
