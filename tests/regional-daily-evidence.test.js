@@ -42,7 +42,7 @@ test("does not substitute historical climate when short-range forecast is missin
   assert.equal(row.quality.hasDailyForecast, false);
 });
 
-test("D17-D45 extended range exposes weekly trend only", () => {
+test("D17-D41 extended range exposes weekly trend only", () => {
   const row = buildRegionalDailyEvidence({
     ...base,
     date: "2026-12-14",
