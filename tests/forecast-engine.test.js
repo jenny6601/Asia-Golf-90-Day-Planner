@@ -72,7 +72,7 @@ test("D45 and D46 use different evidence bands without blending their signal typ
 
 test("D90 is included and D91 is explicitly out of range", () => {
   const result = buildForecastPlan({
-    ...base, dates: ["2027-03-01", "2027-03-02"]
+    ...base, dates: ["2027-02-28", "2027-03-01"]
   });
   assert.equal(result.records[0].leadDay, 90);
   assert.equal(result.records[0].horizonBand, "D46-D90");
