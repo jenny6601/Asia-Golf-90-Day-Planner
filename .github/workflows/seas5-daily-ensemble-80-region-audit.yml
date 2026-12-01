@@ -1,0 +1,35 @@
+name: 80-region SEAS5 daily ensemble audit
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - scripts/probe_seas5_daily_ensemble_80_regions.mjs
+      - .github/workflows/seas5-daily-ensemble-80-region-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Collect D46-D90 daily SEAS5 51-member data for all 80 regions
+        run: node scripts/probe_seas5_daily_ensemble_80_regions.mjs
+      - name: Upload checkpoints and full audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seas5-daily-ensemble-80-region-audit
+          path: artifacts/seas5-daily-ensemble-80-region/
+          if-no-files-found: error
+          retention-days: 14
