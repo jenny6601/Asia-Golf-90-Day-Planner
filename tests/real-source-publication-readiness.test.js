@@ -8,84 +8,81 @@ import {
 
 const registry = JSON.parse(fs.readFileSync("config/global/weather-subregions.json", "utf8"));
 const evidence = JSON.parse(fs.readFileSync("artifacts/b2-13/real-source-publication-evidence-2026-12-01.json", "utf8"));
+const latest = evidence.latestRealAudit;
 const regions = registry.countries.flatMap(country =>
   (country.subregions || []).map(region => ({ ...region, countryCode: country.countryCode }))
 );
 const models = [
-  { key: "ec46", id: "ecmwf_ec46", grace: evidence.policy.ec46GraceSeconds },
-  { key: "seas5", id: "ecmwf_seas5", grace: evidence.policy.seas5GraceSeconds }
+  { key: "ec46", id: "ecmwf_ec46", interval: evidence.policy.ec46UpdateIntervalSeconds, grace: evidence.policy.ec46GraceSeconds },
+  { key: "seas5", id: "ecmwf_seas5", interval: evidence.policy.seas5UpdateIntervalSeconds, grace: evidence.policy.seas5GraceSeconds }
 ];
 
-test("real evidence snapshot points to the immutable source audit artifacts", () => {
-  assert.equal(evidence.availabilityAudit.artifactId, 15457677168);
-  assert.equal(evidence.provenanceAudit.artifactId, 15458489710);
-  assert.match(evidence.availabilityAudit.artifactSha256, /^[a-f0-9]{64}$/);
-  assert.match(evidence.provenanceAudit.artifactSha256, /^[a-f0-9]{64}$/);
-});
-
-test("real source audit covers all 80 regions and both forecast horizons", () => {
+test("latest immutable real-source artifact is identified and complete for all 80 regions", () => {
+  assert.equal(latest.artifactId, 15462585092);
+  assert.match(latest.artifactSha256, /^[a-f0-9]{64}$/);
+  assert.equal(latest.status, "complete");
+  assert.equal(latest.statusCounts.complete, 80);
   assert.equal(regions.length, 80);
-  assert.equal(evidence.availabilityAudit.summary.complete, 80);
-  assert.equal(evidence.availabilityAudit.summary.weeklyCoverage100, 80);
-  assert.equal(evidence.availabilityAudit.summary.monthlyCoverage100, 80);
-  assert.equal(evidence.availabilityAudit.summary.regionsWithAvailabilityFlags, 0);
 });
 
-test("global EC46 and SEAS5 cycles pass their own real metadata freshness windows", () => {
+test("all 80 regions requested the correct models and have valid fetch-time evidence", () => {
+  assert.equal(latest.regionalEvidence.modelMatchRegions, 80);
+  assert.equal(latest.regionalEvidence.validRegionalFetchTimeRegions, 80);
+  assert.equal(latest.regionalEvidence.completeRegions, 80);
+});
+
+test("latest global metadata endpoint failures cannot fall back to older model-cycle metadata", () => {
   for (const model of models) {
-    const meta = evidence.provenanceAudit.modelMetadata[model.key];
+    const meta = latest.modelMetadata[model.key];
+    assert.equal(meta.status, "unavailable");
     const result = assessSourceFreshness({
-      requestedModel: model.id,
-      expectedModel: model.id,
-      modelInitialisedAt: meta.lastRunInitialisationTime,
-      modelModifiedAt: meta.lastRunModificationTime,
-      fetchedAt: meta.fetchedAt,
-      updateIntervalSeconds: meta.updateIntervalSeconds,
-      graceSeconds: model.grace,
-      now: evidence.policy.auditNow
+      requestedModel: model.id, expectedModel: model.id,
+      modelInitialisedAt: null, modelModifiedAt: null,
+      fetchedAt: meta.fetchedAt, updateIntervalSeconds: model.interval,
+      graceSeconds: model.grace, now: evidence.policy.auditNow
     });
-    assert.equal(result.status, "fresh", model.key);
-    assert.equal(result.publishEligible, true, model.key);
+    assert.equal(result.status, "review-required");
+    assert.equal(result.publishEligible, false);
+    assert.ok(result.flags.includes("model-initialisation-time-missing-or-invalid"));
+    assert.ok(result.flags.includes("model-modification-time-missing-or-invalid"));
   }
 });
 
-test("per-region responseModel and issuedAt remain explicitly missing for every region", () => {
-  assert.equal(evidence.provenanceAudit.summary.withMissingProviderProvenance, 80);
-  assert.equal(evidence.provenanceAudit.missingByModelAndField.ec46ResponseModel, 80);
-  assert.equal(evidence.provenanceAudit.missingByModelAndField.ec46IssuedAt, 80);
-  assert.equal(evidence.provenanceAudit.missingByModelAndField.seas5ResponseModel, 80);
-  assert.equal(evidence.provenanceAudit.missingByModelAndField.seas5IssuedAt, 80);
-  assert.equal(evidence.provenanceAudit.provenanceFlagCount, 320);
+test("all 80 regions lack responseModel and issuedAt for both model streams", () => {
+  const p = latest.regionalEvidence;
+  assert.equal(p.missingEc46ResponseModel, 80);
+  assert.equal(p.missingEc46IssuedAt, 80);
+  assert.equal(p.missingSeas5ResponseModel, 80);
+  assert.equal(p.missingSeas5IssuedAt, 80);
 });
 
-test("all 160 regional source lanes fail closed despite fresh global model cycles", () => {
+test("all 160 regional source lanes remain held when latest metadata is unavailable", () => {
   let held = 0;
   for (const region of regions) {
     for (const model of models) {
-      const meta = evidence.provenanceAudit.modelMetadata[model.key];
-      const fresh = assessSourceFreshness({
+      const meta = latest.modelMetadata[model.key];
+      const source = assessSourceFreshness({
         requestedModel: model.id, expectedModel: model.id,
-        modelInitialisedAt: meta.lastRunInitialisationTime,
-        modelModifiedAt: meta.lastRunModificationTime,
-        fetchedAt: meta.fetchedAt,
-        updateIntervalSeconds: meta.updateIntervalSeconds,
-        graceSeconds: model.grace,
-        now: evidence.policy.auditNow
+        modelInitialisedAt: null, modelModifiedAt: null,
+        fetchedAt: meta.fetchedAt, updateIntervalSeconds: model.interval,
+        graceSeconds: model.grace, now: evidence.policy.auditNow
       });
-      const regionalEvidence = {
-        ...fresh, status: "review-required", publishEligible: false,
-        flags: [...fresh.flags, "responseModel-not-reported", "issuedAt-not-reported"]
-      };
-      const decision = assessPublicationCandidate(regionalEvidence, null, {
-        modelInitialisedAt: meta.lastRunInitialisationTime,
-        modelModifiedAt: meta.lastRunModificationTime
-      });
+      const decision = assessPublicationCandidate({
+        ...source, status: "review-required", publishEligible: false,
+        flags: [...source.flags, "responseModel-not-reported", "issuedAt-not-reported"]
+      }, null, { modelInitialisedAt: null, modelModifiedAt: null });
       assert.equal(decision.decision, "hold", region.id + " " + model.key);
       assert.equal(decision.publishEligible, false);
       held += 1;
     }
   }
   assert.equal(held, 160);
+});
+
+test("previous availability evidence still records 80 of 80 regions with full horizon coverage", () => {
+  assert.equal(evidence.priorCoverageAudit.summary.complete, 80);
+  assert.equal(evidence.priorCoverageAudit.summary.weeklyCoverage100, 80);
+  assert.equal(evidence.priorCoverageAudit.summary.monthlyCoverage100, 80);
 });
 
 test("regional timezone metadata is valid across all eight countries", () => {
