@@ -1,6 +1,7 @@
 /**
  * Forecast-maturity adapter for the 90-day planner.
  *
+ * D42-D45 is a low-confidence weighted EC46-to-SEAS5 transition bridge.
  * Keeps forecast evidence, historical climate priors, and confidence metadata
  * separate. It does not calculate or alter the formal V1 suitability weights.
  */
