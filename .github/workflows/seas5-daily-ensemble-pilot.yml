@@ -1,0 +1,35 @@
+name: SEAS5 daily ensemble availability pilot
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - scripts/probe_seas5_daily_ensemble_members.mjs
+      - .github/workflows/seas5-daily-ensemble-pilot.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-station-independent-multisource
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Probe live SEAS5 daily ensemble members for one region in each country
+        run: node scripts/probe_seas5_daily_ensemble_members.mjs
+      - name: Upload read-only diagnostic artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seas5-daily-ensemble-pilot
+          path: artifacts/seas5-daily-ensemble-pilot.json
+          if-no-files-found: error
+          retention-days: 14
