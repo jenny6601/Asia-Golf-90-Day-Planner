@@ -1,0 +1,47 @@
+name: Restore verified 80-region ERA5 normals from retained preview artifact
+# Recovery validator expects regions as an object keyed by region ID.
+
+on:
+  push:
+    branches:
+      - feature/temperature-historical-percentile-reference
+    paths:
+      - ".github/workflows/restore-era5-80-region-normals.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-90-app-data-integration-preview
+          path: recovered-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46280540422
+      - name: Verify recovered normals before restore
+        run: |
+          test -s recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json
+          echo "a2ea550553ccbfcd6533a9895795666c63bdf57ea1c060974eb58d6d82f7cff2  recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json" | sha256sum -c -
+          node --input-type=module -e 'import fs from "node:fs"; const p="recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); if(d.regionCount!==80 || !d.regions || typeof d.regions!=="object" || Object.keys(d.regions).length!==80) throw new Error("Expected exactly 80 keyed regions"); for(const [id,r] of Object.entries(d.regions)){if(r.status!=="complete" || !Array.isArray(r.daily) || r.daily.length!==365) throw new Error("Incomplete region: "+id)} console.log("Validated 80 regions x 365 days");'
+      - name: Restore the verified historical normals
+        run: |
+          mkdir -p public/data/long-range
+          cp recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json public/data/long-range/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/long-range/era5-1991-2020-normals.json
+          if git diff --cached --quiet; then
+            echo "Historical normals already restored; no commit needed."
+          else
+            git commit -m "Restore verified 80-region ERA5 daily normals"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi

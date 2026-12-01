@@ -216,6 +216,10 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const temperatureOffset = finite(tempAnomaly) ? clamp(tempAnomaly, -2.5, 2.5) : 0;
     const high = finite(h.highMean) ? h.highMean + temperatureOffset : null;
     const low = finite(h.lowMean) ? h.lowMean + temperatureOffset : null;
+    // ERA5 P90/P10 are historical climatology references, not forecast intervals.
+    // The 80-region adapter provides a 31-day average of daily percentile values.
+    const historicalHighP90 = finite(h.highP90) ? h.highP90 : null;
+    const historicalLowP10 = finite(h.lowP10) ? h.lowP10 : null;
     const feelsLikeMin = finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC + temperatureOffset : null;
     const feelsLikeMax = finite(h.feelsLikeMaxMeanC) ? h.feelsLikeMaxMeanC + temperatureOffset : null;
     const rainChance = rainSignal?.value ?? null;
@@ -223,16 +227,18 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const rainEstimate = finite(rainMean) ? Math.max(0, rainMean * multiplier.value) : null;
     const wetDayRainEstimate = finite(rainEstimate) && finite(rainChance) && rainChance > 0
       ? rainEstimate / (rainChance / 100) : null;
-    const uncertaintyWidening = 1 + 0.5 * clamp((lead - 17) / 72, 0, 1);
-    const highSpread = finite(h.highStd) ? h.highStd * uncertaintyWidening : null;
-    const lowSpread = finite(h.lowStd) ? h.lowStd * uncertaintyWidening : null;
-    const highRange = finite(high) && finite(highSpread) ? {
-      low: Math.round((high - highSpread) * 10) / 10,
-      high: Math.round((high + highSpread) * 10) / 10
+    // Use the stored daily climatological percentiles as asymmetric historical
+    // reference bounds. The same seasonal temperature offset is applied to the
+    // mean and percentile values; no standard deviation is inferred or invented.
+    const adjustedHighP90 = finite(historicalHighP90) ? historicalHighP90 + temperatureOffset : null;
+    const adjustedLowP10 = finite(historicalLowP10) ? historicalLowP10 + temperatureOffset : null;
+    const highRange = finite(high) && finite(adjustedHighP90) && adjustedHighP90 >= high ? {
+      low: Math.round(high * 10) / 10,
+      high: Math.round(adjustedHighP90 * 10) / 10
     } : null;
-    const lowRange = finite(low) && finite(lowSpread) ? {
-      low: Math.round((low - lowSpread) * 10) / 10,
-      high: Math.round((low + lowSpread) * 10) / 10
+    const lowRange = finite(low) && finite(adjustedLowP10) && adjustedLowP10 <= low ? {
+      low: Math.round(adjustedLowP10 * 10) / 10,
+      high: Math.round(low * 10) / 10
     } : null;
     const historicalRainP10 = finite(h.rainP10) ? h.rainP10 : finite(h.rainMin) ? h.rainMin : null;
     const historicalRainP90 = finite(h.rainP90) ? h.rainP90 : finite(h.rainMax) ? h.rainMax : null;
@@ -280,8 +286,15 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       rainP90Estimate: finite(adjustedRainP90) ? Math.round(adjustedRainP90 * 10) / 10 : null,
       temperatureUncertainty: {
         high: highRange, low: lowRange,
-        wideningFactor: Math.round(uncertaintyWidening * 100) / 100,
-        method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval"
+        wideningFactor: 1,
+        method: "asymmetric-historical-percentile-reference-not-probabilistic-forecast-interval",
+        referencePeriod: "1991-2020"
+      },
+      temperatureHistoricalReference: {
+        highP90: historicalHighP90,
+        lowP10: historicalLowP10,
+        referencePeriod: "1991-2020",
+        method: "31-day-average-of-daily-era5-climatological-percentiles-not-forecast-interval"
       },
       rainConsistency: weather.consistency,
       windMeanEstimate: windMean,
@@ -292,6 +305,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
         rainMean, rainP10: finite(h.rainP10) ? h.rainP10 : finite(h.rainMin) ? h.rainMin : null,
         rainP90: finite(h.rainP90) ? h.rainP90 : finite(h.rainMax) ? h.rainMax : null,
         highMean: finite(h.highMean) ? h.highMean : null, lowMean: finite(h.lowMean) ? h.lowMean : null,
+        highP90: historicalHighP90, lowP10: historicalLowP10,
         snowfallMeanCm: finite(h.snowfallMeanCm) ? h.snowfallMeanCm : null,
         snowfallDayFrequency: finite(h.snowfallDayFrequency) ? h.snowfallDayFrequency : null,
         feelsLikeMinMeanC: finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC : null,

@@ -25,8 +25,8 @@ const base = {
     weekly: { time: ["2026-12-01"], precipitation_efi: [0.2] },
     monthly: { time: ["2026-12-01"], precipitation_mean: [4] }
   },
-  historicalDays: [{ date: "2026-12-17", rainFrequency: 20, rainMean: 1, highMean: 18, lowMean: 9, snowfallMeanCm: 0.1, snowfallDayFrequency: 2 }],
-  outlook: [{ date: "2026-12-17", lead: 18, band: "D17-D45", highEstimate: 18, lowEstimate: 9, rainEstimate: 1, rainChanceEstimate: 20, rainP10Estimate: 0.2, rainP90Estimate: 8, temperatureUncertainty: { high: { low: 16.5, high: 19.5 }, low: { low: 7.8, high: 10.2 }, wideningFactor: 1, method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval" }, confidenceScoreMeaning: "資料來源與樣本覆蓋指標，不代表經驗證的逐日預報準確率", sourceType: "seasonal-plus-historical-estimate", historical: { rainSampleYears: 30, temperatureSampleYears: 30 } }]
+  historicalDays: [{ date: "2026-12-17", rainFrequency: 20, rainMean: 1, highMean: 18, lowMean: 9, highP90: 22, lowP10: 5, snowfallMeanCm: 0.1, snowfallDayFrequency: 2 }],
+  outlook: [{ date: "2026-12-17", lead: 18, band: "D17-D45", highEstimate: 18, lowEstimate: 9, rainEstimate: 1, rainChanceEstimate: 20, rainP10Estimate: 0.2, rainP90Estimate: 8, temperatureUncertainty: { high: { low: 16.5, high: 19.5 }, low: { low: 7.8, high: 10.2 }, wideningFactor: 1, method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval" }, temperatureHistoricalReference: { highP90: 22, lowP10: 5, referencePeriod: "1991-2020", method: "31-day-average-of-daily-era5-climatological-percentiles-not-forecast-interval" }, confidenceScoreMeaning: "資料來源與樣本覆蓋指標，不代表經驗證的逐日預報準確率", sourceType: "seasonal-plus-historical-estimate", historical: { rainSampleYears: 30, temperatureSampleYears: 30 } }]
 };
 
 test("Japan/Korea snapshot retains snow fields and missing values as null", () => {
@@ -46,6 +46,8 @@ test("other six countries do not include snowfall fields or snow-based historica
   assert.equal("snowfall_sum" in record.forecast.daily.fields, false);
   assert.equal("snow_depth_mean" in record.forecast.daily.fields, false);
   assert.equal(record.historicalClimateReference.days[0].snowfallMeanCm, null);
+  assert.equal(record.historicalClimateReference.days[0].highP90, 22);
+  assert.equal(record.historicalClimateReference.days[0].lowP10, 5);
   assert.equal(record.quality.snowRuleApplies, false);
   assert.equal(record.monthlyAssessment.find(month => month.month === "2026-12").dailyGrades.find(day => day.date === "2026-12-17").grade, 1);
 });
@@ -131,5 +133,9 @@ test("snapshot preserves long-range uncertainty ranges and confidence meaning",(
  assert.equal(row.rainP90Estimate,8);
  assert.deepEqual(row.temperatureUncertainty.high,{low:16.5,high:19.5});
  assert.equal(row.temperatureUncertainty.wideningFactor,1);
+ assert.deepEqual(row.temperatureHistoricalReference,{
+  highP90:22,lowP10:5,referencePeriod:"1991-2020",
+  method:"31-day-average-of-daily-era5-climatological-percentiles-not-forecast-interval"
+ });
  assert.match(row.confidenceScoreMeaning,/不代表經驗證/);
 });

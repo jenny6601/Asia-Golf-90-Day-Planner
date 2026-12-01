@@ -79,6 +79,8 @@ export function buildEightCountrySnapshotRecord({
     rainP90: finite(row.rainP90) ? row.rainP90 : null,
     highMean: finite(row.highMean) ? row.highMean : null,
     lowMean: finite(row.lowMean) ? row.lowMean : null,
+    highP90: finite(row.highP90) ? row.highP90 : null,
+    lowP10: finite(row.lowP10) ? row.lowP10 : null,
     snowfallMeanCm: countryCode === "JP" || countryCode === "KR"
       ? (finite(row.snowfallMeanCm) ? row.snowfallMeanCm : null) : null,
     snowfallDayFrequency: countryCode === "JP" || countryCode === "KR"
@@ -99,6 +101,12 @@ export function buildEightCountrySnapshotRecord({
       low: row.temperatureUncertainty.low ?? null,
       wideningFactor: finite(row.temperatureUncertainty.wideningFactor) ? row.temperatureUncertainty.wideningFactor : null,
       method: row.temperatureUncertainty.method || "not-available"
+    } : null,
+    temperatureHistoricalReference: row.temperatureHistoricalReference && typeof row.temperatureHistoricalReference === "object" ? {
+      highP90: finite(row.temperatureHistoricalReference.highP90) ? row.temperatureHistoricalReference.highP90 : null,
+      lowP10: finite(row.temperatureHistoricalReference.lowP10) ? row.temperatureHistoricalReference.lowP10 : null,
+      referencePeriod: row.temperatureHistoricalReference.referencePeriod || "1991-2020",
+      method: row.temperatureHistoricalReference.method || "historical-percentile-reference-not-forecast-interval"
     } : null,
     confidenceScoreMeaning: row.confidenceScoreMeaning || "資料來源與樣本覆蓋指標，不代表經驗證的逐日預報準確率",
     sourceType: row.sourceType,
