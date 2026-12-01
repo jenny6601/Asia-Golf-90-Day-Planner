@@ -24,9 +24,13 @@ class EightCountryEra5LandRequestTests(unittest.TestCase):
     def test_full_dataset_manifest_covers_all_80_regions(self):
         manifest = MODULE.build_manifest(self.registry)
         self.assertEqual(manifest["dataset"], "reanalysis-era5-land")
-        self.assertEqual(manifest["pointCount"], 80)
+        self.assertEqual(manifest["configuredPointCount"], 80)
+        self.assertEqual(manifest["pointCount"], 79)
+        self.assertEqual(manifest["excludedPointCount"], 1)
+        self.assertEqual(manifest["excludedSubregionIds"], ["JP-OKI-YAEYAMA"])
         self.assertEqual(manifest["pendingSubregionCount"], 0)
-        self.assertEqual(manifest["requestCount"], 240)
+        self.assertEqual(manifest["requestCount"], 237)
+        self.assertFalse(any(x["subregionId"] == "JP-OKI-YAEYAMA" for x in manifest["requests"]))
         self.assertEqual(manifest["requestsPerSubregion"], 3)
         self.assertFalse(manifest["activation"]["downloadPerformed"])
         self.assertFalse(manifest["activation"]["climateBaselineEnabled"])
@@ -36,7 +40,8 @@ class EightCountryEra5LandRequestTests(unittest.TestCase):
         by_region = {}
         for request in manifest["requests"]:
             by_region.setdefault(request["subregionId"], []).append(request)
-        self.assertEqual(len(by_region), 80)
+        self.assertEqual(len(by_region), 79)
+        self.assertNotIn("JP-OKI-YAEYAMA", by_region)
         for requests in by_region.values():
             self.assertEqual(
                 {x["segment"] for x in requests},
