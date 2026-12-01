@@ -11,6 +11,11 @@ on:
       - "scripts/audit-seasonal-signal-quality-80-regions.js"
       - "scripts/audit-seasonal-consistency-80-regions.js"
       - "scripts/audit-ec46-seas5-temporal-continuity-80-regions.js"
+      - "scripts/audit-seasonal-signal-stability-80-regions.js"
+      - "assets/js/seasonal-signal-confidence.js"
+      - "tests/seasonal-signal-confidence.test.js"
+      - ".github/workflows/b2-13-4-temporal-continuity.yml"
+      - ".github/workflows/b2-13-5-signal-stability.yml"
   workflow_dispatch:
 
 permissions:
