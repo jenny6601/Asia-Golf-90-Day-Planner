@@ -207,7 +207,7 @@ test("historical temperature percentile references remain null when source value
 });
 
 test("D17-D45 evidence score distinguishes weekly-plus-monthly evidence from D46-D90 monthly-only evidence",()=>{
- const baseline=history("2026-12-13",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30});
+ const baseline=history("2026-12-12",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30});
  const payload={
   weekly:{
    time:["2026-12-14"],precipitation_mean:[100],precipitation_anomaly:[20],
@@ -223,7 +223,7 @@ test("D17-D45 evidence score distinguishes weekly-plus-monthly evidence from D46
   }
  };
  const d17=buildDailyClimateOutlook(payload,[baseline],today,90).find(x=>x.lead===17);
- const d46=buildDailyClimateOutlook(payload,[history("2027-01-11",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30})],today,90).find(x=>x.lead===46);
+ const d46=buildDailyClimateOutlook(payload,[history("2027-01-10",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30})],today,90).find(x=>x.lead===46);
  assert.ok(d17.confidenceScore>d46.confidenceScore);
  assert.ok(d17.confidenceScore<=67);
  assert.ok(d46.confidenceScore<=67);
