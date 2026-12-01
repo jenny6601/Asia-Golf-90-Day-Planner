@@ -21,3 +21,11 @@ jobs:
         with:
           node-version: "20"
       - run: npm test
+      - name: Audit available historical daily sequences
+        run: node scripts/audit-daily-pattern-history.mjs
+      - name: Upload historical daily pattern audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-pattern-history-audit
+          path: artifacts/daily-pattern-history-audit/report.json
+          if-no-files-found: error
