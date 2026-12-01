@@ -9,11 +9,11 @@ const normal = {
 const weekly = { temperatureAnomalyC: 1.2, wetDayFrequencyAnomalyPp: 8 };
 const monthly = { temperatureAnomalyC: -0.8, wetDayFrequencyAnomalyPp: -5 };
 
-test("D17-D45 applies weekly anomalies to a daily climatological baseline", () => {
+test("D17-D41 applies weekly anomalies to a daily climatological baseline", () => {
   const row = estimateRegionalDailyOutlook({
     dateLocal: "2026-12-17", leadDay: 17, climateNormal: normal, weeklySignal: weekly
   });
-  assert.equal(row.horizonBand, "D17-D45");
+  assert.equal(row.horizonBand, "D17-D41");
   assert.equal(row.highEstimate, 25.2);
   assert.equal(row.lowEstimate, 18.2);
   assert.equal(row.wetDayFrequencyEstimatePct, 46);
@@ -43,7 +43,7 @@ test("weekly signal cannot be substituted for monthly signal in D46-D90", () => 
   assert.ok(row.missingInputs.includes("monthly-anomaly-signal"));
 });
 
-test("monthly signal cannot be substituted for weekly signal in D17-D45", () => {
+test("monthly signal cannot be substituted for weekly signal in D17-D41", () => {
   const row = estimateRegionalDailyOutlook({
     dateLocal: "2026-12-17", leadDay: 17, climateNormal: normal, monthlySignal: monthly
   });
@@ -88,11 +88,30 @@ test("temperature anomaly is bounded and uncertainty expands with lead time", ()
     d17.uncertainty.temperatureHighRangeC[1]);
 });
 
+test("EC46 EFI produces only qualitative wet/dry tendency", () => {
+  const wet = estimateRegionalDailyOutlook({
+    dateLocal: "2026-12-17", leadDay: 17, climateNormal: normal, weeklySignal: { precipitationEfi: 0.7 }
+  });
+  const dry = estimateRegionalDailyOutlook({
+    dateLocal: "2026-12-17", leadDay: 17, climateNormal: normal, weeklySignal: { precipitationEfi: -0.6 }
+  });
+  assert.equal(wet.precipitationTendency, "偏濕");
+  assert.equal(dry.precipitationTendency, "偏乾");
+  assert.equal(wet.precipitationAmountEstimateMm, null);
+  assert.equal(wet.dailyRainProbabilityPct, null);
+});
+
+test("D42-D45 is rejected rather than estimated", () => {
+  assert.throws(() => estimateRegionalDailyOutlook({
+    dateLocal: "2027-01-11", leadDay: 42, climateNormal: normal, monthlySignal: monthly
+  }), /D42-D45 is an intentional gap/);
+});
+
 test("rejects dates and lead days outside the estimator contract", () => {
   assert.throws(() => estimateRegionalDailyOutlook({
     dateLocal: "2026-02-30", leadDay: 17, climateNormal: normal, weeklySignal: weekly
   }), /valid YYYY-MM-DD/);
   assert.throws(() => estimateRegionalDailyOutlook({
     dateLocal: "2026-12-17", leadDay: 16, climateNormal: normal, weeklySignal: weekly
-  }), /17 to 90/);
+  }), /D17-D41 or D46-D90/);
 });
