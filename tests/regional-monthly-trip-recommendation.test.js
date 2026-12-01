@@ -122,7 +122,7 @@ test("near-identical monthly conditions are grouped as equal-tier recommendation
   const result = recommendRegionalMonthlyTrips({
     asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
   });
-  const windows = result.monthlyTop3["2027-01"];
+  const windows = result.monthlyTop3["2026-12"];
   assert.equal(windows.length, 3);
   assert.ok(windows.every(window => window.recommendationTier === "同級推薦"));
   assert.ok(windows.every(window => window.rankingConfidence === "差異不明顯"));
