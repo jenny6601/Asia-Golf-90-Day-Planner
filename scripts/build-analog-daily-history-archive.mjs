@@ -206,7 +206,7 @@ async function saveBatchArchives(batch, merged, batchIndex, manifest) {
   await fs.writeFile(tempManifest, JSON.stringify(manifest, null, 2) + "\n");
   await fs.rename(tempManifest, MANIFEST_URL);
 }
-function commitBatch(batchIndex) {
+async function commitBatch(batchIndex) {
   if (process.env.GITHUB_ACTIONS !== "true") return;
   execFileSync("git", ["add", OUT_PATH], { stdio: "inherit" });
   try {
@@ -276,7 +276,7 @@ for (let offset = 0; offset < regions.length; offset += BATCH_SIZE) {
     await sleep(1800);
   }
   await saveBatchArchives(batch, merged, batchIndex, manifest);
-  commitBatch(batchIndex);
+  await commitBatch(batchIndex);
 }
 if (manifest.completedRegionIds.length !== 79 || manifest.status !== "complete") {
   throw new Error("Daily analog history archive coverage incomplete: " +
