@@ -160,7 +160,7 @@ def build_report(root: str | Path):
         "schema_version": 2,
         "scope": "80 regions; exact same local wall-clock-hour inter-provider agreement",
         "interpretation": "Provider agreement only; not verification against observations or forecast skill.",
-        "timestamp_policy": "Normalize timestamp formatting only; do not shift timezones or interpolate missing hours.",
+        "timestamp_policy": "Normalize timestamp formatting and canonicalize provider IANA timezone aliases only when UTC offsets match across the forecast horizon; never shift wall-clock timestamps or merge different UTC offsets.",
         "precipitation_amount_comparison": "excluded_pending_accumulation_window_semantics",
         "sources": {
             source: {

@@ -70,9 +70,39 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         }
         result = MODULE.fetch_visual_crossing(point, "secret", request=lambda url: payload)
         self.assertEqual(result["timezone"], "Asia/Tokyo")
+        self.assertEqual(result["provider_timezone"], "Asia/Tokyo")
+        self.assertFalse(result["timezone_alias_normalized"])
         self.assertEqual(result["hour_count"], 168)
         self.assertEqual(result["days"][0]["hours"][0]["temperature_c"], 22)
         self.assertEqual(result["days"][0]["hours"][0]["precipitation_probability_pct"], 40)
+
+    def test_timezone_aliases_normalize_only_when_utc_offsets_match(self):
+        normalized, alias = MODULE.normalize_provider_timezone("Asia/Kuching", "Asia/Kuala_Lumpur", ["2026-12-01", "2027-01-01"])
+        self.assertEqual(normalized, "Asia/Kuala_Lumpur")
+        self.assertTrue(alias)
+        normalized, alias = MODULE.normalize_provider_timezone("Asia/Bangkok", "Asia/Ho_Chi_Minh", ["2026-12-01", "2027-01-01"])
+        self.assertEqual(normalized, "Asia/Ho_Chi_Minh")
+        self.assertTrue(alias)
+        normalized, alias = MODULE.normalize_provider_timezone("Asia/Tokyo", "Asia/Shanghai", ["2026-12-01", "2027-01-01"])
+        self.assertEqual(normalized, "Asia/Tokyo")
+        self.assertFalse(alias)
+
+    def test_visual_crossing_canonicalizes_same_offset_timezone_alias(self):
+        point = {**fixture_points()[0], "timezone": "Asia/Ho_Chi_Minh"}
+        payload = {
+            "timezone": "Asia/Bangkok", "resolvedAddress": "Northern Vietnam",
+            "days": [
+                {"datetime": "2026-12-%02d" % day, "hours": [
+                    {"datetime": "%02d:00:00" % hour, "temp": 22}
+                    for hour in range(24)
+                ]}
+                for day in range(1, 8)
+            ]
+        }
+        result = MODULE.fetch_visual_crossing(point, "secret", request=lambda url: payload)
+        self.assertEqual(result["timezone"], "Asia/Ho_Chi_Minh")
+        self.assertEqual(result["provider_timezone"], "Asia/Bangkok")
+        self.assertTrue(result["timezone_alias_normalized"])
 
     def test_foreca_uses_lon_lat_path_and_timezone(self):
         point = fixture_points()[0]
@@ -121,6 +151,21 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         self.assertEqual(report["successful_regions"], 80)
         self.assertEqual(report["failed_regions"], 0)
         self.assertEqual(report["expected_regions"], 80)
+
+    def test_provider_collection_retries_only_failed_regions(self):
+        points = fixture_points()
+        attempts = {}
+        def flaky(point, key):
+            region_id = point["subregion_id"]
+            attempts[region_id] = attempts.get(region_id, 0) + 1
+            if region_id == points[0]["subregion_id"] and attempts[region_id] == 1:
+                raise TimeoutError("transient handshake timeout")
+            return {"subregion_id": region_id}
+        report = MODULE.collect(points, "test-provider", "secret", flaky, max_workers=3, retry_rounds=1)
+        self.assertEqual(report["successful_regions"], 80)
+        self.assertEqual(report["failed_regions"], 0)
+        self.assertEqual(attempts[points[0]["subregion_id"]], 2)
+        self.assertEqual(attempts[points[1]["subregion_id"]], 1)
 
 
 if __name__ == "__main__":

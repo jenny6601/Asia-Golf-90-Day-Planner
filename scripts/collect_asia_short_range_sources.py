@@ -66,7 +66,7 @@ def load_representative_points(path: str | Path) -> list[dict]:
     return sorted(points, key=lambda p: p["subregion_id"])
 
 
-def request_json(url: str, headers: dict | None = None, timeout: int = 60, retries: int = 3) -> dict:
+def request_json(url: str, headers: dict | None = None, timeout: int = 60, retries: int = 4) -> dict:
     last_error = None
     for attempt in range(retries):
         req = urllib.request.Request(url, headers={
@@ -84,14 +84,35 @@ def request_json(url: str, headers: dict | None = None, timeout: int = 60, retri
             if exc.code not in (429, 500, 502, 503, 504):
                 break
             retry_after = exc.headers.get("Retry-After", "")
-            delay = min(int(retry_after), 30) if retry_after.isdigit() else 2 ** attempt
+            delay = min(int(retry_after), 30) if retry_after.isdigit() else min(16, 2 ** (attempt + 1))
         except Exception as exc:
             last_error = exc
-            delay = 2 ** attempt
+            delay = min(16, 2 ** (attempt + 1))
         if attempt + 1 < retries:
             time.sleep(delay)
     raise RuntimeError(str(last_error))
 
+
+
+def normalize_provider_timezone(provider_timezone: str | None, requested_timezone: str, dates=None) -> tuple[str, bool]:
+    """Canonicalize IANA aliases only when their UTC offsets match over the forecast horizon."""
+    if not provider_timezone:
+        return requested_timezone, False
+    if provider_timezone == requested_timezone:
+        return requested_timezone, False
+    provider_zone = ZoneInfo(provider_timezone)
+    requested_zone = ZoneInfo(requested_timezone)
+    date_values = [str(value)[:10] for value in (dates or []) if value]
+    if not date_values:
+        date_values = [datetime.now(requested_zone).date().isoformat()]
+    for value in date_values[:16]:
+        try:
+            local_noon = datetime.fromisoformat(value + "T12:00:00")
+        except ValueError:
+            continue
+        if provider_zone.utcoffset(local_noon) != requested_zone.utcoffset(local_noon):
+            return provider_timezone, False
+    return requested_timezone, True
 
 def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> dict:
     location = f'{point["latitude"]:.5f},{point["longitude"]:.5f}'
@@ -129,9 +150,14 @@ def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> di
     count = sum(len(day["hours"]) for day in normalized)
     if len(normalized) < 7 or count < 100:
         raise ValueError(f"VC coverage insufficient: {len(normalized)} dates / {count} hourly rows")
+    provider_timezone = payload.get("timezone") or point["timezone"]
+    timezone, timezone_alias_normalized = normalize_provider_timezone(
+        provider_timezone, point["timezone"], [day.get("datetime") for day in days]
+    )
     return {
         "source_id": "VISUAL_CROSSING", "subregion_id": point["subregion_id"],
-        "timezone": payload.get("timezone") or point["timezone"],
+        "timezone": timezone, "provider_timezone": provider_timezone,
+        "timezone_alias_normalized": timezone_alias_normalized,
         "resolved_address": payload.get("resolvedAddress"),
         "date_count": len(normalized), "hour_count": count, "days": normalized,
     }
@@ -157,7 +183,8 @@ def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
         raise ValueError(f"Foreca coverage insufficient: {len(hourly)} hourly / {len(daily)} daily rows")
     return {
         "source_id": "FORECA", "subregion_id": point["subregion_id"],
-        "timezone": point["timezone"], "hourly_count": len(hourly),
+        "timezone": point["timezone"], "provider_timezone": point["timezone"],
+        "timezone_alias_normalized": False, "hourly_count": len(hourly),
         "daily_count": len(daily), "hourly": hourly, "daily": daily,
     }
 
@@ -197,30 +224,50 @@ def fetch_open_meteo(point: dict, api_key: str = "", request=request_json) -> di
             "cloud_cover_pct": val("cloud_cover"),
             "weather_code": val("weather_code")
         })
+    provider_timezone = payload.get("timezone") or point["timezone"]
+    timezone, timezone_alias_normalized = normalize_provider_timezone(
+        provider_timezone, point["timezone"], times
+    )
     return {
         "source_id": "OPEN_METEO", "subregion_id": point["subregion_id"],
-        "timezone": payload.get("timezone") or point["timezone"],
+        "timezone": timezone, "provider_timezone": provider_timezone,
+        "timezone_alias_normalized": timezone_alias_normalized,
         "latitude": payload.get("latitude"), "longitude": payload.get("longitude"),
         "hour_count": len(rows), "hourly": rows
     }
 
 
-def collect(points: list[dict], provider: str, api_key: str, fetcher) -> dict:
-    results, errors = {}, []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        futures = {pool.submit(fetcher, point, api_key): point for point in points}
-        for future in concurrent.futures.as_completed(futures):
-            point = futures[future]
-            try:
-                results[point["subregion_id"]] = future.result()
-            except Exception as exc:
-                errors.append({"subregion_id": point["subregion_id"], "error": str(exc)})
+def collect(points: list[dict], provider: str, api_key: str, fetcher, max_workers: int = 3, retry_rounds: int = 1) -> dict:
+    results, errors = {}, {}
+
+    def fetch_batch(batch: list[dict], workers: int) -> None:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(fetcher, point, api_key): point for point in batch}
+            for future in concurrent.futures.as_completed(futures):
+                point = futures[future]
+                region_id = point["subregion_id"]
+                try:
+                    results[region_id] = future.result()
+                    errors.pop(region_id, None)
+                except Exception as exc:
+                    errors[region_id] = str(exc)
+
+    fetch_batch(points, max_workers)
+    for retry_round in range(retry_rounds):
+        failed_points = [point for point in points if point["subregion_id"] in errors]
+        if not failed_points:
+            break
+        time.sleep(2 ** (retry_round + 1))
+        fetch_batch(failed_points, min(2, max_workers))
+
+    error_rows = [{"subregion_id": region_id, "error": error} for region_id, error in errors.items()]
     return {
         "schema_version": 1, "provider": provider,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "scope": "eight-countries-80-regional-representative-points",
         "expected_regions": 80, "successful_regions": len(results),
-        "failed_regions": len(errors), "regions": results, "errors": sorted(errors, key=lambda x:x["subregion_id"]),
+        "failed_regions": len(error_rows), "regions": results,
+        "errors": sorted(error_rows, key=lambda x:x["subregion_id"]),
     }
 
 
@@ -246,7 +293,7 @@ def main() -> None:
             report = collect(points, "Foreca Point Forecasts API", key, fetch_foreca)
             filename = "foreca-80-regions-private.json"
         elif provider == "open_meteo":
-            report = collect(points, "Open-Meteo Forecast API", "", fetch_open_meteo)
+            report = collect(points, "Open-Meteo Forecast API", "", fetch_open_meteo, max_workers=2, retry_rounds=2)
             filename = "open-meteo-80-regions.json"
         else:
             raise SystemExit(f"Unsupported provider: {provider}")
