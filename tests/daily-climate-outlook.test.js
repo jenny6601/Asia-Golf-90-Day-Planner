@@ -229,3 +229,44 @@ test("D17-D45 evidence score distinguishes weekly-plus-monthly evidence from D46
  assert.match(d17.confidenceScoreMeaning,/不代表經驗證/);
  assert.equal(d17.confidenceScoreMeaning,d46.confidenceScoreMeaning);
 });
+
+
+test("D46-D90 applies separate SEAS5 24-hour maximum and minimum temperature anomalies",()=>{
+ const payload={monthly:{
+  time:["2027-01-01"],
+  temperature_2m_anomaly:[1],
+  temperature_max24h_2m_anomaly:[2],
+  temperature_min24h_2m_anomaly:[-1]
+ }};
+ const row=buildDailyClimateOutlook(payload,[history("2027-01-10")],today,90)
+  .find(item=>item.lead===46);
+ assert.equal(row.highEstimate,26);
+ assert.equal(row.lowEstimate,16);
+ assert.equal(row.feelsLikeMaxEstimateC,24);
+ assert.equal(row.feelsLikeMinEstimateC,13);
+ assert.deepEqual(row.temperatureUncertainty.high,{low:26,high:30});
+ assert.deepEqual(row.temperatureUncertainty.low,{low:12,high:16});
+ assert.equal(row.seasonal.temperatureAnomaly,1);
+ assert.equal(row.seasonal.temperatureHighAnomaly,2);
+ assert.equal(row.seasonal.temperatureLowAnomaly,-1);
+ assert.equal(row.seasonal.temperatureAdjustmentMethod,"separate-monthly-24h-high-low-anomalies");
+ assert.equal(row.fieldQuality.temperature,"historical-plus-separate-monthly-extrema-adjustment");
+});
+
+test("D17-D45 retains the established shared 2 m temperature anomaly even when monthly extrema fields exist",()=>{
+ const payload={
+  weekly:{time:["2026-12-12"],temperature_2m_anomaly:[0.5]},
+  monthly:{
+   time:["2026-12-01"],
+   temperature_2m_anomaly:[1],
+   temperature_max24h_2m_anomaly:[3],
+   temperature_min24h_2m_anomaly:[-2]
+  }
+ };
+ const row=buildDailyClimateOutlook(payload,[history("2026-12-12")],today,90)
+  .find(item=>item.lead===17);
+ assert.equal(row.seasonal.temperatureHighAnomaly,null);
+ assert.equal(row.seasonal.temperatureLowAnomaly,null);
+ assert.equal(row.highEstimate,row.lowEstimate+7);
+ assert.equal(row.seasonal.temperatureAdjustmentMethod,"shared-2m-temperature-anomaly");
+});
