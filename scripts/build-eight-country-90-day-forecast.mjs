@@ -72,7 +72,7 @@ async function main() {
     const ageHours = (Date.now() - Date.parse(previous.generatedAt)) / 3600000;
     if (!Number.isFinite(ageHours) || ageHours < 0 || ageHours > 48) return null;
     const storedSeasonalRegions = previous.seasonalEvidence?.regions;
-    if (Array.isArray(storedSeasonalRegions) && storedSeasonalRegions.length === 79) {
+    if (Array.isArray(storedSeasonalRegions) && storedSeasonalRegions.length >= 79) {
       const storedById = new Map(storedSeasonalRegions.map(row => [row.regionId, row]));
       const regionResults = regions.map(region => {
         const stored = storedById.get(region.id);
