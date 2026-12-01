@@ -40,6 +40,8 @@ const signalForDate = (input, date, kind) => {
   return matching.length ? matching[matching.length - 1] : null;
 };
 const latestWeeklySignalBefore = (input, date) => {
+  const active = signalForDate(input, date, "weekly");
+  if (active) return active;
   const rows = Array.isArray(input) ? input : input && typeof input === "object" ? Object.values(input) : [];
   const eligible = rows.filter(row => {
     const to = row?.validTo ?? row?.endDate ?? row?.date;
