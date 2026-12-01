@@ -29,7 +29,7 @@ test("builds independent monthly Top 3 five-day windows for a single region", ()
   for (const [month, windows] of Object.entries(result.monthlyTop3)) {
     for (const window of windows) {
       assert.equal(window.golfDates.length, 3);
-      assert.ok(window.startDate.startsWith(month));
+      assert.ok(window.golfDates.every(date => date.startsWith(month)));
       assert.equal((Date.parse(window.endDate) - Date.parse(window.startDate)) / 86400000, 4);
     }
   }
@@ -102,4 +102,17 @@ test("batch adapter uses each region's local reference date", () => {
   const result = recommendAllRegionalMonthlyTrips({ asOf, forecastSnapshot: snapshot });
   assert.equal(result.results[0].asOf, localAsOf);
   assert.equal(result.results[0].monthlyTop3["2026-12"][0].startDate >= localAsOf, true);
+});
+
+test("monthly list may include travel dates from the prior month when all golf dates are in the selected month", () => {
+  const tripAsOf = "2026-12-30";
+  const records = makeRecords({ baseDate: tripAsOf, wet: 20 });
+  const result = recommendRegionalMonthlyTrips({
+    asOf: tripAsOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+  });
+  const january = result.monthlyTop3["2027-01"];
+  assert.ok(january.some(window =>
+    window.startDate === "2026-12-31" &&
+    window.golfDates.join(",") === "2027-01-01,2027-01-02,2027-01-03"
+  ));
 });
