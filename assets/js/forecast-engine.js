@@ -39,9 +39,14 @@ const signalForDate = (input, date, kind) => {
   });
   return matching.length ? matching[matching.length - 1] : null;
 };
+const hasMillimetrePrecipitationAnomaly = value =>
+  finite(value?.precipitationAnomaly) &&
+  ["mm", "millimeter", "millimeters", "millimetre", "millimetres"].includes(
+    String(value?.precipitationAnomalyUnit ?? "").trim().toLowerCase()
+  );
 const hasNumericSignal = value => !!value && (
   finite(value.temperatureAnomalyC) || finite(value.wetDayFrequencyAnomalyPp) ||
-  finite(value.precipitationAnomaly) || finite(value.precipitationEfi)
+  hasMillimetrePrecipitationAnomaly(value) || finite(value.precipitationEfi)
 );
 const sourceMeta = (provenance, key) => provenance?.[key] ?? null;
 
