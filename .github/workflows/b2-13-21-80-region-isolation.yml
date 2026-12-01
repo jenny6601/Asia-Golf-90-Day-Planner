@@ -1,0 +1,38 @@
+name: B2.13.21 80-Region Independent Lane Failure Isolation
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/source-freshness-guard.js"
+      - "tests/b2-13-21-80-region-isolation.test.js"
+      - ".github/workflows/b2-13-21-80-region-isolation.yml"
+      - "config/global/weather-subregions.json"
+      - "artifacts/b2-13/real-source-publication-evidence-2026-12-01.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-21-80-region-isolation
+  cancel-in-progress: true
+
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check regional publication gate
+        run: node --check assets/js/source-freshness-guard.js
+      - name: Run 80-region independent lane simulations
+        run: node --test tests/b2-13-21-80-region-isolation.test.js
+      - name: Run full regression suite
+        run: npm test
