@@ -327,7 +327,7 @@ async function main() {
       shortRange: "Existing Visual Crossing + Foreca cached hourly data summarized over 09:00-15:00 local time; cache must be <=36 hours old",
       extendedRange: "Fresh Open-Meteo ECMWF EC46 weekly signals + stored ERA5 1991-2020 daily climate baseline",
       seasonalRange: "Fresh Open-Meteo ECMWF SEAS5 monthly signals + stored ERA5 1991-2020 daily climate baseline",
-      gap: "D42-D45 are explicit null rows",
+      transitionBridge: "D42-D45 weighted EC46-to-SEAS5 transition estimate; not a deterministic daily weather forecast",
       historicalSource: climateNormalsDataset.provider + " / " + climateNormalsDataset.model,
       historicalReferencePeriod: climateNormalsDataset.referencePeriod,
       historicalDataIsSupplementOnly: true,
