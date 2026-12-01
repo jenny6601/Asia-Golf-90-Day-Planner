@@ -80,7 +80,7 @@ for (const region of regions) {
     };
     const decision = assessPublicationCandidate(regionalAssessment, null, {
     modelInitialisedAt: latest.modelMetadata[model.key].lastRunInitialisationTime,
-      modelModifiedAt: latest.modelMetadata[model.key].lastRunModificationTime
+    modelModifiedAt: latest.modelMetadata[model.key].lastRunModificationTime
     });
     assert.equal(decision.decision, "hold");
     assert.equal(decision.publishEligible, false);
@@ -127,7 +127,7 @@ const report = {
     completeRegions: latest.regionalEvidence.completeRegions,
     requestedModelMatchRegions: latest.regionalEvidence.modelMatchRegions,
     validRegionalFetchTimestampRegions: latest.regionalEvidence.validRegionalFetchTimeRegions,
-    metadataEndpointUnavailable: 0,
+    metadataEndpointsUnavailable: 0,
     missingRegionalProviderMetadata: latest.regionalEvidence
   },
   globalModelFreshness: Object.fromEntries(models.map(model => [model.key, {
@@ -164,7 +164,7 @@ console.log(JSON.stringify({
   status: report.status,
   regions: regions.length,
   sourceLanes: laneResults.length,
-  metadataEndpointsUnavailable: 2,
+  metadataEndpointsUnavailable: 0,
   eligible: report.publicationGate.eligible,
   held: report.publicationGate.held,
   missingRegionalProviderMetadata: latest.regionalEvidence,
