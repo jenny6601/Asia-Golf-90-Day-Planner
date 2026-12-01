@@ -1,0 +1,37 @@
+name: B2.13.13 EC46-SEAS5 Publication Gate Scenario Tests
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-13-publication-scenarios.yml"
+      - "tests/publication-gate-scenarios.test.js"
+      - "assets/js/source-freshness-guard.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-13-publication-scenarios
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check publication guard
+        run: node --check assets/js/source-freshness-guard.js
+      - name: Run EC46 and SEAS5 cadence scenario matrix
+        run: node --test tests/publication-gate-scenarios.test.js
+      - name: Run source freshness unit tests
+        run: node --test tests/source-freshness-guard.test.js
+      - name: Run full regression suite
+        run: npm test
