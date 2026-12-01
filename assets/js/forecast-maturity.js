@@ -27,8 +27,8 @@ export function classifyLeadDay(leadDaysAhead) {
       dailyForecastEligible: false, description: "延伸期：EC46 週尺度訊號結合歷史同期逐日基準的估算，非確定性逐日預報" };
   }
   if (leadDaysAhead <= 44) {
-    return { leadDaysAhead, leadDayNumber, band: "D42-D45-GAP", maturity: "intentional-seasonal-boundary-gap",
-      dailyForecastEligible: false, description: "資料空缺：不補值、不插值" };
+    return { leadDaysAhead, leadDayNumber, band: "D42-D45-BRIDGE", maturity: "weekly-to-seasonal-transition-estimate",
+      dailyForecastEligible: false, description: "過渡期估算：EC46 週尺度訊號逐日降低權重，SEAS5 月尺度訊號逐日提高權重，並參考歷史同期逐日基準" };
   }
   if (leadDaysAhead <= 89) {
     return { leadDaysAhead, leadDayNumber, band: "D46-D90", maturity: "seasonal-climatology-outlook",
@@ -79,9 +79,9 @@ export function buildMaturityEvidence({ date, today, forecastDaily = null, weekl
     };
   }
 
-  if (maturity.band === "D42-D45-GAP") {
-    return { date, ...maturity, sourceType: "intentional-boundary-gap", status: "boundary-gap",
-      weatherEvidence: null, confidence: null, historicalReference: null, rankingInputEligible: false };
+  if (maturity.band === "D42-D45-BRIDGE") {
+    return { date, ...maturity, sourceType: "weekly-seasonal-transition-estimate", status: "climate-estimate-only",
+      weatherEvidence: null, confidence: { label: "low-confidence-transition" }, historicalReference: null, rankingInputEligible: false };
   }
 
   const outlook = seasonalOutlook && typeof seasonalOutlook === "object" ? seasonalOutlook : null;
