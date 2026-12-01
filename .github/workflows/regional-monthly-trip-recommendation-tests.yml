@@ -1,4 +1,4 @@
-name: Regional Monthly Trip Recommendation Tests - validated date parser
+name: Regional Monthly Trip Recommendation Tests - bridge confidence fixture aligned
 
 'on':
   push:
