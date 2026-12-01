@@ -39,6 +39,10 @@ on:
       - "tests/publication-gate-scenarios.test.js"
       - ".github/workflows/b2-13-14-80-region-publication-simulation.yml"
       - "scripts/simulate-80-region-publication-gate.js"
+      - ".github/workflows/b2-13-15-real-source-publication-readiness.yml"
+      - "scripts/audit-real-source-publication-readiness.js"
+      - "artifacts/b2-13/real-source-publication-evidence-2026-12-01.json"
+      - "tests/real-source-publication-readiness.test.js"
   workflow_dispatch:
 
 permissions:
