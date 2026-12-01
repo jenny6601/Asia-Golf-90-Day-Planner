@@ -27,19 +27,22 @@ const seasonal = registry.countries.flatMap(country => country.subregions.map(re
   }))
 })));
 
-test("assembles 7,200 dated rows for exactly 80 regions and preserves the D42-D45 gap", () => {
+test("assembles 7,110 dated rows for 79 active regions and excludes Yaeyama and preserves the D42-D45 gap", () => {
   const result = buildEightCountry90DayForecast({
     regionRegistry: registry,
     referenceDate,
     climateNormalsDataset: normals,
     seasonalEvidenceByRegion: seasonal
   });
-  assert.equal(result.regionCount, 80);
-  assert.equal(result.expectedDailyRecords, 7200);
-  assert.equal(result.regionPlans.length, 80);
-  assert.equal(result.counts["boundary-gap"], 320);
-  assert.equal(result.counts.available, 5600);
-  assert.equal(result.counts.unavailable, 1280);
+  assert.equal(result.regionCount, 79);
+  assert.equal(result.expectedDailyRecords, 7110);
+  assert.ok(!result.regionPlans.some(region => region.regionId === "JP-OKI-YAEYAMA"));
+  assert.ok(result.regionPlans.some(region => region.regionId === "JP-OKI-MIYAKO"));
+  
+  assert.equal(result.regionPlans.length, 79);
+  assert.equal(result.counts["boundary-gap"], 316);
+  assert.equal(result.counts.available, 5530);
+  assert.equal(result.counts.unavailable, 1264);
   for (const region of result.regionPlans) {
     const rows = region.plan.records;
     assert.equal(rows.length, 90, region.regionId);
