@@ -157,3 +157,25 @@ test("un-normalized anomaly fields are not accepted as forecast signals", () => 
   assert.ok(row.missingInputs.includes("weekly-forecast-signal"));
   assert.equal(row.confidenceByVariable.temperature, "very-low");
 });
+
+test("D01-D16 preserves the 09:00-15:00 source window and rain probability", () => {
+  const playWindow = { localStart: "09:00", localEnd: "15:00", hourly: [
+    { time: "2026-12-01T09:00", temperatureC: 21, precipitationMm: 0 }
+  ] };
+  const row = buildForecastPlan({
+    ...base,
+    dates: ["2026-12-01"],
+    shortRangeDaily: {
+      "2026-12-01": {
+        temperatureMinEstimateC: 21,
+        temperatureMaxEstimateC: 25,
+        precipitationAmountEstimateMm: 0.4,
+        rainProbabilityPct: 35,
+        playWindow
+      }
+    }
+  }).records[0];
+  assert.equal(row.weather.rainProbabilityPct, 35);
+  assert.deepEqual(row.weather.playWindow, playWindow);
+  assert.equal(row.weather.wetDayFrequencyEstimatePct, null);
+});
