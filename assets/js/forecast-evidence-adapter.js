@@ -118,8 +118,8 @@ export function normalizeOpenMeteoSeasonalPayload(payload, {
   const sourceVersion = modelName;
   const weeklySection = payload.weekly ?? {};
   const monthlySection = payload.monthly ?? {};
-  const weeklyUnits = payload.weekly_units ?? {};
-  const monthlyUnits = payload.monthly_units ?? {};
+  const weeklyUnits = payload.weekly_units ?? payload.weeklyUnits ?? {};
+  const monthlyUnits = payload.monthly_units ?? payload.monthlyUnits ?? {};
   const weeklySignals = [];
   const monthlySignals = [];
   let weeklyRejectedMissingValidTo = 0;
