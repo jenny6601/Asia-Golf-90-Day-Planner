@@ -252,3 +252,19 @@ test("normalized EC46 weekly evidence retains the documented seven-day period-en
     "open-meteo-documented-weekly-7-day-axis");
   assert.equal(result.weeklySignals[0].modelFamily, "ECMWF-EC46");
 });
+
+
+test("Open-Meteo temperature anomaly accepts Kelvin difference units without changing delta magnitude", () => {
+  const mapped = normalizeOpenMeteoSeasonalPayload({
+    model: "ecmwf_ec46",
+    weekly: {
+      time: ["2027-01-04"], validTo: ["2027-01-10"],
+      temperature_2m_anomaly: [1.25]
+    },
+    weekly_units: { temperature_2m_anomaly: "K" }
+  }, { model: "ecmwf_ec46" });
+  assert.equal(mapped.weeklySignals.length, 1);
+  assert.equal(mapped.weeklySignals[0].temperatureAnomalyC, 1.25);
+  assert.equal(mapped.weeklySignals[0].units.temperatureAnomalyC, "°C");
+  assert.equal(mapped.weeklySignals[0].sourceEvidence.temperatureAnomalyInputUnit, "K");
+});
