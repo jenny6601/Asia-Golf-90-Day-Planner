@@ -61,3 +61,25 @@ test("rejects malformed arguments", () => {
   assert.throws(() => applyAnalogDailySequence(null, history), /records must be an array/);
   assert.throws(() => applyAnalogDailySequence(forecast, null), /historicalDailyRecords must be an array/);
 });
+
+test("accepts the compact 30-year regional archive schema without materializing source files", () => {
+  const archive = {
+    schemaVersion: 1,
+    recordType: "regional-daily-analog-history",
+    regionId: "TEST-REGION",
+    source: {
+      provider: "Open-Meteo Historical Weather API",
+      model: "ERA5 reanalysis",
+      referencePeriod: "1991-2020"
+    },
+    daily: {
+      time: history.map(row => row.date),
+      precipitationMm: history.map(row => row.precipitationMm),
+      temperatureMinC: history.map(row => row.temperatureMinC),
+      temperatureMaxC: history.map(row => row.temperatureMaxC)
+    }
+  };
+  const result = applyAnalogDailySequence(forecast, archive);
+  assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceUsed === true));
+  assert.equal(result[3].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
+});
