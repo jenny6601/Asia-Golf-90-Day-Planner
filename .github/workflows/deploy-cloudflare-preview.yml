@@ -37,6 +37,8 @@ on:
       - "tests/source-freshness-guard.test.js"
       - ".github/workflows/b2-13-13-publication-scenarios.yml"
       - "tests/publication-gate-scenarios.test.js"
+      - ".github/workflows/b2-13-14-80-region-publication-simulation.yml"
+      - "scripts/simulate-80-region-publication-gate.js"
   workflow_dispatch:
 
 permissions:
