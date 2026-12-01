@@ -205,3 +205,29 @@ test("historical temperature percentile references remain null when source value
  assert.equal(row.temperatureHistoricalReference.highP90,null);
  assert.equal(row.temperatureHistoricalReference.lowP10,null);
 });
+
+test("D17-D45 evidence score distinguishes weekly-plus-monthly evidence from D46-D90 monthly-only evidence",()=>{
+ const baselineDate="2026-12-14";
+ const baseline=history(baselineDate,{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30});
+ const payload={
+  weekly:{
+   time:["2026-12-14"],precipitation_mean:[100],precipitation_anomaly:[20],
+   precipitation_efi:[0.5],precipitation_anomaly_gt0:[65],
+   temperature_2m_anomaly:[0.8],wind_speed_10m_mean:[4]
+  },
+  monthly:{
+   time:["2026-12-01","2027-01-01","2027-02-01"],
+   precipitation_mean:[100,110,120],precipitation_anomaly:[10,10,10],
+   temperature_2m_anomaly:[0.5,0.6,0.7],
+   cloud_cover_anomaly:[2,3,4],sunshine_duration_anomaly:[1,1,1],
+   wind_speed_10m_mean:[4,4,4],wind_speed_10m_anomaly:[0,0,0]
+  }
+ };
+ const d17=buildDailyClimateOutlook(payload,[baseline],today,90).find(x=>x.lead===17);
+ const d46=buildDailyClimateOutlook(payload,[history("2027-01-10",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30})],today,90).find(x=>x.lead===46);
+ assert.ok(d17.confidenceScore>d46.confidenceScore);
+ assert.ok(d17.confidenceScore<=67);
+ assert.ok(d46.confidenceScore<=67);
+ assert.match(d17.confidenceScoreMeaning,/不代表經驗證/);
+ assert.equal(d17.confidenceScoreMeaning,d46.confidenceScoreMeaning);
+});
