@@ -1729,18 +1729,18 @@
           "regionDisplayName": "沖繩"
         },
         {
-          "id": "JP-OKI-OUTER-ISLANDS",
-          "golfClusterId": "JP-OKI-OUTER-ISLANDS",
+          "id": "JP-OKI-MIYAKO",
+          "golfClusterId": "JP-OKI-MIYAKO",
           "region": "沖繩",
           "subregion": "宮古島球場群",
           "label": "沖繩・宮古島球場群",
-          "coverageStatus": "planned",
+          "coverageStatus": "configured",
           "representativeCourseId": "jp-ocean-links-miyako",
           "candidateCourseId": "jp-ocean-links-miyako",
           "candidateCourseName": "Ocean Links Miyakojima",
           "candidateRationale": "以宮古島及其相連島嶼的球場群作為獨立氣候群聚單位；區內球場共用 Ocean Links Miyakojima 作為代表候選點。",
           "candidateSourceUrl": "",
-          "candidateStatus": "research-candidate",
+          "candidateStatus": "active-representative",
           "candidateCoordinates": {
             "latitude": 24.734437,
             "longitude": 125.437101,
@@ -1748,7 +1748,7 @@
             "coordinateSourceUrl": "https://www.fullgolf.com/en/golf-club/japan/okinawa/miyako/ocean-links-miyakojima",
             "timezone": "Asia/Tokyo"
           },
-          "coordinateReviewStatus": "candidate-coordinate-review-pending",
+          "coordinateReviewStatus": "regional-climate-representative",
           "clusterCourseIds": [
             "jp-emerald-coast",
             "jp-ocean-links-miyako",
@@ -1759,8 +1759,8 @@
           "climateUnit": "golf-course-cluster",
           "coordinateQuality": {
             "grade": "B",
-            "label": "區域氣候代表點候選座標",
-            "reviewStatus": "candidate-only-not-enabled",
+            "label": "區域氣候代表點",
+            "reviewStatus": "regional-climate-representative",
             "weatherPointEligible": false,
             "regionalClimateEligible": true,
             "coordinatePurpose": "regional-climate-representative-point",
@@ -1863,7 +1863,7 @@
           "region": "沖繩",
           "subregion": "八重山／小濱島球場群",
           "label": "沖繩・八重山／小濱島球場群",
-          "coverageStatus": "planned",
+          "coverageStatus": "excluded",
           "representativeCourseId": "jp-risonare-kohamajima",
           "candidateCourseId": "jp-risonare-kohamajima",
           "candidateCourseName": "Risonare Kohamajima Country Club",
@@ -1897,7 +1897,9 @@
             "coordinateSourceUrl": "https://www.fullgolf.com/en/golf-club/japan/okinawa/yaeyama/risonare-kohamajima-country-club",
             "timezone": "Asia/Tokyo"
           },
-          "regionDisplayName": "沖繩"
+          "regionDisplayName": "沖繩",
+          "forecastExcluded": true,
+          "exclusionReason": "User decision: exclude Yaeyama/Kohama Island completely from Okinawa forecast regions, climate calculations and recommendations."
         },
         {
           "id": "JP-HKD-CHITOSE-TOMAKOMAI",
@@ -2207,10 +2209,9 @@
             "JP-OKI-MAIN-NORTH",
             "JP-OKI-MAIN-CENTRAL",
             "JP-OKI-MAIN-SOUTH",
-            "JP-OKI-OUTER-ISLANDS",
-            "JP-OKI-YAEYAMA"
+            "JP-OKI-MIYAKO"
           ],
-          "subregionCount": 5,
+          "subregionCount": 4,
           "courseIds": [
             "southern-links",
             "pgm-okinawa",
@@ -2230,13 +2231,12 @@
             "jp-okinawa-country",
             "jp-okinawa-royal",
             "jp-onishi-terrace",
-            "jp-risonare-kohamajima",
             "jp-ryukyu-golf",
             "jp-sashiba-links",
             "jp-shigira-bay",
             "jp-shurei-cc"
           ],
-          "courseCount": 23
+          "courseCount": 22
         }
       ],
       "regionHierarchy": "region>subregion>golf-course"
@@ -4507,7 +4507,7 @@
       "regionHierarchy": "region>subregion>golf-course"
     }
   ],
-  "planningNote": "Japan uses 36 destination-oriented golf clusters (3 Hokkaido, 5 Tohoku, 6 Kanto, 6 Chubu, 3 Kansai, 2 Chugoku, 2 Shikoku, 4 Kyushu, 5 Okinawa). Other seven countries retain their destination-oriented subregions, explicitly typed as golf-course clusters. Candidate representatives are not operational forecast points until validated. Hokkaido refinement: Sapporo city is separated from the Chitose/Tomakomai destination cluster; Sapporo Teine Golf Club is the identity-confirmed representative candidate, while The North Country remains the Chitose/Tomakomai candidate. Neither candidate point is enabled for live weather ingestion.",
+  "planningNote": "Japan uses 36 destination-oriented golf clusters (3 Hokkaido, 5 Tohoku, 6 Kanto, 6 Chubu, 3 Kansai, 2 Chugoku, 2 Shikoku, 4 Kyushu, 5 Okinawa). Other seven countries retain their destination-oriented subregions, explicitly typed as golf-course clusters. Candidate representatives are not operational forecast points until validated. Hokkaido refinement: Sapporo city is separated from the Chitose/Tomakomai destination cluster; Sapporo Teine Golf Club is the identity-confirmed representative candidate, while The North Country remains the Chitose/Tomakomai candidate. Neither candidate point is enabled for live weather ingestion. Okinawa forecast scope is limited to north, central, south and Miyako Island; Yaeyama/Kohama Island is explicitly excluded.",
   "candidatePolicy": "Candidate names are research selections only. They must not be used for weather ingestion or forecast generation until current operating status, exact official course identity, GPS coordinates, timezone, and subregion fit are verified. Candidate is not an enabled representative.",
   "candidateCount": 0,
   "representativeAssignmentPolicy": {
