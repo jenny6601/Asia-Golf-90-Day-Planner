@@ -180,6 +180,7 @@ function summarizeRegion(result) {
     japanOkinawa: result.region.countryCode === "JP" && /OKI|MIYAKO|YAEYAMA/.test(result.region.id),
     referenceDateLocal: referenceDate,
     status: result.status,
+    sourceFailureReason: result.quality?.reason ?? null,
     weeklyPeriods: weekly.length,
     monthlyPeriods: monthly.length,
     weeklyRange: weekly.length ? [weekly[0].validFrom, weekly.at(-1).validTo] : [],
@@ -240,7 +241,38 @@ const report = {
 };
 try {
   if (regions.length !== 80) throw new Error("Expected exactly 80 registered regions; found " + regions.length);
-  const batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 4 });
+  let batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 4 });
+  let results = [...batch.results];
+  const retryLog = [];
+  const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  const statusRank = status => status === "complete" ? 2 : status === "partial" ? 1 : 0;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const failedRegions = regions.filter((region, index) => results[index].status !== "complete");
+    if (!failedRegions.length) break;
+    await wait(attempt * 1500);
+    const retry = await fetchRegionalSeasonalBatch(failedRegions, {
+      concurrency: attempt === 1 ? 2 : 1
+    });
+    retry.results.forEach(retried => {
+      const index = results.findIndex(existing => existing.region.id === retried.region.id);
+      if (index >= 0 && statusRank(retried.status) >= statusRank(results[index].status)) {
+        results[index] = retried;
+      }
+    });
+    retryLog.push({
+      attempt,
+      requestedRegions: failedRegions.length,
+      retryStatusCounts: retry.counts
+    });
+  }
+  const statusCounts = results.reduce((counts, row) => {
+    counts[row.status] = (counts[row.status] ?? 0) + 1;
+    return counts;
+  }, {});
+  const finalStatus = results.every(row => row.status === "complete") ? "complete" :
+    results.some(row => row.status === "complete" || row.status === "partial") ? "partial" : "unavailable";
+  batch = { ...batch, results, counts: statusCounts, status: finalStatus };
+  report.retryLog = retryLog;
   const summarized = batch.results.map(summarizeRegion);
   report.status = batch.status;
   report.statusCounts = batch.counts;
@@ -290,6 +322,7 @@ console.log(JSON.stringify({
   requestedRegions: report.requestedRegions,
   statusCounts: report.statusCounts ?? null,
   qualityStatus: report.qualityStatus ?? null,
+  retryLog: report.retryLog ?? [],
   summary: report.summary ?? null,
   japanOkinawaRegions: report.japanOkinawa?.length ?? null,
   reviewFlags: report.reviewFlags?.length ?? null,
