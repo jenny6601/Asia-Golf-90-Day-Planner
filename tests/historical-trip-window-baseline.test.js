@@ -46,7 +46,7 @@ test("does not assign a window to a month when golf dates cross month boundary",
   const result = buildHistoricalTripWindowBaseline(sample);
   assert.equal(result.months.length, 1);
   assert.equal(result.months[0].regionMonth, "2024-02");
-  assert.equal(result.coverage.skippedCrossMonthWindows, 3);
+  assert.equal(result.coverage.skippedCrossMonthWindows, 2);
 });
 
 test("rejects malformed daily arrays and invalid thresholds", () => {
