@@ -1,0 +1,164 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { fetchRegionalSeasonalBatch } from "../assets/js/regional-seasonal-provider.js";
+
+const registry = JSON.parse(await readFile(
+  new URL("../config/global/weather-subregions.json", import.meta.url), "utf8"
+));
+const regions = registry.countries.flatMap(country =>
+  country.subregions.map(region => ({ ...region, countryCode: country.countryCode }))
+);
+const runAt = new Date().toISOString();
+const DAY_MS = 86400000;
+const FIELDS = ["temperatureAnomalyC", "precipitationAnomaly", "precipitationEfi"];
+
+function localDateAt(timezone, instant) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(instant);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + "-" + values.month + "-" + values.day;
+}
+function leadDate(referenceDate, lead) {
+  return new Date(Date.parse(referenceDate + "T00:00:00Z") + (lead - 1) * DAY_MS)
+    .toISOString().slice(0, 10);
+}
+function stats(rows, field) {
+  const values = rows.map(row => row[field]).filter(value =>
+    typeof value === "number" && Number.isFinite(value)
+  );
+  return {
+    validValues: values.length,
+    missingValues: rows.length - values.length,
+    min: values.length ? Math.min(...values) : null,
+    max: values.length ? Math.max(...values) : null,
+    mean: values.length ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(4)) : null
+  };
+}
+function unitCounts(rows, field) {
+  const units = rows.map(row => field === "precipitationAnomaly"
+    ? row.precipitationAnomalyUnit ?? "missing"
+    : field === "temperatureAnomalyC" ? "°C" : "dimensionless");
+  return Object.fromEntries([...new Set(units)].sort().map(unit =>
+    [unit, units.filter(value => value === unit).length]
+  ));
+}
+function summarizeRegion(result) {
+  const referenceDate = localDateAt(result.region.timezone, new Date(runAt));
+  const weeklyTarget = result.weeklySignals.filter(row =>
+    row.validTo >= leadDate(referenceDate, 17) && row.validFrom <= leadDate(referenceDate, 45)
+  );
+  const monthlyTarget = result.monthlySignals.filter(row => {
+    const monthStart = row.month + "-01";
+    const monthEnd = new Date(Date.UTC(Number(row.month.slice(0, 4)), Number(row.month.slice(5, 7)), 0))
+      .toISOString().slice(0, 10);
+    return monthEnd >= leadDate(referenceDate, 46) && monthStart <= leadDate(referenceDate, 90);
+  });
+  const summarize = rows => ({
+    periods: rows.length,
+    fields: Object.fromEntries(FIELDS.map(field => [field, {
+      ...stats(rows, field),
+      units: unitCounts(rows, field)
+    }]))
+  });
+  const weekly = summarize(weeklyTarget);
+  const monthly = summarize(monthlyTarget);
+  const flags = [];
+  for (const [horizon, block] of [["weekly", weekly], ["monthly", monthly]]) {
+    for (const field of FIELDS) {
+      if (!block.fields[field].validValues) flags.push(horizon + "-no-" + field);
+      if (field === "precipitationAnomaly" &&
+          Object.keys(block.fields[field].units).some(unit => unit === "missing")) {
+        flags.push(horizon + "-precipitation-unit-missing");
+      }
+    }
+  }
+  return {
+    region: result.region,
+    referenceDateLocal: referenceDate,
+    status: result.status,
+    modelId: result.modelId,
+    sourceEvidence: result.sourceEvidence,
+    weekly,
+    monthly,
+    flags
+  };
+}
+function aggregate(rows, countryCode = null) {
+  const selected = countryCode ? rows.filter(row => row.region.countryCode === countryCode) : rows;
+  const merge = horizon => {
+    const combined = selected.flatMap(row => {
+      const block = row[horizon];
+      return Object.entries(block.fields).flatMap(([field, stat]) =>
+        Array.from({ length: stat.validValues }, () => ({ [field]: stat.mean }))
+      );
+    });
+    const periodCount = selected.reduce((sum, row) => sum + row[horizon].periods, 0);
+    const fields = {};
+    for (const field of FIELDS) {
+      const source = selected.map(row => row[horizon].fields[field]);
+      const values = source.filter(item => item.validValues > 0);
+      const weightedCount = source.reduce((sum, item) => sum + item.validValues, 0);
+      const weightedMean = weightedCount
+        ? source.reduce((sum, item) => sum + (item.mean ?? 0) * item.validValues, 0) / weightedCount
+        : null;
+      fields[field] = {
+        validValues: weightedCount,
+        missingValues: source.reduce((sum, item) => sum + item.missingValues, 0),
+        min: values.length ? Math.min(...values.map(item => item.min)) : null,
+        max: values.length ? Math.max(...values.map(item => item.max)) : null,
+        mean: weightedMean === null ? null : Number(weightedMean.toFixed(4)),
+        units: Object.assign({}, ...source.map(item => item.units))
+      };
+    }
+    return { periods: periodCount, fields };
+  };
+  return {
+    regions: selected.length,
+    completeRegions: selected.filter(row => row.status === "complete").length,
+    weekly: merge("weekly"),
+    monthly: merge("monthly")
+  };
+}
+
+const report = {
+  schemaVersion: 1,
+  auditId: "B2.13.2-REAL-SEASONAL-SIGNAL-QUALITY",
+  runAt,
+  requestedRegions: regions.length,
+  requestedProviderCalls: regions.length * 2,
+  status: "running",
+  activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+};
+try {
+  if (regions.length !== 80) throw new Error("Expected exactly 80 registered regions; found " + regions.length);
+  const batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 4 });
+  const summarized = batch.results.map(summarizeRegion);
+  report.status = batch.status;
+  report.statusCounts = batch.counts;
+  report.byCountry = Object.fromEntries(registry.countries.map(country => [
+    country.countryCode, aggregate(summarized, country.countryCode)
+  ]));
+  report.allRegions = aggregate(summarized);
+  report.regions = summarized;
+  report.qualityFlags = summarized.flatMap(row =>
+    row.flags.map(flag => ({ regionId: row.region.id, flag }))
+  );
+} catch (error) {
+  report.status = "failed";
+  report.error = error instanceof Error ? error.message : String(error);
+}
+const outputDir = new URL("../artifacts/b2-13/", import.meta.url);
+await mkdir(outputDir, { recursive: true });
+await writeFile(
+  new URL("../artifacts/b2-13/seasonal-signal-quality-80-region-audit.json", import.meta.url),
+  JSON.stringify(report, null, 2) + "\n"
+);
+console.log(JSON.stringify({
+  auditId: report.auditId,
+  status: report.status,
+  requestedRegions: report.requestedRegions,
+  statusCounts: report.statusCounts ?? null,
+  qualityFlags: report.qualityFlags?.length ?? null,
+  output: "artifacts/b2-13/seasonal-signal-quality-80-region-audit.json"
+}, null, 2));
+if (report.status !== "complete") process.exitCode = 1;
