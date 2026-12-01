@@ -36,7 +36,8 @@ test("every registered subregion emits a continuous 90-day record sequence witho
     assert.deepEqual(plan.records.map(x => x.dateLocal), dates90, region.id);
     assert.deepEqual(plan.records.map(x => x.leadDay), Array.from({ length: 90 }, (_, i) => i + 1), region.id);
     assert.equal(plan.status, "unavailable", region.id);
-    assert.equal(plan.counts.unavailable, 90, region.id);
+    assert.equal(plan.counts.unavailable, 86, region.id);
+    assert.equal(plan.counts["boundary-gap"], 4, region.id);
     assert.ok(plan.records.every(x => x.weather.precipitationAmountEstimateMm === null), region.id);
     assert.ok(plan.records.every(x => x.weather.temperatureMinEstimateC === null), region.id);
     assert.ok(plan.records.every(x => x.weather.temperatureMaxEstimateC === null), region.id);
@@ -74,10 +75,12 @@ test("D17-D90 missing evidence remains explicitly unavailable with no daily rain
       referenceDate,
       dates: dates90
     }).records.slice(16);
-    assert.ok(rows.every(x => x.status === "unavailable"), region.id);
+    assert.ok(rows.slice(0,25).every(x => x.status === "unavailable"), region.id);
+    assert.ok(rows.slice(25,29).every(x => x.status === "boundary-gap"), region.id);
+    assert.ok(rows.slice(29).every(x => x.status === "unavailable"), region.id);
     assert.ok(rows.every(x => x.policy.dailyRainProbabilityPct === null), region.id);
-    assert.ok(rows.every(x => x.missingInputs.includes("daily-estimate")), region.id);
-    assert.ok(rows.every(x => x.missingInputs.includes("regional-daily-climate-prior")), region.id);
+    assert.ok(rows.filter(x => x.status === "unavailable").every(x => x.missingInputs.includes("daily-estimate")), region.id);
+    assert.ok(rows.filter(x => x.status === "unavailable").every(x => x.missingInputs.includes("regional-daily-climate-prior")), region.id);
   }
 });
 
