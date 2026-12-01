@@ -17,7 +17,7 @@ const regions = registry.countries.flatMap(country =>
     .map(region => ({ countryCode: country.countryCode, ...region }))
 );
 const climateNormalRegionId = regionId =>
-  regionId === "JP-OKI-MIYAKO" ? "JP-OKI-OUTER-ISLANDS" : regionId;
+  regionId === "JP-OKI-OUTER-ISLANDS" ? "JP-OKI-OUTER-ISLANDS" : regionId;
 const referenceDate = "2026-12-01";
 const addDays = (date, offset) => {
   const value = new Date(date + "T12:00:00Z");
@@ -140,7 +140,7 @@ test("all 79 active regions preserve the four-day gap and integrate seasonal sig
 test("the four active Okinawa regions preserve the D42-D45 gap and exclude Yaeyama", () => {
   const okinawa = regions.filter(region => region.id.startsWith("JP-OKI-"));
   assert.equal(okinawa.length, 4);
-  assert.ok(okinawa.some(region => region.id === "JP-OKI-MIYAKO"));
+  assert.ok(okinawa.some(region => region.id === "JP-OKI-OUTER-ISLANDS"));
   assert.ok(!okinawa.some(region => region.id === "JP-OKI-YAEYAMA"));
   for (const region of okinawa) {
     const normals = normalizeStoredEra5RegionDailyNormals(
