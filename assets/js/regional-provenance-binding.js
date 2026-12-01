@@ -17,7 +17,8 @@ const parse = value => {
  */
 export function bindRegionalModelProvenance({
   regionId, requestedModel, regionalFetchStatus, regionalFetchedAt,
-  metadata, auditNow = new Date().toISOString()
+  metadata, providerResponseModelEcho = null, providerIssuedAt = null,
+  auditNow = new Date().toISOString()
 }) {
   const flags = [];
   const policy = MODEL_POLICY[requestedModel];
@@ -31,6 +32,9 @@ export function bindRegionalModelProvenance({
   const availableMs = parse(metadata?.lastRunAvailabilityTime);
   if (metadata?.status !== "available") flags.push("global-model-metadata-unavailable");
   if (metadata?.model !== requestedModel) flags.push("global-metadata-model-mismatch");
+  if (providerResponseModelEcho && providerResponseModelEcho !== requestedModel) {
+    flags.push("provider-response-model-echo-mismatch");
+  }
   if (metadataFetchMs === null) flags.push("global-metadata-fetch-time-missing");
   if (regionalFetchMs === null) flags.push("regional-fetch-time-missing");
   if (initialisedMs === null) flags.push("model-initialisation-time-missing");
@@ -73,10 +77,80 @@ export function bindRegionalModelProvenance({
       modelAvailableAt: metadata?.lastRunAvailabilityTime ?? null,
       metadataUrl: metadata?.metadataUrl ?? null
     },
-    providerResponseModelEcho: null,
-    providerIssuedAt: null,
+    providerResponseModelEcho: providerResponseModelEcho ?? null,
+    providerIssuedAt: providerIssuedAt ?? null,
+    providerFieldCompleteness: {
+      responseModelEcho: providerResponseModelEcho ? "present" : "not-reported",
+      issuedAt: providerIssuedAt ? "present" : "not-reported"
+    },
     freshness,
     publicationEligible: false,
     publicationNote: "Audit-only binding; publication remains disabled pending full gate integration and acceptance."
+  };
+}
+
+
+/**
+ * Bind both model lanes from one actual regional seasonal record.
+ * Only timestamps and provider fields present in the source record are used.
+ */
+export function bindRegionalSeasonalEvidence(record, { auditNow = new Date().toISOString() } = {}) {
+  if (!record || typeof record !== "object" || !record.region?.id) {
+    throw new TypeError("A regional seasonal evidence record is required");
+  }
+  const definitions = [
+    { lane: "weekly", model: "ecmwf_ec46" },
+    { lane: "monthly", model: "ecmwf_seas5" }
+  ];
+  const lanes = definitions.map(({ lane, model }) => {
+    const source = record.sourceEvidence?.[lane] ?? {};
+    const metadata = source.globalModelMetadata ?? null;
+    const fetchedAt = source.fetchedAt ?? record.fetchedAt ?? null;
+    const regionalFetchStatus = fetchedAt ? "success" : "failed";
+    const binding = bindRegionalModelProvenance({
+      regionId: record.region.id,
+      requestedModel: source.requestedModel ?? record.modelId?.[lane] ?? null,
+      regionalFetchStatus,
+      regionalFetchedAt: fetchedAt,
+      metadata,
+      providerResponseModelEcho: source.responseModel ?? null,
+      providerIssuedAt: source.issuedAt ?? null,
+      auditNow
+    });
+    return {
+      regionId: record.region.id,
+      countryCode: record.region.countryCode,
+      lane,
+      regionalStatus: record.status,
+      ...binding
+    };
+  });
+  return {
+    schemaVersion: 1,
+    regionId: record.region.id,
+    regionStatus: record.status,
+    lanes,
+    providerResponseModelEchoPresent: lanes.filter(row => row.providerFieldCompleteness.responseModelEcho === "present").length,
+    providerIssuedAtPresent: lanes.filter(row => row.providerFieldCompleteness.issuedAt === "present").length,
+    modelCycleBoundLanes: lanes.filter(row => row.provenanceStatus === "bound-to-request-and-global-model-cycle").length,
+    publicationEligible: false
+  };
+}
+
+/** Summarize a batch without changing, filtering, or publishing its source rows. */
+export function summarizeRegionalSeasonalProvenance(records, options = {}) {
+  if (!Array.isArray(records)) throw new TypeError("records must be an array");
+  const regionalBindings = records.map(record => bindRegionalSeasonalEvidence(record, options));
+  const lanes = regionalBindings.flatMap(row => row.lanes);
+  return {
+    schemaVersion: 1,
+    regionCount: records.length,
+    sourceLaneCount: lanes.length,
+    modelCycleBoundLanes: lanes.filter(row => row.provenanceStatus === "bound-to-request-and-global-model-cycle").length,
+    reviewRequiredLanes: lanes.filter(row => row.provenanceStatus !== "bound-to-request-and-global-model-cycle").length,
+    providerResponseModelEchoPresent: lanes.filter(row => row.providerFieldCompleteness.responseModelEcho === "present").length,
+    providerIssuedAtPresent: lanes.filter(row => row.providerFieldCompleteness.issuedAt === "present").length,
+    publicationEligible: 0,
+    regions: regionalBindings
   };
 }
