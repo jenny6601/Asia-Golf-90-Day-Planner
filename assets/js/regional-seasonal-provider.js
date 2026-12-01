@@ -64,12 +64,13 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
     }
   };
 
-  const weeklyAvailable = normalized.weeklySignals.some(row =>
-    finite(row.temperatureAnomalyC) || finite(row.wetDayFrequencyAnomalyPp)
-  );
-  const monthlyAvailable = normalized.monthlySignals.some(row =>
-    finite(row.temperatureAnomalyC) || finite(row.wetDayFrequencyAnomalyPp)
-  );
+  const hasUsableSignal = row =>
+    finite(row.temperatureAnomalyC) ||
+    finite(row.wetDayFrequencyAnomalyPp) ||
+    finite(row.precipitationAnomaly) ||
+    finite(row.precipitationEfi);
+  const weeklyAvailable = normalized.weeklySignals.some(hasUsableSignal);
+  const monthlyAvailable = normalized.monthlySignals.some(hasUsableSignal);
   const status = weeklyAvailable && monthlyAvailable ? "complete" :
     weeklyAvailable || monthlyAvailable ? "partial" : "unavailable";
 
