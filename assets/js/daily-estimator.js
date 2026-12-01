@@ -33,7 +33,7 @@ function selectSignal({ leadDay, weeklySignal, monthlySignal }) {
  * @param {number} input.leadDay Forecast lead day, 17..90.
  * @param {object} input.climateNormal Daily calendar-date climate baseline:
  *   highMeanC, lowMeanC, highStdC, lowStdC, wetDayFrequencyPct, sampleYears.
- * @param {object} input.weeklySignal D17-D45 signal, with temperatureAnomalyC
+ * @param {object} input.weeklySignal D17-D41 signal, with temperatureAnomalyC
  *   and/or wetDayFrequencyAnomalyPp.
  * @param {object} input.monthlySignal D46-D90 signal, same normalized units.
  */
@@ -53,8 +53,11 @@ export function estimateRegionalDailyOutlook({
   }
 
   const signal = selectSignal({ leadDay, weeklySignal, monthlySignal });
+  const precipitationAnomalyUnit = String(signal?.precipitationAnomalyUnit ?? "").trim().toLowerCase();
+  const hasMillimetrePrecipitationAnomaly = finite(signal?.precipitationAnomaly) &&
+    ["mm", "millimeter", "millimeters", "millimetre", "millimetres"].includes(precipitationAnomalyUnit);
   const hasSignal = !!signal && (finite(signal.temperatureAnomalyC) ||
-    finite(signal.wetDayFrequencyAnomalyPp) || finite(signal.precipitationAnomaly) ||
+    finite(signal.wetDayFrequencyAnomalyPp) || hasMillimetrePrecipitationAnomaly ||
     finite(signal.precipitationEfi));
   const highBase = finite(climateNormal.highMeanC) ? climateNormal.highMeanC : null;
   const lowBase = finite(climateNormal.lowMeanC) ? climateNormal.lowMeanC : null;
@@ -71,7 +74,7 @@ export function estimateRegionalDailyOutlook({
   // EFI and period precipitation anomalies support qualitative tendency only.
   // They are not converted into daily rainfall amounts or daily probabilities.
   const efi = finite(signal?.precipitationEfi) ? signal.precipitationEfi : null;
-  const precipitationAnomaly = finite(signal?.precipitationAnomaly) ? signal.precipitationAnomaly : null;
+  const precipitationAnomaly = hasMillimetrePrecipitationAnomaly ? signal.precipitationAnomaly : null;
   const precipitationTendency = efi !== null
     ? (efi >= 0.5 ? "偏濕" : efi <= -0.5 ? "偏乾" : "接近正常")
     : precipitationAnomaly !== null
