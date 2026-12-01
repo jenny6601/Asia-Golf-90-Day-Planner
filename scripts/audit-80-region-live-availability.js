@@ -140,28 +140,34 @@ function summarizeRegion(result) {
 }
 async function fetchModelMetadata(model) {
   const url = "https://api.open-meteo.com/data/" + model + "/static/meta.json";
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return {
-      model, status: "unavailable", httpStatus: response.status,
-      fetchedAt: new Date().toISOString()
-    };
-    const payload = await response.json();
-    const iso = value => Number.isFinite(value) ? new Date(value * 1000).toISOString() : null;
-    return {
-      model, status: "available", fetchedAt: new Date().toISOString(),
-      lastRunInitialisationTime: iso(payload.last_run_initialisation_time),
-      lastRunModificationTime: iso(payload.last_run_modification_time),
-      lastRunAvailabilityTime: iso(payload.last_run_availability_time),
-      updateIntervalSeconds: payload.update_interval_seconds ?? null,
-      temporalResolutionSeconds: payload.temporal_resolution_seconds ?? null
-    };
-  } catch (error) {
-    return {
-      model, status: "unavailable", fetchedAt: new Date().toISOString(),
-      error: error instanceof Error ? error.message : String(error)
-    };
+  let lastFailure = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        lastFailure = { httpStatus: response.status };
+        if (response.status !== 429 && response.status < 500) break;
+      } else {
+        const payload = await response.json();
+        const iso = value => Number.isFinite(value) ? new Date(value * 1000).toISOString() : null;
+        return {
+          model, status: "available", attempts: attempt, fetchedAt: new Date().toISOString(),
+          lastRunInitialisationTime: iso(payload.last_run_initialisation_time),
+          lastRunModificationTime: iso(payload.last_run_modification_time),
+          lastRunAvailabilityTime: iso(payload.last_run_availability_time),
+          updateIntervalSeconds: payload.update_interval_seconds ?? null,
+          temporalResolutionSeconds: payload.temporal_resolution_seconds ?? null
+        };
+      }
+    } catch (error) {
+      lastFailure = { error: error instanceof Error ? error.message : String(error) };
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 1500));
   }
+  return {
+    model, status: "unavailable", attempts: 3, fetchedAt: new Date().toISOString(),
+    ...(lastFailure ?? {})
+  };
 }
 function summarize(rows) {
   const count = predicate => rows.filter(predicate).length;
