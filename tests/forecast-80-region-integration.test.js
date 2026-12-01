@@ -49,8 +49,8 @@ const seasonal = normalizeOpenMeteoSeasonalPayload({
 test("seasonal test fixtures normalize into distinct EC46 weekly and SEAS5 monthly signals", () => {
   assert.equal(seasonal.weeklySignals.length, 1);
   assert.equal(seasonal.monthlySignals.length, longMonths.length);
-  assert.equal(seasonal.weeklySignals[0].sourceEvidence.modelFamily, "ECMWF-EC46");
-  assert.equal(seasonal.monthlySignals[0].sourceEvidence.modelFamily, "ECMWF-SEAS5");
+  assert.equal(seasonal.weeklySignals[0].modelFamily, "ECMWF-EC46");
+  assert.equal(seasonal.monthlySignals[0].modelFamily, "ECMWF-SEAS5");
   assert.equal(seasonal.weeklySignals[0].temperatureAnomalyC, 0.8);
   assert.equal(seasonal.monthlySignals[0].temperatureAnomalyC, -0.4);
   assert.equal(seasonal.weeklySignals[0].precipitationAnomaly, 12);
@@ -101,7 +101,7 @@ test("all 80 regions × 74 long-range dates integrate stored ERA5 normals and th
     for (const row of weeklyRows) {
       assert.equal(row.status, "available", region.id + " " + row.dateLocal);
       assert.equal(row.dailyEstimateOrigin, "regional-daily-estimator-v1");
-      assert.equal(row.evidence.weeklySignal.sourceEvidence.modelFamily, "ECMWF-EC46");
+      assert.equal(row.evidence.weeklySignal.modelFamily, "ECMWF-EC46");
       assert.equal(row.evidence.monthlySignal, null);
       assert.equal(row.weather.temperatureMaxEstimateC,
         Math.round((row.evidence.climateNormal.highMeanC + 0.8) * 10) / 10);
@@ -111,7 +111,7 @@ test("all 80 regions × 74 long-range dates integrate stored ERA5 normals and th
       assert.equal(row.status, "available", region.id + " " + row.dateLocal);
       assert.equal(row.dailyEstimateOrigin, "regional-daily-estimator-v1");
       assert.equal(row.evidence.weeklySignal, null);
-      assert.equal(row.evidence.monthlySignal.sourceEvidence.modelFamily, "ECMWF-SEAS5");
+      assert.equal(row.evidence.monthlySignal.modelFamily, "ECMWF-SEAS5");
       assert.equal(row.weather.temperatureMaxEstimateC,
         Math.round((row.evidence.climateNormal.highMeanC - 0.4) * 10) / 10);
       assert.equal(row.confidenceByVariable.temperature, "very-low");
