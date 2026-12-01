@@ -7,6 +7,7 @@ const ENDPOINT = "https://seasonal-api.open-meteo.com/v1/seasonal";
 const VARIABLES = ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "snowfall_sum"];
 const COUNTRIES = ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"];
 const finite = Number.isFinite;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function localDate(timezone) {
   return new Intl.DateTimeFormat("en-CA", {
@@ -33,6 +34,43 @@ function summarize(values) {
     max: Math.max(...xs)
   };
 }
+function memberSeries(section, variable) {
+  const candidates = Object.keys(section || {}).filter(key =>
+    key === variable || new RegExp("^" + variable + "_member\\d{2}$").test(key)
+  );
+  return candidates
+    .sort((a, b) => {
+      if (a === variable) return -1;
+      if (b === variable) return 1;
+      return Number(a.match(/_member(\\d{2})$/)?.[1]) - Number(b.match(/_member(\\d{2})$/)?.[1]);
+    })
+    .map(key => ({ key, values: section[key] }))
+    .filter(item => Array.isArray(item.values));
+}
+async function requestJson(url) {
+  let lastError;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (response.status === 429 || response.status >= 500) {
+        const retryAfter = Number(response.headers.get("retry-after"));
+        const wait = Number.isFinite(retryAfter) && retryAfter > 0
+          ? retryAfter * 1000
+          : Math.min(30000, 3000 * (attempt + 1));
+        lastError = new Error("Seasonal API HTTP " + response.status);
+        if (attempt < 5) { await sleep(wait); continue; }
+        throw lastError;
+      }
+      if (!response.ok) throw new Error("Seasonal API HTTP " + response.status);
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      if (attempt < 5 && !String(error).includes("HTTP 4")) await sleep(Math.min(30000, 3000 * (attempt + 1)));
+      else if (attempt < 5) throw error;
+    }
+  }
+  throw lastError || new Error("Seasonal API request failed");
+}
 async function fetchRegion(region) {
   const point = region.candidateCoordinates;
   const timezone = point?.timezone;
@@ -50,36 +88,37 @@ async function fetchRegion(region) {
     precipitation_unit: "mm",
     temperature_unit: "celsius"
   });
-  const response = await fetch(ENDPOINT + "?" + params);
-  if (!response.ok) throw new Error("Seasonal API HTTP " + response.status);
-  const payload = await response.json();
-  const dates = payload.daily?.time || [];
+  const payload = await requestJson(ENDPOINT + "?" + params);
+  const daily = payload.daily || {};
+  const dates = daily.time || [];
   if (!dates.length) throw new Error("No daily time axis");
+  const seriesByVariable = Object.fromEntries(VARIABLES.map(variable => [variable, memberSeries(daily, variable)]));
   const leadRows = dates.map((date, index) => {
     const lead = Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(today + "T12:00:00Z")) / 86400000) + 1;
     if (lead < 46 || lead > 90) return null;
     const fields = {};
     for (const variable of VARIABLES) {
-      const value = payload.daily?.[variable];
-      const shape = Array.isArray(value) && Array.isArray(value[0]) ? "member-matrix"
-        : Array.isArray(value) ? "single-series" : typeof value;
-      const members = shape === "member-matrix"
-        ? value.map(row => finite(row?.[index]) ? row[index] : null)
-        : shape === "single-series" ? [finite(value[index]) ? value[index] : null] : [];
+      const series = seriesByVariable[variable];
+      const values = series.map(member => {
+        if (Array.isArray(member.values[0])) return finite(member.values[0]?.[index]) ? member.values[0][index] : null;
+        return finite(member.values[index]) ? member.values[index] : null;
+      });
       fields[variable] = {
-        shape,
-        memberCount: members.filter(finite).length,
-        ...summarize(members)
+        memberCount: values.filter(finite).length,
+        ...summarize(values)
       };
     }
     return { date, lead, fields };
   }).filter(Boolean);
   const shapeSummary = {};
   for (const variable of VARIABLES) {
+    const counts = leadRows.map(row => row.fields[variable].count);
     shapeSummary[variable] = {
-      responseShape: leadRows[0]?.fields?.[variable]?.shape || "missing",
-      minMembersPerDay: leadRows.length ? Math.min(...leadRows.map(x => x.fields[variable].count)) : 0,
-      maxMembersPerDay: leadRows.length ? Math.max(...leadRows.map(x => x.fields[variable].count)) : 0
+      responseSeriesCount: seriesByVariable[variable].length,
+      firstMemberKey: seriesByVariable[variable][0]?.key || null,
+      lastMemberKey: seriesByVariable[variable].at(-1)?.key || null,
+      minMembersPerDay: counts.length ? Math.min(...counts) : 0,
+      maxMembersPerDay: counts.length ? Math.max(...counts) : 0
     };
   }
   return {
@@ -103,14 +142,20 @@ const pilot = COUNTRIES.map(code => {
   if (!region) throw new Error("No eligible pilot region for " + code);
   return region;
 });
-const results = await Promise.all(pilot.map(async region => {
-  try { return await fetchRegion(region); }
-  catch (error) { return { countryCode: region.countryCode, subregionId: region.id, error: String(error) }; }
-}));
+const results = [];
+for (const region of pilot) {
+  try {
+    results.push(await fetchRegion(region));
+  } catch (error) {
+    results.push({ countryCode: region.countryCode, subregionId: region.id, error: String(error) });
+  }
+  // Keep requests serial and give the public endpoint time to recover from throttling.
+  await sleep(2500);
+}
 const failures = results.filter(x => x.error);
 const successful = results.filter(x => !x.error);
 const report = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   generatedAt: new Date().toISOString(),
   purpose: "Read-only live SEAS5 daily ensemble-member availability pilot; not a hindcast",
   horizon: "D46-D90",
