@@ -114,7 +114,7 @@ test("normalized evidence can feed the D17-D90 orchestrator without reinterpreta
   });
   const record = plan.records[0];
   assert.equal(record.leadDay, 17);
-  assert.equal(record.status, "partial");
+  assert.equal(record.status, "available");
   assert.equal(record.weather.temperatureMaxEstimateC, 24);
   assert.equal(record.weather.wetDayFrequencyEstimatePct, 38);
   assert.equal(record.weather.precipitationAmountEstimateMm, null);
