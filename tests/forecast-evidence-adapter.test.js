@@ -233,3 +233,22 @@ test("stored ERA5 adapter fails closed for missing region, wrong model or incomp
   assert.throws(() => normalizeStoredEra5RegionDailyNormals({ ...storedEra5Normals, model: "ERA5-Land" }, "JP-OKI-MAIN-NORTH", ["2027-01-01"]));
   assert.throws(() => normalizeStoredEra5RegionDailyNormals(storedEra5Normals, "JP-OKI-MAIN-NORTH", ["2027-02-30"]));
 });
+
+test("normalized EC46 weekly evidence retains the documented seven-day period-end derivation", () => {
+  const result = normalizeOpenMeteoSeasonalPayload({
+    model: "ecmwf_seasonal_seamless",
+    weekly_units: { temperature_2m_anomaly: "°C" },
+    weekly: {
+      time: ["2026-12-14"],
+      validTo: ["2026-12-20"],
+      periodEndDerivation: "open-meteo-documented-weekly-7-day-axis",
+      temperature_2m_anomaly: [0.6]
+    }
+  });
+  assert.equal(result.weeklySignals.length, 1);
+  assert.equal(result.weeklySignals[0].validFrom, "2026-12-14");
+  assert.equal(result.weeklySignals[0].validTo, "2026-12-20");
+  assert.equal(result.weeklySignals[0].sourceEvidence.validToDerivation,
+    "open-meteo-documented-weekly-7-day-axis");
+  assert.equal(result.weeklySignals[0].modelFamily, "ECMWF-EC46");
+});
