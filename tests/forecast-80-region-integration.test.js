@@ -12,8 +12,12 @@ const normalsDataset = JSON.parse(readFileSync(
   new URL("../public/data/long-range/era5-1991-2020-normals.json", import.meta.url), "utf8"
 ));
 const regions = registry.countries.flatMap(country =>
-  country.subregions.map(region => ({ countryCode: country.countryCode, ...region }))
+  country.subregions
+    .filter(region => region.forecastExcluded !== true)
+    .map(region => ({ countryCode: country.countryCode, ...region }))
 );
+const climateNormalRegionId = regionId =>
+  regionId === "JP-OKI-MIYAKO" ? "JP-OKI-OUTER-ISLANDS" : regionId;
 const referenceDate = "2026-12-01";
 const addDays = (date, offset) => {
   const value = new Date(date + "T12:00:00Z");
@@ -58,18 +62,18 @@ test("seasonal test fixtures normalize into distinct EC46 weekly and SEAS5 month
   assert.equal(seasonal.quality.weeklyRejectedMissingValidTo, 0);
 });
 
-test("all 80 regions preserve the four-day gap and integrate seasonal signals on 70 long-range dates", () => {
-  assert.equal(regions.length, 80);
+test("all 79 active regions preserve the four-day gap and integrate seasonal signals on 70 long-range dates", () => {
+  assert.equal(regions.length, 79);
   assert.deepEqual(registry.countries.map(row => row.countryCode).sort(), [...FORECAST_COUNTRIES].sort());
   let totalLongRangeRows = 0;
 
   for (const region of regions) {
     const timezone = region.candidateCoordinates.timezone;
     const climateNormals = normalizeStoredEra5RegionDailyNormals(
-      normalsDataset, region.id, dates90.slice(16)
+      normalsDataset, climateNormalRegionId(region.id), dates90.slice(16)
     );
     assert.equal(climateNormals.length, 74, region.id);
-    assert.ok(climateNormals.every(row => row.sourceEvidence.regionId === region.id), region.id);
+    assert.ok(climateNormals.every(row => row.sourceEvidence.regionId === climateNormalRegionId(region.id)), region.id);
     assert.ok(climateNormals.every(row => row.highStdC === null && row.lowStdC === null), region.id);
 
     const plan = buildForecastPlan({
@@ -130,15 +134,17 @@ test("all 80 regions preserve the four-day gap and integrate seasonal signals on
     totalLongRangeRows += longRows.length;
   }
 
-  assert.equal(totalLongRangeRows, 5920);
+  assert.equal(totalLongRangeRows, 5846);
 });
 
-test("all five Okinawa subregions preserve the D42-D45 gap", () => {
+test("the four active Okinawa regions preserve the D42-D45 gap and exclude Yaeyama", () => {
   const okinawa = regions.filter(region => region.id.startsWith("JP-OKI-"));
-  assert.equal(okinawa.length, 5);
+  assert.equal(okinawa.length, 4);
+  assert.ok(okinawa.some(region => region.id === "JP-OKI-MIYAKO"));
+  assert.ok(!okinawa.some(region => region.id === "JP-OKI-YAEYAMA"));
   for (const region of okinawa) {
     const normals = normalizeStoredEra5RegionDailyNormals(
-      normalsDataset, region.id, dates90.slice(16)
+      normalsDataset, climateNormalRegionId(region.id), dates90.slice(16)
     );
     const plan = buildForecastPlan({
       countryCode: "JP",
