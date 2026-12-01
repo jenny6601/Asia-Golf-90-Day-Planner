@@ -71,6 +71,17 @@ async function main() {
     if (!previous?.generatedAt || !previous?.forecast?.regionPlans) return null;
     const ageHours = (Date.now() - Date.parse(previous.generatedAt)) / 3600000;
     if (!Number.isFinite(ageHours) || ageHours < 0 || ageHours > 48) return null;
+    const summarizeLastKnownGoodLanes = results => Object.fromEntries(["weekly", "monthly"].map(lane => {
+      const rows = results.map(row => row.laneStatus?.[lane] ?? {});
+      return [lane, {
+        model: lane === "weekly" ? "ecmwf_ec46" : "ecmwf_seas5",
+        requestSucceeded: rows.filter(row => row.requestStatus === "last-known-good").length,
+        requestFailed: 0,
+        dataAvailable: rows.filter(row => row.dataStatus === "available").length,
+        noUsableSignals: rows.filter(row => row.dataStatus === "unavailable").length,
+        signalCount: rows.reduce((sum, row) => sum + (Number.isInteger(row.signalCount) ? row.signalCount : 0), 0)
+      }];
+    }));
     const storedSeasonalRegions = previous.seasonalEvidence?.regions;
     if (Array.isArray(storedSeasonalRegions) && storedSeasonalRegions.length >= 79) {
       const storedById = new Map(storedSeasonalRegions.map(row => [row.regionId, row]));
@@ -114,8 +125,8 @@ async function main() {
           requestedRegions: 79,
           regionalRequestsStarted: false,
           counts: { complete: 79, partial: 0, unavailable: 0 },
-          laneSummary: previous.seasonalBundle?.laneSummary ?? null,
-          provenanceSummary: previous.seasonalBundle?.provenanceSummary ?? null,
+          laneSummary: summarizeLastKnownGoodLanes(regionResults),
+          provenanceSummary: null,
           results: regionResults
         };
       }
@@ -181,8 +192,8 @@ async function main() {
       requestedRegions: 79,
       regionalRequestsStarted: false,
       counts: { complete: 79, partial: 0, unavailable: 0 },
-      laneSummary: previous.seasonalBundle?.laneSummary ?? null,
-      provenanceSummary: previous.seasonalBundle?.provenanceSummary ?? null,
+      laneSummary: summarizeLastKnownGoodLanes(regionResults),
+      provenanceSummary: null,
       results: regionResults
     };
   };
