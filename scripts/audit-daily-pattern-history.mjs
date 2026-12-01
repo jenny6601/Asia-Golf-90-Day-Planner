@@ -134,7 +134,7 @@ const report = {
 const outDir = path.join(root, "artifacts/daily-pattern-history-audit");
 await fs.mkdir(outDir, { recursive: true });
 const outPath = path.join(outDir, "report.json");
-await fs.writeFile(outPath, JSON.stringify(report, null, 2) + "\\n");
+await fs.writeFile(outPath, JSON.stringify(report, null, 2) + "\n);
 console.log(JSON.stringify({
   auditType: report.auditType,
   source: report.source,
