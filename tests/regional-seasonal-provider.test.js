@@ -32,16 +32,21 @@ const payload = {
 
 test("regional seasonal adapter validates and normalizes one approved subregion", async () => {
   const region = regions.find(row => row.id === "JP-OKI-MAIN-NORTH");
-  const result = await fetchRegionalSeasonalEvidence(region, async () => ({
-    ok: true, json: async () => payload
-  }));
+  const result = await fetchRegionalSeasonalEvidence(region, async url => {
+    const model = new URL(url).searchParams.get("models");
+    return { ok: true, json: async () => model === "ecmwf_ec46"
+      ? { ...payload, model, monthly: undefined }
+      : { ...payload, model, weekly: undefined } };
+  });
   assert.equal(result.region.id, "JP-OKI-MAIN-NORTH");
   assert.equal(result.status, "complete");
   assert.equal(result.weeklySignals.length, 2);
   assert.equal(result.monthlySignals.length, 2);
   assert.equal(result.weeklySignals[0].validTo, "2026-12-13");
   assert.equal(result.weeklySignals[0].modelFamily, "ECMWF-EC46");
+  assert.equal(result.modelId.weekly, "ecmwf_ec46");
   assert.equal(result.monthlySignals[0].modelFamily, "ECMWF-SEAS5");
+  assert.equal(result.modelId.monthly, "ecmwf_seas5");
   assert.equal(result.activation.productionEnabled, false);
 });
 
