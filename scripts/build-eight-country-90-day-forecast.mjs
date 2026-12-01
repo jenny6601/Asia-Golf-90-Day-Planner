@@ -206,7 +206,9 @@ async function main() {
     },
     shortRangeCoverage,
     countrySummary,
-    forecast
+    leadDayCoverage,
+    countrySummary,
+    forecast: compactForecast
   };
 
   await mkdir(dirname(OUTPUT), { recursive: true });
@@ -217,7 +219,8 @@ async function main() {
     generatedAt: output.generatedAt,
     regionCount: forecast.regionCount,
     expectedDailyRecords: forecast.expectedDailyRecords,
-    recordCounts: forecast.counts,\n    leadDayCoverage,
+    recordCounts: forecast.counts,
+    leadDayCoverage,
     seasonalBundleStatus: seasonalBundle.status,
     seasonalLaneSummary: seasonalBundle.laneSummary,
     freshShortRangeRegions: Object.values(shortRangeCoverage).filter(row => row.status === "available").length,
