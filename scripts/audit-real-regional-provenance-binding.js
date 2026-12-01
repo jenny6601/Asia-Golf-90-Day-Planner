@@ -153,7 +153,7 @@ try {
 await mkdir(new URL("../artifacts/b2-13/", import.meta.url), { recursive: true });
 await writeFile(
   new URL("../artifacts/b2-13/real-regional-provenance-binding-2026-12-01.json", import.meta.url),
-  JSON.stringify(report, null, 2) + "\\n"
+  JSON.stringify(report, null, 2) + "\n"
 );
 console.log(JSON.stringify({
   auditId: report.auditId,
