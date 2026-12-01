@@ -82,3 +82,67 @@ test("D17-D90 missing evidence remains explicitly unavailable with no daily rain
     assert.ok(rows.every(x => x.missingInputs.includes("regional-daily-climate-prior")), region.id);
   }
 });
+
+
+test("all 80 regions generate D17-D90 daily estimates from matched daily normals and horizon signals", () => {
+  const climateNormals = dates90.map(date => ({
+    date, highMeanC: 25, lowMeanC: 18, highStdC: 2, lowStdC: 1.8,
+    wetDayFrequencyPct: 42, sampleYears: 20
+  }));
+  const weeklySignals = [{
+    validFrom: dates90[16], validTo: dates90[44],
+    temperatureAnomalyC: 1.1, wetDayFrequencyAnomalyPp: 6
+  }];
+  const monthKeys = [...new Set(dates90.slice(45).map(date => date.slice(0, 7)))];
+  const monthlySignals = monthKeys.map(month => ({
+    month, temperatureAnomalyC: -0.6, wetDayFrequencyAnomalyPp: -4
+  }));
+
+  for (const region of subregions) {
+    const plan = buildForecastPlan({
+      countryCode: region.countryCode,
+      subregionId: region.id,
+      timezone: "Asia/Tokyo",
+      referenceDate,
+      dates: dates90,
+      climateNormals,
+      weeklySignals,
+      monthlySignals
+    });
+    const longRows = plan.records.slice(16);
+    assert.equal(longRows.length, 74, region.id);
+    assert.ok(longRows.every(row => row.status === "available"), region.id);
+    assert.ok(longRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
+    assert.ok(longRows.every(row => row.weather.temperatureMinEstimateC === 19.1), region.id);
+    assert.ok(longRows.every(row => row.weather.temperatureMaxEstimateC === 26.1), region.id);
+    assert.ok(longRows.every(row => row.weather.dailyRainProbabilityPct === undefined), region.id);
+    assert.ok(longRows.every(row => row.weather.precipitationAmountEstimateMm === null), region.id);
+    assert.ok(longRows.every(row => row.policy.dailyRainProbabilityPct === null), region.id);
+  }
+});
+
+test("baseline-only daily estimates remain partial and cannot borrow the wrong horizon signal", () => {
+  const d17 = dates90[16];
+  const d46 = dates90[45];
+  const climateNormals = [
+    { date: d17, highMeanC: 25, lowMeanC: 18, wetDayFrequencyPct: 42 },
+    { date: d46, highMeanC: 25, lowMeanC: 18, wetDayFrequencyPct: 42 }
+  ];
+  const plan = buildForecastPlan({
+    countryCode: "JP",
+    subregionId: "JP-OKI-MAIN-NORTH",
+    timezone: "Asia/Tokyo",
+    referenceDate,
+    dates: [d17, d46],
+    climateNormals,
+    weeklySignals: [{
+      validFrom: d17, validTo: d17,
+      temperatureAnomalyC: 1, wetDayFrequencyAnomalyPp: 5
+    }]
+  });
+  assert.equal(plan.records[0].status, "available");
+  assert.equal(plan.records[1].status, "partial");
+  assert.ok(plan.records[1].missingInputs.includes("monthly-seasonal-signal"));
+  assert.equal(plan.records[1].weather.temperatureMaxEstimateC, 25);
+  assert.equal(plan.records[1].weather.precipitationAmountEstimateMm, null);
+});
