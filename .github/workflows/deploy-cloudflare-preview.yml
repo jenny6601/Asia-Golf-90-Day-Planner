@@ -28,6 +28,8 @@ on:
       - "scripts/audit-focused-monthly-anomalies.js"
       - ".github/workflows/b2-13-9-region-registry-acceptance.yml"
       - "scripts/audit-80-region-registry-acceptance.js"
+      - ".github/workflows/b2-13-10-live-availability-audit.yml"
+      - "scripts/audit-80-region-live-availability.js"
   workflow_dispatch:
 
 permissions:
