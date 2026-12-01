@@ -205,7 +205,6 @@ async function main() {
       regions: seasonalByRegion
     },
     shortRangeCoverage,
-    countrySummary,
     leadDayCoverage,
     countrySummary,
     forecast: compactForecast
