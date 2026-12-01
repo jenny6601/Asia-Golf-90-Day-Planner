@@ -45,16 +45,22 @@ jobs:
           path = Path("data/era5-land-eight-country-1991-2020/production-request-manifest.json")
           data = json.loads(path.read_text(encoding="utf-8"))
           assert data["dataset"] == "reanalysis-era5-land"
-          assert data["pointCount"] == 80
+          assert data["configuredPointCount"] == 80
+          assert data["pointCount"] == 79
+          assert data["excludedPointCount"] == 1
+          assert data["excludedSubregionIds"] == ["JP-OKI-YAEYAMA"]
           assert data["pendingSubregionCount"] == 0
-          assert data["requestCount"] == 240
+          assert data["requestCount"] == 237
+          assert all(row["subregionId"] != "JP-OKI-YAEYAMA" for row in data["requests"])
           assert all(row["status"] == "prepared-not-submitted" for row in data["requests"])
           assert data["activation"]["downloadPerformed"] is False
           assert data["activation"]["climateBaselineEnabled"] is False
           assert data["activation"]["forecastEnabled"] is False
           print(json.dumps({
               "dataset": data["dataset"],
-              "regions": data["pointCount"],
+              "configuredRegions": data["configuredPointCount"],
+              "activeRegions": data["pointCount"],
+              "excludedRegions": data["excludedSubregionIds"],
               "requests": data["requestCount"],
               "referencePeriod": data["referencePeriod"],
               "downloadPerformed": False,
