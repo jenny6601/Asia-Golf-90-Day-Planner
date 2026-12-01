@@ -153,3 +153,33 @@ export function resolveRegionalLaneUpdate({
     reason: order.reason
   };
 }
+
+
+/**
+ * B2.13.23 deterministic batch replay for independent region/model lanes.
+ * Returns a new record map; never mutates the supplied snapshot.
+ * Intended for audit/simulation until separately approved for integration.
+ */
+export function applyRegionalLaneBatch({ currentRecords = {}, updates = [] }) {
+  const nextRecords = { ...currentRecords };
+  const results = [];
+  for (const update of updates) {
+    const regionId = typeof update?.regionId === "string" ? update.regionId.trim() : "";
+    const model = typeof update?.model === "string" ? update.model.trim() : "";
+    if (!regionId || !model) {
+      results.push({ decision: "hold", publishEligible: false, retainCurrent: false, reason: "region-or-model-key-missing" });
+      continue;
+    }
+    const key = regionId + "::" + model;
+    const currentRecord = nextRecords[key] ?? null;
+    const result = resolveRegionalLaneUpdate({
+      requestStatus: update.requestStatus,
+      sourceAssessment: update.sourceAssessment,
+      currentRecord,
+      incomingRecord: update.incomingRecord
+    });
+    if (result.decision === "publish") nextRecords[key] = { ...update.incomingRecord };
+    results.push({ regionId, model, key, ...result });
+  }
+  return { records: nextRecords, results };
+}
