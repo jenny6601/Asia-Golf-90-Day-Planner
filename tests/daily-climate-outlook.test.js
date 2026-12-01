@@ -210,7 +210,7 @@ test("D17-D45 evidence score distinguishes weekly-plus-monthly evidence from D46
  const baseline=history("2026-12-12",{sampleYears:30,rainSampleYears:30,temperatureSampleYears:30});
  const payload={
   weekly:{
-   time:["2026-12-14"],precipitation_mean:[100],precipitation_anomaly:[20],
+   time:["2026-12-12"],precipitation_mean:[100],precipitation_anomaly:[20],
    precipitation_efi:[0.5],precipitation_anomaly_gt0:[65],
    temperature_2m_anomaly:[0.8],wind_speed_10m_mean:[4]
   },
