@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "snapshots": [
+    {
+      "issueDateUTC": "2026-12-01",
+      "fileName": "2026-12-01.json.gz",
+      "generatedAt": "2026-12-01T01:29:55.683Z",
+      "sha256": "2ba216dfa3f59944adbb17e060aba3bbece21e162992f970814aeea98360fd82",
+      "regionCount": 80,
+      "recordCount": 5920
+    }
+  ],
+  "latest": {
+    "issueDateUTC": "2026-12-01",
+    "fileName": "2026-12-01.json.gz",
+    "generatedAt": "2026-12-01T01:29:55.683Z",
+    "sha256": "2ba216dfa3f59944adbb17e060aba3bbece21e162992f970814aeea98360fd82",
+    "regionCount": 80,
+    "recordCount": 5920
+  },
+  "updatedAt": "2026-12-01T01:29:56.985Z"
+}
