@@ -159,3 +159,119 @@ export function summarizeRegionalSeasonalProvenance(records, options = {}) {
     regions: regionalBindings
   };
 }
+
+
+
+/**
+ * Validate a Seasonal Forecast API response against the documented request
+ * contract. The API schema does not promise response.model or issuedAt;
+ * requested model + exact request URL + lane-specific response shape + the
+ * matching global model metadata are retained as separate evidence.
+ * This is audit-only and never enables publication.
+ */
+export function assessSeasonalRequestContract({
+  regionId, requestedModel, requestUrl, requestStartedAt, fetchedAt,
+  httpStatus, responsePayload, metadata, auditNow = new Date().toISOString()
+}) {
+  const allowed = {
+    ecmwf_ec46: { section: "weekly", signalFields: [
+      "temperature_2m_anomaly", "precipitation_anomaly", "precipitation_efi"
+    ] },
+    ecmwf_seas5: { section: "monthly", signalFields: [
+      "temperature_2m_anomaly", "precipitation_anomaly"
+    ] }
+  };
+  const flags = [];
+  const policy = MODEL_POLICY[requestedModel];
+  const contract = allowed[requestedModel];
+  let parsedUrl = null;
+  try { parsedUrl = new URL(requestUrl); } catch { flags.push("request-url-invalid"); }
+  if (!policy || !contract) flags.push("unsupported-requested-model");
+  if (parsedUrl && parsedUrl.searchParams.get("models") !== requestedModel) {
+    flags.push("request-model-parameter-mismatch");
+  }
+  const parseTime = value => typeof value === "string" && Number.isFinite(Date.parse(value))
+    ? Date.parse(value) : null;
+  const startedMs = parseTime(requestStartedAt);
+  const fetchedMs = parseTime(fetchedAt);
+  if (startedMs === null) flags.push("request-start-time-invalid");
+  if (fetchedMs === null) flags.push("response-fetch-time-invalid");
+  if (startedMs !== null && fetchedMs !== null && fetchedMs < startedMs) {
+    flags.push("response-fetch-before-request-start");
+  }
+  if (httpStatus !== 200) flags.push("http-response-not-200");
+  if (!responsePayload || typeof responsePayload !== "object" || Array.isArray(responsePayload)) {
+    flags.push("response-payload-invalid");
+  }
+  const section = contract ? responsePayload?.[contract.section] : null;
+  const times = Array.isArray(section?.time) ? section.time : [];
+  if (!times.length || times.some(value => typeof value !== "string" ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)))) {
+    flags.push("lane-time-axis-invalid");
+  }
+  const numericSignalFields = contract ? contract.signalFields.filter(key =>
+    Array.isArray(section?.[key]) && section[key].length === times.length &&
+    section[key].some(value => typeof value === "number" && Number.isFinite(value))
+  ) : [];
+  if (!numericSignalFields.length) flags.push("lane-signal-fields-missing");
+  const explicitResponseModel = typeof responsePayload?.model === "string"
+    ? responsePayload.model : null;
+  if (explicitResponseModel && explicitResponseModel !== requestedModel) {
+    flags.push("explicit-response-model-mismatch");
+  }
+  if (metadata?.status !== "available") flags.push("global-model-metadata-unavailable");
+  if (metadata?.model !== requestedModel) flags.push("global-metadata-model-mismatch");
+  const freshness = policy && metadata?.model === requestedModel
+    ? assessSourceFreshness({
+        requestedModel, expectedModel: requestedModel,
+        modelInitialisedAt: metadata.lastRunInitialisationTime,
+        modelModifiedAt: metadata.lastRunModificationTime,
+        fetchedAt: metadata.fetchedAt,
+        updateIntervalSeconds: policy.updateIntervalSeconds,
+        graceSeconds: policy.graceSeconds,
+        now: auditNow
+      }) : null;
+  if (!freshness || freshness.status !== "fresh") flags.push("global-model-cycle-not-fresh");
+  const metadataFetchedMs = parseTime(metadata?.fetchedAt);
+  if (metadataFetchedMs === null) flags.push("global-metadata-fetch-time-invalid");
+  if (metadataFetchedMs !== null && startedMs !== null && metadataFetchedMs > startedMs) {
+    flags.push("global-metadata-not-fetched-before-regional-request");
+  }
+  const valid = flags.length === 0;
+  return {
+    schemaVersion: 1,
+    regionId: regionId ?? null,
+    requestedModel: requestedModel ?? null,
+    lane: contract?.section ?? null,
+    contractStatus: valid ? "request-and-model-cycle-verified" : "review-required",
+    flags,
+    request: {
+      url: requestUrl ?? null,
+      modelParameter: parsedUrl?.searchParams.get("models") ?? null,
+      startedAt: requestStartedAt ?? null,
+      httpStatus: Number.isInteger(httpStatus) ? httpStatus : null,
+      fetchedAt: fetchedAt ?? null
+    },
+    response: {
+      payloadSchemaValid: !flags.includes("response-payload-invalid") &&
+        !flags.includes("lane-time-axis-invalid") && !flags.includes("lane-signal-fields-missing"),
+      timeCount: times.length,
+      numericSignalFields,
+      responseModelEcho: explicitResponseModel,
+      responseModelEchoRequiredByApiSchema: false,
+      providerIssuedAt: null,
+      providerIssuedAtRequiredByApiSchema: false,
+      generationTimeMs: Number.isFinite(responsePayload?.generationtime_ms)
+        ? responsePayload.generationtime_ms : null
+    },
+    globalModelEvidence: {
+      model: metadata?.model ?? null,
+      metadataFetchedAt: metadata?.fetchedAt ?? null,
+      modelInitialisedAt: metadata?.lastRunInitialisationTime ?? null,
+      modelModifiedAt: metadata?.lastRunModificationTime ?? null,
+      modelAvailableAt: metadata?.lastRunAvailabilityTime ?? null,
+      freshness
+    },
+    publicationEligible: false
+  };
+}
