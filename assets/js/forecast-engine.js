@@ -40,7 +40,8 @@ const signalForDate = (input, date, kind) => {
   return matching.length ? matching[matching.length - 1] : null;
 };
 const hasNumericSignal = value => !!value && (
-  finite(value.temperatureAnomalyC) || finite(value.wetDayFrequencyAnomalyPp)
+  finite(value.temperatureAnomalyC) || finite(value.wetDayFrequencyAnomalyPp) ||
+  finite(value.precipitationAnomaly) || finite(value.precipitationEfi)
 );
 const sourceMeta = (provenance, key) => provenance?.[key] ?? null;
 
@@ -59,6 +60,7 @@ function normalizeWeatherValues(row, kind) {
     cloudCoverTendency: null,
     sunshineTendency: null,
     windSpeedEstimateMs: null,
+    precipitationTendency: null,
     dailyGolfConditionsAdvisory: null
   };
   const short = kind === "short";
@@ -88,6 +90,7 @@ function normalizeWeatherValues(row, kind) {
     cloudCoverTendency: row.cloudCoverTendency ?? row.cloudTendency ?? null,
     sunshineTendency: row.sunshineTendency ?? null,
     windSpeedEstimateMs: firstFinite(row.windSpeedEstimateMs, row.windMean, row.wind_speed_10m_mean),
+    precipitationTendency: row.precipitationTendency ?? null,
     dailyGolfConditionsAdvisory: row.dailyGolfConditionsAdvisory ?? row.playability ?? row.suitability ?? null
   };
 }
@@ -173,6 +176,17 @@ export function buildForecastPlan({
         confidenceByVariable: raw?.confidenceByVariable ?? {},
         provenance: { forecast: sourceMeta(provenance, "forecast") },
         missingInputs: available ? [] : ["short-range-daily-forecast"]
+      };
+    }
+
+    if (maturity.band === "D42-D45-GAP") {
+      return {
+        ...base, recordNature: "intentional-boundary-gap", status: "boundary-gap",
+        weather: normalizeWeatherValues(null, "long"),
+        evidence: { forecast: null, dailyEstimate: null, weeklySignal: null, monthlySignal: null, climateNormal: null },
+        confidenceByVariable: {}, uncertainty: null, provenance: {},
+        missingInputs: ["intentional-D42-D45-gap"],
+        policy: { dailyRainProbabilityPct: null, wetDayFrequencyIsNotDailyRainProbability: true, rankingInputEligible: false }
       };
     }
 
