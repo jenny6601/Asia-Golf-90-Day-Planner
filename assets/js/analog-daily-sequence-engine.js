@@ -199,19 +199,14 @@ export function applyAnalogDailySequence(records = [], historicalDailyRecords = 
         dailyWeatherPattern: {
           ...prior,
           analogSequenceUsed: true,
-          analogSequenceStatus: "estimated-from-weighted-historical-sequences",
-          analogSequenceMethod: "signal-conditioned-whole-week-analog",
+          analogSequenceStatus: "estimated",
           analogSequenceCount: selected.length,
-          analogYears: weighted.map(row => row.year),
           analogWetDayProbabilityPct: Math.round(wetProbability * 10) / 10,
           analogPrecipitationMedianMm: finite(precipitationMedian) ? Math.round(precipitationMedian * 10) / 10 : null,
           analogPrecipitationUpperQuartileMm: finite(precipitationUpper) ? Math.round(precipitationUpper * 10) / 10 : null,
           analogTemperatureMidpointC: finite(temperatureMedian) ? Math.round(temperatureMedian * 10) / 10 : null,
           analogTemperatureMinMedianC: finite(minTemperatureMedian) ? Math.round(minTemperatureMedian * 10) / 10 : null,
           analogTemperatureMaxMedianC: finite(maxTemperatureMedian) ? Math.round(maxTemperatureMedian * 10) / 10 : null,
-          analogProbabilityCalibrated: false,
-          analogDailyAmountsAreForecasts: false,
-          analogSequencePreservesObservedPersistence: true,
           confidence: selected.length >= 10 ? "low" : "very-low"
         }
       };
