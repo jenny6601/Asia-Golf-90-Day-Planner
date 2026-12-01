@@ -1,0 +1,35 @@
+name: B2.13.12 Source Freshness and Publication Guard Tests
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-12-freshness-guard.yml"
+      - "assets/js/source-freshness-guard.js"
+      - "tests/source-freshness-guard.test.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-12-freshness-guard
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check freshness guard
+        run: node --check assets/js/source-freshness-guard.js
+      - name: Run focused freshness guard tests
+        run: node --test tests/source-freshness-guard.test.js
+      - name: Run full regression suite
+        run: npm test
