@@ -89,7 +89,7 @@ export function buildMaturityEvidence({ date, today, forecastDaily = null, weekl
   const hasOutlook = !!outlook && Object.values(outlook).some(value => finite(value));
   const hasHistory = !!hist && Object.values(hist).some(value => finite(value));
   const trend = weeklyTrend && typeof weeklyTrend === "object" && Object.values(weeklyTrend).some(value => finite(value)) ? weeklyTrend : null;
-  if (!hasOutlook && !hasHistory && trend && maturity.band === "D17-D45") {
+  if (!hasOutlook && !hasHistory && trend && maturity.band === "D17-D41") {
     return {
       date, ...maturity,
       sourceType: "weekly-trend-only",
