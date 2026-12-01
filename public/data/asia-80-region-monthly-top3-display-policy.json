@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "product": "ASIA_80_REGION_MONTHLY_TOP3_WITH_DISPLAY_POLICY",
-  "generatedAt": "2026-12-01T00:36:16.218Z",
+  "generatedAt": "2026-12-01T01:17:01.220Z",
   "source": {
     "engine": "ASIA_EIGHT_COUNTRY_80_SUBREGION_MONTHLY_TOP3",
     "sourceArtifact": {
       "file": "artifacts/asia-80-region-d17-d90-outlook.json",
-      "generatedAt": "2026-12-01T00:36:06.135Z",
+      "generatedAt": "2026-12-01T01:16:53.698Z",
       "seasonalModel": "ECMWF seasonal seamless (EC46 weekly + SEAS5 monthly)",
       "dailyModel": "ECMWF EC46 native daily fields",
       "historicalBaseline": "ERA5 1991-2020 daily normals"
