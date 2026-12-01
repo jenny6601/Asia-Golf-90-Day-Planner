@@ -41,10 +41,12 @@ test("classifies dry, mixed, wet and freeze-affected trip windows separately", (
 });
 
 test("does not assign a window to a month when golf dates cross month boundary", () => {
-  const rain = Array(8).fill(0);
-  const result = buildHistoricalTripWindowBaseline(archive(rain));
-  assert.equal(result.months.length, 2);
-  assert.equal(result.coverage.skippedCrossMonthWindows, 1);
+  const sample = archive(Array(8).fill(0));
+  sample.daily.time = ["2024-01-28","2024-01-29","2024-01-30","2024-01-31","2024-02-01","2024-02-02","2024-02-03","2024-02-04"];
+  const result = buildHistoricalTripWindowBaseline(sample);
+  assert.equal(result.months.length, 1);
+  assert.equal(result.months[0].regionMonth, "2024-02");
+  assert.equal(result.coverage.skippedCrossMonthWindows, 3);
 });
 
 test("rejects malformed daily arrays and invalid thresholds", () => {
