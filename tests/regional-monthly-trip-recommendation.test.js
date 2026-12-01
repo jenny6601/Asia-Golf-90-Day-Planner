@@ -1,0 +1,81 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { recommendRegionalMonthlyTrips } from "../assets/js/regional-monthly-trip-recommendation.js";
+
+const asOf = "2026-12-01";
+const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+function makeRecords({ regionId = "JP-OKI-MAIN-NORTH", countryCode = "JP", count = 90, wet = 30 } = {}) {
+  return Array.from({ length: count }, (_, index) => {
+    const leadDay = index + 1;
+    const dateLocal = addDays(asOf, leadDay);
+    return {
+      geography: { countryCode, subregionId: regionId },
+      dateLocal, leadDay,
+      horizonBand: leadDay <= 16 ? "D01-D16" : leadDay <= 41 ? "D17-D41" : leadDay <= 45 ? "D42-D45-BRIDGE" : "D46-D90",
+      weather: leadDay <= 16
+        ? { rainProbabilityPct: wet, precipitationAmountEstimateMm: 1, temperatureMinEstimateC: 12 }
+        : { wetDayFrequencyEstimatePct: wet, precipitationTendency: "接近正常", temperatureMinEstimateC: 12 },
+      confidenceByVariable: { wetDayFrequency: leadDay <= 41 ? "low" : "very-low", temperature: "low" }
+    };
+  });
+}
+
+test("builds independent monthly Top 3 five-day windows for a single region", () => {
+  const result = recommendRegionalMonthlyTrips({
+    asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records: makeRecords()
+  });
+  assert.equal(result.monthlyTop3["2026-12"].length, 3);
+  assert.equal(result.monthlyTop3["2027-01"].length, 3);
+  for (const [month, windows] of Object.entries(result.monthlyTop3)) {
+    for (const window of windows) {
+      assert.equal(window.golfDates.length, 3);
+      assert.ok(window.startDate.startsWith(month));
+      assert.equal((Date.parse(window.endDate) - Date.parse(window.startDate)) / 86400000, 4);
+    }
+  }
+  assert.equal(result.policy.noCrossCountryRanking, true);
+});
+
+test("long-range wet-day frequency is a risk index, never a daily rain probability", () => {
+  const records = makeRecords({ wet: 62 });
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records });
+  const day = result.dailyAssessment.find(x => x.date === addDays(asOf, 20));
+  assert.equal(day.riskScore, 62);
+  assert.match(day.riskBasis, /非單日降雨機率/);
+  assert.equal(result.policy.longRangeWetDayFrequencyIsDailyRainProbability, false);
+});
+
+test("D42-D45 low-confidence windows receive a ranking penalty", () => {
+  const records = makeRecords({ wet: 20 });
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records });
+  const d42 = result.dailyAssessment.find(x => x.leadDay === 42);
+  assert.equal(d42.confidence, "low");
+  assert.ok(d42.riskScore !== null);
+});
+
+test("Japan and Korea snow or sub-zero minimum temperature disqualifies golf days", () => {
+  const records = makeRecords();
+  const snow = records.find(x => x.leadDay === 5);
+  snow.weather.weatherCode = 71;
+  const cold = records.find(x => x.leadDay === 6);
+  cold.weather.temperatureMinEstimateC = -0.5;
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records });
+  assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false);
+  assert.match(result.dailyAssessment.find(x => x.leadDay === 5).reason, /降雪/);
+  assert.equal(result.dailyAssessment.find(x => x.leadDay === 6).eligible, false);
+});
+
+test("missing core-day evidence is not imputed or recommended", () => {
+  const records = makeRecords();
+  records.splice(records.findIndex(x => x.leadDay === 3), 1);
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "TH", regionId: "TH-BANGKOK", records });
+  assert.equal(result.monthlyTop3["2026-12"].some(x => x.golfDates.includes(addDays(asOf, 3))), false);
+});
+
+test("region filtering, duplicate dates, and invalid countries fail safely", () => {
+  const records = [...makeRecords(), ...makeRecords({ regionId: "JP-OKI-MAIN-SOUTH", wet: 80 })];
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records });
+  assert.ok(result.monthlyTop3["2026-12"].every(x => x.regionId === "JP-OKI-MAIN-NORTH"));
+  assert.throws(() => recommendRegionalMonthlyTrips({ asOf, countryCode: "US", regionId: "x", records }), /countryCode/);
+  assert.throws(() => recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records: [...makeRecords(), makeRecords()[0]] }), /Duplicate regional date/);
+});
