@@ -42,6 +42,8 @@ function monthlySignal(monthly, date) {
     precipitationMean: get("precipitation_mean"),
     precipitationAnomaly: get("precipitation_anomaly"),
     temperatureAnomaly: get("temperature_2m_anomaly"),
+    temperatureHighAnomaly: get("temperature_max24h_2m_anomaly"),
+    temperatureLowAnomaly: get("temperature_min24h_2m_anomaly"),
     windMean: get("wind_speed_10m_mean"),
     windAnomaly: get("wind_speed_10m_anomaly"),
     cloudAnomaly: get("cloud_cover_anomaly"),
@@ -67,7 +69,7 @@ function interpolatedMonthlySignal(monthly, date) {
   const t = useNext
     ? clamp((target - anchor) / (neighborAnchor - anchor), 0, 1)
     : clamp((target - neighborAnchor) / (anchor - neighborAnchor), 0, 1);
-  const keys = ["precipitationMean","precipitationAnomaly","temperatureAnomaly","windMean","windAnomaly","cloudAnomaly","sunshineAnomaly"];
+  const keys = ["precipitationMean","precipitationAnomaly","temperatureAnomaly","temperatureHighAnomaly","temperatureLowAnomaly","windMean","windAnomaly","cloudAnomaly","sunshineAnomaly"];
   const result = {};
   for (const key of keys) {
     const a = current[key];
@@ -107,6 +109,8 @@ function blendedSeasonalSignal(weekly, monthly, lead) {
     precipitationMean: blendValue(weekly?.precipitationMean, monthly?.precipitationMean, weeklyWeight),
     precipitationAnomaly: blendValue(weekly?.precipitationAnomaly, monthly?.precipitationAnomaly, weeklyWeight),
     temperatureAnomaly: blendValue(weekly?.temperatureAnomaly, monthly?.temperatureAnomaly, weeklyWeight),
+    temperatureHighAnomaly: blendValue(weekly?.temperatureHighAnomaly, monthly?.temperatureHighAnomaly, weeklyWeight),
+    temperatureLowAnomaly: blendValue(weekly?.temperatureLowAnomaly, monthly?.temperatureLowAnomaly, weeklyWeight),
     windMean: blendValue(weekly?.windMean, monthly?.windMean, weeklyWeight),
     cloudAnomaly: monthly?.cloudAnomaly ?? null
   };
@@ -213,15 +217,23 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const rainSignal = adjustedWetDayFrequency(h.rainFrequency, w, blended);
     const multiplier = seasonalRainMultiplier(blended);
     const tempAnomaly = blended.temperatureAnomaly;
-    const temperatureOffset = finite(tempAnomaly) ? clamp(tempAnomaly, -2.5, 2.5) : 0;
-    const high = finite(h.highMean) ? h.highMean + temperatureOffset : null;
-    const low = finite(h.lowMean) ? h.lowMean + temperatureOffset : null;
+    // D46-D90 has dedicated SEAS5 24-hour maximum/minimum temperature anomalies.
+    // Keep the established shared 2 m anomaly for D17-D45 and fall back to it
+    // whenever either dedicated monthly field is unavailable.
+    const highTempAnomaly = day >= 46 && finite(blended.temperatureHighAnomaly)
+      ? blended.temperatureHighAnomaly : tempAnomaly;
+    const lowTempAnomaly = day >= 46 && finite(blended.temperatureLowAnomaly)
+      ? blended.temperatureLowAnomaly : tempAnomaly;
+    const highTemperatureOffset = finite(highTempAnomaly) ? clamp(highTempAnomaly, -2.5, 2.5) : 0;
+    const lowTemperatureOffset = finite(lowTempAnomaly) ? clamp(lowTempAnomaly, -2.5, 2.5) : 0;
+    const high = finite(h.highMean) ? h.highMean + highTemperatureOffset : null;
+    const low = finite(h.lowMean) ? h.lowMean + lowTemperatureOffset : null;
     // ERA5 P90/P10 are historical climatology references, not forecast intervals.
     // The 80-region adapter provides a 31-day average of daily percentile values.
     const historicalHighP90 = finite(h.highP90) ? h.highP90 : null;
     const historicalLowP10 = finite(h.lowP10) ? h.lowP10 : null;
-    const feelsLikeMin = finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC + temperatureOffset : null;
-    const feelsLikeMax = finite(h.feelsLikeMaxMeanC) ? h.feelsLikeMaxMeanC + temperatureOffset : null;
+    const feelsLikeMin = finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC + lowTemperatureOffset : null;
+    const feelsLikeMax = finite(h.feelsLikeMaxMeanC) ? h.feelsLikeMaxMeanC + highTemperatureOffset : null;
     const rainChance = rainSignal?.value ?? null;
     const rainMean = finite(h.rainMean) ? h.rainMean : null;
     const rainEstimate = finite(rainMean) ? Math.max(0, rainMean * multiplier.value) : null;
@@ -230,8 +242,8 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     // Use the stored daily climatological percentiles as asymmetric historical
     // reference bounds. The same seasonal temperature offset is applied to the
     // mean and percentile values; no standard deviation is inferred or invented.
-    const adjustedHighP90 = finite(historicalHighP90) ? historicalHighP90 + temperatureOffset : null;
-    const adjustedLowP10 = finite(historicalLowP10) ? historicalLowP10 + temperatureOffset : null;
+    const adjustedHighP90 = finite(historicalHighP90) ? historicalHighP90 + highTemperatureOffset : null;
+    const adjustedLowP10 = finite(historicalLowP10) ? historicalLowP10 + lowTemperatureOffset : null;
     const highRange = finite(high) && finite(adjustedHighP90) && adjustedHighP90 >= high ? {
       low: Math.round(high * 10) / 10,
       high: Math.round(adjustedHighP90 * 10) / 10
@@ -246,7 +258,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const adjustedRainP90 = finite(historicalRainP90) ? Math.max(0, historicalRainP90 * multiplier.value) : null;
     const windMean = blended.windMean;
     const weather = weatherType(rainChance, rainEstimate, wetDayRainEstimate, adjustedRainP90, m?.cloudAnomaly);
-    const seasonalEvidence = (w ? Object.values(w).filter(finite).length : 0) + (m ? Object.values(m).filter(finite).length : 0);
+    const seasonalEvidence = (w ? Object.values(w).filter(finite).length : 0) + (m ? Object.entries(m).filter(([key, value]) => finite(value) && !["temperatureHighAnomaly", "temperatureLowAnomaly"].includes(key)).length : 0);
     const confidenceSeasonalEvidence = Math.min(3, Math.ceil(seasonalEvidence / 3));
     const quality = confidence(Math.min(rainSamples, tempSamples), confidenceSeasonalEvidence, finite(high) && finite(low), finite(rainChance) && finite(rainEstimate));
     const hasHistory = samples > 0 || rainSamples > 0 || tempSamples > 0;
@@ -264,7 +276,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       ? "僅有季節模式訊號（缺歷史逐日基準）"
       : "資料不足";
     const fieldQuality = {
-      temperature: finite(high) && finite(low) ? (hasHistory ? "historical-plus-seasonal-adjustment" : "seasonal-signal-only") : "missing",
+      temperature: finite(high) && finite(low) ? (hasHistory && day >= 46 && finite(blended.temperatureHighAnomaly) && finite(blended.temperatureLowAnomaly) ? "historical-plus-separate-monthly-extrema-adjustment" : hasHistory ? "historical-plus-seasonal-adjustment" : "seasonal-signal-only") : "missing",
       rainfallFrequency: finite(rainChance) ? (hasHistory && hasSeasonalSignal ? "historical-adjusted-by-seasonal-signal" : hasHistory ? "historical-frequency-only" : "missing") : "missing",
       rainfallAmount: finite(rainEstimate) ? (finite(rainMean) && multiplier.available ? "historical-amount-adjusted-by-seasonal-signal" : finite(rainMean) ? "historical-average-only" : "missing") : "missing",
       wind: finite(windMean) ? "seasonal-model" : "missing",
@@ -316,6 +328,10 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
         weeklyDate: w?.signalDate || null, precipitationEfi: finite(w?.precipitationEfi) ? w.precipitationEfi : null,
         precipitationAnomaly: finite(blended.precipitationAnomaly) ? blended.precipitationAnomaly : null,
         temperatureAnomaly: finite(tempAnomaly) ? tempAnomaly : null,
+        temperatureHighAnomaly: day >= 46 && finite(blended.temperatureHighAnomaly) ? blended.temperatureHighAnomaly : null,
+        temperatureLowAnomaly: day >= 46 && finite(blended.temperatureLowAnomaly) ? blended.temperatureLowAnomaly : null,
+        temperatureAdjustmentMethod: day >= 46 && finite(blended.temperatureHighAnomaly) && finite(blended.temperatureLowAnomaly)
+          ? "separate-monthly-24h-high-low-anomalies" : "shared-2m-temperature-anomaly",
         rainMultiplier: multiplier.value, rainMultiplierAvailable: multiplier.available,
         weeklyWeight: day <= 45 && w ? blended.weeklyWeight : 0,
         evidenceCount: seasonalEvidence
