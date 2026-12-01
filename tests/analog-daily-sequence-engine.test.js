@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { applyAnalogDailySequence } from "../assets/js/analog-daily-sequence-engine.js";
+
+const start = "2027-06-01";
+const forecast = Array.from({ length: 7 }, (_, index) => ({
+  dateLocal: new Date(Date.parse(start + "T12:00:00Z") + index * 86400000).toISOString().slice(0, 10),
+  leadDay: 17 + index,
+  horizonBand: "D17-D41",
+  evidence: {
+    weeklySignal: {
+      temperatureAnomalyC: 0,
+      wetDayFrequencyAnomalyPp: 0
+    }
+  },
+  dailyWeatherPattern: { version: 1, analogSequenceUsed: false }
+}));
+
+const history = Array.from({ length: 12 }, (_, yearIndex) => {
+  const year = 2000 + yearIndex;
+  return Array.from({ length: 7 }, (_, index) => ({
+    date: `${year}-06-${String(index + 1).padStart(2, "0")}`,
+    precipitationMm: index >= 3 && index <= 4 ? 4 + yearIndex * 0.1 : 0,
+    wetDay: index >= 3 && index <= 4,
+    temperatureMinC: 18 + yearIndex * 0.05 + index * 0.1,
+    temperatureMaxC: 26 + yearIndex * 0.05 + index * 0.1
+  }));
+}).flat();
+
+test("selects whole historical weekly sequences and produces date-varying analog estimates", () => {
+  const result = applyAnalogDailySequence(forecast, history);
+  assert.equal(result.length, 7);
+  assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceUsed === true));
+  assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceCount >= 5));
+  assert.ok(result.every(row => row.dailyWeatherPattern.analogSequencePreservesObservedPersistence === true));
+  assert.ok(result.every(row => row.dailyWeatherPattern.analogProbabilityCalibrated === false));
+  assert.equal(result[0].dailyWeatherPattern.analogWetDayProbabilityPct, 0);
+  assert.equal(result[3].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
+  assert.equal(result[4].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
+  assert.equal(result[6].dailyWeatherPattern.analogWetDayProbabilityPct, 0);
+  assert.equal(result[3].dailyWeatherPattern.analogPrecipitationMedianMm, 4.6);
+  assert.equal(result[3].weather, undefined);
+});
+
+test("does not invent analog estimates when historical sequence coverage is insufficient", () => {
+  const result = applyAnalogDailySequence(forecast, history.slice(0, 7));
+  assert.ok(result.every(row =>
+    row.dailyWeatherPattern.analogSequenceUsed === false &&
+    row.dailyWeatherPattern.analogSequenceStatus === "insufficient-analog-years"));
+});
+
+test("fails closed when no signal-conditioned historical daily data exists", () => {
+  const result = applyAnalogDailySequence(forecast, []);
+  assert.ok(result.every(row =>
+    row.dailyWeatherPattern.analogSequenceUsed === false &&
+    row.dailyWeatherPattern.analogSequenceStatus === "no-historical-daily-sequence-data"));
+});
+
+test("rejects malformed arguments", () => {
+  assert.throws(() => applyAnalogDailySequence(null, history), /records must be an array/);
+  assert.throws(() => applyAnalogDailySequence(forecast, null), /historicalDailyRecords must be an array/);
+});
