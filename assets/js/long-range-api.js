@@ -104,11 +104,50 @@ export function interpretPrecipitationEfi(value){
 
 export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
  if(!course)throw new TypeError("球場資料不足，無法讀取長期趨勢");
+ if(typeof fetchImpl!=="function")throw new TypeError("fetchImpl must be a function");
  const {latitude,longitude,timezone}=historicalLocation(course);
- const params=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),weekly:WEEKLY,monthly:MONTHLY,daily:DAILY,hourly:HOURLY,forecast_days:"90",timezone,wind_speed_unit:"ms",precipitation_unit:"mm",temperature_unit:"celsius",models:"ecmwf_seasonal_seamless"});
- const response=await fetchImpl(ENDPOINT+"?"+params);if(!response.ok)throw new Error("長期趨勢 API HTTP "+response.status);
- const payload=await response.json();const validated=validateSeasonalPayload(payload);
- return {course,provider:"Open-Meteo Seasonal Forecast API",model:payload.model??"ecmwf_seasonal_seamless",modelId:payload.model??"ecmwf_seasonal_seamless",timezone:payload.timezone||timezone,fetchedAt:new Date().toISOString(),weekly:validated.weekly,monthly:validated.monthly,weeklyUnits:payload.weekly_units??null,monthlyUnits:payload.monthly_units??null,seasonalQuality:validated.quality,daily:payload.daily??null,hourly:payload.hourly??null};
+ const common={latitude:String(latitude),longitude:String(longitude),timezone,
+  wind_speed_unit:"ms",precipitation_unit:"mm",temperature_unit:"celsius"};
+ const requestModel=async(model,variables)=>{
+  const params=new URLSearchParams({...common,...variables,models:model});
+  const response=await fetchImpl(ENDPOINT+"?"+params);
+  if(!response.ok)throw new Error(model+" 長期趨勢 API HTTP "+response.status);
+  const payload=await response.json();
+  if(!payload||typeof payload!=="object")throw new Error(model+" API 回應格式錯誤");
+  return payload;
+ };
+ // Separate model requests prevent the seamless switch from being mistaken
+ // for independent EC46 and SEAS5 provenance in the audit record.
+ const [ec46,seas5]=await Promise.all([
+  requestModel("ecmwf_ec46",{weekly:WEEKLY}),
+  requestModel("ecmwf_seas5",{monthly:MONTHLY})
+ ]);
+ const weeklyValidated=validateSeasonalPayload({weekly:ec46.weekly});
+ const monthlyValidated=validateSeasonalPayload({monthly:seas5.monthly});
+ return {
+  course,
+  provider:"Open-Meteo Seasonal Forecast API",
+  model:"ECMWF EC46 + ECMWF SEAS5 (separate model requests)",
+  modelId:{weekly:ec46.model??"ecmwf_ec46",monthly:seas5.model??"ecmwf_seas5"},
+  fetchedAt:new Date().toISOString(),
+  sourceEvidence:{
+   weekly:{provider:"Open-Meteo Seasonal Forecast API",model:ec46.model??"ecmwf_ec46",
+    fetchedAt:new Date().toISOString(),issuedAt:null,generationTimeMs:Number.isFinite(ec46.generationtime_ms)?ec46.generationtime_ms:null},
+   monthly:{provider:"Open-Meteo Seasonal Forecast API",model:seas5.model??"ecmwf_seas5",
+    fetchedAt:new Date().toISOString(),issuedAt:null,generationTimeMs:Number.isFinite(seas5.generationtime_ms)?seas5.generationtime_ms:null}
+  },
+  timezone:ec46.timezone||seas5.timezone||timezone,
+  weekly:weeklyValidated.weekly,
+  monthly:monthlyValidated.monthly,
+  weeklyUnits:ec46.weekly_units??null,
+  monthlyUnits:seas5.monthly_units??null,
+  seasonalQuality:{
+   weekly:weeklyValidated.quality.weekly,
+   monthly:monthlyValidated.quality.monthly
+  },
+  daily:ec46.daily??null,
+  hourly:ec46.hourly??null
+ };
 }
 
 // Resolve every course to its subregion's single approved representative point.
