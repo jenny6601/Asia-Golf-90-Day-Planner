@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {fetchOkinawaLongRange,interpretPrecipitationEfi,fetchCourseHistoricalWeekNormals,fetchCourseSeasonalForecast} from "../assets/js/long-range-api.js";
+import { normalizeOpenMeteoSeasonalPayload } from "../assets/js/forecast-evidence-adapter.js";
 
 test("long-range adapter requests weekly and monthly ECMWF seasonal diagnostics for three Okinawa zones",async()=>{
  const urls=[];
@@ -175,4 +176,29 @@ test("weekly axis with non-Monday starts or irregular intervals is not assigned 
  const result=await fetchCourseSeasonalForecast(course,mock);
  assert.equal(result.weekly.validTo,undefined);
  assert.equal(result.seasonalQuality.weekly.reason,"unverified-weekly-cadence");
+});
+
+test("course seasonal fetch output passes directly through the strict weekly evidence normalizer",async()=>{
+ const course={id:"test-course",latitude:25,longitude:121,timezone:"Asia/Taipei"};
+ const mock=async()=>({ok:true,json:async()=>({
+  model:"ecmwf_seasonal_seamless",
+  weekly_units:{temperature_2m_anomaly:"°C",precipitation_anomaly:"mm"},
+  monthly_units:{temperature_2m_anomaly:"°C"},
+  weekly:{time:["2026-12-14","2026-12-21"],temperature_2m_anomaly:[0.4,0.6],precipitation_anomaly:[8,10]},
+  monthly:{time:["2027-01-01"],temperature_2m_anomaly:[0.2]}
+ })});
+ const fetched=await fetchCourseSeasonalForecast(course,mock);
+ const normalized=normalizeOpenMeteoSeasonalPayload({
+  model:fetched.model,
+  weekly:fetched.weekly,
+  monthly:fetched.monthly,
+  weeklyUnits:fetched.weeklyUnits,
+  monthlyUnits:fetched.monthlyUnits
+ });
+ assert.equal(normalized.weeklySignals.length,2);
+ assert.equal(normalized.weeklySignals[0].validTo,"2026-12-20");
+ assert.equal(normalized.weeklySignals[0].sourceEvidence.validToDerivation,
+  "open-meteo-documented-weekly-7-day-axis");
+ assert.equal(normalized.weeklySignals[0].temperatureAnomalyC,0.4);
+ assert.equal(normalized.monthlySignals[0].temperatureAnomalyC,0.2);
 });
