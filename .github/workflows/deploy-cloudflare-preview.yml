@@ -9,6 +9,8 @@ on:
       - ".github/workflows/b2-13-17-regional-provenance-binding.yml"
       - "assets/js/regional-provenance-binding.js"
       - "scripts/audit-regional-provenance-binding.js"
+      - "scripts/audit-real-regional-provenance-binding.js"
+      - ".github/workflows/b2-13-18-real-regional-provenance-binding.yml"
       - "tests/regional-provenance-binding.test.js"
       - ".github/workflows/b2-13-16-global-metadata-retry.yml"
       - "assets/js/open-meteo-model-metadata.js"
