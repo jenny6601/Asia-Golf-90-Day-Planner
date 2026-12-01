@@ -125,3 +125,21 @@ test("rejects invalid geography, invalid dates and non-monotonic date lists", ()
   assert.throws(() => buildForecastPlan({ ...base, dates: ["2026-02-30"] }), /valid local dates/);
   assert.throws(() => buildForecastPlan({ ...base, dates: ["2026-12-18", "2026-12-17"] }), /strictly increasing/);
 });
+
+
+test("un-normalized anomaly fields are not accepted as forecast signals", () => {
+  const row = buildForecastPlan({
+    ...base,
+    dates: ["2026-12-17"],
+    climateNormals: [climate("2026-12-17")],
+    weeklySignals: [{
+      validFrom: "2026-12-17", validTo: "2026-12-17",
+      temperatureAnomaly: 2,
+      precipitationAnomaly: 12
+    }]
+  }).records[0];
+  assert.equal(row.status, "partial");
+  assert.equal(row.weather.temperatureMaxEstimateC, 22);
+  assert.ok(row.missingInputs.includes("weekly-forecast-signal"));
+  assert.equal(row.confidenceByVariable.temperature, "very-low");
+});
