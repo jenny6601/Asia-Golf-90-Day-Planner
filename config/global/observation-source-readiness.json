@@ -95,7 +95,8 @@
     "Download the 36 primary Japan JMA ObsDL CSV files listed in data/observation-stations/jma-obsdl-acquisition-manifest-1991-2020.json; preserve quality and homogeneity columns, then run the strict quality-code-8 daily audit.",
     "Export the official KMA station inventory CSV and ASOS annual DAY file-set catalogue; run scripts/discover_kma_asos_candidates.py for the 6 Korea regions, then audit actual daily PRCP/TMAX/TMIN records.",
     "Continue country-by-country official station inventory and historical daily-record access checks for China, Vietnam, Thailand, Malaysia, Singapore and Indonesia; keep NOAA GHCN-Daily as a screening fallback only.",
-    "Pair archived D17-D90 forecast snapshots with independent station observations only after actual records and station metadata pass quality and representativeness review; do not use ERA5-Land or hindcast data."
+    "Pair archived D17-D90 forecast snapshots with independent station observations only after actual records and station metadata pass quality and representativeness review; do not use ERA5-Land or hindcast data.",
+    "Replace the retired ERA5-Land/JMA comparison path with direct archived forecast-snapshot versus independent station-observation verification after approved station CSVs are available."
   ],
   "lastReviewed": "2026-12-01",
   "discoverySummary": {
@@ -148,6 +149,7 @@
     "kmaDailyRecordsDownloaded": 0,
     "kmaStationsApproved": 0,
     "era5LandUsage": "prohibited-not-used",
-    "jmaOfficialMetadataMatchedPrimaryStations": 36
+    "jmaOfficialMetadataMatchedPrimaryStations": 36,
+    "legacyEra5LandComparator": "scripts/compare_jma_station_daily.py is deprecated and execution-disabled; no ERA5-Land verification is permitted."
   }
 }
