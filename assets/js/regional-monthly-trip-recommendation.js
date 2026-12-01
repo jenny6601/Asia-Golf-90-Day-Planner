@@ -9,8 +9,11 @@
 const DAY_MS = 86400000;
 const isFiniteNumber = value => typeof value === "number" && Number.isFinite(value);
 const clamp = (value, min = 0, max = 100) => Math.min(max, Math.max(min, value));
-const validDate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)
-  && new Date(value + "T12:00:00Z").toISOString().slice(0, 10) === value;
+const validDate = value => {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T12:00:00Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
 const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * DAY_MS).toISOString().slice(0, 10);
 const dayDiff = (a, b) => Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / DAY_MS);
 const confidenceRank = value => value === "high" ? 3 : value === "medium" ? 2 : value === "low" ? 1 : 0;
