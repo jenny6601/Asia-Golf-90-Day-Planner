@@ -95,8 +95,8 @@ test("derives rain-after-clear and temperature transitions from whole-sequence a
       date: `${year}-06-${String(index + 1).padStart(2, "0")}`,
       precipitationMm: index >= 2 && index <= 3 ? 5 : 0,
       wetDay: index >= 2 && index <= 3,
-      temperatureMinC: 17 + index * 1.2,
-      temperatureMaxC: 25 + index * 1.2
+      temperatureMinC: 17 + index * 1.8,
+      temperatureMaxC: 25 + index * 1.8
     }));
   }).flat();
   const result = applyAnalogDailySequence(sequenceForecast, sequenceHistory);
