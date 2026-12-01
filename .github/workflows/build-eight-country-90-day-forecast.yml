@@ -115,6 +115,14 @@ jobs:
           NODE
       - name: Run Japan Top 3 historical climatology shadow audit
         run: node scripts/audit-top3-historical-shadow.mjs
+      - name: Run Japan Top 3 cold-risk forecast signal cross-check V2
+        run: node scripts/audit-top3-cold-risk-crosscheck-v2.mjs
+      - name: Upload Japan Top 3 cold-risk cross-check V2
+        uses: actions/upload-artifact@v4
+        with:
+          name: japan-top3-cold-risk-crosscheck-v2
+          path: artifacts/top3-cold-risk-crosscheck-v2/report.json
+          if-no-files-found: error
       - name: Upload Top 3 historical shadow audit
         uses: actions/upload-artifact@v4
         with:
