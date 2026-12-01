@@ -2,7 +2,7 @@
  * First-version eight-country / 79-active-region 90-day forecast assembly.
  * D01-D16: supplied merged operational daily forecast.
  * D17-D41: EC46 weekly signal + same-calendar-day regional climate normal.
- * D42-D45: explicit null gap; never interpolate.
+ * D42-D45: weighted EC46-to-SEAS5 transition estimate + daily climate normal.
  * D46-D90: SEAS5 monthly signal + same-calendar-day regional climate normal.
  *
  * Pure orchestration only. Acquisition, persistence and UI remain external.
@@ -146,7 +146,7 @@ export function buildEightCountry90DayForecast({
     policy: {
       shortRange: "D01-D16 supplied merged operational daily forecast",
       extendedRange: "D17-D41 EC46 weekly signal + regional daily climate normal",
-      boundaryGap: "D42-D45 explicit null; no interpolation",
+      transitionBridge: "D42-D45 weighted EC46-to-SEAS5 transition; D42 100/0, D43 75/25, D44 50/50, D45 25/75",
       seasonalRange: "D46-D90 SEAS5 monthly signal + regional daily climate normal",
       historicalDataIsSupplementOnly: true,
       era5LandUsed: false,
