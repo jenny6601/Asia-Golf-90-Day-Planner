@@ -39,6 +39,47 @@ const signalForDate = (input, date, kind) => {
   });
   return matching.length ? matching[matching.length - 1] : null;
 };
+const latestWeeklySignalBefore = (input, date) => {
+  const rows = Array.isArray(input) ? input : input && typeof input === "object" ? Object.values(input) : [];
+  const eligible = rows.filter(row => {
+    const to = row?.validTo ?? row?.endDate ?? row?.date;
+    return typeof to === "string" && to < date && dateOffset(date, to) <= 7;
+  }).sort((a, b) => {
+    const aTo = a.validTo ?? a.endDate ?? a.date;
+    const bTo = b.validTo ?? b.endDate ?? b.date;
+    return bTo.localeCompare(aTo);
+  });
+  return eligible[0] ?? null;
+};
+const buildTransitionSignal = (weeklySignals, monthlySignals, date, leadDay) => {
+  const weekly = latestWeeklySignalBefore(weeklySignals, date);
+  const monthly = signalForDate(monthlySignals, date, "monthly");
+  const weeklyWeight = ({ 42: 1, 43: 0.75, 44: 0.5, 45: 0.25 })[leadDay];
+  const monthlyWeight = 1 - weeklyWeight;
+  const keys = ["temperatureAnomalyC", "wetDayFrequencyAnomalyPp", "precipitationEfi"];
+  const blended = {};
+  for (const key of keys) {
+    const w = finite(weekly?.[key]);
+    const m = finite(monthly?.[key]);
+    if (w && m) blended[key] = weekly[key] * weeklyWeight + monthly[key] * monthlyWeight;
+    else if (w) blended[key] = weekly[key];
+    else if (m) blended[key] = monthly[key];
+  }
+  const hasWeekly = keys.some(key => finite(weekly?.[key]));
+  const hasMonthly = keys.some(key => finite(monthly?.[key]));
+  if (!hasWeekly && !hasMonthly) return null;
+  return {
+    ...blended,
+    modelFamily: "ECMWF-EC46 + ECMWF-SEAS5 transition blend",
+    sourceCoverage: hasWeekly && hasMonthly ? "dual-source" : hasWeekly ? "weekly-only" : "monthly-only",
+    blendWeights: { weekly: weeklyWeight, monthly: monthlyWeight },
+    sourcePeriods: {
+      weeklyValidFrom: weekly?.validFrom ?? null,
+      weeklyValidTo: weekly?.validTo ?? null,
+      monthly: monthly?.month ?? null
+    }
+  };
+};
 const hasMillimetrePrecipitationAnomaly = value =>
   finite(value?.precipitationAnomaly) &&
   ["mm", "millimeter", "millimeters", "millimetre", "millimetres"].includes(
@@ -188,29 +229,22 @@ export function buildForecastPlan({
       };
     }
 
-    if (maturity.band === "D42-D45-GAP") {
-      return {
-        ...base, recordNature: "intentional-boundary-gap", status: "boundary-gap",
-        weather: normalizeWeatherValues(null, "long"),
-        evidence: { forecast: null, dailyEstimate: null, weeklySignal: null, monthlySignal: null, climateNormal: null },
-        confidenceByVariable: {}, uncertainty: null, provenance: {},
-        missingInputs: ["intentional-D42-D45-gap"],
-        policy: { dailyRainProbabilityPct: null, wetDayFrequencyIsNotDailyRainProbability: true, rankingInputEligible: false }
-      };
-    }
-
     const suppliedEstimate = estimateMap.get(date) ?? null;
     const normal = normalMap.get(date) ?? null;
     const weekly = maturity.band === "D17-D41" ? signalForDate(weeklySignals, date, "weekly") : null;
     const monthly = maturity.band === "D46-D90" ? signalForDate(monthlySignals, date, "monthly") : null;
-    const requiredSignal = maturity.band === "D17-D41" ? weekly : monthly;
+    const bridge = maturity.band === "D42-D45-BRIDGE"
+      ? buildTransitionSignal(weeklySignals, monthlySignals, date, leadDay) : null;
+    const requiredSignal = maturity.band === "D17-D41" ? weekly :
+      maturity.band === "D42-D45-BRIDGE" ? bridge : monthly;
     const generatedEstimate = !suppliedEstimate && normal
       ? estimateRegionalDailyOutlook({
           dateLocal: date,
           leadDay,
           climateNormal: normal,
           weeklySignal: weekly,
-          monthlySignal: monthly
+          monthlySignal: monthly,
+          bridgeSignal: bridge
         })
       : null;
     const estimate = suppliedEstimate ?? generatedEstimate;
@@ -218,7 +252,8 @@ export function buildForecastPlan({
     const signalAvailable = !!requiredSignal && hasNumericSignal(requiredSignal);
     const missingInputs = [];
     if (!estimate) missingInputs.push("daily-estimate");
-    if (!signalAvailable) missingInputs.push(maturity.band === "D17-D41" ? "weekly-forecast-signal" : "monthly-seasonal-signal");
+    if (!signalAvailable) missingInputs.push(maturity.band === "D17-D41" ? "weekly-forecast-signal" :
+      maturity.band === "D42-D45-BRIDGE" ? "weekly-monthly-transition-signals" : "monthly-seasonal-signal");
     if (!normal) missingInputs.push("regional-daily-climate-prior");
 
     const status = recordStatus(weather, signalAvailable, estimate, normal);
@@ -233,6 +268,7 @@ export function buildForecastPlan({
         dailyEstimate: estimate,
         weeklySignal: weekly,
         monthlySignal: monthly,
+        bridgeSignal: bridge,
         climateNormal: normal
       },
       confidenceByVariable: estimate?.confidenceByVariable ?? {},
@@ -242,6 +278,14 @@ export function buildForecastPlan({
           generatedEstimate ? { method: "regional-daily-estimator-v1" } : null,
         weeklySignal: weekly ? sourceMeta(provenance, "weeklySignal") : null,
         monthlySignal: monthly ? sourceMeta(provenance, "monthlySignal") : null,
+        bridgeSignal: bridge ? {
+          method: "weighted-ec46-seas5-transition",
+          weeklyWeight: bridge.blendWeights.weekly,
+          monthlyWeight: bridge.blendWeights.monthly,
+          sourceCoverage: bridge.sourceCoverage,
+          weekly: sourceMeta(provenance, "weeklySignal"),
+          monthly: sourceMeta(provenance, "monthlySignal")
+        } : null,
         climateNormal: normal ? sourceMeta(provenance, "climateNormal") : null
       },
       missingInputs,
@@ -249,6 +293,8 @@ export function buildForecastPlan({
         dailyRainProbabilityPct: null,
         wetDayFrequencyIsNotDailyRainProbability: true,
         aggregateSignalWasNotCopiedToDailyWeather: true,
+        transitionBlendWeights: bridge?.blendWeights ?? null,
+        transitionSourceCoverage: bridge?.sourceCoverage ?? null,
         rankingInputEligible: false
       }
     };
