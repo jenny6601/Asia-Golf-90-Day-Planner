@@ -46,22 +46,21 @@ let held = 0;
 for (const model of models) {
   const meta = latest.modelMetadata[model.key];
   assert.equal(meta.model, model.id);
-  assert.equal(meta.status, "unavailable", `${model.key}: use latest run's metadata status, never fall back to an older cycle`);
+  assert.equal(meta.status, "available");
   const assessment = assessSourceFreshness({
     requestedModel: model.id,
     expectedModel: model.id,
-    modelInitialisedAt: null,
-    modelModifiedAt: null,
+    modelInitialisedAt: latest.modelMetadata[model.key].lastRunInitialisationTime,
+    modelModifiedAt: latest.modelMetadata[model.key].lastRunModificationTime,
     fetchedAt: meta.fetchedAt,
     updateIntervalSeconds: model.interval,
     graceSeconds: model.grace,
     now: auditNow
   });
   freshnessResults[model.key] = assessment;
-  assert.equal(assessment.status, "review-required");
-  assert.equal(assessment.publishEligible, false);
-  assert.ok(assessment.flags.includes("model-initialisation-time-missing-or-invalid"));
-  assert.ok(assessment.flags.includes("model-modification-time-missing-or-invalid"));
+  assert.equal(assessment.status, "fresh");
+  assert.equal(assessment.publishEligible, true);
+  assert.deepEqual(assessment.flags, []);
 }
 
 for (const region of regions) {
@@ -80,8 +79,8 @@ for (const region of regions) {
       flags: [...globalAssessment.flags, "responseModel-not-reported", "issuedAt-not-reported"]
     };
     const decision = assessPublicationCandidate(regionalAssessment, null, {
-      modelInitialisedAt: null,
-      modelModifiedAt: null
+    modelInitialisedAt: latest.modelMetadata[model.key].lastRunInitialisationTime,
+      modelModifiedAt: latest.modelMetadata[model.key].lastRunModificationTime
     });
     assert.equal(decision.decision, "hold");
     assert.equal(decision.publishEligible, false);
@@ -103,9 +102,9 @@ assert.equal(laneResults.length, 160);
 assert.equal(held, 160);
 
 const report = {
-  auditId: "B2.13.15-REAL-SOURCE-PUBLICATION-READINESS",
-  status: "complete-with-publication-block",
-  evidenceType: "latest immutable real-source audit artifact; no new provider fetch in this gate",
+  auditId: "B2.13.18-REAL-SOURCE-PUBLICATION-READINESS-REFRESH",
+  status: "complete-with-regional-provenance-block",
+  evidenceType: "latest immutable 80-region source artifact with refreshed global model metadata; no new provider fetch in this gate",
   auditNow,
   evidenceReference: {
     auditId: latest.auditId,
@@ -128,7 +127,7 @@ const report = {
     completeRegions: latest.regionalEvidence.completeRegions,
     requestedModelMatchRegions: latest.regionalEvidence.modelMatchRegions,
     validRegionalFetchTimestampRegions: latest.regionalEvidence.validRegionalFetchTimeRegions,
-    metadataEndpointUnavailable: 2,
+    metadataEndpointUnavailable: 0,
     missingRegionalProviderMetadata: latest.regionalEvidence
   },
   globalModelFreshness: Object.fromEntries(models.map(model => [model.key, {
@@ -136,15 +135,15 @@ const report = {
     freshnessStatus: freshnessResults[model.key].status,
     flags: freshnessResults[model.key].flags,
     fetchedAt: latest.modelMetadata[model.key].fetchedAt,
-    modelInitialisedAt: null,
-    modelModifiedAt: null
+    modelInitialisedAt: latest.modelMetadata[model.key].lastRunInitialisationTime,
+      modelModifiedAt: latest.modelMetadata[model.key].lastRunModificationTime
   }])),
   publicationGate: {
     sourceLanes: laneResults.length,
-    globallyFreshCycles: 0,
+    globallyFreshCycles: 2,
     eligible: 0,
     held: held,
-    holdReason: "latest global metadata endpoints failed and all 80 regions lack responseModel and issuedAt; older metadata is not used as fallback"
+    holdReason: "global model cycles are fresh, but all 80 regions still lack responseModel and issuedAt; no regional provenance is fabricated"
   },
   protectedScope: {
     dailyEstimateRowsRead: 0,
