@@ -296,7 +296,6 @@ async function main() {
         weather: row.weather,
         confidenceByVariable: row.confidenceByVariable,
         uncertainty: row.uncertainty ?? null,
-        provenance: row.provenance,
         missingInputs: row.missingInputs,
         policy: row.policy ?? null
       }))
@@ -333,7 +332,7 @@ async function main() {
       preflight: seasonalBundle.preflight,
       counts: seasonalBundle.counts,
       laneSummary: seasonalBundle.laneSummary,
-      provenanceSummary: seasonalBundle.provenanceSummary,
+      provenanceSummary: null,
       regions: seasonalByRegion
     },
     seasonalEvidence: {
@@ -344,7 +343,27 @@ async function main() {
         status: row.status,
         weeklySignals: row.weeklySignals,
         monthlySignals: row.monthlySignals,
-        sourceEvidence: row.sourceEvidence,
+        sourceEvidence: Object.fromEntries(["weekly", "monthly"].map(lane => {
+          const evidence = row.sourceEvidence?.[lane] ?? {};
+          const metadata = evidence.globalModelMetadata ?? {};
+          return [lane, {
+            provider: evidence.provider ?? null,
+            requestedModel: evidence.requestedModel ?? null,
+            responseModel: evidence.responseModel ?? null,
+            fetchedAt: evidence.fetchedAt ?? null,
+            requestStatus: evidence.requestStatus ?? null,
+            httpStatus: evidence.httpStatus ?? null,
+            issuedAt: evidence.issuedAt ?? null,
+            globalModelMetadata: {
+              model: metadata.model ?? null,
+              status: metadata.status ?? null,
+              fetchedAt: metadata.fetchedAt ?? null,
+              lastRunInitialisationTime: metadata.lastRunInitialisationTime ?? null,
+              lastRunModificationTime: metadata.lastRunModificationTime ?? null,
+              lastRunAvailabilityTime: metadata.lastRunAvailabilityTime ?? null
+            }
+          }];
+        })),
         modelId: row.modelId,
         fetchedAt: row.fetchedAt
       }))
