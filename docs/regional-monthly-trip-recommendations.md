@@ -66,3 +66,16 @@ The Top 3 is a shortlist of representative five-day trip windows, not a claim th
 - Outputs are explicitly marked uncalibrated analog estimates. They are not deterministic daily forecasts and are not yet eligible for trip ranking.
 - The existing stored 365-day calendar-normal file is not a multi-year daily sequence archive and cannot, by itself, train this analog method. Do not substitute the old ERA5-Land pilot files or SEAS5 hindcast; both remain excluded.
 - The optional analog input is currently not populated for the 79-region production build. The module and tests are in place; region-level historical daily sequence coverage must be sourced and quality-checked before analog estimates can appear in the 90-day output.
+
+
+## Daily analog-history acquisition
+
+- Builder: `scripts/build-analog-daily-history-archive.mjs`.
+- Workflow: `.github/workflows/build-analog-daily-history-archive.yml`.
+- Source: the same Open-Meteo Historical Weather API / ERA5 reanalysis already used by the project; this is not ERA5-Land.
+- Period: 1991-01-01 through 2020-12-31, local calendar dates.
+- Fields only: daily precipitation sum, daily minimum temperature, and daily maximum temperature. Wind, dew point, and station observations are not requested.
+- Coverage: 79 active regions. Yaeyama/Kohama is explicitly excluded.
+- Acquisition is split into eight regional batches. Each completed batch is saved and committed so a later run can resume without redownloading validated regions.
+- Each region archive is accepted only when all 10,958 dates and all three daily fields have matching lengths and a continuous date axis. Missing source values remain null.
+- The forecast builder reads these archives only when the manifest confirms all 79 active regions are complete. Until then, the analog engine remains inactive in the 90-day output.
