@@ -48,7 +48,7 @@ test("D17-D41 extended range exposes weekly trend only", () => {
     date: "2026-12-14",
     weeklyTrend: { precipitationEfi: 0.5, wetAnomalyChance: 65 }
   });
-  assert.equal(row.forecastMaturity.band, "D17-D45");
+  assert.equal(row.forecastMaturity.band, "D17-D41");
   assert.equal(row.evidence.dailyForecast, null);
   assert.deepEqual(row.evidence.weeklyTrend, { precipitationEfi: 0.5, wetAnomalyChance: 65 });
   assert.equal(row.weatherMetrics.rainProbabilityPct, null);
@@ -62,7 +62,7 @@ test("long-range records keep wet-day frequency distinct from daily rain probabi
     seasonalOutlook: { rainChanceEstimate: 48, rainEstimate: 2.2, highEstimate: 19, lowEstimate: 12, confidenceScore: 42, confidence: "偏低" },
     historical: { rainFrequency: 40, rainMean: 1.8, highMean: 18, lowMean: 11, sampleYears: 24 }
   });
-  assert.equal(row.forecastMaturity.band, "D17-D45");
+  assert.equal(row.forecastMaturity.band, "D17-D41");
   assert.equal(row.weatherMetrics.rainProbabilityPct, null);
   assert.equal(row.weatherMetrics.wetDayFrequencyEstimatePct, 48);
   assert.match(row.weatherMetrics.wetDayFrequencyMeaning, /不是該日降雨機率/);
