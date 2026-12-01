@@ -54,7 +54,7 @@ for(const id of manifest.completedRegionIds.filter(x=>x.startsWith("JP-"))){
      deltaVsMonthBaseline:{dryPctPoints:h.dryPct==null||b.dryPct==null?null:+(h.dryPct-b.dryPct).toFixed(2),
       wetPctPoints:h.wetPct==null||b.wetPct==null?null:+(h.wetPct-b.wetPct).toFixed(2),
       freezePctPoints:h.freezeAffectedPct==null||b.freezeAffectedPct==null?null:+(h.freezeAffectedPct-b.freezeAffectedPct).toFixed(2)},
-     climatologicalPosition:{dryPatternRankAmongMonthDates:b.patterns.filter(x=>x.dryPct<=(h.dryPct??-1)).length,candidateMonthDatePatterns:b.candidateDatePatterns}};
+     climatologicalPosition:{dryPatternRankAmongMonthDates:1+b.patterns.filter(x=>x.dryPct>(h.dryPct??-1)).length,candidateMonthDatePatterns:b.candidateDatePatterns},historicalFlags:{freezeRiskAtLeast50Pct:(h.freezeAffectedPct??0)>=50,freezeRiskAtLeast80Pct:(h.freezeAffectedPct??0)>=80,dryBelowMonthlyBaseline:h.dryPct!=null&&b.dryPct!=null&&h.dryPct<b.dryPct}};
     top3.push(row);horizons[band].push(row);
    }
    months.push({month:monthKey,baseline:{candidateDatePatterns:b.candidateDatePatterns,historicalSamples:b.historicalSamples,dryPct:b.dryPct,mixedPct:b.mixedPct,wetPct:b.wetPct,freezeAffectedPct:b.freezeAffectedPct,
@@ -82,6 +82,6 @@ const report={schemaVersion:1,auditType:"japan-monthly-top3-historical-climatolo
  coverage:{completedJapanRegions:regions.length,recommendedWindows:candidates.length,regionsWithRecommendations:regions.filter(r=>r.months.some(m=>m.top3.length)).length,monthsCompared:regions.reduce((s,r)=>s+r.monthCount,0)},
  horizonSummary,regions};
 const out=path.join(root,"artifacts/top3-historical-shadow-audit");await fs.mkdir(out,{recursive:true});
-await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2)+"\\n");
+await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2)+String.fromCharCode(10));
 console.log(JSON.stringify({auditType:report.auditType,coverage:report.coverage,horizonSummary,output:"artifacts/top3-historical-shadow-audit/report.json",
  limitations:["Only completed Japan archives are audited.","ERA5 is reanalysis, not independent station observations.","Same-calendar-date analogs are climate comparisons, not D17-D90 forecast verification."]},null,2));
