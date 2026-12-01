@@ -59,7 +59,7 @@ for (const regionId of manifest.completedRegionIds) {
     const seen = new Set();
     for (let i = 0; i < EXPECTED_DAYS; i++) {
       const date = dates[i];
-      if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) ||
+      if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
           (i > 0 && date <= dates[i - 1])) invalid++;
       if (seen.has(date)) duplicateDates++;
       seen.add(date);
