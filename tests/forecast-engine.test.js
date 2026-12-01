@@ -9,7 +9,8 @@ const base = {
   representativePointId: "JP-OKI-NORTH-REP",
   referenceDate: "2026-12-01"
 };
-const climate = date => ({ date, sampleYears: 30, rainMean: 2.1, highMean: 22, lowMean: 16 });
+const climate = date => ({ date, sampleYears: 30, rainMean: 2.1, highMean: 22, lowMean: 16,
+  highMeanC: 22, lowMeanC: 16, wetDayFrequencyPct: 40, highStdC: 2, lowStdC: 1.5 });
 const estimate = date => ({
   date, rainEstimate: 2.4, highEstimate: 23, lowEstimate: 17,
   feelsLikeMinEstimateC: 16, feelsLikeMaxEstimateC: 22,
