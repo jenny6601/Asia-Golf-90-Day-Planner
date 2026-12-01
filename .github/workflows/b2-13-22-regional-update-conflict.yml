@@ -1,0 +1,37 @@
+name: B2.13.22 Regional Update Conflict Protection
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/source-freshness-guard.js"
+      - "tests/b2-13-22-regional-update-conflict.test.js"
+      - ".github/workflows/b2-13-22-regional-update-conflict.yml"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-22-regional-update-conflict
+  cancel-in-progress: true
+
+jobs:
+  update-protection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check publication guard
+        run: node --check assets/js/source-freshness-guard.js
+      - name: Run regional update conflict tests
+        run: node --test tests/b2-13-22-regional-update-conflict.test.js
+      - name: Run full regression suite
+        run: npm test
