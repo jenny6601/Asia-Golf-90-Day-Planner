@@ -46,28 +46,30 @@ test("D17 and D18 are included in the weekly extended-range band", () => {
     climateNormals: ["2026-12-17", "2026-12-18"].map(climate)
   });
   assert.deepEqual(result.records.map(x => x.leadDay), [17, 18]);
-  assert.ok(result.records.every(x => x.horizonBand === "D17-D45"));
+  assert.ok(result.records.every(x => x.horizonBand === "D17-D41"));
   assert.ok(result.records.every(x => x.status === "available"));
   assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === 2.4));
 });
 
-test("D45 and D46 use different evidence bands without blending their signal types", () => {
+test("D41, D42-D45 gap and D46 use strictly separated evidence bands", () => {
+  const dates = ["2027-01-10","2027-01-11","2027-01-12","2027-01-13","2027-01-14","2027-01-15"];
   const result = buildForecastPlan({
-    ...base,
-    dates: ["2027-01-14", "2027-01-15"],
-    dailyEstimates: [estimate("2027-01-14"), estimate("2027-01-15")],
-    weeklySignals: weekly,
-    monthlySignals: monthly,
-    climateNormals: [climate("2027-01-14"), climate("2027-01-15")]
+    ...base, dates, dailyEstimates: dates.map(estimate), weeklySignals: weekly,
+    monthlySignals: monthly, climateNormals: dates.map(climate)
   });
-  assert.equal(result.records[0].leadDay, 45);
-  assert.equal(result.records[0].horizonBand, "D17-D45");
+  assert.equal(result.records[0].leadDay, 41);
+  assert.equal(result.records[0].horizonBand, "D17-D41");
   assert.ok(result.records[0].evidence.weeklySignal);
-  assert.equal(result.records[0].evidence.monthlySignal, null);
-  assert.equal(result.records[1].leadDay, 46);
-  assert.equal(result.records[1].horizonBand, "D46-D90");
-  assert.equal(result.records[1].evidence.weeklySignal, null);
-  assert.ok(result.records[1].evidence.monthlySignal);
+  for (const row of result.records.slice(1,5)) {
+    assert.equal(row.horizonBand, "D42-D45-GAP");
+    assert.equal(row.status, "boundary-gap");
+    assert.equal(row.weather.temperatureMaxEstimateC, null);
+    assert.deepEqual(row.missingInputs, ["intentional-D42-D45-gap"]);
+  }
+  assert.equal(result.records[5].leadDay, 46);
+  assert.equal(result.records[5].horizonBand, "D46-D90");
+  assert.equal(result.records[5].evidence.weeklySignal, null);
+  assert.ok(result.records[5].evidence.monthlySignal);
 });
 
 test("D90 is included and D91 is explicitly out of range", () => {
@@ -78,6 +80,17 @@ test("D90 is included and D91 is explicitly out of range", () => {
   assert.equal(result.records[0].horizonBand, "D46-D90");
   assert.equal(result.records[1].leadDay, 91);
   assert.equal(result.records[1].status, "out-of-range");
+});
+
+test("EC46 precipitation EFI alone is recognized as a qualitative signal", () => {
+  const row = buildForecastPlan({
+    ...base, dates: ["2026-12-17"], climateNormals: [climate("2026-12-17")],
+    weeklySignals: [{ validFrom: "2026-12-15", validTo: "2027-01-10", precipitationEfi: 0.7 }]
+  }).records[0];
+  assert.equal(row.status, "available");
+  assert.equal(row.weather.precipitationTendency, "偏濕");
+  assert.equal(row.weather.precipitationAmountEstimateMm, null);
+  assert.equal(row.policy.dailyRainProbabilityPct, null);
 });
 
 test("weekly or monthly aggregate alone never becomes a fabricated daily forecast", () => {
