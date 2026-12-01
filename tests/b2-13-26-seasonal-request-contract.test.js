@@ -34,7 +34,7 @@ test("EC46 documented response passes without undocumented model echo or issuedA
       precipitation_anomaly: [4, 8]
     }
   });
-  assert.equal(result.contractStatus, "request-and-model-cycle-verified");
+  assert.equal(result.contractStatus, "request-and-model-cycle-verified", JSON.stringify(result.flags));
   assert.deepEqual(result.flags, []);
   assert.equal(result.response.responseModelEcho, null);
   assert.equal(result.response.providerIssuedAt, null);
