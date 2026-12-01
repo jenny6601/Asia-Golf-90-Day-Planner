@@ -1,0 +1,48 @@
+name: B2.13.27 Live 80-Region Seasonal Request Contract Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/long-range-api.js"
+      - "assets/js/regional-provenance-binding.js"
+      - "assets/js/regional-seasonal-provider.js"
+      - "scripts/audit-80-region-seasonal-request-contract.js"
+      - "tests/b2-13-27-live-seasonal-request-contract.test.js"
+      - ".github/workflows/b2-13-27-live-seasonal-request-contract.yml"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-27-live-seasonal-request-contract
+  cancel-in-progress: true
+
+jobs:
+  live-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run live contract adapter test
+        run: node --test tests/b2-13-27-live-seasonal-request-contract.test.js
+      - name: Run full regression suite
+        run: npm test
+      - name: Execute live 80-region EC46 and SEAS5 audit
+        run: node scripts/audit-80-region-seasonal-request-contract.js
+      - name: Upload live audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-27-live-80-region-seasonal-contract
+          path: artifacts/b2-13/real-80-region-seasonal-request-contract-b2-13-27.json
+          if-no-files-found: warn
+          retention-days: 30
