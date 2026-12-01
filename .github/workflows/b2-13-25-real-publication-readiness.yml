@@ -1,0 +1,46 @@
+name: B2.13.25 Real 80-Region Publication Readiness
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/source-freshness-guard.js"
+      - "scripts/audit-real-80-region-publication-readiness.js"
+      - "tests/b2-13-25-real-publication-readiness.test.js"
+      - ".github/workflows/b2-13-25-real-publication-readiness.yml"
+      - "config/global/weather-subregions.json"
+      - "artifacts/b2-13/real-source-publication-evidence-2026-12-01.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-25-real-publication-readiness
+  cancel-in-progress: true
+
+jobs:
+  real-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check audit helper
+        run: node --check assets/js/source-freshness-guard.js
+      - name: Run B2.13.25 real evidence tests
+        run: node --test tests/b2-13-25-real-publication-readiness.test.js
+      - name: Generate read-only readiness report
+        run: node scripts/audit-real-80-region-publication-readiness.js
+      - name: Run full regression suite
+        run: npm test
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-25-real-80-region-readiness
+          path: artifacts/b2-13/real-80-region-publication-readiness-b2-13-25.json
