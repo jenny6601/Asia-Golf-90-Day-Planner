@@ -39,7 +39,7 @@ const report = {
     source: "Open-Meteo Seasonal Forecast API, separately requested ECMWF SEAS5 monthly model",
     horizon: "D46-D90 calendar-month anomalies only",
     temperature: "°C anomaly; absolute review boundary ±5°C",
-    precipitation: "mm monthly anomaly; absolute review boundary ±300mm",
+    precipitation: "mm monthly anomaly; absolute review boundary ±200mm",
     spatialComparison: "same-country nearest three regions within 500km; robust median/MAD, minimum review floor ±1.5°C or ±50mm",
     rules: "review flags are conservative screening prompts only; never auto-correct, delete, interpolate, or impute values",
     exclusions: ["ERA5-Land", "SEAS5 hindcast", "station data"],
