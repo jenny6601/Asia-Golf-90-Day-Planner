@@ -1,0 +1,46 @@
+name: Restore verified 80-region ERA5 normals to live build branch
+
+on:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - ".github/workflows/restore-era5-80-region-normals.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: asia-golf-90-app-data-integration-preview
+          path: recovered-artifact
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 46280540422
+      - name: Verify exact retained dataset
+        run: |
+          test -s recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json
+          echo "a2ea550553ccbfcd6533a9895795666c63bdf57ea1c060974eb58d6d82f7cff2  recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json" | sha256sum -c -
+          node --input-type=module -e 'import fs from "node:fs"; const p="recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); const regions=d.regions; if(d.regionCount!==80 || !regions || Object.keys(regions).length!==80) throw new Error("Expected 80 regions"); for(const [id,r] of Object.entries(regions)){if(r.status!=="complete" || !Array.isArray(r.daily) || r.daily.length!==365 || r.daily.some((x,i)=>x.dayOfYear!==i+1)) throw new Error("Invalid region "+id)} console.log("Verified 80 regions x 365 calendar days");'
+      - name: Restore dataset
+        run: |
+          mkdir -p public/data/long-range
+          cp recovered-artifact/full-app/public/data/long-range/era5-1991-2020-normals.json public/data/long-range/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/long-range/era5-1991-2020-normals.json
+          if git diff --cached --quiet; then
+            echo "Dataset already current; no commit needed."
+          else
+            git commit -m "Restore verified 80-region ERA5 daily normals"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
