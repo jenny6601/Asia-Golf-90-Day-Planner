@@ -1,0 +1,43 @@
+name: B2.13.10 80-Region Live Data Availability Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-10-live-availability-audit.yml"
+      - "scripts/audit-80-region-live-availability.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-10-live-availability-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check live availability audit
+        run: node --check scripts/audit-80-region-live-availability.js
+      - name: Run existing unit tests
+        run: npm test
+      - name: Fetch and audit live EC46 and SEAS5 evidence across 80 regions
+        run: node scripts/audit-80-region-live-availability.js
+      - name: Upload live availability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-10-80-region-live-data-availability
+          path: artifacts/b2-13/80-region-live-data-availability.json
+          if-no-files-found: warn
+          retention-days: 30
