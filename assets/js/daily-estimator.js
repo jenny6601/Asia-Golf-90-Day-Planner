@@ -82,7 +82,7 @@ export function estimateRegionalDailyOutlook({
   const temperatureAvailable = finite(high) || finite(low);
   const wetAvailable = finite(wetFrequency);
   const sampleYears = finite(climateNormal.sampleYears) ? climateNormal.sampleYears : null;
-  const confidenceLevel = leadDay <= 45 ? "low" : "very-low";
+  const confidenceLevel = hasSignal ? (leadDay <= 45 ? "low" : "very-low") : "very-low";
   const variableConfidence = {
     temperature: temperatureAvailable ? confidenceLevel : "unavailable",
     wetDayFrequency: wetAvailable ? confidenceLevel : "unavailable"
@@ -98,7 +98,7 @@ export function estimateRegionalDailyOutlook({
     date: dateLocal,
     leadDay,
     horizonBand: leadDay <= 45 ? "D17-D45" : "D46-D90",
-    status: temperatureAvailable || wetAvailable ? "estimated" : "unavailable",
+    status: (temperatureAvailable || wetAvailable) ? (hasSignal ? "estimated" : "partial") : "unavailable",
     highEstimate: high,
     lowEstimate: low,
     temperatureMinEstimateC: low,
