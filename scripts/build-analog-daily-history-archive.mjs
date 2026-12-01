@@ -6,7 +6,8 @@ const OUT_DIR = new URL("../public/data/long-range/analog-daily-history/", impor
 const MANIFEST_URL = new URL("manifest.json", OUT_DIR);
 const OUT_PATH = "public/data/long-range/analog-daily-history";
 const BRANCH = "asia-eight-country-shared-engine";
-// Uses the existing ERA5 reanalysis source only; ERA5-Land is not requested.\nconst START_YEAR = 1991;
+// Uses the existing ERA5 reanalysis source only; ERA5-Land is not requested.
+const START_YEAR = 1991;
 const END_YEAR = 2020;
 const BATCH_SIZE = 10;
 const DAILY_FIELDS = ["temperature_2m_max", "temperature_2m_min", "precipitation_sum"];
