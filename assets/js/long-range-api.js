@@ -102,55 +102,97 @@ export function interpretPrecipitationEfi(value){
  return {label:"接近模式氣候基準／訊號不明顯",tone:"neutral"};
 }
 
-export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
- if(!course)throw new TypeError("球場資料不足，無法讀取長期趨勢");
- if(typeof fetchImpl!=="function")throw new TypeError("fetchImpl must be a function");
- const {latitude,longitude,timezone}=historicalLocation(course);
- const common={latitude:String(latitude),longitude:String(longitude),timezone,
-  wind_speed_unit:"ms",precipitation_unit:"mm",temperature_unit:"celsius"};
- const requestModel=async(model,variables)=>{
-  const params=new URLSearchParams({...common,...variables,models:model});
-  const response=await fetchImpl(ENDPOINT+"?"+params);
-  if(!response.ok)throw new Error(model+" 長期趨勢 API HTTP "+response.status);
-  const payload=await response.json();
-  if(!payload||typeof payload!=="object")throw new Error(model+" API 回應格式錯誤");
-  return payload;
+export async function fetchCourseSeasonalForecast(course, fetchImpl = fetch, {
+ metadataSnapshot = null
+} = {}) {
+ if (!course) throw new TypeError("球場資料不足，無法讀取長期趨勢");
+ if (typeof fetchImpl !== "function") throw new TypeError("fetchImpl must be a function");
+ const { latitude, longitude, timezone } = historicalLocation(course);
+ const common = {
+  latitude: String(latitude), longitude: String(longitude), timezone,
+  wind_speed_unit: "ms", precipitation_unit: "mm", temperature_unit: "celsius"
  };
- // Separate model requests prevent the seamless switch from being mistaken
- // for independent EC46 and SEAS5 provenance in the audit record.
- const [ec46,seas5]=await Promise.all([
-  requestModel("ecmwf_ec46",{weekly:WEEKLY}),
-  requestModel("ecmwf_seas5",{monthly:MONTHLY})
+ const requestModel = async (model, variables) => {
+  const params = new URLSearchParams({ ...common, ...variables, models: model });
+  const requestedAt = new Date().toISOString();
+  const response = await fetchImpl(ENDPOINT + "?" + params);
+  if (!response.ok) throw new Error(model + " 長期趨勢 API HTTP " + response.status);
+  const payload = await response.json();
+  const fetchedAt = new Date().toISOString();
+  if (!payload || typeof payload !== "object") throw new Error(model + " API 回應格式錯誤");
+  return { payload, requestedAt, fetchedAt };
+ };
+ // Separate model requests preserve the exact model lane. Global metadata is
+ // supplied by the caller before regional requests; it is never inferred from
+ // the forecast response or replaced by an older cached cycle.
+ const [ec46Request, seas5Request] = await Promise.all([
+  requestModel("ecmwf_ec46", { weekly: WEEKLY }),
+  requestModel("ecmwf_seas5", { monthly: MONTHLY })
  ]);
- const weeklyValidated=validateSeasonalSection(ec46.weekly,"weekly");
- const monthlyValidated=validateSeasonalSection(seas5.monthly,"monthly");
+ const ec46 = ec46Request.payload;
+ const seas5 = seas5Request.payload;
+ const weeklyValidated = validateSeasonalSection(ec46.weekly, "weekly");
+ const monthlyValidated = validateSeasonalSection(seas5.monthly, "monthly");
+ const metadataFor = (model, lane) => {
+  const snapshot = metadataSnapshot?.[lane] ?? null;
+  return snapshot && snapshot.model === model && snapshot.status === "available"
+   ? {
+      model: snapshot.model,
+      metadataUrl: snapshot.metadataUrl ?? null,
+      metadataFetchedAt: snapshot.fetchedAt ?? null,
+      modelInitialisedAt: snapshot.lastRunInitialisationTime ?? null,
+      modelModifiedAt: snapshot.lastRunModificationTime ?? null,
+      modelAvailableAt: snapshot.lastRunAvailabilityTime ?? null,
+      updateIntervalSeconds: snapshot.updateIntervalSeconds ?? null,
+      metadataStatus: snapshot.status
+     }
+   : null;
+ };
  return {
   course,
-  provider:"Open-Meteo Seasonal Forecast API",
-  model:"ECMWF EC46 + ECMWF SEAS5 (separate model requests)",
-  modelId:{weekly:"ecmwf_ec46",monthly:"ecmwf_seas5"},
-  fetchedAt:new Date().toISOString(),
-  sourceEvidence:{
-   weekly:{provider:"Open-Meteo Seasonal Forecast API",requestedModel:"ecmwf_ec46",
-    responseModel:ec46.model??null,fetchedAt:new Date().toISOString(),issuedAt:null,
-    generationTimeMs:Number.isFinite(ec46.generationtime_ms)?ec46.generationtime_ms:null},
-   monthly:{provider:"Open-Meteo Seasonal Forecast API",requestedModel:"ecmwf_seas5",
-    responseModel:seas5.model??null,fetchedAt:new Date().toISOString(),issuedAt:null,
-    generationTimeMs:Number.isFinite(seas5.generationtime_ms)?seas5.generationtime_ms:null}
+  provider: "Open-Meteo Seasonal Forecast API",
+  model: "ECMWF EC46 + ECMWF SEAS5 (separate model requests)",
+  modelId: { weekly: "ecmwf_ec46", monthly: "ecmwf_seas5" },
+  fetchedAt: new Date().toISOString(),
+  sourceEvidence: {
+   weekly: {
+    provider: "Open-Meteo Seasonal Forecast API",
+    requestedModel: "ecmwf_ec46",
+    responseModel: ec46.model ?? null,
+    requestStartedAt: ec46Request.requestedAt,
+    fetchedAt: ec46Request.fetchedAt,
+    issuedAt: null,
+    generationTimeMs: Number.isFinite(ec46.generationtime_ms) ? ec46.generationtime_ms : null,
+    globalModelMetadata: metadataFor("ecmwf_ec46", "ec46")
+   },
+   monthly: {
+    provider: "Open-Meteo Seasonal Forecast API",
+    requestedModel: "ecmwf_seas5",
+    responseModel: seas5.model ?? null,
+    requestStartedAt: seas5Request.requestedAt,
+    fetchedAt: seas5Request.fetchedAt,
+    issuedAt: null,
+    generationTimeMs: Number.isFinite(seas5.generationtime_ms) ? seas5.generationtime_ms : null,
+    globalModelMetadata: metadataFor("ecmwf_seas5", "seas5")
+   }
   },
-  timezone:ec46.timezone||seas5.timezone||timezone,
-  weekly:weeklyValidated.data,
-  monthly:monthlyValidated.data,
-  weeklyUnits:ec46.weekly_units??null,
-  monthlyUnits:seas5.monthly_units??null,
-  seasonalQuality:{
-   weekly:{valid:!!weeklyValidated.data,periods:weeklyValidated.validCount,
-    signalFields:weeklyValidated.fieldCount,reason:weeklyValidated.reason},
-   monthly:{valid:!!monthlyValidated.data,periods:monthlyValidated.validCount,
-    signalFields:monthlyValidated.fieldCount,reason:monthlyValidated.reason}
+  timezone: ec46.timezone || seas5.timezone || timezone,
+  weekly: weeklyValidated.data,
+  monthly: monthlyValidated.data,
+  weeklyUnits: ec46.weekly_units ?? null,
+  monthlyUnits: seas5.monthly_units ?? null,
+  seasonalQuality: {
+   weekly: {
+    valid: !!weeklyValidated.data, periods: weeklyValidated.validCount,
+    signalFields: weeklyValidated.fieldCount, reason: weeklyValidated.reason
+   },
+   monthly: {
+    valid: !!monthlyValidated.data, periods: monthlyValidated.validCount,
+    signalFields: monthlyValidated.fieldCount, reason: monthlyValidated.reason
+   }
   },
-  daily:ec46.daily??null,
-  hourly:ec46.hourly??null
+  daily: ec46.daily ?? null,
+  hourly: ec46.hourly ?? null
  };
 }
 
