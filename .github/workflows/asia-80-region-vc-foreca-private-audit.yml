@@ -10,6 +10,9 @@ on:
       - "scripts/collect_asia_short_range_sources.py"
       - "scripts/compare_asia_short_range_sources.py"
       - "scripts/build_asia_short_range_engine.py"
+      - "tests/test_asia_short_range_collector.py"
+      - "tests/test_asia_short_range_comparison.py"
+      - "tests/test_asia_short_range_engine.py"
 
 permissions:
   contents: read
