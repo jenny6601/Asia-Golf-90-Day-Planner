@@ -5,6 +5,7 @@ import { fetchRegionalSeasonalBundle } from "../assets/js/regional-seasonal-prov
 import { buildNineToFifteenDailyRows } from "../assets/js/short-range-window-adapter.js";
 import { buildEightCountry90DayForecast } from "../assets/js/eight-country-90-day-engine.js";
 import { recommendAllRegionalMonthlyTrips } from "../assets/js/regional-monthly-trip-recommendation.js";
+import { getCompletedAnalogRegionIds, validateRegionalAnalogArchive } from "../assets/js/analog-daily-history-loader.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = resolve(ROOT, "public/data/long-range/asia-eight-country-90-day-v1.json");
@@ -47,36 +48,30 @@ async function readShortRangeCache(region, referenceDate) {
 
 async function loadAnalogHistoryArchives(regions) {
   const directory = resolve(ROOT, "public/data/long-range/analog-daily-history");
+  let manifest;
   try {
-    const manifest = await readJson(resolve(directory, "manifest.json"));
-    const expectedIds = regions.map(region => region.id).sort();
-    const completedIds = [...(manifest.completedRegionIds ?? [])].sort();
-    if (manifest.status !== "complete" || manifest.expectedRegions !== 79 ||
-        manifest.expectedDaysPerRegion !== 10958 ||
-        JSON.stringify(completedIds) !== JSON.stringify(expectedIds)) {
-      return { recordsByRegion: {}, status: "incomplete", completedRegions: completedIds.length };
-    }
-    const recordsByRegion = {};
-    for (const region of regions) {
-      const archive = await readJson(resolve(directory, region.id + ".json"));
-      if (archive.recordType !== "regional-daily-analog-history" ||
-          archive.regionId !== region.id ||
-          archive.source?.provider !== "Open-Meteo Historical Weather API" ||
-          archive.source?.model !== "ERA5 reanalysis" ||
-          archive.source?.referencePeriod !== "1991-2020" ||
-          archive.daily?.time?.length !== 10958 ||
-          archive.daily?.precipitationMm?.length !== 10958 ||
-          archive.daily?.temperatureMinC?.length !== 10958 ||
-          archive.daily?.temperatureMaxC?.length !== 10958) {
-        throw new Error("Invalid daily analog history archive for " + region.id);
-      }
-      recordsByRegion[region.id] = archive;
-    }
-    return { recordsByRegion, status: "complete", completedRegions: 79 };
+    manifest = await readJson(resolve(directory, "manifest.json"));
   } catch (error) {
-    if (error.code === "ENOENT") return { recordsByRegion: {}, status: "not-yet-acquired", completedRegions: 0 };
+    if (error.code === "ENOENT") {
+      return { recordsByRegion: {}, status: "not-yet-acquired", completedRegions: 0, expectedRegions: 79 };
+    }
     throw error;
   }
+  const completedIds = getCompletedAnalogRegionIds(manifest, regions);
+  const recordsByRegion = {};
+  for (const region of regions) {
+    if (!completedIds.has(region.id)) continue;
+    const archive = await readJson(resolve(directory, region.id + ".json"));
+    recordsByRegion[region.id] = validateRegionalAnalogArchive(archive, region.id);
+  }
+  const completedRegions = Object.keys(recordsByRegion).length;
+  return {
+    recordsByRegion,
+    status: completedRegions === 79 ? "complete" : completedRegions > 0 ? "in-progress" : "not-yet-acquired",
+    completedRegions,
+    expectedRegions: 79,
+    missingRegionIds: regions.map(region => region.id).filter(id => !recordsByRegion[id])
+  };
 }
 
 async function main() {
