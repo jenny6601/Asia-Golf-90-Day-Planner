@@ -180,13 +180,13 @@ function weatherType(rainFrequency, dailyRainMm, wetDayRainMm, rainP90, cloudAno
   return { label: "相對乾燥／晴時多雲", code: 1, frequencyBand, amountBand, consistency };
 }
 function confidence(sampleYears, seasonalEvidence, hasTemperature, hasRain) {
-  // Historical sample coverage describes climatology quality, not forecast skill.
-  // Keep history-only long-range estimates below the "中低" threshold.
-  const coverage = clamp(sampleYears / 10, 0, 1);
-  let score = Math.round(15 + coverage * 35 + Math.min(3, seasonalEvidence) * 8 + (hasTemperature ? 5 : 0) + (hasRain ? 4 : 0));
-  score = clamp(score, 0, 75); // Long-range daily estimates are never labelled high confidence.
-  const label = score >= 68 ? "中低" : score >= 50 ? "偏低" : sampleYears >= 5 ? "低" : "資料不足";
-  return { score, label };
+  // This is an evidence-completeness index, not forecast skill or a probability.
+  // Keep the score below the high-confidence range and distinguish weekly-led
+  // D17-D45 evidence from monthly-only D46-D90 evidence.
+  const coverage = clamp(sampleYears / 30, 0, 1);
+  const score = Math.round(15 + coverage * 25 + Math.min(3, seasonalEvidence) * 6 + (hasTemperature ? 5 : 0) + (hasRain ? 4 : 0));
+  const label = score >= 62 ? "中低" : score >= 50 ? "偏低" : sampleYears >= 5 ? "低" : "資料不足";
+  return { score: clamp(score, 0, 67), label };
 }
 
 /**
