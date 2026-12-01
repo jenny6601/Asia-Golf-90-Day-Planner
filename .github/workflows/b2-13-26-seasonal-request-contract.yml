@@ -1,0 +1,36 @@
+name: B2.13.26 Seasonal Request Evidence Contract
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/regional-provenance-binding.js"
+      - "tests/b2-13-26-seasonal-request-contract.test.js"
+      - ".github/workflows/b2-13-26-seasonal-request-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-26-seasonal-request-contract
+  cancel-in-progress: true
+
+jobs:
+  contract-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check provenance adapter
+        run: node --check assets/js/regional-provenance-binding.js
+      - name: Run seasonal request contract tests
+        run: node --test tests/b2-13-26-seasonal-request-contract.test.js
+      - name: Run full regression suite
+        run: npm test
