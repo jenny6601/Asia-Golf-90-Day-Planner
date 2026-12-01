@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyLeadDay, buildMaturityEvidence } from "../assets/js/forecast-maturity.js";
 
-test("lead-day boundaries follow D01-D16, D17-D41, D42-D45 gap and D46-D90", () => {
+test("lead-day boundaries follow D01-D16, D17-D41, D42-D45 bridge and D46-D90", () => {
   assert.equal(classifyLeadDay(0).band, "D01-D16");
   assert.equal(classifyLeadDay(15).band, "D01-D16");
   assert.equal(classifyLeadDay(16).band, "D17-D41");
   assert.equal(classifyLeadDay(40).band, "D17-D41");
-  assert.equal(classifyLeadDay(41).band, "D42-D45-GAP");
-  assert.equal(classifyLeadDay(44).band, "D42-D45-GAP");
+  assert.equal(classifyLeadDay(41).band, "D42-D45-BRIDGE");
+  assert.equal(classifyLeadDay(44).band, "D42-D45-BRIDGE");
   assert.equal(classifyLeadDay(45).band, "D46-D90");
   assert.equal(classifyLeadDay(89).band, "D46-D90");
   assert.equal(classifyLeadDay(90).band, "OUT-OF-RANGE");
@@ -66,14 +66,14 @@ test("long-range outlook does not label adjusted wet-day frequency as rain proba
   assert.equal(result.rankingInputEligible, false);
 });
 
-test("D42-D45 is an explicit gap and ignores seasonal and historical values", () => {
+test("D42-D45 is classified as a low-confidence transition estimate", () => {
   const result = buildMaturityEvidence({
     date: "2027-02-13", today: "2027-01-01",
     seasonalOutlook: { highEstimate: 25 }, historical: { highMean: 24, sampleYears: 30 }
   });
-  assert.equal(result.band, "D42-D45-GAP");
-  assert.equal(result.status, "boundary-gap");
-  assert.equal(result.sourceType, "intentional-boundary-gap");
+  assert.equal(result.band, "D42-D45-BRIDGE");
+  assert.equal(result.status, "climate-estimate-only");
+  assert.equal(result.sourceType, "weekly-seasonal-transition-estimate");
   assert.equal(result.weatherEvidence, null);
   assert.equal(result.rankingInputEligible, false);
 });
