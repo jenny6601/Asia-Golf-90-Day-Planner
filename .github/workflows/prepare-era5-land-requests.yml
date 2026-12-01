@@ -70,7 +70,14 @@ jobs:
             echo "ERA5-Land request manifest is unchanged."
           else
             git commit -m "Prepare 80-region ERA5-Land request manifest"
-            git fetch origin asia-eight-country-shared-engine
-            git rebase origin/asia-eight-country-shared-engine
-            git push origin HEAD:asia-eight-country-shared-engine
+            for attempt in 1 2 3; do
+              git fetch origin asia-eight-country-shared-engine
+              git rebase origin/asia-eight-country-shared-engine
+              if git push origin HEAD:asia-eight-country-shared-engine; then
+                exit 0
+              fi
+              echo "Push raced with another development-branch commit; retrying ($attempt/3)."
+            done
+            echo "Could not publish the manifest after three retries."
+            exit 1
           fi
