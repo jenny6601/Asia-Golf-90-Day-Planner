@@ -59,7 +59,7 @@ class EightCountryEra5LandRequestTests(unittest.TestCase):
         self.assertEqual(len(request["request"]["time"]), 24)
         self.assertEqual(request["request"]["data_format"], "grib")
         self.assertEqual(request["request"]["download_format"], "zip")
-        self.assertEqual(len(request["request"]["variable"]), 5)
+        self.assertEqual(request["request"]["variable"], ["2m_temperature", "total_precipitation"])
         self.assertEqual(request["request"]["area"], [ -8.74, 115.04, -8.86, 115.16 ])
 
     def test_utc_boundary_days_are_requested_as_separate_small_segments(self):
