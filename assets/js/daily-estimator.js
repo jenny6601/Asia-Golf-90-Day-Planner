@@ -22,7 +22,7 @@ const validDate = value => {
 };
 
 function selectSignal({ leadDay, weeklySignal, monthlySignal }) {
-  if (leadDay >= 17 && leadDay <= 45) return weeklySignal;
+  if (leadDay >= 17 && leadDay <= 41) return weeklySignal;
   if (leadDay >= 46 && leadDay <= 90) return monthlySignal;
   return null;
 }
@@ -45,8 +45,8 @@ export function estimateRegionalDailyOutlook({
   monthlySignal = null
 } = {}) {
   if (!validDate(dateLocal)) throw new TypeError("dateLocal must be a valid YYYY-MM-DD date");
-  if (!Number.isInteger(leadDay) || leadDay < 17 || leadDay > 90) {
-    throw new RangeError("leadDay must be an integer from 17 to 90");
+  if (!Number.isInteger(leadDay) || !((leadDay >= 17 && leadDay <= 41) || (leadDay >= 46 && leadDay <= 90))) {
+    throw new RangeError("leadDay must be in D17-D41 or D46-D90; D42-D45 is an intentional gap");
   }
   if (!climateNormal || typeof climateNormal !== "object" || Array.isArray(climateNormal)) {
     throw new TypeError("climateNormal is required");
@@ -54,7 +54,8 @@ export function estimateRegionalDailyOutlook({
 
   const signal = selectSignal({ leadDay, weeklySignal, monthlySignal });
   const hasSignal = !!signal && (finite(signal.temperatureAnomalyC) ||
-    finite(signal.wetDayFrequencyAnomalyPp));
+    finite(signal.wetDayFrequencyAnomalyPp) || finite(signal.precipitationAnomaly) ||
+    finite(signal.precipitationEfi));
   const highBase = finite(climateNormal.highMeanC) ? climateNormal.highMeanC : null;
   const lowBase = finite(climateNormal.lowMeanC) ? climateNormal.lowMeanC : null;
   const temperatureAnomaly = hasSignal && finite(signal.temperatureAnomalyC)
@@ -67,17 +68,27 @@ export function estimateRegionalDailyOutlook({
   const wetAnomaly = hasSignal && finite(signal.wetDayFrequencyAnomalyPp)
     ? clamp(signal.wetDayFrequencyAnomalyPp, -30, 30) : 0;
   const wetFrequency = finite(wetBase) ? round1(clamp(wetBase + wetAnomaly, 0, 100)) : null;
+  // EFI and period precipitation anomalies support qualitative tendency only.
+  // They are not converted into daily rainfall amounts or daily probabilities.
+  const efi = finite(signal?.precipitationEfi) ? signal.precipitationEfi : null;
+  const precipitationAnomaly = finite(signal?.precipitationAnomaly) ? signal.precipitationAnomaly : null;
+  const precipitationTendency = efi !== null
+    ? (efi >= 0.5 ? "偏濕" : efi <= -0.5 ? "偏乾" : "接近正常")
+    : precipitationAnomaly !== null
+      ? (precipitationAnomaly >= 0.5 ? "偏濕" : precipitationAnomaly <= -0.5 ? "偏乾" : "接近正常")
+      : finite(signal?.wetDayFrequencyAnomalyPp)
+        ? (wetAnomaly >= 3 ? "偏濕" : wetAnomaly <= -3 ? "偏乾" : "接近正常") : null;
 
   // Spread grows with lead time. These are transparent planning envelopes,
   // not statistically calibrated prediction intervals.
-  const leadExpansion = leadDay <= 45
+  const leadExpansion = leadDay <= 41
     ? 1.5 + (leadDay - 17) * 0.04
     : 2.62 + (leadDay - 46) * 0.035;
   const highStd = finite(climateNormal.highStdC) ? Math.max(0, climateNormal.highStdC) : null;
   const lowStd = finite(climateNormal.lowStdC) ? Math.max(0, climateNormal.lowStdC) : null;
   const highHalfWidth = finite(highStd) ? round1(Math.max(leadExpansion, highStd)) : null;
   const lowHalfWidth = finite(lowStd) ? round1(Math.max(leadExpansion, lowStd)) : null;
-  const wetHalfWidth = leadDay <= 45 ? 20 : 25;
+  const wetHalfWidth = leadDay <= 41 ? 20 : 25;
 
   const temperatureAvailable = finite(high) || finite(low);
   const wetAvailable = finite(wetFrequency);
@@ -85,11 +96,12 @@ export function estimateRegionalDailyOutlook({
   const confidenceLevel = hasSignal ? (leadDay <= 45 ? "low" : "very-low") : "very-low";
   const variableConfidence = {
     temperature: temperatureAvailable ? confidenceLevel : "unavailable",
-    wetDayFrequency: wetAvailable ? confidenceLevel : "unavailable"
+    wetDayFrequency: wetAvailable ? confidenceLevel : "unavailable",
+    precipitationTendency: precipitationTendency ? confidenceLevel : "unavailable"
   };
 
   const missingInputs = [];
-  if (!signal || !hasSignal) missingInputs.push(leadDay <= 45 ? "weekly-anomaly-signal" : "monthly-anomaly-signal");
+  if (!signal || !hasSignal) missingInputs.push(leadDay <= 41 ? "weekly-anomaly-signal" : "monthly-anomaly-signal");
   if (!temperatureAvailable && !wetAvailable) missingInputs.push("usable-daily-climate-normal");
 
   return {
@@ -97,7 +109,7 @@ export function estimateRegionalDailyOutlook({
     recordType: "regional-daily-outlook-estimate",
     date: dateLocal,
     leadDay,
-    horizonBand: leadDay <= 45 ? "D17-D45" : "D46-D90",
+    horizonBand: leadDay <= 41 ? "D17-D41" : "D46-D90",
     status: (temperatureAvailable || wetAvailable) ? (hasSignal ? "estimated" : "partial") : "unavailable",
     highEstimate: high,
     lowEstimate: low,
@@ -106,6 +118,7 @@ export function estimateRegionalDailyOutlook({
     precipitationAmountEstimateMm: null,
     dailyRainProbabilityPct: null,
     wetDayFrequencyEstimatePct: wetFrequency,
+    precipitationTendency,
     weatherCode: null,
     weatherTendency: null,
     confidenceByVariable: variableConfidence,
@@ -131,8 +144,8 @@ export function estimateRegionalDailyOutlook({
       broadAnomalySignal: hasSignal ? {
         temperatureAnomalyC: finite(signal.temperatureAnomalyC)
           ? temperatureAnomaly : null,
-        wetDayFrequencyAnomalyPp: finite(signal.wetDayFrequencyAnomalyPp)
-          ? wetAnomaly : null
+        wetDayFrequencyAnomalyPp: finite(signal.wetDayFrequencyAnomalyPp) ? wetAnomaly : null,
+        precipitationAnomaly, precipitationEfi: efi
       } : null
     },
     missingInputs,
