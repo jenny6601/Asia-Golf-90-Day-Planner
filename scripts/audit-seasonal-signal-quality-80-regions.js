@@ -86,12 +86,6 @@ function summarizeRegion(result) {
 function aggregate(rows, countryCode = null) {
   const selected = countryCode ? rows.filter(row => row.region.countryCode === countryCode) : rows;
   const merge = horizon => {
-    const combined = selected.flatMap(row => {
-      const block = row[horizon];
-      return Object.entries(block.fields).flatMap(([field, stat]) =>
-        Array.from({ length: stat.validValues }, () => ({ [field]: stat.mean }))
-      );
-    });
     const periodCount = selected.reduce((sum, row) => sum + row[horizon].periods, 0);
     const fields = {};
     for (const field of FIELDS) {
@@ -107,7 +101,12 @@ function aggregate(rows, countryCode = null) {
         min: values.length ? Math.min(...values.map(item => item.min)) : null,
         max: values.length ? Math.max(...values.map(item => item.max)) : null,
         mean: weightedMean === null ? null : Number(weightedMean.toFixed(4)),
-        units: Object.assign({}, ...source.map(item => item.units))
+        units: source.reduce((totals, item) => {
+          for (const [unit, count] of Object.entries(item.units)) {
+            totals[unit] = (totals[unit] ?? 0) + count;
+          }
+          return totals;
+        }, {})
       };
     }
     return { periods: periodCount, fields };
