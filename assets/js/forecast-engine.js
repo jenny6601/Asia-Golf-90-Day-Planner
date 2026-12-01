@@ -89,7 +89,7 @@ function normalizeWeatherValues(row, kind) {
   };
 }
 
-function recordStatus(weather, requiredSignal, dailyEstimate) {
+function recordStatus(weather, requiredSignal, dailyEstimate, climateNormal) {
   const values = [
     weather.precipitationAmountEstimateMm,
     weather.temperatureMinEstimateC,
@@ -99,7 +99,7 @@ function recordStatus(weather, requiredSignal, dailyEstimate) {
     weather.weatherCode
   ];
   const count = values.filter(finite).length;
-  if (dailyEstimate && requiredSignal && count >= 2) return "available";
+  if (dailyEstimate && requiredSignal && climateNormal && count >= 2) return "available";
   if (count > 0 || requiredSignal) return "partial";
   return "unavailable";
 }
@@ -184,7 +184,7 @@ export function buildForecastPlan({
     if (!requiredSignal || !hasNumericSignal(requiredSignal)) missingInputs.push(maturity.band === "D17-D45" ? "weekly-forecast-signal" : "monthly-seasonal-signal");
     if (!normal) missingInputs.push("regional-daily-climate-prior");
 
-    const status = recordStatus(weather, !!requiredSignal && hasNumericSignal(requiredSignal), estimate);
+    const status = recordStatus(weather, !!requiredSignal && hasNumericSignal(requiredSignal), estimate, normal);
     return {
       ...base,
       status,
