@@ -57,9 +57,13 @@ jobs:
           if (data.forecast.regionPlans.some(region => region.regionId === 'JP-OKI-YAEYAMA')) throw new Error('Yaeyama/Kohama must be excluded');
           for (const region of data.forecast.regionPlans) {
             if (region.records.length !== 90) throw new Error('90-day row count mismatch: ' + region.regionId);
-            for (const row of region.records.slice(41, 45)) {
-              if (row.status !== 'boundary-gap' || row.weather.temperatureMaxEstimateC !== null) {
-                throw new Error('D42-D45 must remain explicit null gap rows: ' + region.regionId);
+            for (const [index, row] of region.records.slice(41, 45).entries()) {
+              const expectedWeights = [[1, 0], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75]][index];
+              if (row.horizonBand !== 'D42-D45-BRIDGE' || row.status !== 'available' ||
+                  row.weather.temperatureMaxEstimateC === null ||
+                  row.policy?.transitionBlendWeights?.weekly !== expectedWeights[0] ||
+                  row.policy?.transitionBlendWeights?.monthly !== expectedWeights[1]) {
+                throw new Error('D42-D45 transition blend mismatch: ' + region.regionId + ' ' + row.dateLocal);
               }
             }
           }
