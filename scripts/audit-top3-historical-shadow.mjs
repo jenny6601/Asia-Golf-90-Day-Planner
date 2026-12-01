@@ -46,7 +46,7 @@ for(const id of manifest.completedRegionIds.filter(x=>x.startsWith("JP-"))){
    const mm=+monthKey.slice(5,7),b=baseline(daily,index,mm),top3=[];
    for(const w of windows){
     assert(w.golfDates?.length===3&&w.golfDates.every(x=>x.startsWith(monthKey)),"bad month attribution "+id+" "+monthKey);
-    const d=parts(w.golfDates[0]).d,h=analog(daily,index,mm,d),leads=w.golfDates.map(x=>Math.round((Date.parse(x+"T00:00:00Z")-Date.parse(rec.asOf+"T00:00:00Z"))/86400000));
+    const d=Number(w.golfDates[0].slice(8,10)),h=analog(daily,index,mm,d),leads=w.golfDates.map(x=>Math.round((Date.parse(x+"T00:00:00Z")-Date.parse(rec.asOf+"T00:00:00Z"))/86400000));
     const band=Math.max(...leads)<=45?"D17-D45":Math.min(...leads)>=46?"D46-D90":"cross-boundary";
     const row={rank:w.rank,startDate:w.startDate,golfDates:w.golfDates,endDate:w.endDate,leadDays:leads,horizon:band,
      forecastRankingScore:w.rankingScore,forecastGolfRiskIndex:w.golfRiskIndex,forecastConfidence:w.confidence,
