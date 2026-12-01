@@ -36,15 +36,15 @@ test("every registered subregion emits a continuous 90-day record sequence witho
     assert.deepEqual(plan.records.map(x => x.dateLocal), dates90, region.id);
     assert.deepEqual(plan.records.map(x => x.leadDay), Array.from({ length: 90 }, (_, i) => i + 1), region.id);
     assert.equal(plan.status, "unavailable", region.id);
-    assert.equal(plan.counts.unavailable, 86, region.id);
-    assert.equal(plan.counts["boundary-gap"], 4, region.id);
+    assert.equal(plan.counts.unavailable, 90, region.id);
+    assert.equal(plan.counts["boundary-gap"] ?? 0, 0, region.id);
     assert.ok(plan.records.every(x => x.weather.precipitationAmountEstimateMm === null), region.id);
     assert.ok(plan.records.every(x => x.weather.temperatureMinEstimateC === null), region.id);
     assert.ok(plan.records.every(x => x.weather.temperatureMaxEstimateC === null), region.id);
   }
 });
 
-test("all 80 subregions preserve D01-D16, D17-D41, D42-D45 gap and D46-D90 boundaries", () => {
+test("all 80 subregions preserve D01-D16, D17-D41, D42-D45 bridge and D46-D90 boundaries", () => {
   for (const region of subregions) {
     const rows = buildForecastPlan({
       countryCode: region.countryCode, subregionId: region.id, timezone: "Asia/Tokyo",
@@ -52,7 +52,7 @@ test("all 80 subregions preserve D01-D16, D17-D41, D42-D45 gap and D46-D90 bound
     }).records;
     assert.ok(rows.slice(0,16).every(x => x.horizonBand === "D01-D16"), region.id);
     assert.ok(rows.slice(16,41).every(x => x.horizonBand === "D17-D41"), region.id);
-    assert.ok(rows.slice(41,45).every(x => x.horizonBand === "D42-D45-GAP" && x.status === "boundary-gap"), region.id);
+    assert.ok(rows.slice(41,45).every(x => x.horizonBand === "D42-D45-BRIDGE" && x.status === "unavailable"), region.id);
     assert.ok(rows.slice(45,90).every(x => x.horizonBand === "D46-D90"), region.id);
   }
 });
@@ -76,7 +76,7 @@ test("D17-D90 missing evidence remains explicitly unavailable with no daily rain
       dates: dates90
     }).records.slice(16);
     assert.ok(rows.slice(0,25).every(x => x.status === "unavailable"), region.id);
-    assert.ok(rows.slice(25,29).every(x => x.status === "boundary-gap"), region.id);
+    assert.ok(rows.slice(25,29).every(x => x.status === "unavailable" && x.horizonBand === "D42-D45-BRIDGE"), region.id);
     assert.ok(rows.slice(29).every(x => x.status === "unavailable"), region.id);
     assert.ok(rows.every(x => x.policy.dailyRainProbabilityPct === null), region.id);
     assert.ok(rows.filter(x => x.status === "unavailable").every(x => x.missingInputs.includes("daily-estimate")), region.id);
@@ -85,7 +85,7 @@ test("D17-D90 missing evidence remains explicitly unavailable with no daily rain
 });
 
 
-test("all 80 regions generate D17-D41 and D46-D90 estimates while retaining the four-day gap", () => {
+test("all 80 regions generate D17-D41, transition and D46-D90 daily estimates", () => {
   const climateNormals = dates90.map(date => ({
     date, highMeanC: 25, lowMeanC: 18, highStdC: 2, lowStdC: 1.8,
     wetDayFrequencyPct: 42, sampleYears: 20
@@ -94,7 +94,7 @@ test("all 80 regions generate D17-D41 and D46-D90 estimates while retaining the 
     validFrom: dates90[16], validTo: dates90[40],
     temperatureAnomalyC: 1.1, wetDayFrequencyAnomalyPp: 6
   }];
-  const monthKeys = [...new Set(dates90.slice(45).map(date => date.slice(0, 7)))];
+  const monthKeys = [...new Set(dates90.slice(41).map(date => date.slice(0, 7)))];
   const monthlySignals = monthKeys.map(month => ({
     month, temperatureAnomalyC: -0.6, wetDayFrequencyAnomalyPp: -4
   }));
@@ -112,12 +112,12 @@ test("all 80 regions generate D17-D41 and D46-D90 estimates while retaining the 
     });
     const longRows = plan.records.slice(16);
     assert.equal(longRows.length, 74, region.id);
-    const weeklyRows = longRows.slice(0,25), gapRows = longRows.slice(25,29), monthlyRows = longRows.slice(29);
+    const weeklyRows = longRows.slice(0,25), bridgeRows = longRows.slice(25,29), monthlyRows = longRows.slice(29);
     assert.ok(weeklyRows.every(row => row.status === "available" && row.horizonBand === "D17-D41"), region.id);
     assert.ok(weeklyRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
     assert.ok(weeklyRows.every(row => row.weather.temperatureMinEstimateC === 19.1), region.id);
     assert.ok(weeklyRows.every(row => row.weather.temperatureMaxEstimateC === 26.1), region.id);
-    assert.ok(gapRows.every(row => row.status === "boundary-gap" && row.weather.temperatureMaxEstimateC === null), region.id);
+    assert.ok(bridgeRows.every((row, index) => row.status === "available" && row.horizonBand === "D42-D45-BRIDGE" && row.policy.transitionBlendWeights.weekly === [1,0.75,0.5,0.25][index] && row.policy.transitionBlendWeights.monthly === [0,0.25,0.5,0.75][index]), region.id);
     assert.ok(monthlyRows.every(row => row.status === "available" && row.horizonBand === "D46-D90"), region.id);
     assert.ok(monthlyRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
     assert.ok(monthlyRows.every(row => row.weather.temperatureMinEstimateC === 17.4), region.id);
