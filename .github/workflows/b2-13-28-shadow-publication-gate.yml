@@ -1,0 +1,38 @@
+name: B2.13.28 Shadow Publication Gate Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/regional-shadow-publication.js"
+      - "assets/js/source-freshness-guard.js"
+      - "tests/b2-13-28-shadow-publication-gate.test.js"
+      - ".github/workflows/b2-13-28-shadow-publication-gate.yml"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-28-shadow-publication-gate
+  cancel-in-progress: true
+
+jobs:
+  shadow-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check shadow evaluator
+        run: node --check assets/js/regional-shadow-publication.js
+      - name: Run B2.13.28 shadow gate tests
+        run: node --test tests/b2-13-28-shadow-publication-gate.test.js
+      - name: Run full regression suite
+        run: npm test
