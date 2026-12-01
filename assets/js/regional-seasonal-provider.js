@@ -29,7 +29,7 @@ function normalizeRegion(region) {
   };
 }
 
-export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
+export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch, metadataSnapshot = null) {
   const normalizedRegion = normalizeRegion(region);
   if (typeof fetchImpl !== "function") throw new TypeError("fetchImpl must be a function");
 
@@ -44,7 +44,7 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
       timezone: normalizedRegion.timezone
     }
   };
-  const fetched = await fetchCourseSeasonalForecast(course, fetchImpl);
+  const fetched = await fetchCourseSeasonalForecast(course, fetchImpl, { metadataSnapshot });
   const weeklyNormalized = normalizeOpenMeteoSeasonalPayload({
     model: fetched.modelId?.weekly ?? "ecmwf_ec46",
     weekly: fetched.weekly,
@@ -103,7 +103,8 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
 
 export async function fetchRegionalSeasonalBatch(regions, {
   fetchImpl = fetch,
-  concurrency = DEFAULT_CONCURRENCY
+  concurrency = DEFAULT_CONCURRENCY,
+  metadataSnapshot = null
 } = {}) {
   if (!Array.isArray(regions) || !regions.length) {
     throw new TypeError("regions must be a non-empty array");
@@ -124,7 +125,7 @@ export async function fetchRegionalSeasonalBatch(regions, {
       const index = cursor++;
       if (index >= regions.length) return;
       try {
-        results[index] = await fetchRegionalSeasonalEvidence(regions[index], fetchImpl);
+        results[index] = await fetchRegionalSeasonalEvidence(regions[index], fetchImpl, metadataSnapshot);
       } catch (error) {
         results[index] = {
           schemaVersion: 1,
@@ -157,6 +158,61 @@ export async function fetchRegionalSeasonalBatch(regions, {
     status: results.every(row => row.status === "complete") ? "complete" :
       results.some(row => row.status === "complete" || row.status === "partial") ? "partial" : "unavailable",
     results,
+    activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+  };
+}
+
+
+/**
+ * Build one coherent eight-country seasonal evidence bundle.
+ * The two global model metadata endpoints are fetched first. Regional requests
+ * are not started unless both latest metadata snapshots are available.
+ * The returned bundle is audit/data-preparation only and is not connected to
+ * production estimates, ranking, or UI.
+ */
+export async function fetchRegionalSeasonalBundle(regions, {
+  fetchImpl = fetch,
+  concurrency = DEFAULT_CONCURRENCY,
+  metadataOptions = {}
+} = {}) {
+  const { fetchBothModelMetadata } = await import("./open-meteo-model-metadata.js");
+  const metadata = await fetchBothModelMetadata({
+    ...metadataOptions,
+    fetchImpl
+  });
+  if (metadata.status !== "available") {
+    return {
+      schemaVersion: 1,
+      bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
+      status: "metadata-preflight-blocked",
+      metadata,
+      requestedRegions: Array.isArray(regions) ? regions.length : 0,
+      regionalRequestsStarted: false,
+      counts: { complete: 0, partial: 0, unavailable: 0 },
+      results: [],
+      activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+    };
+  }
+  const batch = await fetchRegionalSeasonalBatch(regions, {
+    fetchImpl,
+    concurrency,
+    metadataSnapshot: { ec46: metadata.ec46, seas5: metadata.seas5 }
+  });
+  return {
+    schemaVersion: 1,
+    bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
+    status: batch.status,
+    metadata,
+    requestedRegions: batch.requestedRegions,
+    regionalRequestsStarted: true,
+    counts: batch.counts,
+    results: batch.results.map(row => ({
+      ...row,
+      sourceEvidence: {
+        ...row.sourceEvidence,
+        metadataSnapshotFetchedBeforeRegionalRequests: true
+      }
+    })),
     activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
   };
 }
