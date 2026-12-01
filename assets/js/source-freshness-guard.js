@@ -84,3 +84,36 @@ export function assessPublicationCandidate(sourceAssessment, current, incoming) 
   const order = comparePublicationOrder(current, incoming);
   return { ...order, publishEligible: order.publishEligible };
 }
+
+
+/**
+ * Strict per-region/per-model publication gate.
+ * Global freshness alone is insufficient: the exact regional request must
+ * carry its own fetch timestamp and provider provenance. Missing fields hold
+ * the lane; this function is audit policy only and is not wired to production.
+ */
+export function assessRegionalLanePublication({
+  regionId, requestedModel, expectedModel, regionalRequestStatus,
+  regionalFetchedAt, providerResponseModel, providerIssuedAt,
+  sourceFreshness, currentRecord = null, incomingRecord = null
+}) {
+  const flags = [];
+  const fetched = parseTime(regionalFetchedAt);
+  if (typeof regionId !== "string" || !regionId.trim()) flags.push("region-id-missing");
+  if (!expectedModel || requestedModel !== expectedModel) flags.push("requested-model-mismatch");
+  if (regionalRequestStatus !== "success") flags.push("regional-request-not-successful");
+  if (fetched === null) flags.push("regional-fetch-timestamp-missing-or-invalid");
+  if (providerResponseModel !== expectedModel) flags.push(
+    providerResponseModel ? "provider-response-model-mismatch" : "provider-response-model-not-reported"
+  );
+  if (parseTime(providerIssuedAt) === null) flags.push("provider-issued-at-missing-or-invalid");
+  if (!sourceFreshness?.publishEligible) flags.push("global-source-not-fresh");
+  if (flags.length) {
+    return { decision: "hold", publishEligible: false, flags, regionId: regionId ?? null, model: expectedModel ?? null };
+  }
+  const order = assessPublicationCandidate(sourceFreshness, currentRecord, incomingRecord);
+  return {
+    ...order, flags: order.publishEligible ? [] : [order.reason],
+    regionId, model: expectedModel
+  };
+}
