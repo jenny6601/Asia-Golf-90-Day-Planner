@@ -145,3 +145,23 @@ try {
     protectedScope: "No 5,920-row estimates read/write, no production flow, no UI changes, no deployment, no ERA5-Land, no SEAS5 hindcast, and no station sources."
   };
   }
+
+} catch (error) {
+  report.status = "failed";
+  report.error = error instanceof Error ? error.message : String(error);
+}
+await mkdir(new URL("../artifacts/b2-13/", import.meta.url), { recursive: true });
+await writeFile(
+  new URL("../artifacts/b2-13/real-regional-provenance-binding-2026-12-01.json", import.meta.url),
+  JSON.stringify(report, null, 2) + "\\n"
+);
+console.log(JSON.stringify({
+  auditId: report.auditId,
+  status: report.status,
+  requestedRegions: report.requestedRegions,
+  statusCounts: report.statusCounts ?? null,
+  summary: report.summary ?? null,
+  retryRounds: report.retryLog?.length ?? 0,
+  output: "artifacts/b2-13/real-regional-provenance-binding-2026-12-01.json"
+}, null, 2));
+if (report.status === "failed") process.exitCode = 1;
