@@ -9,6 +9,7 @@
  */
 import { FORECAST_COUNTRIES, buildForecastPlan } from "./forecast-engine.js";
 import { normalizeStoredEra5RegionDailyNormals } from "./forecast-evidence-adapter.js";
+import { buildRegionalDailyWeatherPatterns } from "./daily-weather-pattern-engine.js";
 
 const addDays = (date, offset) => {
   const value = new Date(date + "T12:00:00Z");
@@ -116,6 +117,7 @@ export function buildEightCountry90DayForecast({
         } : null
       }
     });
+    plan.records = buildRegionalDailyWeatherPatterns(plan.records);
     return {
       regionId: region.id,
       countryCode: region.countryCode,
