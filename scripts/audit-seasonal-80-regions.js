@@ -9,29 +9,36 @@ const regions = registry.countries.flatMap(country =>
   country.subregions.map(region => ({ ...region, countryCode: country.countryCode }))
 );
 const runAt = new Date().toISOString();
-const referenceDate = runAt.slice(0, 10);
 const DAY_MS = 86400000;
-const leadDate = lead => new Date(Date.parse(referenceDate + "T00:00:00Z") + (lead - 1) * DAY_MS)
-  .toISOString().slice(0, 10);
-const leadNumber = date => Math.round(
-  (Date.parse(date + "T00:00:00Z") - Date.parse(referenceDate + "T00:00:00Z")) / DAY_MS
-) + 1;
+function localDateAt(timezone, instant) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(instant);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + "-" + values.month + "-" + values.day;
+}
+function leadDate(referenceDate, lead) {
+  return new Date(Date.parse(referenceDate + "T00:00:00Z") + (lead - 1) * DAY_MS)
+    .toISOString().slice(0, 10);
+}
 
 function summarizeRegion(row) {
+  const referenceDateLocal = localDateAt(row.region.timezone, new Date(runAt));
   const weekly = Array.isArray(row.weeklySignals) ? row.weeklySignals : [];
   const monthly = Array.isArray(row.monthlySignals) ? row.monthlySignals : [];
   const weeklyCovered = [];
   for (let lead = 17; lead <= 45; lead++) {
-    const date = leadDate(lead);
+    const date = leadDate(referenceDateLocal, lead);
     if (weekly.some(period => period.validFrom <= date && date <= period.validTo)) weeklyCovered.push(lead);
   }
   const monthlyCovered = [];
   for (let lead = 46; lead <= 90; lead++) {
-    const date = leadDate(lead);
+    const date = leadDate(referenceDateLocal, lead);
     if (monthly.some(period => period.month === date.slice(0, 7))) monthlyCovered.push(lead);
   }
   return {
     region: row.region,
+    referenceDateLocal,
     status: row.status,
     provider: row.provider ?? null,
     modelId: row.modelId ?? null,
@@ -77,7 +84,6 @@ try {
     schemaVersion: 1,
     auditId: "B2.13.1-REAL-EC46-SEAS5-80-REGIONS",
     runAt,
-    referenceDate,
     requestedRegions: 80,
     requestedProviderCalls: 160,
     models: {
@@ -98,7 +104,6 @@ try {
     schemaVersion: 1,
     auditId: "B2.13.1-REAL-EC46-SEAS5-80-REGIONS",
     runAt,
-    referenceDate,
     requestedRegions: regions.length,
     status: "failed",
     error: error instanceof Error ? error.message : String(error),
