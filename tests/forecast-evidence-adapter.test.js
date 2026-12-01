@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   normalizeDailyClimateNormal, normalizeWeeklySignal, normalizeMonthlySignal,
-  normalizeForecastEvidence, normalizeOpenMeteoSeasonalPayload
+  normalizeForecastEvidence, normalizeOpenMeteoSeasonalPayload,
+  normalizeStoredEra5RegionDailyNormals
 } from "../assets/js/forecast-evidence-adapter.js";
 
 const source = { source: "regional-climate-provider", sourceVersion: "v1" };
@@ -192,4 +193,43 @@ test("Open-Meteo course response camel-case unit metadata is accepted", () => {
   });
   assert.equal(mapped.monthlySignals.length, 1);
   assert.equal(mapped.monthlySignals[0].temperatureAnomalyC, 0.6);
+});
+
+import { readFileSync } from "node:fs";
+
+const storedEra5Normals = JSON.parse(readFileSync(
+  new URL("../public/data/long-range/era5-1991-2020-normals.json", import.meta.url), "utf8"
+));
+
+test("stored ERA5 region normals map to exact local dates with explicit source provenance", () => {
+  const rows = normalizeStoredEra5RegionDailyNormals(
+    storedEra5Normals, "JP-OKI-MAIN-NORTH", ["2027-01-01", "2027-02-28", "2027-03-01"]
+  );
+  assert.equal(rows.length, 3);
+  assert.equal(rows[0].date, "2027-01-01");
+  assert.equal(rows[0].highMeanC, storedEra5Normals.regions["JP-OKI-MAIN-NORTH"].daily[0].highMean);
+  assert.equal(rows[0].wetDayFrequencyPct, storedEra5Normals.regions["JP-OKI-MAIN-NORTH"].daily[0].rainFrequency);
+  assert.equal(rows[0].sampleYears, 30);
+  assert.equal(rows[0].highStdC, null);
+  assert.equal(rows[0].lowStdC, null);
+  assert.equal(rows[0].sourceEvidence.model, "ERA5 reanalysis");
+  assert.equal(rows[0].units.highMeanC, "°C");
+});
+
+test("leap day maps to the mean of February 28 and March 1 without shifting later dates", () => {
+  const region = storedEra5Normals.regions["JP-OKI-MAIN-NORTH"];
+  const rows = normalizeStoredEra5RegionDailyNormals(
+    storedEra5Normals, "JP-OKI-MAIN-NORTH", ["2028-02-28", "2028-02-29", "2028-03-01", "2028-03-02"]
+  );
+  assert.equal(rows[1].highMeanC, (region.daily[58].highMean + region.daily[59].highMean) / 2);
+  assert.equal(rows[1].lowMeanC, (region.daily[58].lowMean + region.daily[59].lowMean) / 2);
+  assert.equal(rows[1].wetDayFrequencyPct, (region.daily[58].rainFrequency + region.daily[59].rainFrequency) / 2);
+  assert.equal(rows[2].highMeanC, region.daily[59].highMean);
+  assert.equal(rows[3].highMeanC, region.daily[60].highMean);
+});
+
+test("stored ERA5 adapter fails closed for missing region, wrong model or incomplete date input", () => {
+  assert.throws(() => normalizeStoredEra5RegionDailyNormals(storedEra5Normals, "JP-NOT-REGISTERED", ["2027-01-01"]));
+  assert.throws(() => normalizeStoredEra5RegionDailyNormals({ ...storedEra5Normals, model: "ERA5-Land" }, "JP-OKI-MAIN-NORTH", ["2027-01-01"]));
+  assert.throws(() => normalizeStoredEra5RegionDailyNormals(storedEra5Normals, "JP-OKI-MAIN-NORTH", ["2027-02-30"]));
 });
