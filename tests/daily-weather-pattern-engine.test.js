@@ -15,8 +15,32 @@ const rows = [20, 20, 20, 60, 80, 80, 80].map((wet, index) => ({
   }
 }));
 
-test("classifies daily wetness relative to the same region and month, not as rain probability", () => {
+test("uses same-calendar-day climate normals as the primary comparison baseline", () => {
+  const result = buildRegionalDailyWeatherPatterns([
+    {
+      leadDay: 17, dateLocal: "2027-01-01",
+      weather: { wetDayFrequencyEstimatePct: 55, temperatureMinEstimateC: 17, temperatureMaxEstimateC: 25 },
+      evidence: { climateNormal: { wetDayFrequencyPct: 35, lowMeanC: 15, highMeanC: 23 } }
+    },
+    {
+      leadDay: 18, dateLocal: "2027-01-02",
+      weather: { wetDayFrequencyEstimatePct: 40, temperatureMinEstimateC: 13, temperatureMaxEstimateC: 21 },
+      evidence: { climateNormal: { wetDayFrequencyPct: 45, lowMeanC: 15, highMeanC: 23 } }
+    }
+  ]);
+  assert.equal(result[0].dailyWeatherPattern.method, "forecast-estimate-versus-same-calendar-day-1991-2020-normal");
+  assert.equal(result[0].dailyWeatherPattern.wetDayFrequencyAnomalyPp, 20);
+  assert.equal(result[0].dailyWeatherPattern.wetnessClass, "above-seasonal-background");
+  assert.equal(result[0].dailyWeatherPattern.temperatureAnomalyC, 2);
+  assert.equal(result[0].dailyWeatherPattern.temperatureClass, "above-seasonal-background");
+  assert.equal(result[1].dailyWeatherPattern.wetDayFrequencyAnomalyPp, -5);
+  assert.equal(result[1].dailyWeatherPattern.wetnessClass, "below-seasonal-background");
+  assert.equal(result[1].dailyWeatherPattern.temperatureClass, "below-seasonal-background");
+});
+
+test("retains a transparent same-month fallback only when daily normal evidence is absent", () => {
   const result = buildRegionalDailyWeatherPatterns(rows);
+  assert.equal(result[0].dailyWeatherPattern.method, "same-month-forecast-median-fallback");
   assert.equal(result[0].dailyWeatherPattern.wetnessClass, "below-seasonal-background");
   assert.equal(result[3].dailyWeatherPattern.wetnessClass, "near-seasonal-background");
   assert.equal(result[6].dailyWeatherPattern.wetnessClass, "above-seasonal-background");
