@@ -6,6 +6,7 @@ const NOW = "2026-12-01T08:00:00.000Z";
 const common = {
   regionId: "JP-OKINAWA-01",
   regionalFetchStatus: "success",
+  regionalRequestStartedAt: "2026-12-01T07:55:34.000Z",
   regionalFetchedAt: "2026-12-01T07:55:34.349Z",
   auditNow: NOW
 };
@@ -44,7 +45,7 @@ test("global metadata from the other model cannot certify the regional request",
 test("metadata snapshot retrieved after the regional forecast cannot be backdated", () => {
   const later = { ...ec46, fetchedAt: "2026-12-01T07:56:00.000Z" };
   const result = bindRegionalModelProvenance({ ...common, requestedModel: "ecmwf_ec46", metadata: later });
-  assert.ok(result.flags.includes("metadata-snapshot-after-regional-fetch"));
+  assert.ok(result.flags.includes("metadata-snapshot-after-regional-request-start"));
   assert.equal(result.provenanceStatus, "review-required");
 });
 
