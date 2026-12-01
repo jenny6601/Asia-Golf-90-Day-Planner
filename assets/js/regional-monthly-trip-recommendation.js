@@ -57,10 +57,22 @@ function assessRecord(record, countryCode) {
   const variableConfidence = record?.confidenceByVariable ?? {};
   const confidence = variableConfidence.wetDayFrequency ?? variableConfidence.precipitationTendency
     ?? variableConfidence.temperature ?? (short ? "medium" : "very-low");
+  const pattern = long ? (record?.dailyWeatherPattern ?? null) : null;
+  const sequenceState = pattern?.sequenceState ?? "unavailable";
+  const patternAdjustment = sequenceState === "persistent-wetter-background" ? 4
+    : sequenceState === "persistent-drier-background" ? -4 : 0;
   return {
     date: record.dateLocal, leadDay: lead, horizonBand: record.horizonBand,
     riskScore: risk === null ? null : Number(risk.toFixed(2)),
     coverage, riskBasis, confidence, confidenceRank: confidenceRank(confidence),
+    pattern: pattern ? {
+      version: pattern.version ?? null,
+      wetnessClass: pattern.wetnessClass ?? "insufficient-evidence",
+      sequenceState,
+      consecutiveDaysInPattern: pattern.consecutiveDaysInPattern ?? null,
+      temperatureClass: pattern.temperatureClass ?? "insufficient-evidence"
+    } : null,
+    patternAdjustment,
     eligible, reason: snowRestricted ? "日本／韓國預報有降雪，列為不適打"
       : coldRestricted ? "日本／韓國最低溫低於 0°C，列為不適打"
       : risk === null ? "缺少可用降雨風險資料" : "有可用降雨風險資料"
@@ -74,11 +86,22 @@ function summarizeWindow(days, countryCode, regionId) {
   const meanCoverage = core.reduce((sum, day) => sum + day.coverage, 0) / 3;
   const minConfidence = Math.min(...core.map(day => day.confidenceRank));
   const confidencePenalty = minConfidence === 0 ? 12 : minConfidence === 1 ? 8 : minConfidence === 2 ? 3 : 0;
-  const rankingScore = clamp(meanRisk + confidencePenalty + (1 - meanCoverage) * 10);
+  const meanPatternAdjustment = core.reduce((sum, day) => sum + (day.patternAdjustment ?? 0), 0) / 3;
+  const wetTravelDayThenDryGolf = days.slice(0, 2).some(day =>
+    day.pattern?.sequenceState === "persistent-wetter-background") &&
+    core.every(day => day.pattern?.sequenceState === "persistent-drier-background");
+  const transitionBonus = wetTravelDayThenDryGolf ? -2 : 0;
+  const rankingScore = clamp(meanRisk + confidencePenalty + (1 - meanCoverage) * 10 +
+    meanPatternAdjustment + transitionBonus);
   return {
     regionId, countryCode, startDate: days[0].date, endDate: days[4].date,
     golfDates: core.map(day => day.date),
     golfRiskIndex: Number(meanRisk.toFixed(2)),
+    patternContribution: Number((meanPatternAdjustment + transitionBonus).toFixed(2)),
+    patternSummary: wetTravelDayThenDryGolf ? "前段偏濕、打球日連續偏乾"
+      : meanPatternAdjustment < 0 ? "打球日連續偏乾"
+      : meanPatternAdjustment > 0 ? "打球日連續偏濕"
+      : "型態訊號不足或接近正常",
     rankingScore: Number(rankingScore.toFixed(2)),
     confidence: minConfidence >= 3 ? "high" : minConfidence === 2 ? "medium" : minConfidence === 1 ? "low" : "very-low",
     confidenceNote: "長期濕日頻率為氣候風險參考；推薦順位未經完整歷史回測校準",
