@@ -114,13 +114,14 @@ export async function fetchCourseSeasonalForecast(course, fetchImpl = fetch, {
  };
  const requestModel = async (model, variables) => {
   const params = new URLSearchParams({ ...common, ...variables, models: model });
+  const requestUrl = ENDPOINT + "?" + params;
   const requestedAt = new Date().toISOString();
-  const response = await fetchImpl(ENDPOINT + "?" + params);
+  const response = await fetchImpl(requestUrl);
   if (!response.ok) throw new Error(model + " 長期趨勢 API HTTP " + response.status);
   const payload = await response.json();
   const fetchedAt = new Date().toISOString();
   if (!payload || typeof payload !== "object") throw new Error(model + " API 回應格式錯誤");
-  return { payload, requestedAt, fetchedAt };
+  return { payload, requestedAt, fetchedAt, requestUrl, httpStatus: response.status ?? 200 };
  };
  // Separate model requests preserve the exact model lane. Global metadata is
  // supplied by the caller before regional requests; it is never inferred from
@@ -157,19 +158,36 @@ export async function fetchCourseSeasonalForecast(course, fetchImpl = fetch, {
  const errorText = result => result?.status === "rejected"
   ? (result.reason instanceof Error ? result.reason.message : String(result.reason))
   : null;
- const laneEvidence = (model, request, result, lane) => ({
-  provider: "Open-Meteo Seasonal Forecast API",
-  requestedModel: model,
-  responseModel: request?.payload?.model ?? null,
-  requestStartedAt: request?.requestedAt ?? null,
-  fetchedAt: request?.fetchedAt ?? null,
-  requestStatus: request ? "success" : "failed",
-  error: errorText(result),
-  issuedAt: null,
-  generationTimeMs: Number.isFinite(request?.payload?.generationtime_ms)
-   ? request.payload.generationtime_ms : null,
-  globalModelMetadata: metadataFor(model, lane)
- });
+ const laneEvidence = (model, request, result, lane) => {
+  const globalModelMetadata = metadataFor(model, lane);
+  const contractAudit = request ? assessSeasonalRequestContract({
+   regionId: course?.regionalClimate?.subregionId || course?.id || null,
+   requestedModel: model,
+   requestUrl: request.requestUrl,
+   requestStartedAt: request.requestedAt,
+   fetchedAt: request.fetchedAt,
+   httpStatus: request.httpStatus,
+   responsePayload: request.payload,
+   metadata: globalModelMetadata,
+   auditNow: new Date().toISOString()
+  }) : null;
+  return {
+   provider: "Open-Meteo Seasonal Forecast API",
+   requestedModel: model,
+   responseModel: request?.payload?.model ?? null,
+   requestUrl: request?.requestUrl ?? null,
+   httpStatus: request?.httpStatus ?? null,
+   requestStartedAt: request?.requestedAt ?? null,
+   fetchedAt: request?.fetchedAt ?? null,
+   requestStatus: request ? "success" : "failed",
+   error: errorText(result),
+   issuedAt: null,
+   generationTimeMs: Number.isFinite(request?.payload?.generationtime_ms)
+    ? request.payload.generationtime_ms : null,
+   globalModelMetadata,
+   contractAudit
+  };
+ };
  const fetchedTimes = [ec46Request?.fetchedAt, seas5Request?.fetchedAt].filter(Boolean).sort();
  return {
   course,
