@@ -33,8 +33,20 @@ function validateSeasonalSection(section,kind){
  });
  const sorted=times.every((value,index)=>index===0||value>times[index-1]);
  if(!validDate||!sorted)return {data:null,validCount:0,fieldCount:0,reason:"invalid-time-axis"};
- const allowed=kind==="weekly"?WEEKLY_SIGNAL_FIELDS:MONTHLY_SIGNAL_FIELDS;
  const data={time:times};
+ if(kind==="weekly"){
+  const mondayAligned=times.every(value=>new Date(value+"T00:00:00Z").getUTCDay()===1);
+  const sevenDayCadence=times.every((value,index)=>index===0||
+   Date.parse(value+"T00:00:00Z")-Date.parse(times[index-1]+"T00:00:00Z")===7*86400000);
+  if(mondayAligned&&sevenDayCadence){
+   data.validTo=times.map(value=>{
+    const end=new Date(Date.parse(value+"T00:00:00Z")+6*86400000);
+    return end.toISOString().slice(0,10);
+   });
+   data.periodEndDerivation="open-meteo-documented-weekly-7-day-axis";
+  }
+ }
+ const allowed=kind==="weekly"?WEEKLY_SIGNAL_FIELDS:MONTHLY_SIGNAL_FIELDS;
  const usable=[];
  for(const key of allowed){
   const values=section[key];
@@ -44,7 +56,8 @@ function validateSeasonalSection(section,kind){
   }
  }
  if(!usable.length)return {data:null,validCount:0,fieldCount:0,reason:"no-numeric-signal"};
- return {data,validCount:times.length,fieldCount:usable.length,reason:null};
+ const reason=kind==="weekly"&&!data.validTo?"unverified-weekly-cadence":null;
+ return {data,validCount:times.length,fieldCount:usable.length,reason};
 }
 function validateSeasonalPayload(payload){
  const weekly=validateSeasonalSection(payload?.weekly,"weekly");
