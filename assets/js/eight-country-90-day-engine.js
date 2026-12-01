@@ -10,6 +10,7 @@
 import { FORECAST_COUNTRIES, buildForecastPlan } from "./forecast-engine.js";
 import { normalizeStoredEra5RegionDailyNormals } from "./forecast-evidence-adapter.js";
 import { buildRegionalDailyWeatherPatterns } from "./daily-weather-pattern-engine.js";
+import { applyAnalogDailySequence } from "./analog-daily-sequence-engine.js";
 
 const addDays = (date, offset) => {
   const value = new Date(date + "T12:00:00Z");
@@ -69,7 +70,8 @@ export function buildEightCountry90DayForecast({
   referenceDateByRegion = null,
   climateNormalsDataset,
   shortRangeDailyByRegion = null,
-  seasonalEvidenceByRegion = null
+  seasonalEvidenceByRegion = null,
+  historicalDailyRecordsByRegion = null
 } = {}) {
   if (!validDate(referenceDate)) throw new TypeError("referenceDate must be a valid YYYY-MM-DD date");
   const regions = flattenRegistry(regionRegistry);
@@ -77,6 +79,7 @@ export function buildEightCountry90DayForecast({
   const seasonalInput = seasonalEvidenceByRegion?.results ?? seasonalEvidenceByRegion;
   const seasonalByRegion = asMap(seasonalInput);
   const localDates = asMap(referenceDateByRegion);
+  const historicalByRegion = asMap(historicalDailyRecordsByRegion);
 
   const regionPlans = regions.map(region => {
     const localReferenceDate = localDates.get(region.id) ?? referenceDate;
@@ -118,6 +121,10 @@ export function buildEightCountry90DayForecast({
       }
     });
     plan.records = buildRegionalDailyWeatherPatterns(plan.records);
+    const historicalDailyRecords = historicalByRegion.get(region.id);
+    if (Array.isArray(historicalDailyRecords) && historicalDailyRecords.length) {
+      plan.records = applyAnalogDailySequence(plan.records, historicalDailyRecords);
+    }
     return {
       regionId: region.id,
       countryCode: region.countryCode,
@@ -127,6 +134,7 @@ export function buildEightCountry90DayForecast({
       climateNormalError,
       climateNormalSourceRegionId: climateNormals.length ? climateNormalRegionId : null,
       seasonalEvidenceStatus: seasonal.status ?? "not-supplied",
+      historicalDailySequenceRecords: Array.isArray(historicalDailyRecords) ? historicalDailyRecords.length : 0,
       plan
     };
   });
