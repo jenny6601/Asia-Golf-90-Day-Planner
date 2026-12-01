@@ -145,3 +145,49 @@ test("material score differences are not flattened into the same recommendation 
   const windows = result.monthlyTop3["2027-01"];
   assert.ok(windows.some(window => window.recommendationTier === "條件相對較弱"));
 });
+
+test("persistent dry patterns improve ranking over persistent wet patterns without changing daily rain probability", () => {
+  const dry = makeRecords({ wet: 40 });
+  const wet = makeRecords({ wet: 40 });
+  for (const row of dry) if (row.leadDay >= 17) row.dailyWeatherPattern = {
+    version: 2, wetnessClass: "below-seasonal-background",
+    sequenceState: "persistent-drier-background", consecutiveDaysInPattern: 5,
+    temperatureClass: "near-seasonal-background"
+  };
+  for (const row of wet) if (row.leadDay >= 17) row.dailyWeatherPattern = {
+    version: 2, wetnessClass: "above-seasonal-background",
+    sequenceState: "persistent-wetter-background", consecutiveDaysInPattern: 5,
+    temperatureClass: "near-seasonal-background"
+  };
+  const dryResult = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records: dry });
+  const wetResult = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records: wet });
+  const dryDay = dryResult.dailyAssessment.find(day => day.leadDay === 20);
+  assert.equal(dryDay.riskScore, 40);
+  assert.equal(dryDay.pattern.sequenceState, "persistent-drier-background");
+  const dryWindow = dryResult.monthlyTop3["2027-01"][0];
+  const wetWindow = wetResult.monthlyTop3["2027-01"][0];
+  assert.ok(dryWindow.rankingScore < wetWindow.rankingScore);
+  assert.equal(dryWindow.patternSummary, "打球日連續偏乾");
+  assert.equal(wetWindow.patternSummary, "打球日連續偏濕");
+});
+
+test("wet travel lead-in followed by three persistent dry golf days receives a transition advantage", () => {
+  const records = makeRecords({ wet: 40 });
+  for (const row of records) {
+    if (row.leadDay >= 17 && row.leadDay <= 19) row.dailyWeatherPattern = {
+      version: 2, wetnessClass: "above-seasonal-background",
+      sequenceState: "persistent-wetter-background", consecutiveDaysInPattern: 3
+    };
+    if (row.leadDay >= 20 && row.leadDay <= 22) row.dailyWeatherPattern = {
+      version: 2, wetnessClass: "below-seasonal-background",
+      sequenceState: "persistent-drier-background", consecutiveDaysInPattern: 3
+    };
+  }
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records });
+  const assessment = result.dailyAssessment.find(day => day.leadDay === 20);
+  assert.equal(assessment.pattern.sequenceState, "persistent-drier-background");
+  const window = result.monthlyTop3["2026-12"].find(candidate => candidate.startDate === addDays(asOf, 18));
+  assert.ok(window);
+  assert.equal(window.patternSummary, "前段偏濕、打球日連續偏乾");
+  assert.equal(window.patternContribution, -6);
+});
