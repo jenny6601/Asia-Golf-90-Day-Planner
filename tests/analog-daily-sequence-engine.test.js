@@ -82,3 +82,29 @@ test("accepts the compact 30-year regional archive schema without materializing 
   assert.ok(result.every(row => row.dailyWeatherPattern.analogSequenceStatus === "estimated"));
   assert.equal(result[3].dailyWeatherPattern.analogWetDayProbabilityPct, 100);
 });
+
+
+test("derives rain-after-clear and temperature transitions from whole-sequence analogs", () => {
+  const sequenceForecast = forecast.map((row, index) => ({
+    ...row,
+    dateLocal: new Date(Date.parse(start + "T12:00:00Z") + index * 86400000).toISOString().slice(0, 10)
+  }));
+  const sequenceHistory = Array.from({ length: 12 }, (_, yearIndex) => {
+    const year = 2000 + yearIndex;
+    return Array.from({ length: 7 }, (_, index) => ({
+      date: `${year}-06-${String(index + 1).padStart(2, "0")}`,
+      precipitationMm: index >= 2 && index <= 3 ? 5 : 0,
+      wetDay: index >= 2 && index <= 3,
+      temperatureMinC: 17 + index * 1.2,
+      temperatureMaxC: 25 + index * 1.2
+    }));
+  }).flat();
+  const result = applyAnalogDailySequence(sequenceForecast, sequenceHistory);
+  assert.equal(result[2].dailyWeatherPattern.analogWeatherType, "偏濕／降雨日傾向");
+  assert.equal(result[4].dailyWeatherPattern.analogWeatherType, "雨後轉晴傾向");
+  assert.equal(result[4].dailyWeatherPattern.analogWetDayProbabilityIsNotOperationalDailyForecastProbability, true);
+  assert.equal(result[4].dailyWeatherPattern.analogWetDayFrequencyPct,
+    result[4].dailyWeatherPattern.analogWetDayProbabilityPct);
+  assert.equal(result[3].dailyWeatherPattern.temperatureTransition, "轉暖傾向");
+  assert.equal(result[4].dailyWeatherPattern.temperatureTransition, "轉暖傾向");
+});
