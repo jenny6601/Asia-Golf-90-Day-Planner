@@ -1,0 +1,49 @@
+name: B2.13.6 Regional Monthly Trend Interpretation Audit
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-6-monthly-trends.yml"
+      - "assets/js/seasonal-monthly-interpretation.js"
+      - "scripts/audit-monthly-trends-80-regions.js"
+      - "tests/seasonal-monthly-interpretation.test.js"
+      - "assets/js/regional-seasonal-provider.js"
+      - "assets/js/long-range-api.js"
+      - "assets/js/forecast-evidence-adapter.js"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-6-monthly-trends
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check monthly audit
+        run: node --check scripts/audit-monthly-trends-80-regions.js
+      - name: Run unit tests
+        run: npm test
+      - name: Audit monthly trends across 80 regions
+        run: node scripts/audit-monthly-trends-80-regions.js
+      - name: Upload monthly trend evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-6-monthly-trends-80-region-audit
+          path: artifacts/b2-13/monthly-trends-80-region-audit.json
+          if-no-files-found: warn
+          retention-days: 30
