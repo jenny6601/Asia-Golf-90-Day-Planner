@@ -129,7 +129,8 @@ function summarizeRegion(result) {
   const monthlyStart = leadDate(referenceDate, 17);
   const monthlyEnd = leadDate(referenceDate, 90);
   const weekly = result.weeklySignals.filter(row =>
-    row.validFrom >= weeklyStart && row.validTo <= weeklyEnd
+    row.validTo >= weeklyStart && row.validFrom <= weeklyEnd &&
+    row.validTo <= leadDate(referenceDate, 46)
   ).sort((a, b) => a.validFrom.localeCompare(b.validFrom));
   const monthly = result.monthlySignals.filter(row => {
     const bounds = monthBounds(row.month);
@@ -152,6 +153,7 @@ function summarizeRegion(result) {
     monthlyRange: monthly.map(row => row.month),
     weeklyPeriods: weekly.length,
     monthlyPeriods: monthly.length,
+    horizonCoverage: buildSeasonalHorizonCoverage(referenceDate),
     fields,
     overall
   };
