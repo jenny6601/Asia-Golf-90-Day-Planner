@@ -4,10 +4,10 @@ import { recommendRegionalMonthlyTrips, recommendAllRegionalMonthlyTrips } from 
 
 const asOf = "2026-12-01";
 const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
-function makeRecords({ regionId = "JP-OKI-MAIN-NORTH", countryCode = "JP", count = 90, wet = 30 } = {}) {
+function makeRecords({ regionId = "JP-OKI-MAIN-NORTH", countryCode = "JP", count = 90, wet = 30, baseDate = asOf } = {}) {
   return Array.from({ length: count }, (_, index) => {
     const leadDay = index + 1;
-    const dateLocal = addDays(asOf, leadDay);
+    const dateLocal = addDays(baseDate, leadDay);
     return {
       geography: { countryCode, subregionId: regionId },
       dateLocal, leadDay,
@@ -91,4 +91,15 @@ test("batch adapter consumes forecast-engine regionPlans and excludes Yaeyama", 
   assert.equal(result.regionCount, 2);
   assert.deepEqual(result.results.map(x => x.regionId), ["JP-OKI-MAIN-NORTH", "TH-BANGKOK"]);
   assert.equal(result.policy.crossCountryAggregateRanking, false);
+});
+
+test("batch adapter uses each region's local reference date", () => {
+  const localAsOf = "2026-12-02";
+  const snapshot = { regionPlans: [{
+    regionId: "JP-OKI-MAIN-NORTH", countryCode: "JP", localReferenceDate: localAsOf,
+    records: makeRecords({ baseDate: localAsOf })
+  }] };
+  const result = recommendAllRegionalMonthlyTrips({ asOf, forecastSnapshot: snapshot });
+  assert.equal(result.results[0].asOf, localAsOf);
+  assert.equal(result.results[0].monthlyTop3["2026-12"][0].startDate >= localAsOf, true);
 });
