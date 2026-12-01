@@ -1,0 +1,127 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildForecastPlan, FORECAST_COUNTRIES } from "../assets/js/forecast-engine.js";
+
+const base = {
+  countryCode: "JP",
+  subregionId: "JP-OKI-NORTH",
+  timezone: "Asia/Tokyo",
+  representativePointId: "JP-OKI-NORTH-REP",
+  referenceDate: "2026-12-01"
+};
+const climate = date => ({ date, sampleYears: 30, rainMean: 2.1, highMean: 22, lowMean: 16 });
+const estimate = date => ({
+  date, rainEstimate: 2.4, highEstimate: 23, lowEstimate: 17,
+  feelsLikeMinEstimateC: 16, feelsLikeMaxEstimateC: 22,
+  weather: "晴時多雲", confidenceByVariable: { precipitation: "low", temperature: "low" },
+  uncertainty: { precipitationRangeMm: [0, 8] }
+});
+const weekly = [{ validFrom: "2026-12-15", validTo: "2027-01-14", precipitationEfi: 0.2, temperatureAnomaly: 0.4 }];
+const monthly = [{ month: "2027-01", precipitationAnomaly: 3, temperatureAnomaly: 0.5 }];
+
+test("exports the fixed eight-country scope", () => {
+  assert.deepEqual(FORECAST_COUNTRIES, ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]);
+});
+
+test("D01-D16 uses only operational daily forecast records", () => {
+  const row = buildForecastPlan({
+    ...base, dates: ["2026-12-16"],
+    shortRangeDaily: { "2026-12-16": { precipitation_sum: 1.2, precipitation_probability_max: 35, temperature_2m_min: 14, temperature_2m_max: 21, weather_code: 2 } },
+    dailyEstimates: { "2026-12-16": estimate("2026-12-16") },
+    weeklySignals: weekly, monthlySignals: monthly
+  }).records[0];
+  assert.equal(row.horizonBand, "D01-D16");
+  assert.equal(row.recordNature, "operational-forecast");
+  assert.equal(row.weather.precipitationAmountEstimateMm, 1.2);
+  assert.equal(row.weather.wetDayFrequencyEstimatePct, null);
+  assert.equal(row.evidence.dailyEstimate, null);
+});
+
+test("D17 and D18 are included in the weekly extended-range band", () => {
+  const result = buildForecastPlan({
+    ...base,
+    dates: ["2026-12-17", "2026-12-18"],
+    dailyEstimates: ["2026-12-17", "2026-12-18"].map(estimate),
+    weeklySignals: weekly,
+    climateNormals: ["2026-12-17", "2026-12-18"].map(climate)
+  });
+  assert.deepEqual(result.records.map(x => x.leadDay), [17, 18]);
+  assert.ok(result.records.every(x => x.horizonBand === "D17-D45"));
+  assert.ok(result.records.every(x => x.status === "available"));
+  assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === 2.4));
+});
+
+test("D45 and D46 use different evidence bands without blending their signal types", () => {
+  const result = buildForecastPlan({
+    ...base,
+    dates: ["2027-01-14", "2027-01-15"],
+    dailyEstimates: [estimate("2027-01-14"), estimate("2027-01-15")],
+    weeklySignals: weekly,
+    monthlySignals: monthly,
+    climateNormals: [climate("2027-01-14"), climate("2027-01-15")]
+  });
+  assert.equal(result.records[0].leadDay, 45);
+  assert.equal(result.records[0].horizonBand, "D17-D45");
+  assert.ok(result.records[0].evidence.weeklySignal);
+  assert.equal(result.records[0].evidence.monthlySignal, null);
+  assert.equal(result.records[1].leadDay, 46);
+  assert.equal(result.records[1].horizonBand, "D46-D90");
+  assert.equal(result.records[1].evidence.weeklySignal, null);
+  assert.ok(result.records[1].evidence.monthlySignal);
+});
+
+test("D90 is included and D91 is explicitly out of range", () => {
+  const result = buildForecastPlan({
+    ...base, dates: ["2027-03-01", "2027-03-02"]
+  });
+  assert.equal(result.records[0].leadDay, 90);
+  assert.equal(result.records[0].horizonBand, "D46-D90");
+  assert.equal(result.records[1].leadDay, 91);
+  assert.equal(result.records[1].status, "out-of-range");
+});
+
+test("weekly or monthly aggregate alone never becomes a fabricated daily forecast", () => {
+  const weeklyOnly = buildForecastPlan({
+    ...base, dates: ["2026-12-17"], weeklySignals: weekly
+  }).records[0];
+  assert.equal(weeklyOnly.status, "unavailable");
+  assert.equal(weeklyOnly.weather.precipitationAmountEstimateMm, null);
+  assert.ok(weeklyOnly.missingInputs.includes("daily-estimate"));
+  assert.ok(weeklyOnly.missingInputs.includes("regional-daily-climate-prior"));
+
+  const monthlyOnly = buildForecastPlan({
+    ...base, dates: ["2027-01-15"], monthlySignals: monthly
+  }).records[0];
+  assert.equal(monthlyOnly.status, "unavailable");
+  assert.equal(monthlyOnly.weather.temperatureMaxEstimateC, null);
+});
+
+test("long-range wet-day frequency is never exposed as daily rain probability", () => {
+  const row = buildForecastPlan({
+    ...base, dates: ["2026-12-17"],
+    dailyEstimates: [{ ...estimate("2026-12-17"), rainChanceEstimate: 52 }],
+    weeklySignals: weekly, climateNormals: [climate("2026-12-17")]
+  }).records[0];
+  assert.equal(row.weather.wetDayFrequencyEstimatePct, 52);
+  assert.equal(row.policy.dailyRainProbabilityPct, null);
+  assert.equal(row.policy.wetDayFrequencyIsNotDailyRainProbability, true);
+});
+
+test("all eight countries share the same canonical output contract", () => {
+  for (const countryCode of FORECAST_COUNTRIES) {
+    const row = buildForecastPlan({
+      ...base, countryCode, subregionId: countryCode + "-TEST",
+      dates: ["2026-12-17"], dailyEstimates: [estimate("2026-12-17")],
+      weeklySignals: weekly, climateNormals: [climate("2026-12-17")]
+    }).records[0];
+    assert.equal(row.geography.countryCode, countryCode);
+    assert.equal(row.recordType, "asia-golf-regional-daily-forecast");
+    assert.equal(row.recordNature, "estimated-daily-outlook");
+  }
+});
+
+test("rejects invalid geography, invalid dates and non-monotonic date lists", () => {
+  assert.throws(() => buildForecastPlan({ ...base, countryCode: "TW", dates: ["2026-12-17"] }), /unsupported countryCode/);
+  assert.throws(() => buildForecastPlan({ ...base, dates: ["2026-02-30"] }), /valid local dates/);
+  assert.throws(() => buildForecastPlan({ ...base, dates: ["2026-12-18", "2026-12-17"] }), /strictly increasing/);
+});
