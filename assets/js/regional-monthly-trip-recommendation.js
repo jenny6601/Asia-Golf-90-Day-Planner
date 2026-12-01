@@ -167,7 +167,8 @@ export function recommendAllRegionalMonthlyTrips({ asOf, forecastSnapshot, topN 
       results.push({ regionId, countryCode, status: "unavailable", reason: "缺少標準逐日預報 records" });
       continue;
     }
-    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records, topN });
+    const regionAsOf = regionPlan.localReferenceDate ?? asOf;
+    const result = recommendRegionalMonthlyTrips({ asOf: regionAsOf, countryCode, regionId, records, topN });
     results.push({ ...result, status: "ready" });
   }
   return {
