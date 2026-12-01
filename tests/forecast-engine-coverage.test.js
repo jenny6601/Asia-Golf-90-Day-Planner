@@ -113,8 +113,10 @@ test("all 80 regions generate D17-D90 daily estimates from matched daily normals
     assert.equal(longRows.length, 74, region.id);
     assert.ok(longRows.every(row => row.status === "available"), region.id);
     assert.ok(longRows.every(row => row.dailyEstimateOrigin === "regional-daily-estimator-v1"), region.id);
-    assert.ok(longRows.every(row => row.weather.temperatureMinEstimateC === 19.1), region.id);
-    assert.ok(longRows.every(row => row.weather.temperatureMaxEstimateC === 26.1), region.id);
+    assert.ok(longRows.slice(0, 29).every(row => row.weather.temperatureMinEstimateC === 19.1), region.id);
+    assert.ok(longRows.slice(0, 29).every(row => row.weather.temperatureMaxEstimateC === 26.1), region.id);
+    assert.ok(longRows.slice(29).every(row => row.weather.temperatureMinEstimateC === 17.4), region.id);
+    assert.ok(longRows.slice(29).every(row => row.weather.temperatureMaxEstimateC === 24.4), region.id);
     assert.ok(longRows.every(row => row.weather.dailyRainProbabilityPct === undefined), region.id);
     assert.ok(longRows.every(row => row.weather.precipitationAmountEstimateMm === null), region.id);
     assert.ok(longRows.every(row => row.policy.dailyRainProbabilityPct === null), region.id);
