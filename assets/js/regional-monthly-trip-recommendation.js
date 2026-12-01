@@ -105,24 +105,31 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
     if (byDate.has(row.dateLocal)) throw new Error("Duplicate regional date: " + row.dateLocal);
     byDate.set(row.dateLocal, assessRecord(row, countryCode));
   }
-  const lastDate = addDays(asOf, 90);
-  const months = new Map();
+  const timeline = [];
   for (let offset = 1; offset <= 90; offset++) {
     const date = addDays(asOf, offset);
-    if (date > lastDate) break;
     const day = byDate.get(date) ?? { date, riskScore: null, coverage: 0, eligible: false, confidence: "unavailable", confidenceRank: 0, reason: "缺少該日資料" };
-    const key = date.slice(0, 7);
-    if (!months.has(key)) months.set(key, []);
-    months.get(key).push(day);
+    timeline.push(day);
   }
 
+  // A monthly list is defined by its three golf dates, not the two travel dates.
+  // This permits a valid 5-day trip to cross a month boundary while keeping all
+  // three consecutive golf rounds inside the selected calendar month.
+  const monthCandidates = new Map();
+  for (let i = 0; i <= timeline.length - 5; i++) {
+    const window = summarizeWindow(timeline.slice(i, i + 5), countryCode, regionId);
+    if (!window) continue;
+    const golfMonths = new Set(window.golfDates.map(date => date.slice(0, 7)));
+    if (golfMonths.size !== 1) continue;
+    const month = window.golfDates[0].slice(0, 7);
+    if (!monthCandidates.has(month)) monthCandidates.set(month, []);
+    monthCandidates.get(month).push(window);
+  }
+
+  const monthKeys = [...new Set(timeline.map(day => day.date.slice(0, 7)))];
   const monthlyTop3 = {};
-  for (const [month, monthDays] of months) {
-    const candidates = [];
-    for (let i = 0; i <= monthDays.length - 5; i++) {
-      const window = summarizeWindow(monthDays.slice(i, i + 5), countryCode, regionId);
-      if (window) candidates.push(window);
-    }
+  for (const month of monthKeys) {
+    const candidates = monthCandidates.get(month) ?? [];
     candidates.sort((a, b) => a.rankingScore - b.rankingScore
       || a.golfRiskIndex - b.golfRiskIndex || a.startDate.localeCompare(b.startDate));
     const chosen = [];
