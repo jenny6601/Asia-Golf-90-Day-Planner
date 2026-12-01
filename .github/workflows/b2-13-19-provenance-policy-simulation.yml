@@ -1,0 +1,47 @@
+name: B2.13.19 Provenance Policy Compatibility Simulation
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "scripts/simulate-provenance-policy-compatibility.js"
+      - "tests/provenance-policy-compatibility.test.js"
+      - ".github/workflows/b2-13-19-provenance-policy-simulation.yml"
+      - "artifacts/b2-13/real-source-publication-evidence-2026-12-01.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-19-provenance-policy-simulation
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check policy simulation
+        run: node --check scripts/simulate-provenance-policy-compatibility.js
+      - name: Run focused provenance policy tests
+        run: node --test tests/provenance-policy-compatibility.test.js
+      - name: Run policy comparison without provider fetch
+        run: node scripts/simulate-provenance-policy-compatibility.js
+      - name: Run full regression suite
+        run: npm test
+      - name: Upload policy comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-19-provenance-policy-compatibility
+          path: artifacts/b2-13/provenance-policy-compatibility-2026-12-01.json
+          if-no-files-found: warn
+          retention-days: 30
