@@ -51,7 +51,7 @@ jobs:
           const data = JSON.parse(fs.readFileSync(path, 'utf8'));
           if (data.forecast.regionCount !== 79) throw new Error('Expected 79 active forecast regions');
           if (data.forecast.expectedDailyRecords !== 7110) throw new Error('Expected 7,110 daily records');
-          if (data.forecast.counts['boundary-gap'] !== 316) throw new Error('D42-D45 gap must contain 316 null rows');
+          if ((data.forecast.counts['boundary-gap'] ?? 0) !== 0) throw new Error('D42-D45 transition bridge must eliminate the intentional gap');
           if (data.sourcePolicy.era5LandUsed !== false) throw new Error('ERA5-Land is prohibited');
           if (data.sourcePolicy.seas5HindcastUsed !== false) throw new Error('SEAS5 hindcast is prohibited');
           if (data.forecast.regionPlans.some(region => region.regionId === 'JP-OKI-YAEYAMA')) throw new Error('Yaeyama/Kohama must be excluded');
