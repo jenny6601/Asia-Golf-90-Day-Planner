@@ -1,0 +1,117 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { fetchRegionalSeasonalBatch } from "../assets/js/regional-seasonal-provider.js";
+
+const registry = JSON.parse(await readFile(
+  new URL("../config/global/weather-subregions.json", import.meta.url), "utf8"
+));
+const regions = registry.countries.flatMap(country =>
+  country.subregions.map(region => ({ ...region, countryCode: country.countryCode }))
+);
+const runAt = new Date().toISOString();
+const referenceDate = runAt.slice(0, 10);
+const DAY_MS = 86400000;
+const leadDate = lead => new Date(Date.parse(referenceDate + "T00:00:00Z") + (lead - 1) * DAY_MS)
+  .toISOString().slice(0, 10);
+const leadNumber = date => Math.round(
+  (Date.parse(date + "T00:00:00Z") - Date.parse(referenceDate + "T00:00:00Z")) / DAY_MS
+) + 1;
+
+function summarizeRegion(row) {
+  const weekly = Array.isArray(row.weeklySignals) ? row.weeklySignals : [];
+  const monthly = Array.isArray(row.monthlySignals) ? row.monthlySignals : [];
+  const weeklyCovered = [];
+  for (let lead = 17; lead <= 45; lead++) {
+    const date = leadDate(lead);
+    if (weekly.some(period => period.validFrom <= date && date <= period.validTo)) weeklyCovered.push(lead);
+  }
+  const monthlyCovered = [];
+  for (let lead = 46; lead <= 90; lead++) {
+    const date = leadDate(lead);
+    if (monthly.some(period => period.month === date.slice(0, 7))) monthlyCovered.push(lead);
+  }
+  return {
+    region: row.region,
+    status: row.status,
+    provider: row.provider ?? null,
+    modelId: row.modelId ?? null,
+    fetchedAt: row.fetchedAt ?? null,
+    sourceEvidence: row.sourceEvidence ?? null,
+    weekly: {
+      periodsReturned: weekly.length,
+      periods: weekly.map(period => ({ validFrom: period.validFrom, validTo: period.validTo })),
+      leadDaysCovered: weeklyCovered.length,
+      expectedLeadDays: 29,
+      coveragePct: Math.round(weeklyCovered.length / 29 * 10000) / 100,
+      missingLeadDays: Array.from({ length: 29 }, (_, i) => i + 17).filter(day => !weeklyCovered.includes(day))
+    },
+    monthly: {
+      periodsReturned: monthly.length,
+      periods: monthly.map(period => period.month),
+      leadDaysCovered: monthlyCovered.length,
+      expectedLeadDays: 45,
+      coveragePct: Math.round(monthlyCovered.length / 45 * 10000) / 100,
+      missingLeadDays: Array.from({ length: 45 }, (_, i) => i + 46).filter(day => !monthlyCovered.includes(day))
+    },
+    quality: row.quality ?? {}
+  };
+}
+
+const outputDir = new URL("../artifacts/b2-13/", import.meta.url);
+await mkdir(outputDir, { recursive: true });
+let report;
+try {
+  if (regions.length !== 80) throw new Error("Registry must contain exactly 80 subregions; found " + regions.length);
+  const batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 4 });
+  const summarized = batch.results.map(summarizeRegion);
+  const byCountry = Object.fromEntries(registry.countries.map(country => {
+    const countryRows = summarized.filter(row => row.region.countryCode === country.countryCode);
+    return [country.countryCode, {
+      regions: countryRows.length,
+      complete: countryRows.filter(row => row.status === "complete").length,
+      partial: countryRows.filter(row => row.status === "partial").length,
+      unavailable: countryRows.filter(row => row.status === "unavailable").length
+    }];
+  }));
+  report = {
+    schemaVersion: 1,
+    auditId: "B2.13.1-REAL-EC46-SEAS5-80-REGIONS",
+    runAt,
+    referenceDate,
+    requestedRegions: 80,
+    requestedProviderCalls: 160,
+    models: {
+      weekly: "ecmwf_ec46",
+      monthly: "ecmwf_seas5",
+      ec46DocumentedRefresh: "daily around 20:30 UTC",
+      seas5DocumentedRefresh: "monthly on day 5",
+      issueTimePolicy: "The API response does not expose a model initialization timestamp in this adapter; issuedAt remains null and is not inferred from fetchedAt."
+    },
+    byCountry,
+    statusCounts: batch.counts,
+    status: batch.status,
+    regions: summarized,
+    activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+  };
+} catch (error) {
+  report = {
+    schemaVersion: 1,
+    auditId: "B2.13.1-REAL-EC46-SEAS5-80-REGIONS",
+    runAt,
+    referenceDate,
+    requestedRegions: regions.length,
+    status: "failed",
+    error: error instanceof Error ? error.message : String(error),
+    activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+  };
+}
+const outputPath = new URL("../artifacts/b2-13/ec46-seas5-80-region-audit.json", import.meta.url);
+await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n");
+console.log(JSON.stringify({
+  auditId: report.auditId,
+  status: report.status,
+  requestedRegions: report.requestedRegions,
+  statusCounts: report.statusCounts ?? null,
+  output: "artifacts/b2-13/ec46-seas5-80-region-audit.json"
+}, null, 2));
+if (report.status === "failed") process.exitCode = 1;
