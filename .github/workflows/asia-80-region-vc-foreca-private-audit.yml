@@ -2,6 +2,14 @@ name: Asia 80-region three-source private audit
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - phase1-station-independent-multisource
+    paths:
+      - ".github/workflows/asia-80-region-vc-foreca-private-audit.yml"
+      - "scripts/collect_asia_short_range_sources.py"
+      - "scripts/compare_asia_short_range_sources.py"
+      - "scripts/build_asia_short_range_engine.py"
 
 permissions:
   contents: read
