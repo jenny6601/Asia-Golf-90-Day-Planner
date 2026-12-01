@@ -47,9 +47,14 @@ function unitCounts(rows, field) {
 }
 function summarizeRegion(result) {
   const referenceDate = localDateAt(result.region.timezone, new Date(runAt));
-  const weeklyTarget = result.weeklySignals.filter(row =>
+  const weeklyTargetCandidates = result.weeklySignals.filter(row =>
     row.validTo >= leadDate(referenceDate, 17) && row.validFrom <= leadDate(referenceDate, 45)
   );
+  // EC46 runs to D46, but a weekly bucket crossing D46 cannot be treated
+  // as a complete seven-day model signal. Keep it visible as a boundary row.
+  const ec46LastDate = leadDate(referenceDate, 46);
+  const weeklyBoundaryPeriods = weeklyTargetCandidates.filter(row => row.validTo > ec46LastDate);
+  const weeklyTarget = weeklyTargetCandidates.filter(row => row.validTo <= ec46LastDate);
   const monthlyTarget = result.monthlySignals.filter(row => {
     const monthStart = row.month + "-01";
     const monthEnd = new Date(Date.UTC(Number(row.month.slice(0, 4)), Number(row.month.slice(5, 7)), 0))
@@ -69,6 +74,11 @@ function summarizeRegion(result) {
     }))
   });
   const weekly = summarize(weeklyTarget, WEEKLY_FIELDS, "validFrom");
+  weekly.boundaryPeriodsExcluded = weeklyBoundaryPeriods.length;
+  weekly.boundaryPeriods = weeklyBoundaryPeriods.map(row => ({
+    validFrom: row.validFrom, validTo: row.validTo,
+    reason: "weekly-period-exceeds-EC46-D46-horizon"
+  }));
   const monthly = summarize(monthlyTarget, MONTHLY_FIELDS, "month");
   const flags = [];
   for (const [horizon, block] of [["weekly", weekly], ["monthly", monthly]]) {
@@ -153,6 +163,12 @@ try {
     row.flags.map(flag => ({ regionId: row.region.id, flag }))
   );
   report.qualityStatus = report.qualityFlags.length ? "review-required" : "pass";
+  report.coveragePolicy = {
+    weeklyModel: "EC46",
+    weeklyTargetLeadDays: "D17-D45",
+    ec46MaximumLeadDay: 46,
+    rule: "Only complete seven-day periods ending on or before D46 count as usable EC46 weekly signals; a period crossing D46 is recorded as an expected horizon boundary, not imputed or treated as a complete week."
+  };
 } catch (error) {
   report.status = "failed";
   report.error = error instanceof Error ? error.message : String(error);
