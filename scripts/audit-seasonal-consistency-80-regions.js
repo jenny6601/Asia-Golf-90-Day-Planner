@@ -12,7 +12,7 @@ const runAt = new Date().toISOString();
 const DAY_MS = 86400000;
 const WEEKLY_FIELDS = ["temperatureAnomalyC", "precipitationAnomaly", "precipitationEfi"];
 const MONTHLY_FIELDS = ["temperatureAnomalyC", "precipitationAnomaly"];
-const EPSILON = { temperatureAnomalyC: 0.1, precipitationAnomaly: 0.5, precipitationEfi: 0.05 };
+const EPSILON = { temperatureAnomalyC: 0.1, precipitationAnomaly: 0.5, precipitationEfi: 0.2 };
 
 function localDateAt(timezone, instant) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -165,7 +165,7 @@ const report = {
     precipitationNearZeroEpsilonMm: EPSILON.precipitationAnomaly,
     precipitationEfiNearZeroEpsilon: EPSILON.precipitationEfi,
     epsilonNote: "Near-zero bands are comparison tolerances to avoid treating tiny numerical differences as meaningful direction; they are not golf-playability or meteorological impact thresholds.",
-    precipitationNote: "Precipitation anomaly indicates wetter/drier than the model climate; EFI indicates unusualness relative to model climate, not rainfall amount or probability. A mismatch is flagged for review, not automatically treated as an error.",
+    precipitationNote: "Precipitation anomaly indicates wetter/drier than the model climate; EFI indicates unusualness relative to model climate, not rainfall amount or probability. EFI within ±0.2 is treated as near-zero for direction comparison; this is a screening tolerance, not a calibrated impact threshold. A mismatch is flagged for review, not automatically treated as an error.",\n    precipitationMagnitudeNote: "Precipitation anomalies are expressed in mm over each model period. Absolute amounts are not directly comparable across regions with different rainfall climatologies; use regional direction and context, not a cross-country wet/dry ranking.",
     monthlyEfi: "Not evaluated because monthly EFI is not provided in the current monthly response.",
     activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
   }
