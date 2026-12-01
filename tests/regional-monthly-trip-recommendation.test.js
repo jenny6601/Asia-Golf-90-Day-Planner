@@ -15,7 +15,7 @@ function makeRecords({ regionId = "JP-OKI-MAIN-NORTH", countryCode = "JP", count
       weather: leadDay <= 16
         ? { rainProbabilityPct: wet, precipitationAmountEstimateMm: 1, temperatureMinEstimateC: 12 }
         : { wetDayFrequencyEstimatePct: wet, precipitationTendency: "接近正常", temperatureMinEstimateC: 12 },
-      confidenceByVariable: { wetDayFrequency: leadDay <= 41 ? "low" : "very-low", temperature: "low" }
+      confidenceByVariable: { wetDayFrequency: leadDay <= 45 ? "low" : "very-low", temperature: "low" }
     };
   });
 }
