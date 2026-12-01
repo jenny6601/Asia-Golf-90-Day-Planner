@@ -1,0 +1,148 @@
+/**
+ * Generic eight-country regional 5-day / 3-round recommendation engine.
+ *
+ * Input is the canonical regional daily forecast record emitted by forecast-engine.js.
+ * Long-range wet-day frequency is used only as a climatological wetness-risk index;
+ * it is never exposed or described as a date-specific rain probability.
+ * Missing daily evidence is not imputed. No UI, network, or provider dependencies.
+ */
+const DAY_MS = 86400000;
+const isFiniteNumber = value => typeof value === "number" && Number.isFinite(value);
+const clamp = (value, min = 0, max = 100) => Math.min(max, Math.max(min, value));
+const validDate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)
+  && new Date(value + "T12:00:00Z").toISOString().slice(0, 10) === value;
+const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * DAY_MS).toISOString().slice(0, 10);
+const dayDiff = (a, b) => Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / DAY_MS);
+const confidenceRank = value => value === "high" ? 3 : value === "medium" ? 2 : value === "low" ? 1 : 0;
+const snowCode = code => [71, 73, 75, 77, 85, 86].includes(code);
+const isSnow = weather => snowCode(weather?.weatherCode)
+  || /snow|降雪|下雪|雪/.test(String(weather?.weatherTendency ?? ""));
+
+function assessRecord(record, countryCode) {
+  const weather = record?.weather ?? {};
+  const lead = record?.leadDay;
+  const short = lead >= 1 && lead <= 16;
+  const long = lead >= 17 && lead <= 90;
+  if (!short && !long) return { date: record?.dateLocal, riskScore: null, eligible: false, reason: "超出預報範圍" };
+  let risk = null, riskBasis = null, coverage = 0;
+  if (short) {
+    const probability = weather.rainProbabilityPct;
+    const amount = weather.precipitationAmountEstimateMm;
+    const validProbability = isFiniteNumber(probability) && probability >= 0 && probability <= 100;
+    const validAmount = isFiniteNumber(amount) && amount >= 0;
+    if (validProbability || validAmount) {
+      const pWeight = validProbability ? 0.65 : 0;
+      const aWeight = validAmount ? 0.35 : 0;
+      const amountIndex = validAmount ? clamp(amount / 10 * 100) : 0;
+      risk = (pWeight * (validProbability ? probability : 0) + aWeight * amountIndex) / (pWeight + aWeight);
+      coverage = (Number(validProbability) + Number(validAmount)) / 2;
+      riskBasis = validProbability && validAmount ? "逐日降雨機率＋雨量影響指數" :
+        validProbability ? "逐日降雨機率" : "逐日雨量影響指數";
+    }
+  } else if (isFiniteNumber(weather.wetDayFrequencyEstimatePct)
+      && weather.wetDayFrequencyEstimatePct >= 0 && weather.wetDayFrequencyEstimatePct <= 100) {
+    risk = weather.wetDayFrequencyEstimatePct;
+    coverage = 0.5;
+    riskBasis = "氣候濕日頻率風險指數（非單日降雨機率）";
+    if (weather.precipitationTendency === "偏濕") risk = clamp(risk + 5);
+    if (weather.precipitationTendency === "偏乾") risk = clamp(risk - 5);
+  }
+  const minTemp = weather.temperatureMinEstimateC;
+  const coldRestricted = ["JP", "KR"].includes(countryCode) && isFiniteNumber(minTemp) && minTemp < 0;
+  const snowRestricted = ["JP", "KR"].includes(countryCode) && isSnow(weather);
+  const eligible = risk !== null && !coldRestricted && !snowRestricted;
+  const variableConfidence = record?.confidenceByVariable ?? {};
+  const confidence = variableConfidence.wetDayFrequency ?? variableConfidence.precipitationTendency
+    ?? variableConfidence.temperature ?? (short ? "medium" : "very-low");
+  return {
+    date: record.dateLocal, leadDay: lead, horizonBand: record.horizonBand,
+    riskScore: risk === null ? null : Number(risk.toFixed(2)),
+    coverage, riskBasis, confidence, confidenceRank: confidenceRank(confidence),
+    eligible, reason: snowRestricted ? "日本／韓國預報有降雪，列為不適打"
+      : coldRestricted ? "日本／韓國最低溫低於 0°C，列為不適打"
+      : risk === null ? "缺少可用降雨風險資料" : "有可用降雨風險資料"
+  };
+}
+
+function summarizeWindow(days, countryCode, regionId) {
+  const core = days.slice(1, 4);
+  if (core.some(day => !day || day.riskScore === null || !day.eligible)) return null;
+  const meanRisk = core.reduce((sum, day) => sum + day.riskScore, 0) / 3;
+  const meanCoverage = core.reduce((sum, day) => sum + day.coverage, 0) / 3;
+  const minConfidence = Math.min(...core.map(day => day.confidenceRank));
+  const confidencePenalty = minConfidence === 0 ? 12 : minConfidence === 1 ? 8 : minConfidence === 2 ? 3 : 0;
+  const rankingScore = clamp(meanRisk + confidencePenalty + (1 - meanCoverage) * 10);
+  return {
+    regionId, countryCode, startDate: days[0].date, endDate: days[4].date,
+    golfDates: core.map(day => day.date),
+    golfRiskIndex: Number(meanRisk.toFixed(2)),
+    rankingScore: Number(rankingScore.toFixed(2)),
+    confidence: minConfidence >= 3 ? "high" : minConfidence === 2 ? "medium" : minConfidence === 1 ? "low" : "very-low",
+    confidenceNote: "長期濕日頻率為氣候風險參考；推薦順位未經完整歷史回測校準",
+    daily: days
+  };
+}
+
+/**
+ * Returns independent monthly Top N lists for one subregion.
+ * records: canonical records for exactly one region, or a mixed array filtered by regionId.
+ */
+export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records, topN = 3 } = {}) {
+  if (!validDate(asOf)) throw new TypeError("asOf must be YYYY-MM-DD");
+  if (!["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"].includes(countryCode))
+    throw new TypeError("countryCode must be one of the eight supported countries");
+  if (typeof regionId !== "string" || !regionId.trim()) throw new TypeError("regionId is required");
+  if (!Array.isArray(records)) throw new TypeError("records must be an array");
+  if (!Number.isInteger(topN) || topN < 1 || topN > 10) throw new RangeError("topN must be 1..10");
+
+  const selected = records.filter(row => row?.geography?.subregionId === regionId);
+  const byDate = new Map();
+  for (const row of selected) {
+    if (!validDate(row.dateLocal)) throw new TypeError("record dateLocal must be YYYY-MM-DD");
+    if (byDate.has(row.dateLocal)) throw new Error("Duplicate regional date: " + row.dateLocal);
+    byDate.set(row.dateLocal, assessRecord(row, countryCode));
+  }
+  const lastDate = addDays(asOf, 90);
+  const months = new Map();
+  for (let offset = 1; offset <= 90; offset++) {
+    const date = addDays(asOf, offset);
+    if (date > lastDate) break;
+    const day = byDate.get(date) ?? { date, riskScore: null, coverage: 0, eligible: false, confidence: "unavailable", confidenceRank: 0, reason: "缺少該日資料" };
+    const key = date.slice(0, 7);
+    if (!months.has(key)) months.set(key, []);
+    months.get(key).push(day);
+  }
+
+  const monthlyTop3 = {};
+  for (const [month, monthDays] of months) {
+    const candidates = [];
+    for (let i = 0; i <= monthDays.length - 5; i++) {
+      const window = summarizeWindow(monthDays.slice(i, i + 5), countryCode, regionId);
+      if (window) candidates.push(window);
+    }
+    candidates.sort((a, b) => a.rankingScore - b.rankingScore
+      || a.golfRiskIndex - b.golfRiskIndex || a.startDate.localeCompare(b.startDate));
+    const chosen = [];
+    for (const candidate of candidates) {
+      if (chosen.every(item => Math.abs(dayDiff(candidate.startDate, item.startDate)) >= 5)) {
+        chosen.push({ ...candidate, rank: chosen.length + 1 });
+        if (chosen.length === topN) break;
+      }
+    }
+    monthlyTop3[month] = chosen;
+  }
+  return {
+    model: "asia-eight-country-regional-monthly-trip-v1",
+    asOf, countryCode, regionId, tripLengthDays: 5, nights: 4, golfRounds: 3,
+    monthlyTop3, dailyAssessment: [...byDate.values()],
+    policy: {
+      monthlyRankingIsRegionalOnly: true,
+      noCrossCountryRanking: true,
+      longRangeWetDayFrequencyIsDailyRainProbability: false,
+      missingEvidenceImputed: false,
+      era5LandUsed: false,
+      seas5HindcastUsed: false,
+      excludedRegionIds: ["JP-OKI-YAEYAMA"]
+    }
+  };
+}
