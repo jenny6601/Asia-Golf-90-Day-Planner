@@ -110,7 +110,9 @@ def compile_registry(countries: list[dict], subregions: dict, courses: list[dict
                 "coordinateStatus": coordinate_status,
                 "coordinateSourceUrl": coordinate_source,
                 "coordinateReviewStatus": region.get("coordinateReviewStatus"),
-                "regionalClimateEligible": True,
+                "regionalClimateEligible": region.get("regionalClimateEligible", True),
+                "forecastExcluded": region.get("forecastExcluded") is True,
+                "exclusionReason": region.get("exclusionReason"),
                 "gridMapping": {
                     "method": "nearest-0.1-degree-candidate-only",
                     "candidateLatitude": nearest_tenth(float(lat)),
