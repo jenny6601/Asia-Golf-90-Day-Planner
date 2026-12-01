@@ -12,6 +12,7 @@ on:
       - "tests/**"
       - "scripts/audit-seasonal-80-regions.js"
       - "scripts/audit-seasonal-signal-quality-80-regions.js"
+      - "scripts/audit-seasonal-consistency-80-regions.js"
       - ".github/workflows/b2-13-real-seasonal-audit.yml"
   workflow_dispatch:
 
@@ -41,6 +42,16 @@ jobs:
         run: node scripts/audit-seasonal-80-regions.js
       - name: Audit real EC46 and SEAS5 signal values across all 80 regions
         run: node scripts/audit-seasonal-signal-quality-80-regions.js
+      - name: Audit regional seasonal signal consistency across 80 regions
+        run: node scripts/audit-seasonal-consistency-80-regions.js
+      - name: Upload immutable regional consistency evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-seasonal-consistency-80-region-audit
+          path: artifacts/b2-13/seasonal-consistency-80-region-audit.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Upload immutable signal quality evidence
         if: always()
         uses: actions/upload-artifact@v4
