@@ -68,6 +68,55 @@ async function main() {
     if (!previous?.generatedAt || !previous?.forecast?.regionPlans) return null;
     const ageHours = (Date.now() - Date.parse(previous.generatedAt)) / 3600000;
     if (!Number.isFinite(ageHours) || ageHours < 0 || ageHours > 48) return null;
+    const storedSeasonalRegions = previous.seasonalEvidence?.regions;
+    if (Array.isArray(storedSeasonalRegions) && storedSeasonalRegions.length === 80) {
+      const storedById = new Map(storedSeasonalRegions.map(row => [row.regionId, row]));
+      const regionResults = regions.map(region => {
+        const stored = storedById.get(region.id);
+        if (!stored) return null;
+        return {
+          schemaVersion: 1,
+          recordType: "regional-seasonal-evidence",
+          region: {
+            id: region.id,
+            countryCode: region.countryCode,
+            timezone: region.candidateCoordinates.timezone,
+            latitude: region.candidateCoordinates.latitude,
+            longitude: region.candidateCoordinates.longitude
+          },
+          provider: "Open-Meteo Seasonal Forecast API",
+          model: "ECMWF EC46 + ECMWF SEAS5 (last-known-good)",
+          modelId: stored.modelId ?? { weekly: "ecmwf_ec46", monthly: "ecmwf_seas5" },
+          fetchedAt: stored.fetchedAt ?? previous.seasonalEvidence.createdAt ?? previous.generatedAt,
+          sourceEvidence: stored.sourceEvidence ?? null,
+          status: stored.status,
+          laneStatus: {
+            weekly: { model: "ecmwf_ec46", requestStatus: "last-known-good", dataStatus: stored.weeklySignals?.length ? "available" : "unavailable", signalCount: stored.weeklySignals?.length ?? 0 },
+            monthly: { model: "ecmwf_seas5", requestStatus: "last-known-good", dataStatus: stored.monthlySignals?.length ? "available" : "unavailable", signalCount: stored.monthlySignals?.length ?? 0 }
+          },
+          weeklySignals: stored.weeklySignals ?? [],
+          monthlySignals: stored.monthlySignals ?? [],
+          quality: { reusedLastKnownGood: true, ageHours }
+        };
+      });
+      if (regionResults.every(row => row?.status === "complete")) {
+        return {
+          schemaVersion: 1,
+          bundleId: "ASIA_EIGHT_COUNTRY_EC46_SEAS5_BUNDLE",
+          status: "last-known-good-reused",
+          createdAt: previous.seasonalEvidence.createdAt ?? previous.seasonalBundle?.createdAt ?? previous.generatedAt,
+          lastKnownGoodAgeHours: Math.round(ageHours * 10) / 10,
+          metadata: previous.seasonalBundle?.metadata ?? null,
+          preflight: seasonalBundle.preflight ?? null,
+          requestedRegions: 80,
+          regionalRequestsStarted: false,
+          counts: { complete: 80, partial: 0, unavailable: 0 },
+          laneSummary: previous.seasonalBundle?.laneSummary ?? null,
+          provenanceSummary: previous.seasonalBundle?.provenanceSummary ?? null,
+          results: regionResults
+        };
+      }
+    }
     const plans = new Map(previous.forecast.regionPlans.map(row => [row.regionId, row]));
     const regionResults = regions.map(region => {
       const plan = plans.get(region.id)?.plan;
