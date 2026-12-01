@@ -83,7 +83,7 @@ test("stale metadata holds only the lane with stale evidence", () => {
 test("older incoming model cycle cannot overwrite a newer current lane", () => {
   const incoming = makeContract("JP-TEST", "ecmwf_ec46");
   const current = {
-    modelInitialisedAt: "2026-12-01T06:00:00.000Z",
+    modelInitialisedAt: "2026-12-01T00:00:00.000Z",
     modelModifiedAt: "2026-12-01T10:00:00.000Z"
   };
   const result = assessRegionalLaneShadowPublication({
