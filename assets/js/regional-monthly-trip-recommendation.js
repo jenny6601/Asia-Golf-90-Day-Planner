@@ -149,3 +149,36 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
     }
   };
 }
+
+/**
+ * Batch adapter for buildEightCountry90DayForecast() output.
+ * The generated snapshot stores records under regionPlans[].plan.records.
+ */
+export function recommendAllRegionalMonthlyTrips({ asOf, forecastSnapshot, topN = 3 } = {}) {
+  if (!forecastSnapshot || !Array.isArray(forecastSnapshot.regionPlans))
+    throw new TypeError("forecastSnapshot.regionPlans is required");
+  const results = [];
+  for (const regionPlan of forecastSnapshot.regionPlans) {
+    const regionId = regionPlan?.regionId;
+    const countryCode = regionPlan?.countryCode;
+    if (!regionId || regionId === "JP-OKI-YAEYAMA") continue;
+    const records = regionPlan?.plan?.records ?? regionPlan?.records;
+    if (!Array.isArray(records)) {
+      results.push({ regionId, countryCode, status: "unavailable", reason: "缺少標準逐日預報 records" });
+      continue;
+    }
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records, topN });
+    results.push({ ...result, status: "ready" });
+  }
+  return {
+    model: "asia-eight-country-regional-monthly-trip-batch-v1",
+    asOf, regionCount: results.length, results,
+    policy: {
+      perRegionMonthlyTop3: true,
+      crossCountryAggregateRanking: false,
+      excludedRegionIds: ["JP-OKI-YAEYAMA"],
+      era5LandUsed: false,
+      seas5HindcastUsed: false
+    }
+  };
+}
