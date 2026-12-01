@@ -292,6 +292,16 @@ export async function fetchRegionalSeasonalBundle(regions, {
       requestedRegions: regions.length,
       regionalRequestsStarted: false,
       counts: { complete: 0, partial: 0, unavailable: 0 },
+      laneSummary: {
+        weekly: {
+          model: "ecmwf_ec46", requestSucceeded: 0, requestFailed: 0,
+          dataAvailable: 0, noUsableSignals: 0, signalCount: 0
+        },
+        monthly: {
+          model: "ecmwf_seas5", requestSucceeded: 0, requestFailed: 0,
+          dataAvailable: 0, noUsableSignals: 0, signalCount: 0
+        }
+      },
       results: [],
       provenanceSummary: null,
       activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
