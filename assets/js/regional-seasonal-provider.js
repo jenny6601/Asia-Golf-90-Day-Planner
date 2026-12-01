@@ -116,7 +116,10 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch, m
   const hasUsableSignal = row =>
     finite(row.temperatureAnomalyC) ||
     finite(row.wetDayFrequencyAnomalyPp) ||
-    finite(row.precipitationAnomaly) ||
+    (finite(row.precipitationAnomaly) &&
+      ["mm", "millimeter", "millimeters", "millimetre", "millimetres"].includes(
+        String(row.precipitationAnomalyUnit ?? "").trim().toLowerCase()
+      )) ||
     finite(row.precipitationEfi);
   const weeklyAvailable = normalized.weeklySignals.some(hasUsableSignal);
   const monthlyAvailable = normalized.monthlySignals.some(hasUsableSignal);
