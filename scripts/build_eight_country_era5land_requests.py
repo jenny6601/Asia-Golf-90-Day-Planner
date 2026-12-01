@@ -71,7 +71,10 @@ def build_manifest(registry: dict, start_year: int = 1991, end_year: int = 2020)
         raise ValueError("start_year must be <= end_year")
     years = list(range(start_year, end_year + 1))
     requests = []
-    for point in registry.get("points", []):
+    configured_points = registry.get("points", [])
+    excluded_points = [point for point in configured_points if point.get("forecastExcluded") is True]
+    active_points = [point for point in configured_points if point.get("forecastExcluded") is not True]
+    for point in active_points:
         sid = point["subregionId"]
         timezone = point["timezone"]
         core = build_request(point, years, MONTHS, DAYS)
@@ -111,7 +114,10 @@ def build_manifest(registry: dict, start_year: int = 1991, end_year: int = 2020)
         "dataset": DATASET,
         "provider": "Copernicus Climate Data Store / ECMWF",
         "referencePeriod": {"startYear": start_year, "endYear": end_year},
-        "pointCount": len(registry.get("points", [])),
+        "configuredPointCount": len(configured_points),
+        "pointCount": len(active_points),
+        "excludedPointCount": len(excluded_points),
+        "excludedSubregionIds": [point["subregionId"] for point in excluded_points],
         "pendingSubregionCount": registry.get("pendingPointCount"),
         "requestCount": len(requests),
         "requestsPerSubregion": 3,
@@ -147,7 +153,10 @@ def main() -> int:
         parser.exit(2, f"Request preflight failed: {exc}\n")
     summary = {
         "status": manifest["status"],
+        "configuredPointCount": manifest["configuredPointCount"],
         "pointCount": manifest["pointCount"],
+        "excludedPointCount": manifest["excludedPointCount"],
+        "excludedSubregionIds": manifest["excludedSubregionIds"],
         "pendingSubregionCount": manifest["pendingSubregionCount"],
         "requestCount": manifest["requestCount"],
         "requestsPerSubregion": manifest["requestsPerSubregion"],
