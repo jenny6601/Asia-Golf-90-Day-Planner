@@ -194,7 +194,10 @@ async function main() {
     seasonalBundle: {
       status: seasonalBundle.status,
       createdAt: seasonalBundle.createdAt,
-      metadata: Object.fromEntries(["ec46", "seas5"].map(key => {\n        const row = seasonalBundle.metadata?.[key] ?? {};\n        return [key, { model: row.model, status: row.status, fetchedAt: row.fetchedAt, lastRunInitialisationTime: row.lastRunInitialisationTime, lastRunModificationTime: row.lastRunModificationTime, lastRunAvailabilityTime: row.lastRunAvailabilityTime, updateIntervalSeconds: row.updateIntervalSeconds }];\n      })),
+      metadata: Object.fromEntries(["ec46", "seas5"].map(key => {
+        const row = seasonalBundle.metadata?.[key] ?? {};
+        return [key, { model: row.model, status: row.status, fetchedAt: row.fetchedAt, lastRunInitialisationTime: row.lastRunInitialisationTime, lastRunModificationTime: row.lastRunModificationTime, lastRunAvailabilityTime: row.lastRunAvailabilityTime, updateIntervalSeconds: row.updateIntervalSeconds }];
+      })),
       preflight: seasonalBundle.preflight,
       counts: seasonalBundle.counts,
       laneSummary: seasonalBundle.laneSummary,
