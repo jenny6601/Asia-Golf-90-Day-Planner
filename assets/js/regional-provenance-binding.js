@@ -206,7 +206,7 @@ export function assessSeasonalRequestContract({
   const section = contract ? responsePayload?.[contract.section] : null;
   const times = Array.isArray(section?.time) ? section.time : [];
   if (!times.length || times.some(value => typeof value !== "string" ||
-      !/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)))) {
+      !/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)))) {
     flags.push("lane-time-axis-invalid");
   }
   const numericSignalFields = contract ? contract.signalFields.filter(key =>
