@@ -139,12 +139,12 @@ export async function fetchCourseSeasonalForecast(course, fetchImpl = fetch, {
    ? {
       model: snapshot.model,
       metadataUrl: snapshot.metadataUrl ?? null,
-      metadataFetchedAt: snapshot.fetchedAt ?? null,
-      modelInitialisedAt: snapshot.lastRunInitialisationTime ?? null,
-      modelModifiedAt: snapshot.lastRunModificationTime ?? null,
-      modelAvailableAt: snapshot.lastRunAvailabilityTime ?? null,
-      updateIntervalSeconds: snapshot.updateIntervalSeconds ?? null,
-      metadataStatus: snapshot.status
+      status: snapshot.status,
+      fetchedAt: snapshot.fetchedAt ?? null,
+      lastRunInitialisationTime: snapshot.lastRunInitialisationTime ?? null,
+      lastRunModificationTime: snapshot.lastRunModificationTime ?? null,
+      lastRunAvailabilityTime: snapshot.lastRunAvailabilityTime ?? null,
+      updateIntervalSeconds: snapshot.updateIntervalSeconds ?? null
      }
    : null;
  };
