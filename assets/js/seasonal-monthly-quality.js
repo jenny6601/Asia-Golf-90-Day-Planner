@@ -2,7 +2,7 @@ const finite = value => typeof value === "number" && Number.isFinite(value);
 const EARTH_RADIUS_KM = 6371;
 const LIMITS = Object.freeze({
   temperatureAnomalyAbsC: 5,
-  precipitationAnomalyAbsMm: 300,
+  precipitationAnomalyAbsMm: 200,
   temperatureNeighborFloorC: 1.5,
   precipitationNeighborFloorMm: 50,
   robustMadMultiplier: 3,
