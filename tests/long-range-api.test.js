@@ -72,7 +72,9 @@ test("seasonal API rejects time axes with invalid or unsorted dates",async()=>{
   weekly:{time:["2026-12-14","2026-12-07"],precipitation_efi:[0.7,0.2]},
   monthly:{time:["2027-01-01"],precipitation_anomaly:[null]}
  })});
- await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.equal(result.weekly,null);
+ assert.equal(result.monthly,null);
 });
 
 test("seasonal API ignores malformed metric arrays and keeps valid monthly fallback",async()=>{
@@ -95,7 +97,9 @@ test("seasonal API rejects time-only or non-numeric payloads",async()=>{
   weekly:{time:["2026-12-14"],precipitation_efi:[null]},
   monthly:{time:["2027-01-01"],temperature_2m_anomaly:[null]}
  })});
- await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.equal(result.weekly,null);
+ assert.equal(result.monthly,null);
 });
 
 test("seasonal API reports independent weekly and monthly coverage",async()=>{
@@ -118,7 +122,9 @@ test("seasonal API rejects impossible calendar dates instead of accepting normal
   weekly:{time:["2027-02-30"],precipitation_efi:[0.7]},
   monthly:{time:["2027-02-01"],precipitation_anomaly:[null]}
  })});
- await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
+ const result=await fetchCourseSeasonalForecast(course,mock);
+ assert.equal(result.weekly,null);
+ assert.equal(result.monthly,null);
 });
 
 
@@ -188,17 +194,16 @@ test("course seasonal fetch output passes directly through the strict weekly evi
   monthly:{time:["2027-01-01"],temperature_2m_anomaly:[0.2]}
  })});
  const fetched=await fetchCourseSeasonalForecast(course,mock);
- const normalized=normalizeOpenMeteoSeasonalPayload({
-  model:fetched.model,
-  weekly:fetched.weekly,
-  monthly:fetched.monthly,
-  weeklyUnits:fetched.weeklyUnits,
-  monthlyUnits:fetched.monthlyUnits
+ const weeklyNormalized=normalizeOpenMeteoSeasonalPayload({
+  model:fetched.modelId.weekly,weekly:fetched.weekly,weeklyUnits:fetched.weeklyUnits
  });
- assert.equal(normalized.weeklySignals.length,2);
- assert.equal(normalized.weeklySignals[0].validTo,"2026-12-20");
- assert.equal(normalized.weeklySignals[0].sourceEvidence.validToDerivation,
+ const monthlyNormalized=normalizeOpenMeteoSeasonalPayload({
+  model:fetched.modelId.monthly,monthly:fetched.monthly,monthlyUnits:fetched.monthlyUnits
+ });
+ assert.equal(weeklyNormalized.weeklySignals.length,2);
+ assert.equal(weeklyNormalized.weeklySignals[0].validTo,"2026-12-20");
+ assert.equal(weeklyNormalized.weeklySignals[0].sourceEvidence.validToDerivation,
   "open-meteo-documented-weekly-7-day-axis");
- assert.equal(normalized.weeklySignals[0].temperatureAnomalyC,0.4);
- assert.equal(normalized.monthlySignals[0].temperatureAnomalyC,0.2);
+ assert.equal(weeklyNormalized.weeklySignals[0].temperatureAnomalyC,0.4);
+ assert.equal(monthlyNormalized.monthlySignals[0].temperatureAnomalyC,0.2);
 });
