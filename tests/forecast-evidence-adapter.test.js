@@ -90,3 +90,33 @@ test("batch normalization drops malformed evidence and retains only normalized r
   assert.equal(result.weeklySignals.length, 1);
   assert.equal(result.monthlySignals.length, 1);
 });
+
+import { buildForecastPlan } from "../assets/js/forecast-engine.js";
+
+test("normalized evidence can feed the D17-D90 orchestrator without reinterpretation", () => {
+  const normalized = normalizeForecastEvidence({
+    climateNormals: [{
+      ...source, date: "2027-01-01", sampleYears: 20,
+      values: { highMean: 23, lowMean: 16, highStd: 2, lowStd: 1.5, wetDayFrequency: 38 },
+      units: { highMean: "°C", lowMean: "°C", highStd: "°C", lowStd: "°C", wetDayFrequency: "%" }
+    }],
+    weeklySignals: [{
+      ...source, validFrom: "2027-01-01", validTo: "2027-01-07",
+      temperatureAnomaly: 1, precipitationAnomaly: 14, precipitationEfi: 0.8,
+      units: { temperatureAnomaly: "°C", precipitationAnomaly: "mm" }
+    }]
+  });
+  const plan = buildForecastPlan({
+    countryCode: "JP", subregionId: "JP-OKI-MAIN-NORTH", timezone: "Asia/Tokyo",
+    referenceDate: "2026-12-16", dates: ["2027-01-01"],
+    climateNormals: normalized.climateNormals,
+    weeklySignals: normalized.weeklySignals
+  });
+  const record = plan.records[0];
+  assert.equal(record.leadDay, 17);
+  assert.equal(record.status, "partial");
+  assert.equal(record.weather.temperatureMaxEstimateC, 24);
+  assert.equal(record.weather.wetDayFrequencyEstimatePct, 38);
+  assert.equal(record.weather.precipitationAmountEstimateMm, null);
+  assert.equal(record.policy.dailyRainProbabilityPct, null);
+});
