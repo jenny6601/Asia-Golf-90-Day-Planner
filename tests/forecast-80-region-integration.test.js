@@ -58,7 +58,7 @@ test("seasonal test fixtures normalize into distinct EC46 weekly and SEAS5 month
   assert.equal(seasonal.quality.weeklyRejectedMissingValidTo, 0);
 });
 
-test("all 80 regions × 74 long-range dates integrate stored ERA5 normals and the correct seasonal signal", () => {
+test("all 80 regions preserve the four-day gap and integrate seasonal signals on 70 long-range dates", () => {
   assert.equal(regions.length, 80);
   assert.deepEqual(registry.countries.map(row => row.countryCode).sort(), [...FORECAST_COUNTRIES].sort());
   let totalLongRangeRows = 0;
@@ -90,12 +90,16 @@ test("all 80 regions × 74 long-range dates integrate stored ERA5 normals and th
 
     assert.equal(plan.records.length, 90, region.id);
     assert.equal(plan.counts.unavailable, 16, region.id);
-    assert.equal(plan.counts.available, 74, region.id);
+    assert.equal(plan.counts.available, 70, region.id);
+    assert.equal(plan.counts["boundary-gap"], 4, region.id);
     assert.equal(plan.status, "partial", region.id);
 
-    const weeklyRows = plan.records.slice(16, 45);
+    const weeklyRows = plan.records.slice(16, 41);
+    const gapRows = plan.records.slice(41, 45);
     const monthlyRows = plan.records.slice(45, 90);
-    assert.equal(weeklyRows.length, 29, region.id);
+    assert.equal(weeklyRows.length, 25, region.id);
+    assert.equal(gapRows.length, 4, region.id);
+    assert.ok(gapRows.every(row => row.status === "boundary-gap" && row.weather.temperatureMaxEstimateC === null), region.id);
     assert.equal(monthlyRows.length, 45, region.id);
 
     for (const row of weeklyRows) {
@@ -129,7 +133,7 @@ test("all 80 regions × 74 long-range dates integrate stored ERA5 normals and th
   assert.equal(totalLongRangeRows, 5920);
 });
 
-test("all five Okinawa subregions pass the same D17-D90 integration contract", () => {
+test("all five Okinawa subregions preserve the D42-D45 gap", () => {
   const okinawa = regions.filter(region => region.id.startsWith("JP-OKI-"));
   assert.equal(okinawa.length, 5);
   for (const region of okinawa) {
@@ -146,6 +150,7 @@ test("all five Okinawa subregions pass the same D17-D90 integration contract", (
       weeklySignals: seasonal.weeklySignals,
       monthlySignals: seasonal.monthlySignals
     });
-    assert.equal(plan.counts.available, 74, region.id);
+    assert.equal(plan.counts.available, 70, region.id);
+    assert.equal(plan.counts["boundary-gap"], 4, region.id);
   }
 });
