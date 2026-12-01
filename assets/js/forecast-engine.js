@@ -192,9 +192,9 @@ export function buildForecastPlan({
 
     const suppliedEstimate = estimateMap.get(date) ?? null;
     const normal = normalMap.get(date) ?? null;
-    const weekly = maturity.band === "D17-D45" ? signalForDate(weeklySignals, date, "weekly") : null;
+    const weekly = maturity.band === "D17-D41" ? signalForDate(weeklySignals, date, "weekly") : null;
     const monthly = maturity.band === "D46-D90" ? signalForDate(monthlySignals, date, "monthly") : null;
-    const requiredSignal = maturity.band === "D17-D45" ? weekly : monthly;
+    const requiredSignal = maturity.band === "D17-D41" ? weekly : monthly;
     const generatedEstimate = !suppliedEstimate && normal
       ? estimateRegionalDailyOutlook({
           dateLocal: date,
@@ -209,7 +209,7 @@ export function buildForecastPlan({
     const signalAvailable = !!requiredSignal && hasNumericSignal(requiredSignal);
     const missingInputs = [];
     if (!estimate) missingInputs.push("daily-estimate");
-    if (!signalAvailable) missingInputs.push(maturity.band === "D17-D45" ? "weekly-forecast-signal" : "monthly-seasonal-signal");
+    if (!signalAvailable) missingInputs.push(maturity.band === "D17-D41" ? "weekly-forecast-signal" : "monthly-seasonal-signal");
     if (!normal) missingInputs.push("regional-daily-climate-prior");
 
     const status = recordStatus(weather, signalAvailable, estimate, normal);
