@@ -10,7 +10,10 @@ def doc(source, key, offset=0, tz="Asia/Tokyo"):
         row={"time_local":"2026-12-01T10:00","temperature_c":20+offset,"feels_like_c":21+offset,"precipitation_probability_pct":30,"humidity_pct":60,"wind_speed_kmh":8,"wind_gust_kmh":12,"cloud_cover_pct":40}
         if source=="FORECA":
             row={"time":"2026-12-01 10:00","temperature":20+offset,"feelsLikeTemp":21+offset,"precipProb":30,"relHumidity":60,"windSpeed":8,"windGust":12,"cloudCover":40}
-        regions[f"R{i:02}"]={"timezone":tz,"hourly":[row]}
+        if source=="VISUAL_CROSSING":
+            regions[f"R{i:02}"]={"timezone":tz,"days":[{"date_local":"2026-12-01","hours":[row]}]}
+        else:
+            regions[f"R{i:02}"]={"timezone":tz,"hourly":[row]}
     return {"expected_regions":80,"successful_regions":80,"failed_regions":0,"generated_at":"2026-11-29T00:00:00Z","regions":regions}
 
 class EngineTests(unittest.TestCase):
