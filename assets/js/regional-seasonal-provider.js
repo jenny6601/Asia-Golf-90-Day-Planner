@@ -151,6 +151,7 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch, m
     monthlySignals: normalized.monthlySignals,
     quality: {
       ...normalized.quality,
+      reason: [fetched.sourceEvidence?.weekly?.error, fetched.sourceEvidence?.monthly?.error].filter(Boolean).join("; ") || null,
       providerWeeklyPeriods: fetched.seasonalQuality?.weekly?.periods ?? 0,
       providerMonthlyPeriods: fetched.seasonalQuality?.monthly?.periods ?? 0,
       weeklyModel: fetched.modelId?.weekly ?? null,
