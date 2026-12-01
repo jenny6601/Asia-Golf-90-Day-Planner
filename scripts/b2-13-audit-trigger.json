@@ -1,0 +1,8 @@
+{
+  "audit": "B2.13.17",
+  "purpose": "single-pass 80-region fetch; temporal continuity consumes cached first-pass evidence and retries only incomplete regions",
+  "scope": "80 registered subregions across eight countries",
+  "createdAt": "2026-12-01T15:52:00+08:00",
+  "productionEnabled": false,
+  "uiConnected": false
+}
