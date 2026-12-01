@@ -7,11 +7,21 @@
   "expectedRegions": 79,
   "expectedDaysPerRegion": 10958,
   "completedRegionIds": [
+    "JP-CHB-FUJI-YAMANASHI",
+    "JP-CHB-HOKURIKU",
+    "JP-CHB-MIE-ISE",
+    "JP-CHB-NAGANO-KARUIZAWA",
+    "JP-CHB-NAGOYA-GIFU",
+    "JP-CHB-SHIZUOKA-FUJI-IZU",
     "JP-HKD-HAKODATE",
     "JP-HKD-NISEKO",
     "JP-HKD-SAPPORO",
+    "JP-KNS-KYOTO-SHIGA-NARA",
+    "JP-KNS-OSAKA-HYOGO",
     "JP-KNT-CHIBA-NARITA",
+    "JP-KNT-GUNMA-SAITAMA",
     "JP-KNT-IBARAKI-TSUKUBA",
+    "JP-KNT-TOCHIGI-NASU",
     "JP-KNT-TOKYO-KANAGAWA",
     "JP-THK-AOMORI-AKITA",
     "JP-THK-FUKUSHIMA-YAMAGATA",
@@ -23,7 +33,7 @@
     "JP-OKI-YAEYAMA"
   ],
   "status": "in-progress",
-  "completedRegions": 10,
-  "coveragePct": 12.7,
-  "updatedAt": "2026-12-01T15:00:15.175Z"
+  "completedRegions": 20,
+  "coveragePct": 25.3,
+  "updatedAt": "2026-12-01T15:03:16.210Z"
 }
