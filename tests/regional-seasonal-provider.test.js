@@ -76,7 +76,7 @@ test("80-region batch covers all eight countries with a bounded four-request con
 
 test("regional batch isolates provider failures and keeps failed region evidence unavailable", async () => {
   const selected = [regions.find(row => row.id === "JP-OKI-MAIN-NORTH"),
-    regions.find(row => row.id === "KR-KR-GW-01")];
+    regions.find(row => row.countryCode === "KR")];
   const mock = async url => {
     if (new URL(url).searchParams.get("latitude") === String(selected[1].candidateCoordinates.latitude)) {
       return { ok: false, status: 503 };
