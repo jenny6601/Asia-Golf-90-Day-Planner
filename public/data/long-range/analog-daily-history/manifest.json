@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "recordType": "asia-eight-country-daily-analog-history-manifest",
+  "provider": "Open-Meteo Historical Weather API",
+  "model": "ERA5 reanalysis",
+  "referencePeriod": "1991-2020",
+  "expectedRegions": 79,
+  "expectedDaysPerRegion": 10958,
+  "completedRegionIds": [
+    "JP-HKD-HAKODATE",
+    "JP-HKD-NISEKO",
+    "JP-HKD-SAPPORO",
+    "JP-KNT-CHIBA-NARITA",
+    "JP-KNT-IBARAKI-TSUKUBA",
+    "JP-KNT-TOKYO-KANAGAWA",
+    "JP-THK-AOMORI-AKITA",
+    "JP-THK-FUKUSHIMA-YAMAGATA",
+    "JP-THK-IWATE-APPI",
+    "JP-THK-MIYAGI-SENDAI"
+  ],
+  "failedRegionIds": [],
+  "excludedRegionIds": [
+    "JP-OKI-YAEYAMA"
+  ],
+  "status": "in-progress",
+  "completedRegions": 10,
+  "coveragePct": 12.7,
+  "updatedAt": "2026-12-01T15:00:15.175Z"
+}
