@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { classifyLeadDay, buildMaturityEvidence } from "../assets/js/forecast-maturity.js";
 
-test("lead-day boundaries follow the 1-16, 17-45 and 46-90 policy", () => {
+test("lead-day boundaries follow D01-D16, D17-D41, D42-D45 gap and D46-D90", () => {
   assert.equal(classifyLeadDay(0).band, "D01-D16");
   assert.equal(classifyLeadDay(15).band, "D01-D16");
-  assert.equal(classifyLeadDay(16).band, "D17-D45");
-  assert.equal(classifyLeadDay(17).band, "D17-D45");
-  assert.equal(classifyLeadDay(18).band, "D17-D45");
-  assert.equal(classifyLeadDay(44).band, "D17-D45");
+  assert.equal(classifyLeadDay(16).band, "D17-D41");
+  assert.equal(classifyLeadDay(40).band, "D17-D41");
+  assert.equal(classifyLeadDay(41).band, "D42-D45-GAP");
+  assert.equal(classifyLeadDay(44).band, "D42-D45-GAP");
   assert.equal(classifyLeadDay(45).band, "D46-D90");
   assert.equal(classifyLeadDay(89).band, "D46-D90");
   assert.equal(classifyLeadDay(90).band, "OUT-OF-RANGE");
@@ -38,13 +38,13 @@ test("short-range daily forecast keeps forecast values and field coverage", () =
   assert.equal(result.historicalReference, null);
 });
 
-test("D17-D45 uses the extended-range climate estimate and keeps rain probability unclaimed", () => {
+test("D17-D41 uses the extended-range climate estimate and keeps rain probability unclaimed", () => {
   const result = buildMaturityEvidence({
     date: "2027-01-18", today: "2027-01-01",
     seasonalOutlook: { rainChanceEstimate: 55, rainEstimate: 2, highEstimate: 23, lowEstimate: 16 },
     historical: { rainFrequency: 40, rainMean: 1.5, highMean: 22, lowMean: 15, sampleYears: 30 }
   });
-  assert.equal(result.band, "D17-D45");
+  assert.equal(result.band, "D17-D41");
   assert.equal(result.status, "climate-estimate-only");
   assert.equal(result.weatherEvidence.rainProbabilityPct, null);
   assert.equal(result.weatherEvidence.wetDayFrequencyEstimatePct, 55);
@@ -63,6 +63,18 @@ test("long-range outlook does not label adjusted wet-day frequency as rain proba
   assert.equal(result.weatherEvidence.rainProbabilityPct, null);
   assert.equal(result.weatherEvidence.wetDayFrequencyEstimatePct, 48);
   assert.match(result.weatherEvidence.wetDayFrequencyLabel, /不是該日降雨機率/);
+  assert.equal(result.rankingInputEligible, false);
+});
+
+test("D42-D45 is an explicit gap and ignores seasonal and historical values", () => {
+  const result = buildMaturityEvidence({
+    date: "2027-02-13", today: "2027-01-01",
+    seasonalOutlook: { highEstimate: 25 }, historical: { highMean: 24, sampleYears: 30 }
+  });
+  assert.equal(result.band, "D42-D45-GAP");
+  assert.equal(result.status, "boundary-gap");
+  assert.equal(result.sourceType, "intentional-boundary-gap");
+  assert.equal(result.weatherEvidence, null);
   assert.equal(result.rankingInputEligible, false);
 });
 
