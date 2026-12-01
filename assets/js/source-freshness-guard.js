@@ -183,3 +183,59 @@ export function applyRegionalLaneBatch({ currentRecords = {}, updates = [] }) {
   }
   return { records: nextRecords, results };
 }
+
+
+/**
+ * B2.13.24 read-only coverage audit for regional model lane snapshots.
+ * It reports missing, unexpected, duplicate and malformed records without
+ * modifying or silently repairing the supplied snapshot.
+ */
+export function auditRegionalLaneCoverage({
+  expectedRegionIds = [], models = [], laneRecords = []
+}) {
+  const expectedRegions = [...new Set(expectedRegionIds.filter(
+    value => typeof value === "string" && value.trim()
+  ).map(value => value.trim()))];
+  const expectedModels = [...new Set(models.filter(
+    value => typeof value === "string" && value.trim()
+  ).map(value => value.trim()))];
+  const expectedKeys = new Set(expectedRegions.flatMap(regionId =>
+    expectedModels.map(model => regionId + "::" + model)
+  ));
+  const seen = new Map();
+  const malformed = [];
+  const unexpected = [];
+  for (const record of laneRecords) {
+    const regionId = typeof record?.regionId === "string" ? record.regionId.trim() : "";
+    const model = typeof record?.model === "string" ? record.model.trim() : "";
+    if (!regionId || !model) {
+      malformed.push({ regionId: regionId || null, model: model || null, reason: "region-or-model-key-missing" });
+      continue;
+    }
+    const key = regionId + "::" + model;
+    seen.set(key, (seen.get(key) || 0) + 1);
+    if (!expectedKeys.has(key)) unexpected.push(key);
+  }
+  const duplicates = [...seen.entries()].filter(([, count]) => count > 1)
+    .map(([key, count]) => ({ key, count }));
+  const present = new Set([...seen.keys()].filter(key => expectedKeys.has(key)));
+  const missing = [...expectedKeys].filter(key => !present.has(key));
+  const invalid = laneRecords.filter(record =>
+    typeof record?.regionId === "string" && typeof record?.model === "string" &&
+    record.regionId.trim() && record.model.trim() &&
+    (parseTime(record?.modelInitialisedAt) === null || parseTime(record?.modelModifiedAt) === null)
+  ).map(record => record.regionId.trim() + "::" + record.model.trim());
+  const complete = missing.length === 0 && unexpected.length === 0 &&
+    duplicates.length === 0 && malformed.length === 0 && invalid.length === 0 &&
+    expectedKeys.size === expectedRegions.length * expectedModels.length;
+  return {
+    complete,
+    expectedRegionCount: expectedRegions.length,
+    expectedModelCount: expectedModels.length,
+    expectedLaneCount: expectedKeys.size,
+    observedRecordCount: laneRecords.length,
+    uniqueExpectedLaneCount: present.size,
+    missing, unexpected: [...new Set(unexpected)], duplicates, malformed,
+    invalid: [...new Set(invalid)]
+  };
+}
