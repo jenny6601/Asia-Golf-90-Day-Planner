@@ -22,10 +22,7 @@ DATASET = "reanalysis-era5-land"
 SOURCE_ID = "ERA5_LAND_HOURLY"
 VARIABLES = [
     "2m_temperature",
-    "2m_dewpoint_temperature",
     "total_precipitation",
-    "10m_u_component_of_wind",
-    "10m_v_component_of_wind",
 ]
 MONTHS = [f"{m:02d}" for m in range(1, 13)]
 DAYS = [f"{d:02d}" for d in range(1, 32)]
