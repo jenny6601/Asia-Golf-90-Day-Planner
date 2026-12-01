@@ -40,6 +40,7 @@ function normalizeCommonSignal(row, period) {
     precipitationAnomaly: finite(row.precipitationAnomaly) ? row.precipitationAnomaly : null,
     precipitationAnomalyUnit: typeof units.precipitationAnomaly === "string" ? units.precipitationAnomaly : null,
     precipitationEfi: finite(row.precipitationEfi) ? row.precipitationEfi : null,
+    modelFamily: typeof row.modelFamily === "string" ? row.modelFamily : null,
     sourceEvidence: {
       source: row.source.trim(),
       sourceVersion: row.sourceVersion.trim(),
