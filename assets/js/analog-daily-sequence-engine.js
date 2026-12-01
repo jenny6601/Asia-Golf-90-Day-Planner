@@ -212,5 +212,48 @@ export function applyAnalogDailySequence(records = [], historicalDailyRecords = 
       };
     }
   }
+  // Derive transitions only after whole historical sequences have been selected.
+  // The wet-day percentage is an analog frequency, not an operational daily rain forecast.
+  for (let index = 0; index < output.length; index++) {
+    const row = output[index];
+    const pattern = row.dailyWeatherPattern;
+    if (!pattern?.analogSequenceUsed) continue;
+    const wetFrequency = pattern.analogWetDayProbabilityPct;
+    const priorRow = output[index - 1];
+    const priorPattern = priorRow?.dailyWeatherPattern;
+    const priorWet = priorPattern?.analogSequenceUsed && priorRow.leadDay === row.leadDay - 1
+      ? priorPattern.analogWetDayProbabilityPct : null;
+    const currentTemp = pattern.analogTemperatureMidpointC;
+    const priorTemp = priorPattern?.analogSequenceUsed && priorRow.leadDay === row.leadDay - 1
+      ? priorPattern.analogTemperatureMidpointC : null;
+    let weatherType = !finite(wetFrequency) ? "資料不足"
+      : wetFrequency >= 65 ? "偏濕／降雨日傾向"
+      : wetFrequency <= 25 ? "偏乾／少雨傾向"
+      : "乾濕混合型態";
+    if (finite(priorWet) && priorWet >= 65 && finite(wetFrequency) && wetFrequency <= 25) {
+      weatherType = "雨後轉晴傾向";
+    } else if (finite(priorWet) && priorWet >= 65 && finite(wetFrequency) && wetFrequency >= 65) {
+      weatherType = "連續偏濕傾向";
+    } else if (finite(priorWet) && priorWet <= 25 && finite(wetFrequency) && wetFrequency <= 25) {
+      weatherType = "持續偏乾傾向";
+    }
+    const temperatureChange = finite(currentTemp) && finite(priorTemp)
+      ? Math.round((currentTemp - priorTemp) * 10) / 10 : null;
+    const temperatureTransition = !finite(temperatureChange) ? "前日資料不足"
+      : temperatureChange >= 1.5 ? "轉暖傾向"
+      : temperatureChange <= -1.5 ? "轉涼傾向"
+      : "溫度大致穩定";
+    output[index] = {
+      ...row,
+      dailyWeatherPattern: {
+        ...pattern,
+        analogWetDayFrequencyPct: finite(wetFrequency) ? wetFrequency : null,
+        analogWetDayProbabilityIsNotOperationalDailyForecastProbability: true,
+        analogWeatherType: weatherType,
+        temperatureChangeFromPreviousAnalogDayC: temperatureChange,
+        temperatureTransition
+      }
+    };
+  }
   return output;
 }
