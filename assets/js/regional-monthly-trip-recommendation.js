@@ -128,18 +128,57 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
 
   const monthKeys = [...new Set(timeline.map(day => day.date.slice(0, 7)))];
   const monthlyTop3 = {};
+  const scoreDifferenceTolerance = 3;
   for (const month of monthKeys) {
     const candidates = monthCandidates.get(month) ?? [];
     candidates.sort((a, b) => a.rankingScore - b.rankingScore
       || a.golfRiskIndex - b.golfRiskIndex || a.startDate.localeCompare(b.startDate));
+
+    // When monthly scores are effectively tied, choose representative windows
+    // from early, middle, and late month instead of selecting adjacent dates.
+    const bucketFor = candidate => {
+      const anchorDay = Number(candidate.golfDates[1].slice(8, 10));
+      return anchorDay <= 10 ? "early" : anchorDay <= 20 ? "middle" : "late";
+    };
     const chosen = [];
-    for (const candidate of candidates) {
-      if (chosen.every(item => Math.abs(dayDiff(candidate.startDate, item.startDate)) >= 5)) {
-        chosen.push({ ...candidate, rank: chosen.length + 1 });
-        if (chosen.length === topN) break;
-      }
+    const addIfSeparated = candidate => {
+      if (chosen.length >= topN) return false;
+      if (!chosen.every(item => Math.abs(dayDiff(candidate.startDate, item.startDate)) >= 5)) return false;
+      chosen.push(candidate);
+      return true;
+    };
+    for (const bucket of ["early", "middle", "late"]) {
+      const bestInBucket = candidates.find(candidate => bucketFor(candidate) === bucket
+        && chosen.every(item => Math.abs(dayDiff(candidate.startDate, item.startDate)) >= 5));
+      if (bestInBucket) addIfSeparated(bestInBucket);
     }
-    monthlyTop3[month] = chosen;
+    for (const candidate of candidates) {
+      if (chosen.length === topN) break;
+      addIfSeparated(candidate);
+    }
+
+    chosen.sort((a, b) => a.rankingScore - b.rankingScore
+      || a.golfRiskIndex - b.golfRiskIndex || a.startDate.localeCompare(b.startDate));
+    const bestScore = chosen[0]?.rankingScore ?? null;
+    const scoreSpread = chosen.length > 1
+      ? Number((Math.max(...chosen.map(item => item.rankingScore))
+        - Math.min(...chosen.map(item => item.rankingScore))).toFixed(2))
+      : 0;
+    const monthlyDifferenceIsClear = scoreSpread > scoreDifferenceTolerance;
+    monthlyTop3[month] = chosen.map((candidate, index) => {
+      const scoreGapFromBest = Number((candidate.rankingScore - bestScore).toFixed(2));
+      const sameTierAsBest = scoreGapFromBest <= scoreDifferenceTolerance;
+      return {
+        ...candidate,
+        rank: index + 1,
+        scoreGapFromBest,
+        recommendationTier: sameTierAsBest ? "同級推薦" : "條件相對較弱",
+        differenceAssessment: sameTierAsBest
+          ? "與本月最佳候選差異不明顯"
+          : "分數差異可辨識，但長期預報順位仍未經歷史回測校準",
+        rankingConfidence: monthlyDifferenceIsClear ? "有可辨識差異" : "差異不明顯"
+      };
+    });
   }
   return {
     model: "asia-eight-country-regional-monthly-trip-v1",
