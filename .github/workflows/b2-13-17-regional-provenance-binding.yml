@@ -1,0 +1,47 @@
+name: B2.13.17 Regional Provenance Binding Simulation
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "assets/js/regional-provenance-binding.js"
+      - "scripts/audit-regional-provenance-binding.js"
+      - "tests/regional-provenance-binding.test.js"
+      - ".github/workflows/b2-13-17-regional-provenance-binding.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-17-regional-provenance-binding
+  cancel-in-progress: true
+
+jobs:
+  provenance-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check provenance binding module
+        run: node --check assets/js/regional-provenance-binding.js
+      - name: Run focused provenance binding tests
+        run: node --test tests/regional-provenance-binding.test.js
+      - name: Run 80-region / 160-lane simulation
+        run: node scripts/audit-regional-provenance-binding.js
+      - name: Run full regression suite
+        run: npm test
+      - name: Upload provenance simulation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-17-regional-provenance-binding
+          path: artifacts/b2-13/regional-provenance-binding-2026-12-01.json
+          if-no-files-found: warn
+          retention-days: 30
