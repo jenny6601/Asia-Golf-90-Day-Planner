@@ -188,7 +188,7 @@ export function applyAnalogDailySequence(records = [], historicalDailyRecords = 
       const wetProbability = samples.reduce((sum, sample) => sum + (sample.row.wetDay ? sample.weight : 0), 0) * 100;
       const precipitationMedian = weightedQuantile(samples, "precipitationMm", 0.5);
       const precipitationUpper = weightedQuantile(samples, "precipitationMm", 0.75);
-      const temperatureMedian = mean(samples.map(sample => sample.row.temperatureMidpointC * sample.weight));
+      const temperatureMedian = samples.reduce((sum, sample) => sum + sample.row.temperatureMidpointC * sample.weight, 0);
       const minTemperatureMedian = weightedQuantile(samples, "temperatureMinC", 0.5);
       const maxTemperatureMedian = weightedQuantile(samples, "temperatureMaxC", 0.5);
       const targetRow = block[day];
