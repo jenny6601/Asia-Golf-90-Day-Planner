@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Compare regional ERA5-Land daily reanalysis against matched JMA station observations.
+"""DEPRECATED: legacy ERA5-Land/JMA comparison utility; execution is disabled by project policy.
+
+This module is retained temporarily for historical test compatibility only. Do not use
+ERA5-Land. The approved verification path pairs archived forecast snapshots directly
+with independent station observations after station quality approval.
 
 Input JSON contract:
 {"sourceId":"JMA_DAILY_OBSERVATION","stations":[{"stationId":"...","name":"...","latitude":0,"longitude":0,"regionId":"JP-...","records":[{"validDate":"YYYY-MM-DD","precipitationMm":0,"temperatureMinC":0,"temperatureMaxC":0}]}]}
@@ -121,6 +125,7 @@ def compare_region(region, era5_rows, station, max_distance_km=75.0, minimum_pai
 
 
 def main():
+    raise SystemExit("Disabled: ERA5-Land is prohibited for this project. Use archived forecast-snapshot versus independent station-observation pairing instead.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("jma_file", type=Path)
     parser.add_argument("--daily-dir", type=Path, default=Path("data/era5-japan-1991-2020/daily"))
