@@ -16,6 +16,10 @@ on:
       - "tests/seasonal-signal-confidence.test.js"
       - ".github/workflows/b2-13-4-temporal-continuity.yml"
       - ".github/workflows/b2-13-5-signal-stability.yml"
+      - "assets/js/seasonal-monthly-interpretation.js"
+      - "scripts/audit-monthly-trends-80-regions.js"
+      - "tests/seasonal-monthly-interpretation.test.js"
+      - ".github/workflows/b2-13-6-monthly-trends.yml"
   workflow_dispatch:
 
 permissions:
