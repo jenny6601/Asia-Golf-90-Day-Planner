@@ -10,6 +10,7 @@ on:
       - "assets/js/open-meteo-model-metadata.js"
       - "assets/js/seasonal-audit-cache.js"
       - "scripts/audit-global-model-metadata.js"
+      - "scripts/b2-13-audit-trigger.json"
       - "tests/open-meteo-model-metadata.test.js"
       - "tests/seasonal-audit-cache.test.js"
       - ".github/workflows/b2-13-real-seasonal-audit.yml"
