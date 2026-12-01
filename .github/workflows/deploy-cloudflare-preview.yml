@@ -30,6 +30,8 @@ on:
       - "scripts/audit-80-region-registry-acceptance.js"
       - ".github/workflows/b2-13-10-live-availability-audit.yml"
       - "scripts/audit-80-region-live-availability.js"
+      - ".github/workflows/b2-13-11-source-provenance.yml"
+      - "scripts/audit-80-region-source-provenance.js"
   workflow_dispatch:
 
 permissions:
