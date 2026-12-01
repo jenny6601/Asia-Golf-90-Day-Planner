@@ -57,10 +57,14 @@ function assessRecord(record, countryCode) {
   const variableConfidence = record?.confidenceByVariable ?? {};
   const confidence = variableConfidence.wetDayFrequency ?? variableConfidence.precipitationTendency
     ?? variableConfidence.temperature ?? (short ? "medium" : "very-low");
-  const pattern = long ? (record?.dailyWeatherPattern ?? null) : null;
+  const candidatePattern = long ? (record?.dailyWeatherPattern ?? null) : null;
+  const pattern = candidatePattern?.version === 2 ? candidatePattern : null;
   const sequenceState = pattern?.sequenceState ?? "unavailable";
-  const patternAdjustment = sequenceState === "persistent-wetter-background" ? 4
-    : sequenceState === "persistent-drier-background" ? -4 : 0;
+  const horizonPatternWeight = record?.horizonBand === "D17-D41" ? 4
+    : record?.horizonBand === "D42-D45-BRIDGE" ? 3
+    : record?.horizonBand === "D46-D90" ? 2 : 0;
+  const patternAdjustment = sequenceState === "persistent-wetter-background" ? horizonPatternWeight
+    : sequenceState === "persistent-drier-background" ? -horizonPatternWeight : 0;
   return {
     date: record.dateLocal, leadDay: lead, horizonBand: record.horizonBand,
     riskScore: risk === null ? null : Number(risk.toFixed(2)),
@@ -90,7 +94,11 @@ function summarizeWindow(days, countryCode, regionId) {
   const wetTravelDayThenDryGolf = days.slice(0, 2).some(day =>
     day.pattern?.sequenceState === "persistent-wetter-background") &&
     core.every(day => day.pattern?.sequenceState === "persistent-drier-background");
-  const transitionBonus = wetTravelDayThenDryGolf ? -2 : 0;
+  const coreHorizonWeights = core.map(day => day.horizonBand === "D17-D41" ? 2
+    : day.horizonBand === "D42-D45-BRIDGE" ? 1.5
+    : day.horizonBand === "D46-D90" ? 1 : 0);
+  const transitionWeight = coreHorizonWeights.length ? Math.min(...coreHorizonWeights) : 0;
+  const transitionBonus = wetTravelDayThenDryGolf ? -transitionWeight : 0;
   const rankingScore = clamp(meanRisk + confidencePenalty + (1 - meanCoverage) * 10 +
     meanPatternAdjustment + transitionBonus);
   return {
@@ -212,9 +220,12 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
       noCrossCountryRanking: true,
       longRangeWetDayFrequencyIsDailyRainProbability: false,
       dailyWeatherPatternV2UsedAsSupplementaryRankingSignal: true,
-      persistentDryPatternAdjustment: -4,
-      persistentWetPatternAdjustment: 4,
-      wetTravelLeadInThenDryGolfWindowAdjustment: -2,
+      patternWeightsByHorizon: {
+        "D17-D41": { persistentDry: -4, persistentWet: 4, wetLeadInThenDryGolf: -2 },
+        "D42-D45-BRIDGE": { persistentDry: -3, persistentWet: 3, wetLeadInThenDryGolf: -1.5 },
+        "D46-D90": { persistentDry: -2, persistentWet: 2, wetLeadInThenDryGolf: -1 }
+      },
+      patternVersionRequired: 2,
       patternAdjustmentsAreHeuristicNotCalibrated: true,
       missingEvidenceImputed: false,
       era5LandUsed: false,
