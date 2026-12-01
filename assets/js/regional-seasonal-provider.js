@@ -1,0 +1,145 @@
+import { FORECAST_COUNTRIES } from "./forecast-engine.js";
+import { fetchCourseSeasonalForecast } from "./long-range-api.js";
+import { normalizeOpenMeteoSeasonalPayload } from "./forecast-evidence-adapter.js";
+
+const DEFAULT_CONCURRENCY = 4;
+const finite = value => typeof value === "number" && Number.isFinite(value);
+
+function normalizeRegion(region) {
+  if (!region || typeof region !== "object" || typeof region.id !== "string" || !region.id.trim()) {
+    throw new TypeError("region.id is required");
+  }
+  if (!FORECAST_COUNTRIES.includes(region.countryCode)) {
+    throw new TypeError("unsupported region countryCode: " + region.countryCode);
+  }
+  if (!region.id.startsWith(region.countryCode + "-")) {
+    throw new TypeError("region ID does not match countryCode: " + region.id);
+  }
+  const point = region.candidateCoordinates;
+  if (!region.regionalClimateEligible || !point || !finite(point.latitude) ||
+      !finite(point.longitude) || typeof point.timezone !== "string" || !point.timezone.trim()) {
+    throw new TypeError("approved regional climate representative point is required: " + region.id);
+  }
+  return {
+    id: region.id,
+    countryCode: region.countryCode,
+    timezone: point.timezone,
+    latitude: point.latitude,
+    longitude: point.longitude
+  };
+}
+
+export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
+  const normalizedRegion = normalizeRegion(region);
+  if (typeof fetchImpl !== "function") throw new TypeError("fetchImpl must be a function");
+
+  const course = {
+    id: normalizedRegion.id,
+    regionalClimate: {
+      subregionId: normalizedRegion.id,
+      representativePoint: {
+        latitude: normalizedRegion.latitude,
+        longitude: normalizedRegion.longitude
+      },
+      timezone: normalizedRegion.timezone
+    }
+  };
+  const fetched = await fetchCourseSeasonalForecast(course, fetchImpl);
+  const normalized = normalizeOpenMeteoSeasonalPayload({
+    model: fetched.model,
+    weekly: fetched.weekly,
+    monthly: fetched.monthly,
+    weeklyUnits: fetched.weeklyUnits,
+    monthlyUnits: fetched.monthlyUnits
+  });
+
+  const weeklyAvailable = normalized.weeklySignals.some(row =>
+    finite(row.temperatureAnomalyC) || finite(row.wetDayFrequencyAnomalyPp)
+  );
+  const monthlyAvailable = normalized.monthlySignals.some(row =>
+    finite(row.temperatureAnomalyC) || finite(row.wetDayFrequencyAnomalyPp)
+  );
+  const status = weeklyAvailable && monthlyAvailable ? "complete" :
+    weeklyAvailable || monthlyAvailable ? "partial" : "unavailable";
+
+  return {
+    schemaVersion: 1,
+    recordType: "regional-seasonal-evidence",
+    region: normalizedRegion,
+    provider: fetched.provider,
+    model: fetched.model,
+    modelId: fetched.modelId,
+    fetchedAt: fetched.fetchedAt,
+    status,
+    weeklySignals: normalized.weeklySignals,
+    monthlySignals: normalized.monthlySignals,
+    quality: {
+      ...normalized.quality,
+      providerWeeklyPeriods: fetched.seasonalQuality?.weekly?.periods ?? 0,
+      providerMonthlyPeriods: fetched.seasonalQuality?.monthly?.periods ?? 0,
+      weeklyUsable: normalized.weeklySignals.length,
+      monthlyUsable: normalized.monthlySignals.length
+    },
+    activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+  };
+}
+
+export async function fetchRegionalSeasonalBatch(regions, {
+  fetchImpl = fetch,
+  concurrency = DEFAULT_CONCURRENCY
+} = {}) {
+  if (!Array.isArray(regions) || !regions.length) {
+    throw new TypeError("regions must be a non-empty array");
+  }
+  if (regions.length > 80) throw new RangeError("batch cannot exceed the registered 80 regions");
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8) {
+    throw new RangeError("concurrency must be an integer from 1 to 8");
+  }
+
+  const normalized = regions.map(normalizeRegion);
+  const ids = normalized.map(region => region.id);
+  if (new Set(ids).size !== ids.length) throw new TypeError("duplicate region IDs are not allowed");
+
+  const results = new Array(regions.length);
+  let cursor = 0;
+  const worker = async () => {
+    while (true) {
+      const index = cursor++;
+      if (index >= regions.length) return;
+      try {
+        results[index] = await fetchRegionalSeasonalEvidence(regions[index], fetchImpl);
+      } catch (error) {
+        results[index] = {
+          schemaVersion: 1,
+          recordType: "regional-seasonal-evidence",
+          region: normalized[index],
+          provider: "Open-Meteo Seasonal Forecast API",
+          model: null,
+          modelId: null,
+          fetchedAt: null,
+          status: "unavailable",
+          weeklySignals: [],
+          monthlySignals: [],
+          quality: { reason: error instanceof Error ? error.message : String(error) },
+          activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+        };
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, regions.length) }, worker));
+
+  const counts = results.reduce((acc, row) => {
+    acc[row.status] = (acc[row.status] ?? 0) + 1;
+    return acc;
+  }, {});
+  return {
+    schemaVersion: 1,
+    batchId: "ASIA_EIGHT_COUNTRY_SEASONAL_EVIDENCE",
+    requestedRegions: regions.length,
+    counts,
+    status: results.every(row => row.status === "complete") ? "complete" :
+      results.some(row => row.status === "complete" || row.status === "partial") ? "partial" : "unavailable",
+    results,
+    activation: { productionEnabled: false, rankingEnabled: false, uiConnected: false }
+  };
+}
