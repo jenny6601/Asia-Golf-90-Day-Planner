@@ -45,6 +45,7 @@ function normalizeCommonSignal(row, period) {
       source: row.source.trim(),
       sourceVersion: row.sourceVersion.trim(),
       ...(row.modelFamily ? { modelFamily: row.modelFamily } : {}),
+      ...(row.validToDerivation ? { validToDerivation: row.validToDerivation } : {}),
       ...(row.issuedAt ? { issuedAt: row.issuedAt } : {})
     },
     units: {
@@ -147,7 +148,9 @@ export function normalizeOpenMeteoSeasonalPayload(payload, {
         temperatureAnomaly: weeklyUnits.temperature_2m_anomaly,
         precipitationAnomaly: weeklyUnits.precipitation_anomaly
       },
-      source, sourceVersion, modelFamily: "ECMWF-EC46"
+      source, sourceVersion, modelFamily: "ECMWF-EC46",
+      validToDerivation: weeklySection.periodEndDerivation ??
+        (validToRaw ? "provider-explicit" : null)
     });
     if (row) weeklySignals.push(row);
   }
