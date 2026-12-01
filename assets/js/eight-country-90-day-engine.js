@@ -122,7 +122,8 @@ export function buildEightCountry90DayForecast({
     });
     plan.records = buildRegionalDailyWeatherPatterns(plan.records);
     const historicalDailyRecords = historicalByRegion.get(region.id);
-    if (Array.isArray(historicalDailyRecords) && historicalDailyRecords.length) {
+    if ((Array.isArray(historicalDailyRecords) && historicalDailyRecords.length) ||
+        (historicalDailyRecords?.daily?.time?.length > 0)) {
       plan.records = applyAnalogDailySequence(plan.records, historicalDailyRecords);
     }
     return {
@@ -134,7 +135,9 @@ export function buildEightCountry90DayForecast({
       climateNormalError,
       climateNormalSourceRegionId: climateNormals.length ? climateNormalRegionId : null,
       seasonalEvidenceStatus: seasonal.status ?? "not-supplied",
-      historicalDailySequenceRecords: Array.isArray(historicalDailyRecords) ? historicalDailyRecords.length : 0,
+      historicalDailySequenceRecords: Array.isArray(historicalDailyRecords)
+        ? historicalDailyRecords.length
+        : historicalDailyRecords?.daily?.time?.length ?? 0,
       plan
     };
   });
