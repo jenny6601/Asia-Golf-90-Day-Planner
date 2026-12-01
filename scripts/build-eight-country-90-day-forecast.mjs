@@ -8,6 +8,7 @@ import { recommendAllRegionalMonthlyTrips } from "../assets/js/regional-monthly-
 import { getCompletedAnalogRegionIds, validateRegionalAnalogArchive } from "../assets/js/analog-daily-history-loader.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// The forecast snapshot includes daily-weather-pattern schema v2 metadata.
 const OUTPUT = resolve(ROOT, "public/data/long-range/asia-eight-country-90-day-v1.json");
 const CACHE_DIR = resolve(ROOT, "data/multi-source-course-forecasts");
 const CACHE_MAX_AGE_HOURS = 36;
