@@ -227,16 +227,18 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const rainEstimate = finite(rainMean) ? Math.max(0, rainMean * multiplier.value) : null;
     const wetDayRainEstimate = finite(rainEstimate) && finite(rainChance) && rainChance > 0
       ? rainEstimate / (rainChance / 100) : null;
-    const uncertaintyWidening = 1 + 0.5 * clamp((lead - 17) / 72, 0, 1);
-    const highSpread = finite(h.highStd) ? h.highStd * uncertaintyWidening : null;
-    const lowSpread = finite(h.lowStd) ? h.lowStd * uncertaintyWidening : null;
-    const highRange = finite(high) && finite(highSpread) ? {
-      low: Math.round((high - highSpread) * 10) / 10,
-      high: Math.round((high + highSpread) * 10) / 10
+    // Use the stored daily climatological percentiles as asymmetric historical
+    // reference bounds. The same seasonal temperature offset is applied to the
+    // mean and percentile values; no standard deviation is inferred or invented.
+    const adjustedHighP90 = finite(historicalHighP90) ? historicalHighP90 + temperatureOffset : null;
+    const adjustedLowP10 = finite(historicalLowP10) ? historicalLowP10 + temperatureOffset : null;
+    const highRange = finite(high) && finite(adjustedHighP90) && adjustedHighP90 >= high ? {
+      low: Math.round(high * 10) / 10,
+      high: Math.round(adjustedHighP90 * 10) / 10
     } : null;
-    const lowRange = finite(low) && finite(lowSpread) ? {
-      low: Math.round((low - lowSpread) * 10) / 10,
-      high: Math.round((low + lowSpread) * 10) / 10
+    const lowRange = finite(low) && finite(adjustedLowP10) && adjustedLowP10 <= low ? {
+      low: Math.round(adjustedLowP10 * 10) / 10,
+      high: Math.round(low * 10) / 10
     } : null;
     const historicalRainP10 = finite(h.rainP10) ? h.rainP10 : finite(h.rainMin) ? h.rainMin : null;
     const historicalRainP90 = finite(h.rainP90) ? h.rainP90 : finite(h.rainMax) ? h.rainMax : null;
@@ -284,8 +286,9 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
       rainP90Estimate: finite(adjustedRainP90) ? Math.round(adjustedRainP90 * 10) / 10 : null,
       temperatureUncertainty: {
         high: highRange, low: lowRange,
-        wideningFactor: Math.round(uncertaintyWidening * 100) / 100,
-        method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval"
+        wideningFactor: 1,
+        method: "asymmetric-historical-percentile-reference-not-probabilistic-forecast-interval",
+        referencePeriod: "1991-2020"
       },
       temperatureHistoricalReference: {
         highP90: historicalHighP90,
