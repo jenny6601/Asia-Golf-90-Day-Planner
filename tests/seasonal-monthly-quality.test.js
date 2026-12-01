@@ -62,5 +62,5 @@ test("regions in other countries are never used as local neighbors", () => {
 test("invalid month is rejected and thresholds are explicit", () => {
   assert.throws(() => auditMonthlySpatialPlausibility([make("a", 35, 139, 1, 1)], "2027-13"));
   assert.equal(monthlyQualityLimits().temperatureAnomalyAbsC, 5);
-  assert.equal(monthlyQualityLimits().precipitationAnomalyAbsMm, 300);
+  assert.equal(monthlyQualityLimits().precipitationAnomalyAbsMm, 200);\n  const extreme = auditMonthlySpatialPlausibility([\n    make("x", 0, 0, 1, -211.5), make("y", 0.1, 0.1, 1, 2), make("z", -0.1, 0.05, 1, 3)\n  ], "2027-01");\n  assert.ok(extreme[0].flags.includes("precipitation-anomaly-absolute-range"));
 });
