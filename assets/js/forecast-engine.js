@@ -100,7 +100,7 @@ function recordStatus(weather, requiredSignal, dailyEstimate, climateNormal) {
   ];
   const count = values.filter(finite).length;
   if (dailyEstimate && requiredSignal && climateNormal && count >= 2) return "available";
-  if (count > 0 || requiredSignal) return "partial";
+  if (count > 0) return "partial";
   return "unavailable";
 }
 
