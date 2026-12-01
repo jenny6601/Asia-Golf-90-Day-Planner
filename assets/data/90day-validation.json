@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T01:51:02.185Z",
-  "asOf": "2026-11-30",
+  "generatedAt": "2026-12-01T09:18:29.186Z",
+  "asOf": "2026-12-01",
   "archive": {
     "snapshotCount": 1,
     "firstSnapshot": "2026-11-27",
@@ -209,11 +209,7 @@
       ]
     }
   },
-  "regionErrors": {
-    "north": "ERA5 archive HTTP 504",
-    "central": "ERA5 archive HTTP 504",
-    "south": "ERA5 archive HTTP 504"
-  },
+  "regionErrors": {},
   "climatologyComparison": {
     "reference": "ERA5 same-calendar-day climatology 1991-2020; wet day >=1 mm",
     "overall": {
@@ -289,20 +285,12 @@
     },
     "interpretation": "Positive skill score means the forecast error is lower than the climatology baseline; negative means worse. Skill scores are descriptive until samples are adequate."
   },
-  "climatologyErrors": {
-    "north": "ERA5 climatology HTTP 504",
-    "central": "ERA5 climatology HTTP 504",
-    "south": "ERA5 climatology HTTP 504"
-  },
+  "climatologyErrors": {},
   "rankingArchiveSummary": {
     "normalizedSnapshots": 1,
     "maturedSignalPairs": 0,
-    "excludedUnmaturedOrMissingObservations": 18,
-    "observationErrors": {
-      "north": "ERA5 ranking archive HTTP 504",
-      "central": "ERA5 ranking archive HTTP 504",
-      "south": "ERA5 ranking archive HTTP 504"
-    }
+    "excludedUnmaturedOrMissingObservations": 27,
+    "observationErrors": {}
   },
   "rankingVerification": {
     "reference": "ERA5 daily precipitation >=1.0 mm/day",
@@ -888,7 +876,7 @@
     }
   },
   "seasonalArchive": {
-    "asOf": "2026-11-30",
+    "asOf": "2026-12-01",
     "snapshotCount": 1,
     "byRegion": {
       "north": {
