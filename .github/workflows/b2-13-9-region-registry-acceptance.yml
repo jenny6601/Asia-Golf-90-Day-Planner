@@ -1,0 +1,44 @@
+name: B2.13.9 80-Region Registry Acceptance
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/b2-13-9-region-registry-acceptance.yml"
+      - "scripts/audit-80-region-registry-acceptance.js"
+      - "config/global/weather-subregions.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b2-13-9-region-registry-acceptance
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check registry acceptance audit
+        run: node --check scripts/audit-80-region-registry-acceptance.js
+      - name: Run existing unit tests
+        run: npm test
+      - name: Validate 80-region registry
+        run: node scripts/audit-80-region-registry-acceptance.js
+      - name: Upload acceptance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b2-13-9-80-region-registry-acceptance
+          path: artifacts/b2-13/80-region-registry-acceptance.json
+          if-no-files-found: warn
+          retention-days: 30
