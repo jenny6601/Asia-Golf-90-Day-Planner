@@ -23,7 +23,7 @@ on:
       - "assets/js/seasonal-monthly-quality.js"
       - "scripts/audit-monthly-quality-80-regions.js"
       - "tests/seasonal-monthly-quality.test.js"
-      - ".github/workflows/b2-13-7-monthly-quality.yml"
+      - ".github/workflows/b2-13-7-monthly-quality.yml"\n      - ".github/workflows/b2-13-8-focused-anomaly-review.yml"\n      - "scripts/audit-focused-monthly-anomalies.js"
   workflow_dispatch:
 
 permissions:
