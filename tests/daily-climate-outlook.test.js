@@ -6,7 +6,7 @@ const today="2026-11-26";
 const history=(date,overrides={})=>({
  date,sampleYears:10,rainSampleYears:10,temperatureSampleYears:10,
  rainFrequency:30,rainMean:2,rainP10:0,rainP90:8,
- highMean:24,lowMean:17,feelsLikeMinMeanC:14,feelsLikeMaxMeanC:22,highStd:1.5,lowStd:1.2,...overrides
+ highMean:24,lowMean:17,highP90:28,lowP10:13,feelsLikeMinMeanC:14,feelsLikeMaxMeanC:22,highStd:1.5,lowStd:1.2,...overrides
 });
 
 test("builds every daily estimate from D17 through D90 with explicit horizon bands",()=>{
@@ -176,4 +176,27 @@ test("uncertainty bounds stay null when historical spread is unavailable",()=>{
  assert.equal(row.temperatureUncertainty.low,null);
  assert.equal(row.rainP10Estimate,null);
  assert.equal(row.rainP90Estimate,null);
+});
+
+
+test("historical temperature P90/P10 references are exposed separately from forecast uncertainty",()=>{
+ const payload={weekly:{time:["2026-12-14"],temperature_2m_anomaly:[1.2]}};
+ const row=buildDailyClimateOutlook(payload,[history("2026-12-14")],today,90)
+  .find(item=>item.date==="2026-12-14");
+ assert.deepEqual(row.temperatureHistoricalReference,{
+  highP90:28,lowP10:13,referencePeriod:"1991-2020",
+  method:"31-day-average-of-daily-era5-climatological-percentiles-not-forecast-interval"
+ });
+ assert.equal(row.highEstimate,25.2);
+ assert.equal(row.lowEstimate,18.2);
+ assert.equal(row.temperatureUncertainty.high.high,26.7);
+ assert.notEqual(row.temperatureHistoricalReference.highP90,row.temperatureUncertainty.high.high);
+});
+
+test("historical temperature percentile references remain null when source values are absent",()=>{
+ const row=buildDailyClimateOutlook({},[
+  history("2026-12-14",{highP90:null,lowP10:null})
+ ],today,90).find(item=>item.date==="2026-12-14");
+ assert.equal(row.temperatureHistoricalReference.highP90,null);
+ assert.equal(row.temperatureHistoricalReference.lowP10,null);
 });

@@ -216,6 +216,10 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
     const temperatureOffset = finite(tempAnomaly) ? clamp(tempAnomaly, -2.5, 2.5) : 0;
     const high = finite(h.highMean) ? h.highMean + temperatureOffset : null;
     const low = finite(h.lowMean) ? h.lowMean + temperatureOffset : null;
+    // ERA5 P90/P10 are historical climatology references, not forecast intervals.
+    // The 80-region adapter provides a 31-day average of daily percentile values.
+    const historicalHighP90 = finite(h.highP90) ? h.highP90 : null;
+    const historicalLowP10 = finite(h.lowP10) ? h.lowP10 : null;
     const feelsLikeMin = finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC + temperatureOffset : null;
     const feelsLikeMax = finite(h.feelsLikeMaxMeanC) ? h.feelsLikeMaxMeanC + temperatureOffset : null;
     const rainChance = rainSignal?.value ?? null;
@@ -283,6 +287,12 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
         wideningFactor: Math.round(uncertaintyWidening * 100) / 100,
         method: "historical-standard-deviation-envelope-not-calibrated-forecast-interval"
       },
+      temperatureHistoricalReference: {
+        highP90: historicalHighP90,
+        lowP10: historicalLowP10,
+        referencePeriod: "1991-2020",
+        method: "31-day-average-of-daily-era5-climatological-percentiles-not-forecast-interval"
+      },
       rainConsistency: weather.consistency,
       windMeanEstimate: windMean,
       weather: weather.label, code: weather.code,
@@ -292,6 +302,7 @@ export function buildDailyClimateOutlook(seasonalPayload, historicalDays = [], t
         rainMean, rainP10: finite(h.rainP10) ? h.rainP10 : finite(h.rainMin) ? h.rainMin : null,
         rainP90: finite(h.rainP90) ? h.rainP90 : finite(h.rainMax) ? h.rainMax : null,
         highMean: finite(h.highMean) ? h.highMean : null, lowMean: finite(h.lowMean) ? h.lowMean : null,
+        highP90: historicalHighP90, lowP10: historicalLowP10,
         snowfallMeanCm: finite(h.snowfallMeanCm) ? h.snowfallMeanCm : null,
         snowfallDayFrequency: finite(h.snowfallDayFrequency) ? h.snowfallDayFrequency : null,
         feelsLikeMinMeanC: finite(h.feelsLikeMinMeanC) ? h.feelsLikeMinMeanC : null,
