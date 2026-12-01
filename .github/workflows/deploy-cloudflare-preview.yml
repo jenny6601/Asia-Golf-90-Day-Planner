@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - asia-eight-country-shared-engine
+    paths-ignore:
+      - ".github/workflows/deploy-cloudflare-preview.yml"
+      - ".github/workflows/b2-13-real-seasonal-audit.yml"
+      - "scripts/audit-seasonal-80-regions.js"
+      - "scripts/audit-seasonal-signal-quality-80-regions.js"
+      - "scripts/audit-seasonal-consistency-80-regions.js"
   workflow_dispatch:
 
 permissions:
