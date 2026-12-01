@@ -122,8 +122,8 @@ export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
   requestModel("ecmwf_ec46",{weekly:WEEKLY}),
   requestModel("ecmwf_seas5",{monthly:MONTHLY})
  ]);
- const weeklyValidated=validateSeasonalPayload({weekly:ec46.weekly});
- const monthlyValidated=validateSeasonalPayload({monthly:seas5.monthly});
+ const weeklyValidated=validateSeasonalSection(ec46.weekly,"weekly");
+ const monthlyValidated=validateSeasonalSection(seas5.monthly,"monthly");
  return {
   course,
   provider:"Open-Meteo Seasonal Forecast API",
@@ -137,13 +137,15 @@ export async function fetchCourseSeasonalForecast(course,fetchImpl=fetch){
     fetchedAt:new Date().toISOString(),issuedAt:null,generationTimeMs:Number.isFinite(seas5.generationtime_ms)?seas5.generationtime_ms:null}
   },
   timezone:ec46.timezone||seas5.timezone||timezone,
-  weekly:weeklyValidated.weekly,
-  monthly:monthlyValidated.monthly,
+  weekly:weeklyValidated.data,
+  monthly:monthlyValidated.data,
   weeklyUnits:ec46.weekly_units??null,
   monthlyUnits:seas5.monthly_units??null,
   seasonalQuality:{
-   weekly:weeklyValidated.quality.weekly,
-   monthly:monthlyValidated.quality.monthly
+   weekly:{valid:!!weeklyValidated.data,periods:weeklyValidated.validCount,
+    signalFields:weeklyValidated.fieldCount,reason:weeklyValidated.reason},
+   monthly:{valid:!!monthlyValidated.data,periods:monthlyValidated.validCount,
+    signalFields:monthlyValidated.fieldCount,reason:monthlyValidated.reason}
   },
   daily:ec46.daily??null,
   hourly:ec46.hourly??null
