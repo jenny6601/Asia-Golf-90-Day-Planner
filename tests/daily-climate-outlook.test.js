@@ -218,8 +218,7 @@ test("D17-D45 evidence score distinguishes weekly-plus-monthly evidence from D46
    time:["2026-12-01","2027-01-01","2027-02-01"],
    precipitation_mean:[100,110,120],precipitation_anomaly:[10,10,10],
    temperature_2m_anomaly:[0.5,0.6,0.7],
-   cloud_cover_anomaly:[2,3,4],sunshine_duration_anomaly:[1,1,1],
-   wind_speed_10m_mean:[4,4,4],wind_speed_10m_anomaly:[0,0,0]
+   cloud_cover_anomaly:[2,3,4],sunshine_duration_anomaly:[1,1,1]
   }
  };
  const d17=buildDailyClimateOutlook(payload,[baseline],today,90).find(x=>x.lead===17);
