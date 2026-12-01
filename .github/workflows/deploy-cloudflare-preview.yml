@@ -54,6 +54,9 @@ on:
       - "scripts/audit-real-source-publication-readiness.js"
       - "artifacts/b2-13/real-source-publication-evidence-2026-12-01.json"
       - "tests/real-source-publication-readiness.test.js"
+      - ".github/workflows/b2-13-19-provenance-policy-simulation.yml"
+      - "scripts/simulate-provenance-policy-compatibility.js"
+      - "tests/provenance-policy-compatibility.test.js"
   workflow_dispatch:
 
 permissions:
