@@ -1,3 +1,4 @@
+import { assessSeasonalRequestContract } from "./regional-provenance-binding.js";
 /**
  * Long-range context adapter for ECMWF EC46 + SEAS5 via Open-Meteo.
  * These are weekly/monthly anomaly and ensemble diagnostics, NOT daily rain forecasts.
