@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const registry = JSON.parse(await readFile(new URL("../config/global/weather-subregions.json", import.meta.url), "utf8"));
+const selectedIdsCsv = "MY-BORNEO-01,MY-SOUTH-01,MY-CENTRAL-01,MY-EAST-01,MY-HIGHLAND-01,ID-CJAVA-01,ID-EJAVA-01,ID-WJAVA-01,ID-JKT-01,ID-BALI-01";
 const selectedIds = new Set(selectedIdsCsv.split(","));
 const regions = registry.countries.flatMap(country => country.subregions
   .filter(region => selectedIds.has(region.id))
