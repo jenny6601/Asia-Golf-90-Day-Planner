@@ -108,8 +108,9 @@ export function bindRegionalSeasonalEvidence(record, { auditNow = new Date().toI
   const lanes = definitions.map(({ lane, model }) => {
     const source = record.sourceEvidence?.[lane] ?? {};
     const metadata = source.globalModelMetadata ?? null;
-    const fetchedAt = source.fetchedAt ?? record.fetchedAt ?? null;
-    const regionalFetchStatus = fetchedAt ? "success" : "failed";
+    const hasLaneEvidence = !!record.sourceEvidence?.[lane];
+    const fetchedAt = hasLaneEvidence ? (source.fetchedAt ?? null) : (record.fetchedAt ?? null);
+    const regionalFetchStatus = source.requestStatus === "failed" || !fetchedAt ? "failed" : "success";
     const binding = bindRegionalModelProvenance({
       regionId: record.region.id,
       requestedModel: source.requestedModel ?? record.modelId?.[lane] ?? null,
