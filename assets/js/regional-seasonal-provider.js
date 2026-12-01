@@ -45,13 +45,24 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
     }
   };
   const fetched = await fetchCourseSeasonalForecast(course, fetchImpl);
-  const normalized = normalizeOpenMeteoSeasonalPayload({
-    model: fetched.model,
+  const weeklyNormalized = normalizeOpenMeteoSeasonalPayload({
+    model: fetched.modelId?.weekly ?? "ecmwf_ec46",
     weekly: fetched.weekly,
-    monthly: fetched.monthly,
-    weeklyUnits: fetched.weeklyUnits,
-    monthlyUnits: fetched.monthlyUnits
+    weekly_units: fetched.weeklyUnits
   });
+  const monthlyNormalized = normalizeOpenMeteoSeasonalPayload({
+    model: fetched.modelId?.monthly ?? "ecmwf_seas5",
+    monthly: fetched.monthly,
+    monthly_units: fetched.monthlyUnits
+  });
+  const normalized = {
+    weeklySignals: weeklyNormalized.weeklySignals,
+    monthlySignals: monthlyNormalized.monthlySignals,
+    quality: {
+      weeklyRejectedMissingValidTo: weeklyNormalized.quality.weeklyRejectedMissingValidTo,
+      monthlyRejectedInvalidMonth: monthlyNormalized.quality.monthlyRejectedInvalidMonth
+    }
+  };
 
   const weeklyAvailable = normalized.weeklySignals.some(row =>
     finite(row.temperatureAnomalyC) || finite(row.wetDayFrequencyAnomalyPp)
@@ -70,6 +81,7 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
     model: fetched.model,
     modelId: fetched.modelId,
     fetchedAt: fetched.fetchedAt,
+    sourceEvidence: fetched.sourceEvidence,
     status,
     weeklySignals: normalized.weeklySignals,
     monthlySignals: normalized.monthlySignals,
@@ -77,6 +89,10 @@ export async function fetchRegionalSeasonalEvidence(region, fetchImpl = fetch) {
       ...normalized.quality,
       providerWeeklyPeriods: fetched.seasonalQuality?.weekly?.periods ?? 0,
       providerMonthlyPeriods: fetched.seasonalQuality?.monthly?.periods ?? 0,
+      weeklyModel: fetched.modelId?.weekly ?? null,
+      monthlyModel: fetched.modelId?.monthly ?? null,
+      weeklyIssuedAt: fetched.sourceEvidence?.weekly?.issuedAt ?? null,
+      monthlyIssuedAt: fetched.sourceEvidence?.monthly?.issuedAt ?? null,
       weeklyUsable: normalized.weeklySignals.length,
       monthlyUsable: normalized.monthlySignals.length
     },
