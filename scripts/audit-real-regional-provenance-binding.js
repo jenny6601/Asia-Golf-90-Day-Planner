@@ -33,13 +33,30 @@ const report = {
 try {
   if (regions.length !== 80) throw new Error("Expected exactly 80 registered regions");
   const metadata = await fetchBothModelMetadata({
-    maxAttempts: 3, delaysMs: [500, 1000], timeoutMs: 10000
+    maxAttempts: 3, delaysMs: [1000, 2000], timeoutMs: 30000
   });
   report.globalModelMetadata = metadata;
   const modelMap = {
     weekly: { id: "ecmwf_ec46", metadata: metadata.ec46 },
     monthly: { id: "ecmwf_seas5", metadata: metadata.seas5 }
   };
+  // Fail closed before making 80 regional requests if either model's
+  // latest global metadata cannot be obtained. Never fall back to an older snapshot.
+  if (metadata.status !== "available") {
+    report.status = "metadata-preflight-blocked";
+    report.summary = {
+      completeRegions: 0, partialRegions: 0, unavailableRegions: 0,
+      sourceLanes: 0, boundLanes: 0, reviewRequiredLanes: 0,
+      providerResponseModelEchoPresent: 0, providerIssuedAtPresent: 0,
+      publicationEligible: 0
+    };
+    report.interpretation = {
+      reason: "At least one latest global metadata endpoint is unavailable after three bounded attempts.",
+      action: "Regional 80-region fetch was intentionally skipped to avoid collecting data that cannot be provenance-bound.",
+      fallbackUsed: false,
+      activation: "No publication, ranking, UI connection, 5,920-row read/write, or deployment."
+    };
+  } else {
   let batch = await fetchRegionalSeasonalBatch(regions, { concurrency: 2 });
   let results = [...batch.results];
   const retryLog = [];
@@ -127,22 +144,4 @@ try {
     limitation: "The provider responseModel echo and per-region issuedAt remain whatever the provider actually returned; missing values are not fabricated. This audit does not activate publication.",
     protectedScope: "No 5,920-row estimates read/write, no production flow, no UI changes, no deployment, no ERA5-Land, no SEAS5 hindcast, and no station sources."
   };
-} catch (error) {
-  report.status = "failed";
-  report.error = error instanceof Error ? error.message : String(error);
-}
-await mkdir(new URL("../artifacts/b2-13/", import.meta.url), { recursive: true });
-await writeFile(
-  new URL("../artifacts/b2-13/real-regional-provenance-binding-2026-12-01.json", import.meta.url),
-  JSON.stringify(report, null, 2) + "\n"
-);
-console.log(JSON.stringify({
-  auditId: report.auditId,
-  status: report.status,
-  requestedRegions: report.requestedRegions,
-  statusCounts: report.statusCounts ?? null,
-  summary: report.summary ?? null,
-  retryRounds: report.retryLog?.length ?? 0,
-  output: "artifacts/b2-13/real-regional-provenance-binding-2026-12-01.json"
-}, null, 2));
-if (report.status === "failed") process.exitCode = 1;
+  }
