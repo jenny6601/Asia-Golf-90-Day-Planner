@@ -61,7 +61,7 @@ async function main() {
     [region.id, localDateAt(region.candidateCoordinates.timezone, now)]
   ));
 
-  console.log("Fetching fresh global EC46 / SEAS5 model metadata and 80 regional signals...");
+  console.log("Fetching fresh global EC46 / SEAS5 model metadata and 79 active regional signals...");
   let seasonalBundle = await fetchRegionalSeasonalBundle(regions, {
     concurrency: CONCURRENCY,
     auditNow: now.toISOString()
@@ -178,9 +178,9 @@ async function main() {
       lastKnownGoodAgeHours: Math.round(ageHours * 10) / 10,
       metadata: previous.seasonalBundle?.metadata ?? null,
       preflight: seasonalBundle.preflight ?? null,
-      requestedRegions: 80,
+      requestedRegions: 79,
       regionalRequestsStarted: false,
-      counts: { complete: 80, partial: 0, unavailable: 0 },
+      counts: { complete: 79, partial: 0, unavailable: 0 },
       laneSummary: previous.seasonalBundle?.laneSummary ?? null,
       provenanceSummary: previous.seasonalBundle?.provenanceSummary ?? null,
       results: regionResults
@@ -194,7 +194,7 @@ async function main() {
     } catch {}
     const restored = recoverLastKnownGood(previous);
     if (!restored) {
-      throw new Error("Seasonal model metadata preflight blocked and no complete last-known-good 80-region bundle is available: " +
+      throw new Error("Seasonal model metadata preflight blocked and no complete last-known-good 79-active-region bundle is available: " +
         JSON.stringify(seasonalBundle.preflight));
     }
     console.warn("Live metadata preflight blocked; reusing complete last-known-good EC46/SEAS5 evidence from " +
