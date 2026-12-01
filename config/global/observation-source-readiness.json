@@ -3,19 +3,19 @@
   "status": "ghcnd-daily-record-pilot-completed-national-network-validation-required",
   "purpose": "Track independent historical station observation options for validating the ERA5 1991-2020 regional baseline. Accessible source pages do not imply all 80 subregions have matched stations or downloadable daily records.",
   "rules": [
-    "Station observations remain independent from ERA5/ERA5-Land reanalysis.",
     "Match station ID and valid observation date; preserve local observation-day definition, QC flags, station relocation/history, elevation and distance.",
     "Do not claim station validation until records are downloaded, paired and quality checked.",
-    "Record fees, licensing and access limits before acquisition."
+    "Record fees, licensing and access limits before acquisition.",
+    "Do not use ERA5-Land. ERA5 1991-2020 is the regional climate baseline; independent station observations are reserved for verification of archived forecast snapshots on matched local dates."
   ],
   "sources": [
     {
       "countryCode": "JP",
       "agency": "Japan Meteorological Agency (JMA)",
-      "status": "official-daily-download-confirmed-jma-station-metadata-candidates-in-progress",
+      "status": "official-station-metadata-crosschecked-primary-obsdl-manifest-ready-daily-record-download-pending",
       "portal": "https://www.data.jma.go.jp/risk/obsdl/",
       "notes": "JMA official Past Weather Data Download provides daily values including daily precipitation total, daily maximum and minimum temperature. The portal exposes quality/insufficient-data handling and flags non-homogeneity due to station relocation, environmental or observation-method changes. It limits request volume and warns against excessive automated access. A bounded cluster-level acquisition queue is generated; station matching and 1991-2020 downloads remain pending. The generated queue contains 37 Japan golf-cluster representative points; no official JMA station has yet been matched or approved.",
-      "acquisitionQueue": "data/observation-stations/jp-kr-official-acquisition-queue.json",
+      "acquisitionQueue": "data/observation-stations/jma-obsdl-acquisition-manifest-1991-2020.json",
       "stationInventoryUrl": "https://www.jma.go.jp/jma/en/Activities/amedas/amedas.html",
       "stationInventoryNotes": "JMA publishes an AMeDAS observation-site list as a ZIP/CSV. A machine-readable active-station mirror derived from the JMA AMeDAS station information history file is used only to rank candidates; every shortlisted station must be checked against JMA source metadata and daily records. Capability flags for precipitation and temperature are not proof of daily TMAX/TMIN/PRCP completeness over 1991-2020.",
       "candidateOutput": "data/observation-stations/jma-station-candidates-1991-2020.json"
@@ -23,11 +23,12 @@
     {
       "countryCode": "KR",
       "agency": "Korea Meteorological Administration (KMA)",
-      "status": "official-asos-daily-and-annual-fileset-confirmed-station-matching-queue-generated",
+      "status": "official-asos-inventory-and-annual-day-fileset-confirmed-downloadable-inputs-specified-station-matching-pending",
       "portal": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do",
       "notes": "KMA official ASOS portal provides daily records from 1904 onward depending on station and element, with 105 ASOS stations listed. Daily query window is limited to 10 years; long historical periods are directed to annual file-set downloads. A bounded cluster-level acquisition queue is generated; station matching and 1991-2020 downloads remain pending. The generated queue contains 6 Korea golf-cluster representative points; no official KMA ASOS station has yet been matched or approved.",
       "fileSetPortal": "https://data.kma.go.kr/data/grnd/selectAsosList.do?pgmNo=34",
-      "acquisitionQueue": "data/observation-stations/jp-kr-official-acquisition-queue.json"
+      "acquisitionQueue": "data/observation-stations/kma-asos-acquisition-manifest-1991-2020.json",
+      "stationInventoryUrl": "https://data.kma.go.kr/tmeta/stn/selectStnList.do"
     },
     {
       "countryCode": "CN",
@@ -91,13 +92,12 @@
     }
   ],
   "nextActions": [
-    "Review JMA station candidates against the original JMA AMeDAS station history ZIP/CSV, including historical station periods and relocation records.",
-    "For the closest suitable JMA candidates, retrieve bounded daily PRCP/TMAX/TMIN records from JMA ObsDL while respecting request limits; preserve quality and homogeneity columns.",
-    "Match the 6 Korea golf-cluster points to KMA ASOS station IDs and obtain official station metadata before selecting any record series.",
-    "Expand NOAA candidate coverage and compare official national station records against ERA5 1991-2020 daily baseline on matched local observation dates.",
-    "Proceed to official China and Vietnam station inventory/access research after Japan and Korea pilot."
+    "Download the 36 primary Japan JMA ObsDL CSV files listed in data/observation-stations/jma-obsdl-acquisition-manifest-1991-2020.json; preserve quality and homogeneity columns, then run the strict quality-code-8 daily audit.",
+    "Export the official KMA station inventory CSV and ASOS annual DAY file-set catalogue; run scripts/discover_kma_asos_candidates.py for the 6 Korea regions, then audit actual daily PRCP/TMAX/TMIN records.",
+    "Continue country-by-country official station inventory and historical daily-record access checks for China, Vietnam, Thailand, Malaysia, Singapore and Indonesia; keep NOAA GHCN-Daily as a screening fallback only.",
+    "Pair archived D17-D90 forecast snapshots with independent station observations only after actual records and station metadata pass quality and representativeness review; do not use ERA5-Land or hindcast data."
   ],
-  "lastReviewed": "2026-11-27",
+  "lastReviewed": "2026-12-01",
   "discoverySummary": {
     "officialCountrySourcePathFound": 8,
     "officialCountrySourcePathPending": 1,
@@ -137,6 +137,16 @@
     "jpKrStationsApproved": 0,
     "jmaCandidateMethod": "rank-active-amedas-metadata-mirror-by-distance-and-precipitation-temperature-capability",
     "jmaStationCandidatesApproved": 0,
-    "jmaDailyRecordsDownloaded": 0
+    "jmaDailyRecordsDownloaded": 0,
+    "jmaPrimaryObsdlStations": 36,
+    "jmaPrimaryRegionsCovered": 37,
+    "jmaDailyCsvDownloaded": 0,
+    "jmaStationsApproved": 0,
+    "kmaRegions": 6,
+    "kmaOfficialInventoryDownloaded": 0,
+    "kmaStationCandidatesGenerated": 0,
+    "kmaDailyRecordsDownloaded": 0,
+    "kmaStationsApproved": 0,
+    "era5LandUsage": "prohibited-not-used"
   }
 }
