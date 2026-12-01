@@ -1,5 +1,5 @@
 /**
- * First-version eight-country / 80-subregion 90-day forecast assembly.
+ * First-version eight-country / 79-active-region 90-day forecast assembly.
  * D01-D16: supplied merged operational daily forecast.
  * D17-D41: EC46 weekly signal + same-calendar-day regional climate normal.
  * D42-D45: explicit null gap; never interpolate.
@@ -35,11 +35,17 @@ function flattenRegistry(registry) {
   if (actual.length !== expected.length || actual.some((code, index) => code !== expected[index])) {
     throw new TypeError("region registry must contain exactly the fixed eight countries");
   }
-  const regions = registry.countries.flatMap(country =>
+  const registeredRegions = registry.countries.flatMap(country =>
     (country.subregions ?? []).map(region => ({ ...region, countryCode: country.countryCode }))
   );
-  if (regions.length !== 80 || new Set(regions.map(region => region.id)).size !== 80) {
-    throw new TypeError("region registry must contain exactly 80 unique subregions");
+  if (registeredRegions.length !== 80 || new Set(registeredRegions.map(region => region.id)).size !== 80) {
+    throw new TypeError("region registry must contain exactly 80 unique registered subregions");
+  }
+  const excludedRegions = registeredRegions.filter(region => region.forecastExcluded === true);
+  const regions = registeredRegions.filter(region => region.forecastExcluded !== true);
+  if (regions.length !== 79 || excludedRegions.length !== 1 ||
+      excludedRegions[0]?.id !== "JP-OKI-YAEYAMA") {
+    throw new TypeError("forecast registry must contain 79 active regions and explicitly exclude Yaeyama");
   }
   for (const region of regions) {
     if (!FORECAST_COUNTRIES.includes(region.countryCode) ||
@@ -52,7 +58,7 @@ function flattenRegistry(registry) {
 }
 
 /**
- * Assemble 7,200 regional daily records from already acquired source data.
+ * Assemble 7,110 active regional daily records from already acquired source data.
  * shortRangeDailyByRegion is the existing VC/Foreca/operational merged feed;
  * seasonalEvidenceByRegion is the normalized regional EC46/SEAS5 provider bundle.
  */
@@ -143,7 +149,9 @@ export function buildEightCountry90DayForecast({
       seas5HindcastUsed: false,
       stationDataUsed: false,
       productionEnabled: false,
-      uiConnected: false
+      uiConnected: false,
+      excludedRegionIds: ["JP-OKI-YAEYAMA"],
+      activeRegionCount: regionPlans.length
     }
   };
 }
