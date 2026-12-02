@@ -30,20 +30,29 @@
     "JP-KYS-MIYAZAKI-KAGOSHIMA",
     "JP-KYS-NAGASAKI-KUMAMOTO",
     "JP-KYS-OITA",
+    "JP-OKI-MAIN-CENTRAL",
     "JP-OKI-MAIN-NORTH",
+    "JP-OKI-MAIN-SOUTH",
+    "JP-OKI-OUTER-ISLANDS",
     "JP-SHK-EHIME-KOCHI",
     "JP-SHK-KAGAWA-TOKUSHIMA",
     "JP-THK-AOMORI-AKITA",
     "JP-THK-FUKUSHIMA-YAMAGATA",
     "JP-THK-IWATE-APPI",
-    "JP-THK-MIYAGI-SENDAI"
+    "JP-THK-MIYAGI-SENDAI",
+    "KR-CAP-01",
+    "KR-CC-01",
+    "KR-GW-01",
+    "KR-HN-01",
+    "KR-JJ-01",
+    "KR-YN-01"
   ],
   "failedRegionIds": [],
   "excludedRegionIds": [
     "JP-OKI-YAEYAMA"
   ],
   "status": "in-progress",
-  "completedRegions": 30,
-  "coveragePct": 38,
-  "updatedAt": "2026-12-01T15:06:14.188Z"
+  "completedRegions": 39,
+  "coveragePct": 49.4,
+  "updatedAt": "2026-12-02T03:44:23.801Z"
 }
