@@ -56,8 +56,18 @@
     "KR-HN-01",
     "KR-JJ-01",
     "KR-YN-01",
+    "MY-BORNEO-01",
+    "MY-BORNEO-02",
+    "MY-CENTRAL-01",
+    "MY-EAST-01",
+    "MY-HIGHLAND-01",
+    "MY-ISLAND-01",
+    "MY-NORTH-01",
+    "MY-SOUTH-01",
     "TH-BKK-01",
     "TH-EAST-01",
+    "TH-ISLAND-01",
+    "TH-NE-01",
     "TH-NORTH-01",
     "TH-SOUTH-01",
     "TH-WEST-01",
@@ -73,7 +83,7 @@
     "JP-OKI-YAEYAMA"
   ],
   "status": "in-progress",
-  "completedRegions": 60,
-  "coveragePct": 75.9,
-  "updatedAt": "2026-12-02T04:02:34.480Z"
+  "completedRegions": 70,
+  "coveragePct": 88.6,
+  "updatedAt": "2026-12-02T04:06:57.643Z"
 }
