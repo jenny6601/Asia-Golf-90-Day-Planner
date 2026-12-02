@@ -198,3 +198,27 @@ test("missing D42-D45 transition evidence degrades to unavailable instead of abo
   assert.ok(row.missingInputs.includes("daily-estimate"));
   assert.ok(row.missingInputs.includes("weekly-monthly-transition-signals"));
 });
+
+test("D41 remains explicitly partial when the provider returns a dated weekly row with no usable numeric signal", () => {
+  const date = "2027-01-10";
+  const row = buildForecastPlan({
+    ...base,
+    dates: [date],
+    climateNormals: [climate(date)],
+    weeklySignals: [{
+      validFrom: "2027-01-04",
+      validTo: "2027-01-10",
+      temperatureAnomalyC: null,
+      wetDayFrequencyAnomalyPp: null,
+      precipitationEfi: null
+    }]
+  }).records[0];
+
+  assert.equal(row.leadDay, 41);
+  assert.equal(row.horizonBand, "D17-D41");
+  assert.equal(row.status, "partial");
+  assert.equal(row.dailyEstimateOrigin, "regional-daily-estimator-v1");
+  assert.ok(row.missingInputs.includes("weekly-forecast-signal"));
+  assert.equal(row.weather.rainProbabilityPct, null);
+  assert.equal(row.policy.dailyRainProbabilityPct, null);
+});
