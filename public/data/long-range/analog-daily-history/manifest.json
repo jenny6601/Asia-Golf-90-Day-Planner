@@ -56,14 +56,24 @@
     "KR-HN-01",
     "KR-JJ-01",
     "KR-YN-01",
-    "VN-NORTH-01"
+    "TH-BKK-01",
+    "TH-EAST-01",
+    "TH-NORTH-01",
+    "TH-SOUTH-01",
+    "TH-WEST-01",
+    "VN-CENTRAL-01",
+    "VN-CENTRAL-02",
+    "VN-ISLAND-01",
+    "VN-NORTH-01",
+    "VN-SOUTH-01",
+    "VN-SOUTH-02"
   ],
   "failedRegionIds": [],
   "excludedRegionIds": [
     "JP-OKI-YAEYAMA"
   ],
   "status": "in-progress",
-  "completedRegions": 50,
-  "coveragePct": 63.3,
-  "updatedAt": "2026-12-02T03:57:30.249Z"
+  "completedRegions": 60,
+  "coveragePct": 75.9,
+  "updatedAt": "2026-12-02T04:02:34.480Z"
 }
