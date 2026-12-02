@@ -46,6 +46,10 @@ regions.sort((a, b) =>
   Number(!priorityRegionIds.has(a.id)) - Number(!priorityRegionIds.has(b.id)) ||
   registryOrder.get(a.id) - registryOrder.get(b.id)
 );
+console.log("Priority history regions:", regions
+  .filter(region => priorityRegionIds.has(region.id))
+  .map(region => region.id)
+  .join(", "));
 const excluded = registered.filter(region => region.forecastExcluded === true);
 if (registered.length !== 80 || regions.length !== 79 ||
     excluded.length !== 1 || excluded[0].id !== "JP-OKI-YAEYAMA") {
