@@ -24,6 +24,7 @@
     "JP-KNT-CHIBA-NARITA",
     "JP-KNT-GUNMA-SAITAMA",
     "JP-KNT-IBARAKI-TSUKUBA",
+    "JP-KNT-IZU-OSHIMA",
     "JP-KNT-TOCHIGI-NASU",
     "JP-KNT-TOKYO-KANAGAWA",
     "JP-KYS-FUKUOKA-SAGA",
@@ -52,7 +53,7 @@
     "JP-OKI-YAEYAMA"
   ],
   "status": "in-progress",
-  "completedRegions": 39,
-  "coveragePct": 49.4,
-  "updatedAt": "2026-12-02T03:44:23.801Z"
+  "completedRegions": 40,
+  "coveragePct": 50.6,
+  "updatedAt": "2026-12-02T03:47:28.116Z"
 }
