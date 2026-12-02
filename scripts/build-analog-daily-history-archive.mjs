@@ -34,6 +34,18 @@ const registered = registry.countries.flatMap(country =>
   (country.subregions ?? []).map(region => ({ ...region, countryCode: country.countryCode }))
 );
 const regions = registered.filter(region => region.forecastExcluded !== true);
+
+// Resume missing coverage with Korea and the remaining Okinawa subregions first.
+// Existing valid archives are still skipped, and checkpoints remain every 10 regions.
+const priorityRegionIds = new Set([
+  "KR-CAP-01", "KR-GW-01", "KR-CC-01", "KR-YN-01", "KR-HN-01", "KR-JJ-01",
+  "JP-OKI-MAIN-CENTRAL", "JP-OKI-MAIN-SOUTH", "JP-OKI-OUTER-ISLANDS"
+]);
+const registryOrder = new Map(regions.map((region, index) => [region.id, index]));
+regions.sort((a, b) =>
+  Number(!priorityRegionIds.has(a.id)) - Number(!priorityRegionIds.has(b.id)) ||
+  registryOrder.get(a.id) - registryOrder.get(b.id)
+);
 const excluded = registered.filter(region => region.forecastExcluded === true);
 if (registered.length !== 80 || regions.length !== 79 ||
     excluded.length !== 1 || excluded[0].id !== "JP-OKI-YAEYAMA") {
