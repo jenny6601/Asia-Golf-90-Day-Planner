@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T02:19:46.287Z",
-  "asOf": "2026-12-05",
+  "generatedAt": "2026-12-06T01:32:03.673Z",
+  "asOf": "2026-12-06",
   "archive": {
     "snapshotCount": 1,
     "firstSnapshot": "2026-11-27",
@@ -9,25 +9,25 @@
   "method": "Short forecasts: daily probability/amount versus ERA5. EC46/SEAS5: archived weekly/monthly precipitation means versus the sum of ERA5 daily precipitation over the exact same valid period.",
   "overall": {
     "reference": "Open-Meteo ERA5 reanalysis daily precipitation; wet day threshold >=1.0 mm",
-    "totalArchivedForecastRows": 6,
+    "totalArchivedForecastRows": 9,
     "overall": {
-      "probabilitySampleCount": 6,
-      "amountSampleCount": 6,
+      "probabilitySampleCount": 9,
+      "amountSampleCount": 9,
       "wetDayCount": 0,
-      "dryDayCount": 6,
-      "brierScore": 0.0766,
-      "rainfallAmountMaeMm": 0.17
+      "dryDayCount": 9,
+      "brierScore": 0.0537,
+      "rainfallAmountMaeMm": 0.13
     },
     "byLeadBucket": [
       {
         "id": "1-3",
         "label": "1–3 days",
-        "probabilitySampleCount": 6,
-        "amountSampleCount": 6,
+        "probabilitySampleCount": 9,
+        "amountSampleCount": 9,
         "wetDayCount": 0,
-        "dryDayCount": 6,
-        "brierScore": 0.0766,
-        "rainfallAmountMaeMm": 0.17
+        "dryDayCount": 9,
+        "brierScore": 0.0537,
+        "rainfallAmountMaeMm": 0.13
       },
       {
         "id": "4-7",
@@ -60,25 +60,25 @@
   "byRegion": {
     "north": {
       "reference": "Open-Meteo ERA5 reanalysis daily precipitation; wet day threshold >=1.0 mm",
-      "totalArchivedForecastRows": 2,
+      "totalArchivedForecastRows": 3,
       "overall": {
-        "probabilitySampleCount": 2,
-        "amountSampleCount": 2,
+        "probabilitySampleCount": 3,
+        "amountSampleCount": 3,
         "wetDayCount": 0,
-        "dryDayCount": 2,
-        "brierScore": 0.0612,
-        "rainfallAmountMaeMm": 0
+        "dryDayCount": 3,
+        "brierScore": 0.042,
+        "rainfallAmountMaeMm": 0.07
       },
       "byLeadBucket": [
         {
           "id": "1-3",
           "label": "1–3 days",
-          "probabilitySampleCount": 2,
-          "amountSampleCount": 2,
+          "probabilitySampleCount": 3,
+          "amountSampleCount": 3,
           "wetDayCount": 0,
-          "dryDayCount": 2,
-          "brierScore": 0.0612,
-          "rainfallAmountMaeMm": 0
+          "dryDayCount": 3,
+          "brierScore": 0.042,
+          "rainfallAmountMaeMm": 0.07
         },
         {
           "id": "4-7",
@@ -110,25 +110,25 @@
     },
     "central": {
       "reference": "Open-Meteo ERA5 reanalysis daily precipitation; wet day threshold >=1.0 mm",
-      "totalArchivedForecastRows": 2,
+      "totalArchivedForecastRows": 3,
       "overall": {
-        "probabilitySampleCount": 2,
-        "amountSampleCount": 2,
+        "probabilitySampleCount": 3,
+        "amountSampleCount": 3,
         "wetDayCount": 0,
-        "dryDayCount": 2,
-        "brierScore": 0.0842,
-        "rainfallAmountMaeMm": 0.1
+        "dryDayCount": 3,
+        "brierScore": 0.0595,
+        "rainfallAmountMaeMm": 0.07
       },
       "byLeadBucket": [
         {
           "id": "1-3",
           "label": "1–3 days",
-          "probabilitySampleCount": 2,
-          "amountSampleCount": 2,
+          "probabilitySampleCount": 3,
+          "amountSampleCount": 3,
           "wetDayCount": 0,
-          "dryDayCount": 2,
-          "brierScore": 0.0842,
-          "rainfallAmountMaeMm": 0.1
+          "dryDayCount": 3,
+          "brierScore": 0.0595,
+          "rainfallAmountMaeMm": 0.07
         },
         {
           "id": "4-7",
@@ -160,25 +160,25 @@
     },
     "south": {
       "reference": "Open-Meteo ERA5 reanalysis daily precipitation; wet day threshold >=1.0 mm",
-      "totalArchivedForecastRows": 2,
+      "totalArchivedForecastRows": 3,
       "overall": {
-        "probabilitySampleCount": 2,
-        "amountSampleCount": 2,
+        "probabilitySampleCount": 3,
+        "amountSampleCount": 3,
         "wetDayCount": 0,
-        "dryDayCount": 2,
-        "brierScore": 0.0842,
-        "rainfallAmountMaeMm": 0.4
+        "dryDayCount": 3,
+        "brierScore": 0.0595,
+        "rainfallAmountMaeMm": 0.27
       },
       "byLeadBucket": [
         {
           "id": "1-3",
           "label": "1–3 days",
-          "probabilitySampleCount": 2,
-          "amountSampleCount": 2,
+          "probabilitySampleCount": 3,
+          "amountSampleCount": 3,
           "wetDayCount": 0,
-          "dryDayCount": 2,
-          "brierScore": 0.0842,
-          "rainfallAmountMaeMm": 0.4
+          "dryDayCount": 3,
+          "brierScore": 0.0595,
+          "rainfallAmountMaeMm": 0.27
         },
         {
           "id": "4-7",
@@ -213,52 +213,52 @@
   "climatologyComparison": {
     "reference": "ERA5 same-calendar-day climatology 1991-2020; wet day >=1 mm",
     "overall": {
-      "sampleCount": 6,
-      "forecastBrier": 0.0766,
-      "climatologyBrier": 0.1833,
-      "brierSkillScore": 0.5823,
-      "forecastAmountMaeMm": 0.17,
-      "climatologyAmountMaeMm": 4.07,
-      "amountMaeSkillScore": 0.959
+      "sampleCount": 9,
+      "forecastBrier": 0.0537,
+      "climatologyBrier": 0.1915,
+      "brierSkillScore": 0.7197,
+      "forecastAmountMaeMm": 0.13,
+      "climatologyAmountMaeMm": 3.6,
+      "amountMaeSkillScore": 0.963
     },
     "byRegion": {
       "north": {
-        "sampleCount": 2,
-        "forecastBrier": 0.0612,
-        "climatologyBrier": 0.1889,
-        "brierSkillScore": 0.6757,
-        "forecastAmountMaeMm": 0,
-        "climatologyAmountMaeMm": 3.91,
-        "amountMaeSkillScore": 1
+        "sampleCount": 3,
+        "forecastBrier": 0.042,
+        "climatologyBrier": 0.1885,
+        "brierSkillScore": 0.777,
+        "forecastAmountMaeMm": 0.07,
+        "climatologyAmountMaeMm": 3.55,
+        "amountMaeSkillScore": 0.9812
       },
       "central": {
-        "sampleCount": 2,
-        "forecastBrier": 0.0842,
-        "climatologyBrier": 0.1806,
-        "brierSkillScore": 0.5334,
-        "forecastAmountMaeMm": 0.1,
-        "climatologyAmountMaeMm": 4.15,
-        "amountMaeSkillScore": 0.9759
+        "sampleCount": 3,
+        "forecastBrier": 0.0595,
+        "climatologyBrier": 0.193,
+        "brierSkillScore": 0.6917,
+        "forecastAmountMaeMm": 0.07,
+        "climatologyAmountMaeMm": 3.63,
+        "amountMaeSkillScore": 0.9816
       },
       "south": {
-        "sampleCount": 2,
-        "forecastBrier": 0.0842,
-        "climatologyBrier": 0.1806,
-        "brierSkillScore": 0.5334,
-        "forecastAmountMaeMm": 0.4,
-        "climatologyAmountMaeMm": 4.15,
-        "amountMaeSkillScore": 0.9035
+        "sampleCount": 3,
+        "forecastBrier": 0.0595,
+        "climatologyBrier": 0.193,
+        "brierSkillScore": 0.6917,
+        "forecastAmountMaeMm": 0.27,
+        "climatologyAmountMaeMm": 3.63,
+        "amountMaeSkillScore": 0.9265
       }
     },
     "byLeadBucket": {
       "1-3": {
-        "sampleCount": 6,
-        "forecastBrier": 0.0766,
-        "climatologyBrier": 0.1833,
-        "brierSkillScore": 0.5823,
-        "forecastAmountMaeMm": 0.17,
-        "climatologyAmountMaeMm": 4.07,
-        "amountMaeSkillScore": 0.959
+        "sampleCount": 9,
+        "forecastBrier": 0.0537,
+        "climatologyBrier": 0.1915,
+        "brierSkillScore": 0.7197,
+        "forecastAmountMaeMm": 0.13,
+        "climatologyAmountMaeMm": 3.6,
+        "amountMaeSkillScore": 0.963
       },
       "4-7": {
         "sampleCount": 0,
@@ -288,7 +288,7 @@
   "climatologyErrors": {},
   "rankingArchiveSummary": {
     "normalizedSnapshots": 1,
-    "maturedSignalPairs": 18,
+    "maturedSignalPairs": 27,
     "excludedUnmaturedOrMissingObservations": 45,
     "observationErrors": {}
   },
@@ -302,23 +302,23 @@
     },
     "groups": {
       "composite-baseline": {
-        "sampleCount": 6,
+        "sampleCount": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "auc": null,
         "ready": false
       },
       "composite-baseline.north": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-baseline.north.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -337,16 +337,16 @@
         "ready": false
       },
       "composite-baseline.central": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-baseline.central.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -365,16 +365,16 @@
         "ready": false
       },
       "composite-baseline.south": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-baseline.south.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -393,23 +393,23 @@
         "ready": false
       },
       "composite-historyEnhanced": {
-        "sampleCount": 6,
+        "sampleCount": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "auc": null,
         "ready": false
       },
       "composite-historyEnhanced.north": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-historyEnhanced.north.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -428,16 +428,16 @@
         "ready": false
       },
       "composite-historyEnhanced.central": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-historyEnhanced.central.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -456,16 +456,16 @@
         "ready": false
       },
       "composite-historyEnhanced.south": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-historyEnhanced.south.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -484,23 +484,23 @@
         "ready": false
       },
       "composite-longRangeEnhanced": {
-        "sampleCount": 6,
+        "sampleCount": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "auc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.north": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.north.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -519,16 +519,16 @@
         "ready": false
       },
       "composite-longRangeEnhanced.central": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.central.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -547,16 +547,16 @@
         "ready": false
       },
       "composite-longRangeEnhanced.south": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.south.1-16": {
-        "sampleCount": 2,
+        "sampleCount": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "auc": null,
         "ready": false
       },
@@ -586,45 +586,45 @@
     },
     "groups": {
       "composite-historyEnhanced.overall": {
-        "matchedSamples": 6,
+        "matchedSamples": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-historyEnhanced.north": {
-        "matchedSamples": 2,
+        "matchedSamples": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-historyEnhanced.central": {
-        "matchedSamples": 2,
+        "matchedSamples": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-historyEnhanced.south": {
-        "matchedSamples": 2,
+        "matchedSamples": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-historyEnhanced.1-16": {
-        "matchedSamples": 6,
+        "matchedSamples": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
@@ -649,45 +649,45 @@
         "ready": false
       },
       "composite-longRangeEnhanced.overall": {
-        "matchedSamples": 6,
+        "matchedSamples": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.north": {
-        "matchedSamples": 2,
+        "matchedSamples": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.central": {
-        "matchedSamples": 2,
+        "matchedSamples": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.south": {
-        "matchedSamples": 2,
+        "matchedSamples": 3,
         "wetDays": 0,
-        "dryDays": 2,
+        "dryDays": 3,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
         "ready": false
       },
       "composite-longRangeEnhanced.1-16": {
-        "matchedSamples": 6,
+        "matchedSamples": 9,
         "wetDays": 0,
-        "dryDays": 6,
+        "dryDays": 9,
         "baselineAuc": null,
         "candidateAuc": null,
         "deltaAuc": null,
@@ -728,10 +728,10 @@
       "readyGroups": 0,
       "groups": {
         "composite-baseline.north.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -764,10 +764,10 @@
           "ready": false
         },
         "composite-baseline.central.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -800,10 +800,10 @@
           "ready": false
         },
         "composite-baseline.south.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -836,10 +836,10 @@
           "ready": false
         },
         "composite-historyEnhanced.north.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -872,10 +872,10 @@
           "ready": false
         },
         "composite-historyEnhanced.central.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -908,10 +908,10 @@
           "ready": false
         },
         "composite-historyEnhanced.south.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -944,10 +944,10 @@
           "ready": false
         },
         "composite-longRangeEnhanced.north.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -980,10 +980,10 @@
           "ready": false
         },
         "composite-longRangeEnhanced.central.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -1016,10 +1016,10 @@
           "ready": false
         },
         "composite-longRangeEnhanced.south.1-16": {
-          "forecastSamples": 2,
-          "uniqueValidDates": 2,
+          "forecastSamples": 3,
+          "uniqueValidDates": 3,
           "wetDates": 0,
-          "dryDates": 2,
+          "dryDates": 3,
           "required": {
             "uniqueValidDates": 30,
             "wetDates": 5,
@@ -1277,7 +1277,7 @@
     }
   },
   "seasonalArchive": {
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "snapshotCount": 1,
     "byRegion": {
       "north": {
@@ -1378,9 +1378,9 @@
       "byRegion": {
         "north": {
           "1-3": {
-            "samples": 2,
+            "samples": 3,
             "wetDays": 0,
-            "dryDays": 2,
+            "dryDays": 3,
             "ready": false
           },
           "4-7": {
@@ -1398,9 +1398,9 @@
         },
         "central": {
           "1-3": {
-            "samples": 2,
+            "samples": 3,
             "wetDays": 0,
-            "dryDays": 2,
+            "dryDays": 3,
             "ready": false
           },
           "4-7": {
@@ -1418,9 +1418,9 @@
         },
         "south": {
           "1-3": {
-            "samples": 2,
+            "samples": 3,
             "wetDays": 0,
-            "dryDays": 2,
+            "dryDays": 3,
             "ready": false
           },
           "4-7": {
@@ -1438,7 +1438,7 @@
         }
       },
       "ready": false,
-      "observedPairs": 6
+      "observedPairs": 9
     },
     "ec46": {
       "requiredPerRegion": 30,
