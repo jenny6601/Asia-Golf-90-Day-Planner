@@ -6,7 +6,7 @@ on:
       - asia-eight-country-shared-engine
     paths:
       - "scripts/compare_era5_ghcnd_daily.py"
-      - "scripts/download_ghcnd_pilot.py"
+      - "scripts/download_ghcnd_pilot.py"\n      - "scripts/compare_era5_ghcnd_station_sensitivity.py"\n      - "config/global/stage-4b-pilot-station-overrides.json"
       - "docs/STAGE-4B-ERA5-GAUGE-PILOT.md"
       - ".github/workflows/stage-4b-era5-ghcn-pilot.yml"
   workflow_dispatch:
@@ -46,7 +46,7 @@ jobs:
             --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
             --output reports/stage-4b-era5-ghcnd-pilot.json \
             --regions JP-OKI-MAIN-CENTRAL KR-CAP-01 KR-JJ-01 TH-BKK-01 SG-ISLAND-01 ID-BALI-01
-      - name: Upload diagnostic reports
+      - name: Compare alternative geographically matched stations\n        run: |\n          python scripts/compare_era5_ghcnd_station_sensitivity.py \\\n            --era5-dir public/data/long-range/analog-daily-history \\\n            --ghcnd-dir /tmp/ghcnd-dly \\\n            --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \\\n            --station-map config/global/stage-4b-pilot-station-overrides.json \\\n            --output reports/stage-4b-era5-ghcnd-alternative-stations.json\n      - name: Upload diagnostic reports
         uses: actions/upload-artifact@v4
         with:
           name: stage-4b-era5-ghcn-pilot
