@@ -17,7 +17,7 @@ START = date(1991, 1, 1)
 END = date(2020, 12, 31)
 TOTAL_DAYS = (END - START).days + 1
 ELEMENT_LABELS = {
-    "PRCP": ("降水量の合計", "降水量合計"),
+    "PRCP": ("降水量の日合計", "降水量の合計", "降水量合計"),
     "TMAX": ("日最高気温", "最高気温"),
     "TMIN": ("日最低気温", "最低気温"),
 }
@@ -36,7 +36,7 @@ def _find_header_rows(rows):
 def _element_columns(station_row, item_row, detail_row):
     found = {}
     for element, labels in ELEMENT_LABELS.items():
-        value_col = quality_col = homogeneous_col = None
+        value_col = quality_col = homogeneous_col = phenomenon_col = None
         for i, raw in enumerate(item_row):
             item = raw.strip()
             if not any(label in item for label in labels):
@@ -46,12 +46,14 @@ def _element_columns(station_row, item_row, detail_row):
                 quality_col = i
             elif detail == "均質番号":
                 homogeneous_col = i
+            elif detail == "現象なし情報":
+                phenomenon_col = i
             elif detail in ("", "データ"):
                 value_col = i
         if value_col is None or quality_col is None:
             raise ValueError(f"JMA CSV missing value/quality columns for {element}")
         found[element] = {"value": value_col, "quality": quality_col,
-                          "homogeneous": homogeneous_col}
+                          "homogeneous": homogeneous_col, "phenomenon": phenomenon_col}
     return found
 
 def parse_obsdl_csv(csv_text):
@@ -83,6 +85,9 @@ def parse_obsdl_csv(csv_text):
             homogeneous = ""
             if cols["homogeneous"] is not None and cols["homogeneous"] < len(row):
                 homogeneous = row[cols["homogeneous"]].strip()
+            phenomenon = ""
+            if cols["phenomenon"] is not None and cols["phenomenon"] < len(row):
+                phenomenon = row[cols["phenomenon"]].strip()
             if quality and quality not in QUALITY_CODES:
                 raise ValueError(f"Unknown JMA quality code {quality!r} for {element} on {key}")
             numeric = None
@@ -91,8 +96,10 @@ def parse_obsdl_csv(csv_text):
                     numeric = float(value)
                 except ValueError:
                     numeric = None
+            if element == "PRCP" and quality == "8" and (value == "-" or phenomenon == "1"):
+                numeric = 0.0
             values[element] = {"value": numeric, "quality": quality,
-                               "homogeneousNumber": homogeneous}
+                               "homogeneousNumber": homogeneous, "phenomenon": phenomenon}
         records[key] = values
     if not records:
         raise ValueError("No dated observations in 1991-2020 found in JMA CSV")
@@ -100,7 +107,8 @@ def parse_obsdl_csv(csv_text):
 
 def audit_station(station_id, parsed):
     counters = {e: Counter() for e in ELEMENT_LABELS}
-    annual = {e: defaultdict(Counter) for e in ELEMENT_LABELS}
+    strict_valid = {e: Counter() for e in ELEMENT_LABELS}
+    annual_strict_valid = {e: Counter() for e in ELEMENT_LABELS}
     homogeneity = {e: set() for e in ELEMENT_LABELS}
     for date_text, values in parsed["records"].items():
         year = int(date_text[:4])
@@ -108,21 +116,25 @@ def audit_station(station_id, parsed):
             q = item["quality"]
             if q:
                 counters[element][q] += 1
-                annual[element][year][q] += 1
+            # A quality flag alone does not make an empty/unparseable value valid.
+            if q == "8" and item["value"] is not None:
+                strict_valid[element][year] += 1
+                annual_strict_valid[element][year] += 1
             if item["homogeneousNumber"]:
                 homogeneity[element].add(item["homogeneousNumber"])
     elements = {}
     for element in ELEMENT_LABELS:
-        strict_days = counters[element]["8"]
+        strict_days = sum(strict_valid[element].values())
         quasi_days = counters[element]["5"]
         insufficient_days = counters[element]["4"]
         suspicious_days = counters[element]["2"]
         missing_days = counters[element]["1"]
         non_observation_days = counters[element]["0"]
-        years80 = sum(
-            annual[element][year]["8"] >= 292
-            for year in range(1991, 2021)
-        )
+        years80 = 0
+        for year in range(1991, 2021):
+            days_in_year = (date(year + 1, 1, 1) - date(year, 1, 1)).days if year < 2020 else (END - date(year, 1, 1)).days + 1
+            if annual_strict_valid[element][year] / days_in_year >= 0.80:
+                years80 += 1
         elements[element] = {
             "strictValidDaysQuality8": strict_days,
             "strictCoveragePct": round(strict_days / TOTAL_DAYS * 100, 2),
