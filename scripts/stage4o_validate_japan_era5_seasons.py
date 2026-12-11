@@ -229,3 +229,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Stage 4-O workflow activation marker: seasonal validation remains development-only.
