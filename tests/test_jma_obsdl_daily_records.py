@@ -31,6 +31,31 @@ class JmaObsdlAuditTests(unittest.TestCase):
         self.assertEqual(prcp["notObservedDaysQuality0"], 1)
         self.assertFalse(result["stationApproved"])
 
+    def test_daily_rainfall_alias_and_dash_no_rain_are_parsed(self):
+        text = """download
+,,那覇,那覇,那覇,那覇,那覇,那覇,那覇
+年月日,曜日,降水量の日合計(mm),降水量の日合計(mm),降水量の日合計(mm),日最高気温(℃),日最高気温(℃),日最低気温(℃),日最低気温(℃)
+,,,現象なし情報,品質情報,均質番号,品質情報,品質情報
+1991/1/1,火,-,1,1,8,20,8,21
+"""
+        parsed = parse_obsdl_csv(text)
+        self.assertEqual(parsed["records"]["1991-01-01"]["PRCP"]["value"], 0.0)
+
+    def test_quality_eight_with_missing_numeric_value_is_not_strict_valid(self):
+        text = CSV.replace("1991/1/1,火,0,8,1,2.1,8,1,-3.2,8,1",
+                           "1991/1/1,火,,8,1,2.1,8,1,-3.2,8,1")
+        parsed = parse_obsdl_csv(text)
+        result = audit_station("47412", parsed)
+        self.assertEqual(result["elements"]["PRCP"]["strictValidDaysQuality8"], 0)
+        self.assertEqual(result["elements"]["PRCP"]["strictCoveragePct"], 0.0)
+
+    def test_annual_coverage_uses_exact_calendar_year_denominator(self):
+        text = CSV.replace("1991/1/1,火,0,8,1,2.1,8,1,-3.2,8,1",
+                           "1991/1/1,火,0,8,1,2.1,8,1,-3.2,8,1")
+        parsed = parse_obsdl_csv(text)
+        result = audit_station("47412", parsed)
+        self.assertEqual(result["elements"]["PRCP"]["yearsAtLeast80PctStrict"], 0)
+
     def test_rejects_multiple_stations_per_file(self):
         text = CSV.replace("札幌,札幌,札幌,札幌,札幌,札幌", "札幌,札幌,札幌,札幌,札幌,旭川")
         with self.assertRaisesRegex(ValueError, "exactly one station"):
