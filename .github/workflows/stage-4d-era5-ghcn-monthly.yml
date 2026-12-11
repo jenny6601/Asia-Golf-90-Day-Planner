@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run Stage 4-D unit tests
-        run: python -m unittest tests/test_audit_era5_ghcnd_monthly.py -v
+        run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_audit_era5_ghcnd_monthly.py' -v
       - name: Download NOAA GHCN-Daily baseline and alternate stations
         run: |
           python scripts/download_ghcnd_pilot.py \
