@@ -583,7 +583,10 @@
         "longitude": 124
       },
       "expectedGridDistanceKm": 10.921,
-      "timezone": "Asia/Tokyo"
+      "timezone": "Asia/Tokyo",
+      "forecastExcluded": true,
+      "exclusionReason": "Explicit scope exclusion: Yaeyama/Kohama Island is excluded from Okinawa forecast regions, climate calculations and recommendations.",
+      "weatherIngestionEnabled": false
     },
     {
       "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
@@ -601,5 +604,10 @@
       "expectedGridDistanceKm": 8.575,
       "timezone": "Asia/Tokyo"
     }
-  ]
+  ],
+  "activeSubregionCount": 36,
+  "excludedSubregionIds": [
+    "JP-OKI-YAEYAMA"
+  ],
+  "scopeNote": "37 Japan subregions are registered; 36 are active for climate/ERA5 workflow. JP-OKI-YAEYAMA remains registered for traceability but excluded from downloads and forecast calculations."
 }
