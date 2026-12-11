@@ -35,7 +35,7 @@ def main() -> None:
     parser.add_argument("--quality-file", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--regions", nargs="+", required=True)
-    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, required=True)\n    parser.add_argument("--station-map", type=Path)
     args = parser.parse_args()
     quality = json.loads(args.quality_file.read_text(encoding="utf-8"))
     region_map = {row["subregionId"]: row for row in quality.get("regions", [])}
