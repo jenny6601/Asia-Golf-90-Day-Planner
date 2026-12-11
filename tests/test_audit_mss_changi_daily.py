@@ -33,9 +33,9 @@ class Stage4GTests(unittest.TestCase):
 
     def test_ghcn_same_station_parser(self):
         # One PRCP day: 12.3 mm, unflagged.
-        line="SNM00048698"+"199101"+"PRCP"+"01230"+ "  "+"   "
+        line="SNM00048698"+"199101"+"PRCP"+"00123"+ "  "+"   "
         values=parse_ghcn_dly(line)
-        self.assertEqual(values["1991-01-01"],123.0) # GHCN units: tenths of mm
+        self.assertEqual(values["1991-01-01"],12.3) # GHCN units: tenths of mm
 
 if __name__=="__main__":
     unittest.main()
