@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Official national gauge-source feasibility register for independent validation of the 79-region ERA5 daily precipitation archive. Research only; no automated collection or forecast ingestion.",
+  "periodTarget": "1991-2020",
+  "parameterPriority": [
+    "daily precipitation",
+    "station coordinates and elevation",
+    "station history and relocation",
+    "daily accumulation cutoff and timezone",
+    "quality flags and missing-value definitions"
+  ],
+  "countries": [
+    {
+      "countryCode": "JP",
+      "countryName": "Japan",
+      "agency": "Japan Meteorological Agency (JMA)",
+      "status": "public_download_interface",
+      "priority": "high",
+      "sources": [
+        {
+          "name": "Past Weather Data Download",
+          "url": "https://www.data.jma.go.jp/risk/obsdl/",
+          "type": "official historical daily/hourly CSV download",
+          "period": "historical station records; station and element availability varies",
+          "notes": "JMA offers station/element/period selection and CSV download. Review station-history/inhomogeneity flags and daily aggregation definitions. Avoid high-frequency automated scraping."
+        },
+        {
+          "name": "Past Weather Data Search",
+          "url": "https://www.data.jma.go.jp/stats/etrn/",
+          "type": "official station historical data viewer",
+          "notes": "Useful for station-level cross-checks and confirming daily precipitation series."
+        }
+      ]
+    },
+    {
+      "countryCode": "KR",
+      "countryName": "South Korea",
+      "agency": "Korea Meteorological Administration (KMA)",
+      "status": "official_api_key_required",
+      "priority": "high",
+      "sources": [
+        {
+          "name": "ASOS Open MET Data Portal",
+          "url": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36",
+          "type": "official portal and API",
+          "period": "1904-present, station/element dependent",
+          "notes": "ASOS daily observations available; portal documents 105 stations and up to 10 years per daily query, with longer periods through file-set retrieval. API credentials required. Confirm daily precipitation field and KST day definition."
+        },
+        {
+          "name": "KMA API Hub",
+          "url": "https://apihub.kma.go.kr/apiList.do?apiSeq=2",
+          "type": "official API documentation",
+          "notes": "Surface ASOS observations include precipitation and daily/monthly/annual products."
+        }
+      ]
+    },
+    {
+      "countryCode": "CN",
+      "countryName": "China",
+      "agency": "China Meteorological Administration / China Meteorological Data Service Centre",
+      "status": "controlled_access_or_agreement",
+      "priority": "medium",
+      "sources": [
+        {
+          "name": "China Meteorological Data Service Centre",
+          "url": "https://data.cma.cn/en/",
+          "type": "official data service",
+          "notes": "Original national daily station precipitation data are not generally public-downloadable; acquisition may require agreement or authorized access. Do not redistribute or ingest until license and sharing terms are confirmed."
+        }
+      ]
+    },
+    {
+      "countryCode": "VN",
+      "countryName": "Vietnam",
+      "agency": "Vietnam Meteorological and Hydrological Administration / Center for Hydrometeorological Information and Data",
+      "status": "formal_request_fee_based",
+      "priority": "medium",
+      "sources": [
+        {
+          "name": "VNMHA official data access response",
+          "url": "https://vnmha.mae.gov.vn/chi-tiet-hoi-dap-12.htm",
+          "type": "official data request",
+          "period": "station records generally from 1977-present; daily and subdaily frequencies may be supplied",
+          "notes": "Official response says station data and requested formats are available on request and subject to fees under Vietnamese law. Obtain station list, daily cutoff, quality flags and written use terms."
+        }
+      ]
+    },
+    {
+      "countryCode": "TH",
+      "countryName": "Thailand",
+      "agency": "Thai Meteorological Department (TMD)",
+      "status": "paid_historical_data",
+      "priority": "high",
+      "sources": [
+        {
+          "name": "TMD meteorological data and statistics service",
+          "url": "https://www.tmd.go.th/service/tmdData",
+          "type": "official data service",
+          "notes": "TMD says historical climate statistics are fee-based. Daily data are priced per station, element and year; request pricing and availability before acquisition. Approximately 1,200 stations are maintained, with 127 synoptic stations."
+        }
+      ]
+    },
+    {
+      "countryCode": "MY",
+      "countryName": "Malaysia",
+      "agency": "MET Malaysia / Department of Irrigation and Drainage (DID/JPS)",
+      "status": "formal_request_fee_based",
+      "priority": "medium",
+      "sources": [
+        {
+          "name": "MET Malaysia myMETdata",
+          "url": "https://mymetdata.met.gov.my/shop/category/met-data/1?sub-category%5B%5D=rainfall",
+          "type": "official meteorological data request",
+          "notes": "Daily rainfall product specifies 08:00-08:00 Malaysian Standard Time (MST); product price listed RM20. This is valuable because the daily accumulation window is explicit."
+        },
+        {
+          "name": "DID National Hydrological Network",
+          "url": "https://hydroportal.water.gov.my/Data/List",
+          "type": "official hydrological station network",
+          "notes": "DID describes a long-running national hydrological network with rainfall stations and data-year coverage. Access may require an application; fees and research exemptions apply."
+        },
+        {
+          "name": "DID hydrological data application",
+          "url": "https://www.water.gov.my/index.php/pages/view/857",
+          "type": "official application and fee information",
+          "notes": "Historical rainfall records can be requested using station inventory and application forms; charges depend on use and duration."
+        }
+      ]
+    },
+    {
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "agency": "Meteorological Service Singapore / National Environment Agency (NEA)",
+      "status": "public_monthly_download",
+      "priority": "high",
+      "sources": [
+        {
+          "name": "Historical Daily Records",
+          "url": "https://www.weather.gov.sg/climate-historical-daily",
+          "type": "official monthly historical daily records",
+          "period": "station-specific; availability varies",
+          "notes": "Records are updated by the 10th of each month. Station availability and record duration vary. Manual observations were gradually replaced by automated instruments from 2009; review station metadata and continuity."
+        }
+      ]
+    },
+    {
+      "countryCode": "ID",
+      "countryName": "Indonesia",
+      "agency": "Meteorology, Climatology, and Geophysics Agency (BMKG)",
+      "status": "restricted_historical_access",
+      "priority": "high",
+      "sources": [
+        {
+          "name": "BMKG Data Online FAQ",
+          "url": "https://dataonline.bmkg.go.id/faq",
+          "type": "official station data request portal",
+          "notes": "The online climate-data service limits access to the most recent two years, requires login and imposes download quotas. Older historical data require formal contact/request; Open Data public catalogue is primarily forecast and earthquake data, not a 30-year station archive."
+        },
+        {
+          "name": "BMKG Open Data",
+          "url": "https://data.bmkg.go.id/tentang/",
+          "type": "official open data portal",
+          "notes": "Published open-data categories currently include forecasts, earthquake information and warnings; not a substitute for historical daily station gauge records."
+        }
+      ]
+    }
+  ],
+  "guardrails": [
+    "No scraping of authenticated portals or bypassing access controls.",
+    "No paid data purchase or formal request submitted without user approval.",
+    "Do not store or redistribute national station records unless license permits.",
+    "Record station ID, coordinates, elevation, operational dates, relocation history, PRCP completeness, QC flags, units, accumulation cutoff and timezone.",
+    "Use same-station overlap and station-day metadata before comparing to ERA5; never equate a calendar date with a verified common 24-hour accumulation window.",
+    "No station approval, forecast bias correction or engine integration in this stage."
+  ]
+}
