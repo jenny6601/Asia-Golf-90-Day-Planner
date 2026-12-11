@@ -1,0 +1,48 @@
+name: Scheduled multi-source forecast refresh
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-multisource-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh Visual Crossing and Foreca snapshots
+        env:
+          VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
+          FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
+          COURSE_ID: all
+        run: node scripts/refresh-multisource-course-forecast.mjs
+
+      - name: Commit refreshed snapshots to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh multi-source course weather forecast"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          fi
