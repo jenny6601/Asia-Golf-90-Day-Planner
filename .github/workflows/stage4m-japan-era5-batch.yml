@@ -11,7 +11,7 @@ on:
       batch_index:
         description: "Batch number (1-4; 10 regions per batch)"
         required: true
-        default: "1"
+        default: "2"
         type: string
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 30
     env:
       BATCH_SIZE: "10"
-      BATCH_INDEX: ${{ github.event.inputs.batch_index || '1' }}
+      BATCH_INDEX: ${{ github.event.inputs.batch_index || '2' }}
     steps:
       - name: Checkout development branch only
         uses: actions/checkout@v4
