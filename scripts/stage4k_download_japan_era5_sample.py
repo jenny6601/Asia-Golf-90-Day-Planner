@@ -108,8 +108,24 @@ def validate(region, data):
         for axis, value in (("latitude", lat), ("longitude", lon)):
             if abs(value * 4 - round(value * 4)) > 1e-5:
                 errors.append(f"returned {axis} {value} is not on a 0.25-degree ERA5 grid")
-    if len(daily.get("precipitation_sum") or []) != len(expected):
+    daily_rain = daily.get("precipitation_sum") or []
+    if len(daily_rain) != len(expected):
         errors.append("daily precipitation accumulation array incomplete")
+    hourly_rain_by_day = {d: 0.0 for d in expected}
+    for stamp, value in zip(times, rain):
+        day = stamp[:10]
+        if day in hourly_rain_by_day and value is not None:
+            hourly_rain_by_day[day] += value
+    accumulation_differences = {}
+    if len(daily_rain) == len(expected):
+        for day, daily_value in zip(expected, daily_rain):
+            if daily_value is None:
+                errors.append(f"daily precipitation sum missing for {day}")
+            else:
+                delta = round(hourly_rain_by_day[day] - daily_value, 3)
+                accumulation_differences[day] = delta
+                if abs(delta) > 0.1:
+                    errors.append(f"hourly-to-daily precipitation accumulation mismatch on {day}: {delta} mm")
     if len(daily.get("temperature_2m_max") or []) != len(expected) or len(daily.get("temperature_2m_min") or []) != len(expected):
         errors.append("daily temperature extrema arrays incomplete")
     return {
@@ -117,7 +133,7 @@ def validate(region, data):
         "label": region["label"],
         "requestedPoint": {"latitude": region["latitude"], "longitude": region["longitude"]},
         "returnedGridPoint": {"latitude": lat, "longitude": lon},
-        "model": data.get("generationtime_ms") is not None and "ERA5" or "unknown",
+        "modelRequested": "era5",
         "timezone": data.get("timezone"),
         "utcOffsetSeconds": data.get("utc_offset_seconds"),
         "hourlyTimestampCount": len(times),
@@ -126,6 +142,8 @@ def validate(region, data):
         "hourlyPrecipitationUnit": data.get("hourly_units", {}).get("precipitation"),
         "precipitationSemantics": "hourly precipitation is the preceding-hour sum; daily precipitation_sum is the API daily aggregation",
         "dailyDates": daily_times,
+        "hourlyPrecipitationSumByJSTDate": hourly_rain_by_day,
+        "hourlyVsDailyPrecipitationDifferenceMm": accumulation_differences,
         "errors": errors,
         "passed": not errors,
     }
