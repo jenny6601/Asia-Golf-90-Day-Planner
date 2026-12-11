@@ -8,11 +8,14 @@ from __future__ import annotations
 import argparse, calendar, json, math, re, time
 from datetime import date
 from pathlib import Path
-from urllib.request import Request, urlopen\nfrom urllib.parse import urlencode
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
 
 BASE = "https://www.weather.gov.sg/files/dailydata/DAILYDATA_S24_{year}{month:02d}.pdf"
 REFERER = "https://www.weather.gov.sg/climate-historical-daily/"
-GHCN_ID = "SNM00048698"\nNEA_DATASET_ID = "d_03bb2eb67ad645d0188342fa74ad7066"\nNEA_API = "https://data.gov.sg/api/action/datastore_search"
+GHCN_ID = "SNM00048698"
+NEA_DATASET_ID = "d_03bb2eb67ad645d0188342fa74ad7066"
+NEA_API = "https://data.gov.sg/api/action/datastore_search"
 
 def month_sequence(start_year=1991, end_year=2020):
     return [(y, m) for y in range(start_year, end_year + 1) for m in range(1, 13)]
@@ -67,7 +70,8 @@ def parse_pdf(data, year, month):
         raise RuntimeError("pdfplumber is required to parse official MSS PDFs") from exc
     import io
     with pdfplumber.open(io.BytesIO(data)) as pdf:
-        text = "\n".join(page.extract_text() or "" for page in pdf.pages)
+        text = "
+".join(page.extract_text() or "" for page in pdf.pages)
         if "Changi" not in text:
             raise ValueError(f"Station identity not Changi for {year}-{month:02d}")
         rows = []
@@ -207,13 +211,16 @@ def main():
     era_payload=json.loads(a.era5_file.read_text(encoding="utf-8"))
     era={d: float(v) for d,v in zip(era_payload["daily"]["time"], era_payload["daily"]["precipitationMm"]) if v is not None}
     # Same-date comparison window only. Daily accumulation cutoff is not yet harmonized.
-    common=sorted(set(archive)&set(ghcn)&set(era))\n    fourway_common=sorted(set(archive)&set(ghcn)&set(nea)&set(era))\n    same_period=sorted(d for d in fourway_common if "2009-01-01" <= d <= "2017-11-30")
+    common=sorted(set(archive)&set(ghcn)&set(era))
+    fourway_common=sorted(set(archive)&set(ghcn)&set(nea)&set(era))
+    same_period=sorted(d for d in fourway_common if "2009-01-01" <= d <= "2017-11-30")
     result={
         "schemaVersion":1, "status":"diagnostic-only" if not failures else "partial-acquisition-diagnostic-only",
         "source":{"agency":"Meteorological Service Singapore","station":"Changi","stationCode":"S24",
                   "stationId":GHCN_ID,"officialPortal":REFERER,"officialRecordPeriod":"Jan 1981-current",
                   "requestedPeriod":f"{a.start_year}-01 through {a.end_year}-12"},
-        "neaAdmiraltyAcquisition":nea_meta,\n        "acquisition":{"monthsRequested":len(month_sequence(a.start_year,a.end_year)),
+        "neaAdmiraltyAcquisition":nea_meta,
+        "acquisition":{"monthsRequested":len(month_sequence(a.start_year,a.end_year)),
                        "monthsParsed":sum(x["status"]=="parsed" for x in manifest),
                        "failedMonths":failures,"dailyRows":len(archive),
                        "firstDate":min(archive) if archive else None,"lastDate":max(archive) if archive else None},
@@ -237,7 +244,8 @@ def main():
         "monthlyManifest":manifest
     }
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"
+",encoding="utf-8")
     print(json.dumps({"status":result["status"],"monthsParsed":result["acquisition"]["monthsParsed"],
                       "failedMonths":len(failures),"dailyRows":len(archive),
                       "threeWayCommonDays":len(common)},ensure_ascii=False))
