@@ -24,7 +24,7 @@ def parse_prcp(path: Path, station_id: str) -> tuple[dict[str, float], dict]:
             year, month = int(line[11:15]), int(line[15:17])
         except ValueError:
             continue
-        payload = line[21:]
+        if year < 1991 or year > 2020:\n            continue\n        payload = line[21:]
         for day in range(1, min(31, len(payload) // 8) + 1):
             cell = payload[(day - 1) * 8: day * 8]
             if len(cell) != 8:
