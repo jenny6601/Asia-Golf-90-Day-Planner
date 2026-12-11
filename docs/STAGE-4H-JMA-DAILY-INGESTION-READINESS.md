@@ -22,9 +22,11 @@ The existing JMA inventory contains:
 
 Station-history metadata coverage is not a substitute for actual daily observation completeness. Every station remains pending until its ObsDL daily CSV has been audited.
 
-## Initial Okinawa pilot export batch
+## Japan-wide audit scope (Okinawa included)
 
-Okinawa remains a separate validation geography. Start with these six priority stations:
+Okinawa does **not** run as a separate validation pipeline or independent operating mode. It remains part of the Japan JMA workflow, using the same CSV schema, quality rules, 1991–2020 baseline, ERA5 comparison method and station-approval gates as every other Japanese subregion. Its subregion identifiers remain available only to preserve geographic coverage and regional representativeness.
+
+The existing Japan-wide priority queue already includes Okinawa stations. Include these six high-priority candidates in the same first Japan-wide export batch:
 
 | JMA station ID | Official name | Intended coverage |
 |---|---|---|
@@ -35,7 +37,7 @@ Okinawa remains a separate validation geography. Start with these six priority s
 | 91197 | 那覇 (Naha) | Okinawa main island north / central / south |
 | 94081 | 石垣島 (Ishigakijima) | Yaeyama |
 
-These are first-batch candidates, not approved reference stations. The full Japan priority queue remains 103 stations across 37 subregions.
+These are first-batch candidates, not approved reference stations. They are not a separate Okinawa batch or workflow. The full Japan priority queue remains 103 stations across 37 subregions; audit and rank all stations under one shared Japan process.
 
 ## Official JMA export contract
 
@@ -88,13 +90,13 @@ The JMA CSV ingestion test workflow passed at run #48721878555.
 
 ## Next required input and acceptance gates
 
-The next operation is to import the six Okinawa station CSV exports above and run:
+The next operation is to import the first Japan-wide batch of station CSV exports (including the six Okinawa candidates above) and run:
 1. Daily record count and duplicate-date audit.
 2. PRCP/TMAX/TMIN strict quality-8 coverage for the complete 10,958-day period.
 3. Per-year coverage and missing-value distribution.
 4. Homogeneity-number changes and station-history/relocation cross-check.
 5. Comparison against ERA5 daily values only after station-day quality checks.
-6. Regional representativeness review before any station approval.
+6. Regional representativeness review across all Japan subregions, including Okinawa, before any station approval.
 
 A station must not be approved solely because its metadata claims full-period coverage. No bias correction or forecast-engine ingestion is enabled by this stage.
 
