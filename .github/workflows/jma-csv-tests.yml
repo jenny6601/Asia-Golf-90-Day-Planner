@@ -6,8 +6,10 @@ on:
       - asia-eight-country-shared-engine
     paths:
       - "scripts/normalize_jma_obsdl_csv.py"
+      - "scripts/audit_jma_obsdl_daily_records.py"
       - "scripts/compare_jma_station_daily.py"
       - "tests/test_normalize_jma_obsdl_csv.py"
+      - "tests/test_jma_obsdl_daily_records.py"
       - "tests/test_compare_jma_station_daily.py"
       - ".github/workflows/jma-csv-tests.yml"
   workflow_dispatch:
@@ -28,4 +30,5 @@ jobs:
       - name: Run JMA CSV and cross-check unit tests
         run: |
           python -m unittest tests/test_normalize_jma_obsdl_csv.py
+          python -m unittest tests/test_jma_obsdl_daily_records.py
           python -m unittest tests/test_compare_jma_station_daily.py
