@@ -6,9 +6,9 @@
 
 Development branch: `asia-eight-country-shared-engine`
 
-Latest test run: [JMA CSV Normalizer Tests #48721878555](https://github.com/jenny6601/Asia-Golf-90-Day-Planner/actions/runs/48721878555) — **success**.
+Latest test run: [JMA CSV Normalizer Tests #48722305337](https://github.com/jenny6601/Asia-Golf-90-Day-Planner/actions/runs/48722305337) — **success**.
 
-No official daily observation files have been imported in this stage. This is a parser and validation-readiness milestone, not a completed station-data validation.
+No official daily observation files have been imported in this stage. This is a parser and audit-readiness milestone, not a completed station-data validation.
 
 ## Existing station inventory
 
@@ -77,7 +77,7 @@ Rainfall display semantics must not be flattened:
 - AMeDAS expresses no precipitation as 0 mm.
 - The normalizer converts a JMA dash or explicit no-phenomenon flag to 0 only when the associated quality code is 8. Missing values remain missing.
 
-## Parser hardening completed
+## Parser and audit hardening completed
 
 The development branch now:
 1. Normalizes whitespace in Japanese CSV header labels correctly.
@@ -85,8 +85,12 @@ The development branch now:
 3. Writes normalized JSON with a real newline terminator.
 4. Converts JMA dash/no-phenomenon rainfall to zero only with normal quality metadata.
 5. Includes regression tests for the label variant, whitespace handling and dash semantics.
+6. Daily audit recognizes the `降水量の日合計` label and the precipitation phenomenon-no-occurrence metadata column.
+7. Strict coverage requires both quality code 8 and a valid numeric observation. A quality code 8 paired with a blank/unparseable value is not counted as a valid day.
+8. Annual 80% coverage uses the exact number of calendar days in each year, including leap years.
+9. JMA precipitation `-` or no-phenomenon code is normalized to 0 only with normal quality code 8.
 
-The JMA CSV ingestion test workflow passed at run #48721878555.
+The JMA CSV ingestion and daily-audit regression workflow passed at run #48722305337.
 
 ## Next required input and acceptance gates
 
@@ -95,7 +99,7 @@ The next operation is to import the first Japan-wide batch of station CSV export
 2. PRCP/TMAX/TMIN strict quality-8 coverage for the complete 10,958-day period.
 3. Per-year coverage and missing-value distribution.
 4. Homogeneity-number changes and station-history/relocation cross-check.
-5. Comparison against ERA5 daily values only after station-day quality checks.
+5. Comparison against ERA5 daily values only after station-day quality checks. The current legacy comparison script/config still points to ERA5-Land and is explicitly blocked; do not run it or use its output. A separate ERA5 (not ERA5-Land) daily adapter/mapping must be completed first.
 6. Regional representativeness review across all Japan subregions, including Okinawa, before any station approval.
 
 A station must not be approved solely because its metadata claims full-period coverage. No bias correction or forecast-engine ingestion is enabled by this stage.
@@ -103,6 +107,6 @@ A station must not be approved solely because its metadata claims full-period co
 ## Guardrails
 
 - No scraping or repeated automated requests to ObsDL.
-- No use of ERA5-Land or SEAS5.
+- No use of ERA5-Land or SEAS5. Existing legacy ERA5-Land comparison files are not valid inputs for this stage.
 - No production UI changes, deployment, or merge to `main`.
 - No station approval or rainfall bias correction before the complete audit.
