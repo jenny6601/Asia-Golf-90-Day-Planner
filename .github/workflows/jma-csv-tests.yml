@@ -9,10 +9,12 @@ on:
       - "scripts/audit_jma_obsdl_daily_records.py"
       - "scripts/compare_jma_station_daily.py"
       - "scripts/compare_era5_jma_daily.py"
+      - "scripts/aggregate_era5_hourly_jst.py"
       - "tests/test_normalize_jma_obsdl_csv.py"
       - "tests/test_jma_obsdl_daily_records.py"
       - "tests/test_compare_jma_station_daily.py"
       - "tests/test_compare_era5_jma_daily.py"
+      - "tests/test_aggregate_era5_hourly_jst.py"
       - ".github/workflows/jma-csv-tests.yml"
   workflow_dispatch:
 
@@ -35,3 +37,4 @@ jobs:
           python -m unittest tests/test_jma_obsdl_daily_records.py
           python -m unittest tests/test_compare_jma_station_daily.py
           python -m unittest tests/test_compare_era5_jma_daily.py
+          python -m unittest tests/test_aggregate_era5_hourly_jst.py
