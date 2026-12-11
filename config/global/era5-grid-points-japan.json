@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "status": "expected-grid-mapping-not-yet-verified-against-returned-era5-files",
+  "sourceId": "ERA5_HOURLY_SINGLE_LEVELS",
+  "dataset": "reanalysis-era5-single-levels",
+  "gridResolutionDegrees": 0.25,
+  "longitudeConvention": "-180_to_180",
+  "selectionMethod": "Round representative latitude and longitude independently to nearest 0.25 degree for request planning only. Actual returned grid coordinates must be read from downloaded files and checked.",
+  "caveat": "Expected points are planning coordinates, not evidence of downloaded data or exact returned grid. This is a Japan-wide mapping across all 37 subregions; Okinawa remains within the same Japan workflow.",
+  "subregionCount": 37,
+  "points": [
+    {
+      "subregionId": "JP-HKD-SAPPORO",
+      "subregion": "北海道・札幌市球場群",
+      "representativeCourseId": "jp-sapporo-teine",
+      "representativeCourseName": "Sapporo Teine Golf Club",
+      "representativePoint": {
+        "latitude": 43.1039996,
+        "longitude": 141.2091466
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 43,
+        "longitude": 141.25
+      },
+      "expectedGridDistanceKm": 12.031,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-HKD-NISEKO",
+      "subregion": "北海道・二世谷／留壽都度假球場群",
+      "representativeCourseId": "jp-niseko-village-golf",
+      "representativeCourseName": "Niseko Village Golf Course",
+      "representativePoint": {
+        "latitude": 42.847109,
+        "longitude": 140.685607
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 42.75,
+        "longitude": 140.75
+      },
+      "expectedGridDistanceKm": 12.008,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-HKD-HAKODATE",
+      "subregion": "北海道・函館／大沼球場群",
+      "representativeCourseId": "jp-hokkaido-country",
+      "representativeCourseName": "Hokkaido Country Club",
+      "representativePoint": {
+        "latitude": 41.9892895,
+        "longitude": 140.6549955
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 42,
+        "longitude": 140.75
+      },
+      "expectedGridDistanceKm": 7.941,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-THK-AOMORI-AKITA",
+      "subregion": "東北・青森球場群",
+      "representativeCourseId": "jp-aomori-cc",
+      "representativeCourseName": "Aomori Country Club",
+      "representativePoint": {
+        "latitude": 40.73722,
+        "longitude": 140.74876
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 40.75,
+        "longitude": 140.75
+      },
+      "expectedGridDistanceKm": 1.425,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-THK-IWATE-APPI",
+      "subregion": "東北・岩手／安比高原球場群",
+      "representativeCourseId": "jp-appi-kogen",
+      "representativeCourseName": "Appi Kogen Golf Club",
+      "representativePoint": {
+        "latitude": 40.01249,
+        "longitude": 141.00652
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 40,
+        "longitude": 141
+      },
+      "expectedGridDistanceKm": 1.496,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-THK-MIYAGI-SENDAI",
+      "subregion": "東北・仙台／宮城球場群",
+      "representativeCourseId": "jp-rifu",
+      "representativeCourseName": "Rifu Golf Club",
+      "representativePoint": {
+        "latitude": 38.35994,
+        "longitude": 140.981828
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 38.25,
+        "longitude": 141
+      },
+      "expectedGridDistanceKm": 12.327,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-THK-FUKUSHIMA-YAMAGATA",
+      "subregion": "東北・福島／山形球場群",
+      "representativeCourseId": "jp-adatara",
+      "representativeCourseName": "Adatara Country Club",
+      "representativePoint": {
+        "latitude": 37.57389,
+        "longitude": 140.362964
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 37.5,
+        "longitude": 140.25
+      },
+      "expectedGridDistanceKm": 12.912,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNT-TOKYO-KANAGAWA",
+      "subregion": "關東・東京／神奈川球場群",
+      "representativeCourseId": "jp-hachioji-cc",
+      "representativeCourseName": "Hachioji Country Club",
+      "representativePoint": {
+        "latitude": 35.695169,
+        "longitude": 139.279074
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35.75,
+        "longitude": 139.25
+      },
+      "expectedGridDistanceKm": 6.638,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNT-CHIBA-NARITA",
+      "subregion": "關東・千葉／成田／市原球場群",
+      "representativeCourseId": "jp-narita-hills",
+      "representativeCourseName": "Narita Hills Country Club",
+      "representativePoint": {
+        "latitude": 35.83503,
+        "longitude": 140.27659
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35.75,
+        "longitude": 140.25
+      },
+      "expectedGridDistanceKm": 9.754,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNT-IBARAKI-TSUKUBA",
+      "subregion": "關東・茨城／筑波球場群",
+      "representativeCourseId": "jp-31-country",
+      "representativeCourseName": "31 Country Club",
+      "representativePoint": {
+        "latitude": 36.07964324951172,
+        "longitude": 139.82562255859375
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 36,
+        "longitude": 139.75
+      },
+      "expectedGridDistanceKm": 11.165,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNT-TOCHIGI-NASU",
+      "subregion": "關東・栃木／那須球場群",
+      "representativeCourseId": "jp-seven-hundred",
+      "representativeCourseName": "Seven Hundred Club",
+      "representativePoint": {
+        "latitude": 36.709629,
+        "longitude": 140.004827
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 36.75,
+        "longitude": 140
+      },
+      "expectedGridDistanceKm": 4.51,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNT-GUNMA-SAITAMA",
+      "subregion": "關東・群馬／埼玉球場群",
+      "representativeCourseId": "jp-iruma-country",
+      "representativeCourseName": "Iruma Country Club",
+      "representativePoint": {
+        "latitude": 35.969597,
+        "longitude": 139.315163
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 36,
+        "longitude": 139.25
+      },
+      "expectedGridDistanceKm": 6.768,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHB-SHIZUOKA-FUJI-IZU",
+      "subregion": "中部・富士／御殿場／靜岡東部球場群",
+      "representativeCourseId": "jp-dai-atami-kokusai",
+      "representativeCourseName": "Dai-Atami Kokusai Golf Club",
+      "representativePoint": {
+        "latitude": 35.016667,
+        "longitude": 139.033333
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35,
+        "longitude": 139
+      },
+      "expectedGridDistanceKm": 3.557,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHB-FUJI-YAMANASHI",
+      "subregion": "中部・山梨／河口湖球場群",
+      "representativeCourseId": "jp-kawaguchiko",
+      "representativeCourseName": "Kawaguchiko Country Club",
+      "representativePoint": {
+        "latitude": 35.4682136,
+        "longitude": 138.7517012
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35.5,
+        "longitude": 138.75
+      },
+      "expectedGridDistanceKm": 3.538,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHB-NAGANO-KARUIZAWA",
+      "subregion": "中部・長野／輕井澤球場群",
+      "representativeCourseId": "jp-eau-sol-vert-karuizawa",
+      "representativeCourseName": "Eau Sol Vert Karuizawa Club",
+      "representativePoint": {
+        "latitude": 36.296969,
+        "longitude": 138.584117
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 36.25,
+        "longitude": 138.5
+      },
+      "expectedGridDistanceKm": 9.173,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHB-NAGOYA-GIFU",
+      "subregion": "中部・名古屋／岐阜球場群",
+      "representativeCourseId": "jp-adonis",
+      "representativeCourseName": "Adonis Golf Club",
+      "representativePoint": {
+        "latitude": 35.31468298028144,
+        "longitude": 137.45991731575117
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35.25,
+        "longitude": 137.5
+      },
+      "expectedGridDistanceKm": 8.06,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHB-MIE-ISE",
+      "subregion": "中部・三重／伊勢志摩球場群",
+      "representativeCourseId": "jp-tsu",
+      "representativeCourseName": "Tsu Country Club",
+      "representativePoint": {
+        "latitude": 34.72587,
+        "longitude": 136.42721
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 34.75,
+        "longitude": 136.5
+      },
+      "expectedGridDistanceKm": 7.172,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHB-HOKURIKU",
+      "subregion": "中部・北陸／石川／富山／福井球場群",
+      "representativeCourseId": "jp-tokinodai",
+      "representativeCourseName": "Tokinodai Country Club",
+      "representativePoint": {
+        "latitude": 36.91549,
+        "longitude": 136.775147
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 37,
+        "longitude": 136.75
+      },
+      "expectedGridDistanceKm": 9.659,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNS-OSAKA-HYOGO",
+      "subregion": "關西・大阪／神戶／兵庫球場群",
+      "representativeCourseId": "jp-arima-royal",
+      "representativeCourseName": "Arima Royal Golf Club",
+      "representativePoint": {
+        "latitude": 34.826383,
+        "longitude": 135.123729
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 34.75,
+        "longitude": 135
+      },
+      "expectedGridDistanceKm": 14.135,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNS-KYOTO-SHIGA-NARA",
+      "subregion": "關西・京都／滋賀／奈良球場群",
+      "representativeCourseId": "jp-kyoto-golf-club",
+      "representativeCourseName": "Kyoto Golf Club",
+      "representativePoint": {
+        "latitude": 35.067014,
+        "longitude": 135.759207
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35,
+        "longitude": 135.75
+      },
+      "expectedGridDistanceKm": 7.499,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNS-WAKAYAMA",
+      "subregion": "關西・和歌山／紀伊半島球場群",
+      "representativeCourseId": "jp-leograd",
+      "representativeCourseName": "Leograd Golf Club",
+      "representativePoint": {
+        "latitude": 33.9232299832,
+        "longitude": 135.2723593476
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 34,
+        "longitude": 135.25
+      },
+      "expectedGridDistanceKm": 8.782,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHG-SANYO",
+      "subregion": "中國地方・廣島／岡山／山陽球場群",
+      "representativeCourseId": "jp-setouchi",
+      "representativeCourseName": "Setouchi Golf Resort",
+      "representativePoint": {
+        "latitude": 34.3061999,
+        "longitude": 132.864325
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 34.25,
+        "longitude": 132.75
+      },
+      "expectedGridDistanceKm": 12.223,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-CHG-SANIN",
+      "subregion": "中國地方・鳥取／島根／山陰球場群",
+      "representativeCourseId": "jp-green-park-daisen",
+      "representativeCourseName": "Green Park Daisen Golf Club",
+      "representativePoint": {
+        "latitude": 35.364639,
+        "longitude": 133.397062
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 35.25,
+        "longitude": 133.5
+      },
+      "expectedGridDistanceKm": 15.803,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-SHK-KAGAWA-TOKUSHIMA",
+      "subregion": "四國・高松／德島／瀨戶內球場群",
+      "representativeCourseId": "jp-anan-cc",
+      "representativeCourseName": "Anan Country Club",
+      "representativePoint": {
+        "latitude": 33.875869,
+        "longitude": 134.65131
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 34,
+        "longitude": 134.75
+      },
+      "expectedGridDistanceKm": 16.535,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-SHK-EHIME-KOCHI",
+      "subregion": "四國・高知／愛媛球場群",
+      "representativeCourseId": "jp-tosa",
+      "representativeCourseName": "Tosa Country Club",
+      "representativePoint": {
+        "latitude": 33.5213,
+        "longitude": 133.7758
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 33.5,
+        "longitude": 133.75
+      },
+      "expectedGridDistanceKm": 3.366,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KYS-FUKUOKA-SAGA",
+      "subregion": "九州・福岡／佐賀球場群",
+      "representativeCourseId": "jp-the-classic",
+      "representativeCourseName": "The Classic Golf Club",
+      "representativePoint": {
+        "latitude": 33.770453,
+        "longitude": 130.644917
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 33.75,
+        "longitude": 130.75
+      },
+      "expectedGridDistanceKm": 9.977,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KYS-NAGASAKI-KUMAMOTO",
+      "subregion": "九州・長崎／熊本球場群",
+      "representativeCourseId": "jp-aino-cc",
+      "representativeCourseName": "Aino Country Club",
+      "representativePoint": {
+        "latitude": 32.8008,
+        "longitude": 130.1815
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 32.75,
+        "longitude": 130.25
+      },
+      "expectedGridDistanceKm": 8.539,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KYS-OITA",
+      "subregion": "九州・大分／阿蘇球場群",
+      "representativeCourseId": "jp-amagase-onsen",
+      "representativeCourseName": "Amagase Onsen Country Club",
+      "representativePoint": {
+        "latitude": 33.2442744,
+        "longitude": 131.0166391
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 33.25,
+        "longitude": 131
+      },
+      "expectedGridDistanceKm": 1.673,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KYS-MIYAZAKI-KAGOSHIMA",
+      "subregion": "九州・宮崎／鹿兒島球場群",
+      "representativeCourseId": "jp-phoenix",
+      "representativeCourseName": "Phoenix Country Club",
+      "representativePoint": {
+        "latitude": 31.974525,
+        "longitude": 131.472898
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 32,
+        "longitude": 131.5
+      },
+      "expectedGridDistanceKm": 3.815,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-OKI-MAIN-NORTH",
+      "subregion": "沖繩・本島北部球場群",
+      "representativeCourseId": "kise",
+      "representativeCourseName": "Kanehide Kise Country Club",
+      "representativePoint": {
+        "latitude": 26.524228,
+        "longitude": 127.939192
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 26.5,
+        "longitude": 128
+      },
+      "expectedGridDistanceKm": 6.623,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-OKI-MAIN-CENTRAL",
+      "subregion": "沖繩・本島中部球場群",
+      "representativeCourseId": "pgm-okinawa",
+      "representativeCourseName": "PGM Golf Resort Okinawa",
+      "representativePoint": {
+        "latitude": 26.455335,
+        "longitude": 127.820344
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 26.5,
+        "longitude": 127.75
+      },
+      "expectedGridDistanceKm": 8.584,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "subregion": "沖繩・本島南部球場群",
+      "representativeCourseId": "southern-links",
+      "representativeCourseName": "The Southern Links Golf Club",
+      "representativePoint": {
+        "latitude": 26.113785,
+        "longitude": 127.739021
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 26,
+        "longitude": 127.75
+      },
+      "expectedGridDistanceKm": 12.7,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-OKI-OUTER-ISLANDS",
+      "subregion": "沖繩・宮古島球場群",
+      "representativeCourseId": "jp-ocean-links-miyako",
+      "representativeCourseName": "Ocean Links Miyakojima",
+      "representativePoint": {
+        "latitude": 24.734437,
+        "longitude": 125.437101
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 24.75,
+        "longitude": 125.5
+      },
+      "expectedGridDistanceKm": 6.584,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-KNT-IZU-OSHIMA",
+      "subregion": "關東・伊豆大島球場群",
+      "representativeCourseId": "jp-izu-oshima",
+      "representativeCourseName": "Izu Oshima Resort Golf Club",
+      "representativePoint": {
+        "latitude": 34.789,
+        "longitude": 139.393
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 34.75,
+        "longitude": 139.5
+      },
+      "expectedGridDistanceKm": 10.692,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-THK-AKITA",
+      "subregion": "東北・秋田球場群",
+      "representativeCourseId": "jp-akita-kita-kuko",
+      "representativeCourseName": "Akita-kita Kuko Classic Golf Club",
+      "representativePoint": {
+        "latitude": 40.17,
+        "longitude": 140.37
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 40.25,
+        "longitude": 140.25
+      },
+      "expectedGridDistanceKm": 13.527,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-OKI-YAEYAMA",
+      "subregion": "沖繩・八重山／小濱島球場群",
+      "representativeCourseId": "jp-risonare-kohamajima",
+      "representativeCourseName": "Risonare Kohamajima Country Club",
+      "representativePoint": {
+        "latitude": 24.346608,
+        "longitude": 123.980576
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 24.25,
+        "longitude": 124
+      },
+      "expectedGridDistanceKm": 10.921,
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
+      "subregion": "北海道・千歲／苫小牧球場群",
+      "representativeCourseId": "jp-nidom-classic",
+      "representativeCourseName": "Nidom Classic Course",
+      "representativePoint": {
+        "latitude": 42.716198,
+        "longitude": 141.655636
+      },
+      "expectedEra5GridPoint": {
+        "latitude": 42.75,
+        "longitude": 141.75
+      },
+      "expectedGridDistanceKm": 8.575,
+      "timezone": "Asia/Tokyo"
+    }
+  ]
+}
