@@ -1,0 +1,55 @@
+name: Stage 4B ERA5 GHCN Rainfall Pilot
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "scripts/compare_era5_ghcnd_daily.py"
+      - "scripts/download_ghcnd_pilot.py"
+      - "docs/STAGE-4B-ERA5-GAUGE-PILOT.md"
+      - ".github/workflows/stage-4b-era5-ghcn-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-4b-era5-ghcn-pilot
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download NOAA GHCN-Daily pilot station files
+        run: |
+          python scripts/download_ghcnd_pilot.py \
+            --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
+            --output-dir /tmp/ghcnd-dly \
+            --manifest reports/stage-4b-ghcnd-download-manifest.json \
+            --regions JP-OKI-MAIN-CENTRAL KR-CAP-01 KR-JJ-01 TH-BKK-01 SG-ISLAND-01 ID-BALI-01
+      - name: Compare ERA5 and station precipitation
+        run: |
+          python scripts/compare_era5_ghcnd_daily.py \
+            --era5-dir public/data/long-range/analog-daily-history \
+            --ghcnd-dir /tmp/ghcnd-dly \
+            --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
+            --output reports/stage-4b-era5-ghcnd-pilot.json \
+            --regions JP-OKI-MAIN-CENTRAL KR-CAP-01 KR-JJ-01 TH-BKK-01 SG-ISLAND-01 ID-BALI-01
+      - name: Upload diagnostic reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-4b-era5-ghcn-pilot
+          path: reports/stage-4b-*.json
+          if-no-files-found: error
+          retention-days: 30
