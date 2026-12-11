@@ -1,0 +1,60 @@
+name: Stage 4D ERA5 GHCN Monthly Validation
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "scripts/audit_era5_ghcnd_monthly.py"
+      - "tests/test_audit_era5_ghcnd_monthly.py"
+      - ".github/workflows/stage-4d-era5-ghcn-monthly.yml"
+      - "config/global/stage-4b-pilot-station-overrides.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-4d-era5-ghcn-monthly
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Stage 4-D unit tests
+        run: python -m unittest tests/test_audit_era5_ghcnd_monthly.py -v
+      - name: Download NOAA GHCN-Daily baseline and alternate stations
+        run: |
+          python scripts/download_ghcnd_pilot.py \
+            --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
+            --output-dir /tmp/ghcnd-dly \
+            --manifest reports/stage-4d-ghcnd-download-manifest.json \
+            --station-map config/global/stage-4b-pilot-station-overrides.json \
+            --regions JP-OKI-MAIN-CENTRAL KR-CAP-01 KR-JJ-01 TH-BKK-01 SG-ISLAND-01 ID-BALI-01
+      - name: Audit annual and monthly rainfall agreement
+        run: |
+          python scripts/audit_era5_ghcnd_monthly.py \
+            --era5-dir public/data/long-range/analog-daily-history \
+            --ghcnd-dir /tmp/ghcnd-dly \
+            --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
+            --candidate-file data/observation-stations/ghcnd-candidates-1991-2020.json \
+            --station-map config/global/stage-4b-pilot-station-overrides.json \
+            --regions JP-OKI-MAIN-CENTRAL KR-CAP-01 KR-JJ-01 TH-BKK-01 SG-ISLAND-01 ID-BALI-01 \
+            --output reports/stage-4d-era5-ghcnd-monthly.json
+      - name: Upload diagnostic reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-4d-era5-ghcn-monthly
+          path: reports/stage-4d-*.json
+          if-no-files-found: error
+          retention-days: 30
