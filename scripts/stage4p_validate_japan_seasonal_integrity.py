@@ -64,7 +64,7 @@ def main():
     season_counts = {season: 0 for season in EXPECTED_SEASONS}
     for report in batch_reports:
         results = report.get("regionSeasonResults") or []
-        if len(results) != EXPECTED_REGIONS // 4:
+        if len(results) != (EXPECTED_REGIONS // 4) * len(EXPECTED_SEASONS):
             errors.append(
                 f"batch {report.get('batchIndex')}: expected 9 regions x 4 seasons "
                 f"(36 samples), found {len(results)} samples"
