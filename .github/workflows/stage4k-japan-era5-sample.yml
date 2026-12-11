@@ -1,0 +1,39 @@
+name: Stage 4-K Japan ERA5 sample download and QA
+
+on:
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "scripts/stage4k_download_japan_era5_sample.py"
+      - ".github/workflows/stage4k-japan-era5-sample.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download five Japan representative ERA5 samples and validate
+        run: python scripts/stage4k_download_japan_era5_sample.py
+
+      - name: Preserve raw API responses and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4k-japan-era5-sample
+          path: stage4k-output/
+          if-no-files-found: warn
+          retention-days: 30
