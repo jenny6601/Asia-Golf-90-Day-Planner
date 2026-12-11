@@ -144,8 +144,12 @@ def normalize_csv(path, station_id, station_name, latitude, longitude, region_id
                 homogeneity[field] = hraw
             # JMA phenomenon code 1 means no phenomenon; with normal quality,
             # an empty precipitation cell is a valid zero, not missing data.
-            if field == "precipitationMm" and value is None and pcode == 1 and qcode == 8:
-                value = 0.0
+            if field == "precipitationMm" and value is None and qcode == 8:
+                # JMA distinguishes a dash (no precipitation at observatories)
+                # from 0.0 (no precipitation or less than 0.5 mm at AMeDAS).
+                # Both are valid zero-valued daily totals when quality is normal.
+                if pcode == 1 or str(raw_value).strip() == "-":
+                    value = 0.0
             record[field] = value
             raw_values[field] = raw_value
         record["sourceRawValues"] = raw_values
