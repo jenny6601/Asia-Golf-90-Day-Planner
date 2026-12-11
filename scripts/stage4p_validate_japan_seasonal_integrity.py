@@ -76,7 +76,6 @@ def main():
             if not region or season not in EXPECTED_SEASONS:
                 errors.append(f"invalid region/season record: {region}/{season}")
                 continue
-            observed_regions.append(region)
             observed_region_seasons.append((region, season))
             season_counts[season] += 1
             per_region.setdefault(region, set()).add(season)
@@ -92,6 +91,7 @@ def main():
                 errors.append(f"sample daily coverage mismatch: {region}/{season}")
             if item.get("errors"):
                 errors.append(f"sample has QA errors: {region}/{season}")
+        observed_regions.extend(per_region.keys())
         for region, seasons in per_region.items():
             if seasons != EXPECTED_SEASONS:
                 errors.append(
