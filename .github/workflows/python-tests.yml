@@ -1,6 +1,14 @@
 name: Python data-engine unit tests
 
 on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "public/data/**"
+      - ".github/workflows/python-tests.yml"
   pull_request:
     branches:
       - asia-eight-country-shared-engine
