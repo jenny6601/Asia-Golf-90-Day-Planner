@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download NOAA GHCN-Daily station .dly files for the Stage 4-B pilot."""
+"""Download baseline and alternative NOAA GHCN-Daily station files for Stage 4-B."""
 from __future__ import annotations
 import argparse
 import json
@@ -35,14 +35,19 @@ def main() -> None:
     parser.add_argument("--quality-file", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--regions", nargs="+", required=True)
-    parser.add_argument("--manifest", type=Path, required=True)\n    parser.add_argument("--station-map", type=Path)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--station-map", type=Path)
     args = parser.parse_args()
     quality = json.loads(args.quality_file.read_text(encoding="utf-8"))
     region_map = {row["subregionId"]: row for row in quality.get("regions", [])}
-    station_ids = sorted({region_map[r]["bestCandidate"]["stationId"]
-                          for r in args.regions
-                          if r in region_map and region_map[r].get("bestCandidate")})
-    results = [download_station(station, args.output_dir) for station in station_ids]
+    station_ids = {
+        region_map[r]["bestCandidate"]["stationId"]
+        for r in args.regions if r in region_map and region_map[r].get("bestCandidate")
+    }
+    if args.station_map:
+        overrides = json.loads(args.station_map.read_text(encoding="utf-8"))
+        station_ids.update(overrides[r] for r in args.regions if r in overrides)
+    results = [download_station(station, args.output_dir) for station in sorted(station_ids)]
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.write_text(json.dumps({
         "schemaVersion": 1, "source": "NOAA NCEI GHCN-Daily",
