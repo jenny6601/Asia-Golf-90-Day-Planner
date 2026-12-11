@@ -23,7 +23,7 @@ META_LABELS = {"現象なし情報", "品質情報", "均質番号"}
 
 
 def norm(s):
-    return re.sub(r"\\s+", "", str(s or "")).replace("（", "(").replace("）", ")")
+    return re.sub(r"\s+", "", str(s or "")).replace("（", "(").replace("）", ")")
 
 
 def parse_number(value):
@@ -194,7 +194,7 @@ def main():
     payload = normalize_csv(a.csv_file, a.station_id, a.station_name, a.latitude, a.longitude, a.region_id, a.year)
     output = {"schemaVersion": 1, "sourceId": payload["sourceId"], "stations": [payload["station"]], "qualityPolicy": payload["qualityPolicy"], "source": {"portal": payload["sourcePortal"], "exportFile": payload["exportFile"]}}
     a.output.parent.mkdir(parents=True, exist_ok=True)
-    a.output.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    a.output.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": "normalized-review-required", "stationId": a.station_id, "records": len(payload["station"]["records"]), "qualityPolicy": payload["qualityPolicy"], "output": str(a.output)}, ensure_ascii=False))
 
 
