@@ -56,6 +56,14 @@ class JmaObsdlCsvTests(unittest.TestCase):
         self.assertEqual(result["station"]["records"][0]["precipitationMm"], 1.2)
         self.assertEqual(MODULE.norm("降水量 の 日合計"), "降水量の日合計")
 
+    def test_normalizes_jma_dash_as_no_rain_only_with_normal_quality(self):
+        csv_text = "年月日,降水量の合計(mm),降水量の合計(mm),最高気温(℃),最低気温(℃)\\n, ,品質情報,,\\n1991/01/01,-,8,8.2,-1.1\\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "jma_dash.csv"
+            path.write_text(csv_text, encoding="utf-8-sig")
+            result = MODULE.normalize_csv(path, "41141", "大田原", 36.84, 140.035, "JP-KNT-NORTH", 1991)
+        self.assertEqual(result["station"]["records"][0]["precipitationMm"], 0.0)
+
     def test_rejects_duplicate_dates(self):
         csv_text = "年月日,降水量の合計(mm),最高気温(℃),最低気温(℃)\n1991/01/01,0,8,-1\n1991/01/01,1,9,0\n"
         with tempfile.TemporaryDirectory() as tmp:
