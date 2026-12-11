@@ -135,6 +135,14 @@
       "priority": "high",
       "sources": [
         {
+          "name": "NEA Historical Daily Weather Records dataset on data.gov.sg",
+          "url": "https://data.gov.sg/datasets/d_03bb2eb67ad645d0188342fa74ad7066/view",
+          "type": "official openly licensed dataset and datastore API",
+          "period": "2009-01 through 2017-11",
+          "datasetId": "d_03bb2eb67ad645d0188342fa74ad7066",
+          "notes": "Actual pilot retrieval returned 2,859 rows and only Admiralty station (2,754 valid rainfall rows; 105 missing). It does not include Changi. Changi is separately listed in MSS Station Records as daily rainfall from Jan 1981-current; acquire the station-specific MSS records separately. The data.gov.sg page does not specify daily accumulation cutoff."
+        },
+        {
           "name": "Historical Daily Records",
           "url": "https://www.weather.gov.sg/climate-historical-daily",
           "type": "official monthly historical daily records",
