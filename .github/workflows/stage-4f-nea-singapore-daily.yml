@@ -1,0 +1,39 @@
+name: Stage 4F Singapore NEA Official Daily Gauge Pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-4f-nea-daily-pilot
+  cancel-in-progress: false
+
+jobs:
+  singapore-nea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Stage 4F tests
+        run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_audit_nea_singapore_daily.py' -v
+      - name: Fetch and audit NEA open daily records
+        run: |
+          python scripts/audit_nea_singapore_daily.py \
+            --output reports/stage-4f-nea-singapore-daily.json \
+            --era5-file public/data/long-range/analog-daily-history/SG-ISLAND-01.json
+      - name: Upload bounded official-source diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-4f-nea-singapore-daily
+          path: reports/stage-4f-nea-singapore-daily.json
+          if-no-files-found: error
+          retention-days: 30
