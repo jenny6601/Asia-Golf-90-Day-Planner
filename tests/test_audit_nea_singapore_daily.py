@@ -31,6 +31,6 @@ class Stage4FTests(unittest.TestCase):
         report=build_report([{"station":"Changi","date":"2010-01-01","daily_rainfall_total":"0"}])
         self.assertEqual(report["status"],"official-open-data-pilot-not-approved")
         self.assertEqual(report["stations"][0]["dailyBoundaryStatus"],"not-harmonized")
-        self.assertIn("2009-01 through 2017-11",report["stations"][0]["coverageWindow"])
+        self.assertIn("2009-01-01 through 2017-11-30",report["stations"][0]["coverageWindow"])
 
 if __name__=="__main__": unittest.main()
