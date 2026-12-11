@@ -19,7 +19,7 @@ class CompareEra5GhcnDailyTests(unittest.TestCase):
     def test_dly_parser_excludes_missing_and_quality_flagged(self):
         # One PRCP row: 1.2 mm valid, missing, and Q-flagged.
         row = "USC00000001" + "2000" + "01" + "PRCP"
-        row += "00012   " + "-9999   " + "00025  X"
+        row += "00012   " + "-9999   " + "00025 X "
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "USC00000001.dly"
             path.write_text(row + "\n", encoding="ascii")
