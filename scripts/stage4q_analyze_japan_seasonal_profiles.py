@@ -234,3 +234,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Stage 4-Q workflow trigger marker: development-only analysis.
