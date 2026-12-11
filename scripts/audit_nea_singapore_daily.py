@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fetch and audit Singapore NEA's openly licensed 2009-2017 daily dataset.
 
+Stage 4F revision: strict public API pagination and station-day audit.
+
 This is a bounded official-source pilot. It never scrapes the MSS portal,
 does not infer missing rainfall as zero, and does not enable forecast ingestion.
 """
