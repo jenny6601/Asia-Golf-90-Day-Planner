@@ -6,11 +6,13 @@ on:
     paths:
       - "scripts/stage4o_validate_japan_era5_seasons.py"
       - "scripts/stage4p_validate_japan_seasonal_integrity.py"
+      - "scripts/stage4q_analyze_japan_seasonal_profiles.py"
       - ".github/workflows/stage4o-japan-era5-seasonal-qa.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   seasonal-sample-qa:
@@ -80,5 +82,40 @@ jobs:
         with:
           name: stage4p-japan-seasonal-integrity
           path: stage4p-output/
+          if-no-files-found: warn
+          retention-days: 30
+
+  seasonal-profile-analysis:
+    name: Japan 36-region seasonal profile analysis
+    needs: cross-batch-integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download verified seasonal ERA5 raw samples
+        uses: actions/download-artifact@v4
+        with:
+          pattern: stage4o-japan-era5-seasonal-batch-*
+          path: stage4o-artifacts/
+          merge-multiple: true
+
+      - name: Analyze rainfall and golf-window temperature profiles
+        run: python scripts/stage4q_analyze_japan_seasonal_profiles.py
+
+      - name: Preserve Stage 4-Q profile outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4q-japan-seasonal-profiles
+          path: stage4q-output/
           if-no-files-found: warn
           retention-days: 30
