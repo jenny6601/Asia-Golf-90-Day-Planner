@@ -1,4 +1,4 @@
-name: Stage 4G MSS Changi Official Daily Rainfall Audit
+name: Stage 4G MSS Changi Official Daily Rainfall Audit — 30-year validation
 on:
   push:
     branches:
@@ -46,8 +46,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stage-4g-mss-changi-daily
-          path: |
-            reports/stage-4g-mss-changi-daily.json
-            /tmp/mss-changi-pdf/*.pdf
+          path: reports/stage-4g-mss-changi-daily.json
           if-no-files-found: error
           retention-days: 30
