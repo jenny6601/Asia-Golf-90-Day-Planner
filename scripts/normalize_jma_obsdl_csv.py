@@ -15,7 +15,7 @@ from pathlib import Path
 
 MISSING = {"", "///", "×", "欠測", "資料なし", "nan", "null", "-"}
 FIELD_ALIASES = {
-    "precipitationMm": ("降水量の合計", "日降水量", "降水量(mm)", "降水量(mm)"),
+    "precipitationMm": ("降水量の日合計", "降水量の合計", "日降水量", "降水量合計", "降水量(mm)"),
     "temperatureMaxC": ("最高気温", "日最高気温"),
     "temperatureMinC": ("最低気温", "日最低気温"),
 }
