@@ -1,0 +1,53 @@
+name: Stage 4G MSS Changi Official Daily Rainfall Audit
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/stage-4g-mss-changi-daily.yml"
+      - "scripts/audit_mss_changi_daily.py"
+      - "tests/test_audit_mss_changi_daily.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stage-4g-mss-changi
+  cancel-in-progress: false
+jobs:
+  changi-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF parser
+        run: python -m pip install --disable-pip-version-check pdfplumber
+      - name: Run Stage 4G tests
+        run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_audit_mss_changi_daily.py' -v
+      - name: Download official MSS Changi monthly records and compare
+        run: |
+          mkdir -p reports
+          curl --fail --silent --show-error --location \
+            --user-agent "Mozilla/5.0 (compatible; AsiaGolfClimateResearch/1.0)" \
+            "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SNM00048698.dly" \
+            --output /tmp/SNM00048698.dly
+          python scripts/audit_mss_changi_daily.py \
+            --start-year 1991 --end-year 2020 \
+            --pdf-dir /tmp/mss-changi-pdf \
+            --era5-file public/data/long-range/analog-daily-history/SG-ISLAND-01.json \
+            --ghcn-file /tmp/SNM00048698.dly \
+            --output reports/stage-4g-mss-changi-daily.json
+      - name: Upload diagnostic and source manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-4g-mss-changi-daily
+          path: |
+            reports/stage-4g-mss-changi-daily.json
+            /tmp/mss-changi-pdf/*.pdf
+          if-no-files-found: error
+          retention-days: 30
