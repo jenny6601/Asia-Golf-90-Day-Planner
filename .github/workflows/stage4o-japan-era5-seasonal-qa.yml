@@ -46,3 +46,38 @@ jobs:
           path: stage4o-output/
           if-no-files-found: warn
           retention-days: 30
+
+  cross-batch-integrity:
+    name: Japan seasonal ERA5 cross-batch integrity
+    needs: seasonal-sample-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download all four seasonal QA artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: stage4o-japan-era5-seasonal-batch-*
+          path: stage4o-artifacts/
+          merge-multiple: true
+
+      - name: Validate cross-batch region and season coverage
+        run: python scripts/stage4p_validate_japan_seasonal_integrity.py
+
+      - name: Preserve Stage 4-P integrity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4p-japan-seasonal-integrity
+          path: stage4p-output/
+          if-no-files-found: warn
+          retention-days: 30
