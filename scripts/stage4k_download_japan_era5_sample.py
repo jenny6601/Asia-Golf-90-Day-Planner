@@ -84,9 +84,19 @@ def validate(region, data):
         errors.append("negative hourly precipitation value")
     if daily_times != expected:
         errors.append(f"daily dates incomplete or unexpected: {daily_times}")
+    offset_seconds = data.get("utc_offset_seconds")
+    if offset_seconds != 9 * 3600:
+        errors.append(f"JST UTC offset metadata mismatch: {offset_seconds}")
     for i, stamp in enumerate(times):
-        if not stamp.endswith("+09:00"):
-            errors.append(f"timestamp is not JST (+09:00): {stamp}")
+        # Open-Meteo ISO8601 output may omit a numeric suffix when a named
+        # timezone is requested; timezone + utc_offset_seconds are authoritative.
+        if stamp.endswith("+09:00"):
+            pass
+        elif "+" in stamp[10:] or stamp.endswith("Z"):
+            errors.append(f"timestamp carries an unexpected timezone offset: {stamp}")
+            break
+        elif data.get("timezone") != "Asia/Tokyo" or offset_seconds != 9 * 3600:
+            errors.append(f"timestamp has no explicit offset and JST metadata is invalid: {stamp}")
             break
         if i and times[i] <= times[i-1]:
             errors.append("hourly timestamps are not strictly increasing")
@@ -135,6 +145,7 @@ def validate(region, data):
         "returnedGridPoint": {"latitude": lat, "longitude": lon},
         "modelRequested": "era5",
         "timezone": data.get("timezone"),
+        "timestampFormat": "ISO8601 local wall time; interpreted as JST by timezone=Asia/Tokyo and utc_offset_seconds=32400",
         "utcOffsetSeconds": data.get("utc_offset_seconds"),
         "hourlyTimestampCount": len(times),
         "hourlyCoverageByJSTDate": counts,
