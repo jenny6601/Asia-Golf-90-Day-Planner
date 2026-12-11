@@ -106,6 +106,11 @@ def validate(point, season, start_day, data):
         errors.append("negative hourly precipitation value")
     if daily_times != expected_dates:
         errors.append("daily dates incomplete or unexpected")
+    daily_units = data.get("daily_units", {})
+    if daily_units.get("temperature_2m_max") != "°C" or daily_units.get("temperature_2m_min") != "°C":
+        errors.append("daily temperature units are not °C")
+    if daily_units.get("precipitation_sum") != "mm":
+        errors.append("daily precipitation unit is not mm")
     for key in ("temperature_2m_max", "temperature_2m_min", "precipitation_sum"):
         values = daily.get(key) or []
         if len(values) != WINDOW_DAYS or any(v is None for v in values):
