@@ -1,0 +1,48 @@
+name: Stage 4-M Japan ERA5 batch ingestion QA
+
+on:
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "scripts/stage4m_download_japan_era5_batch.py"
+      - ".github/workflows/stage4m-japan-era5-batch.yml"
+  workflow_dispatch:
+    inputs:
+      batch_index:
+        description: "Batch number (1-4; 10 regions per batch)"
+        required: true
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BATCH_SIZE: "10"
+      BATCH_INDEX: ${{ github.event.inputs.batch_index || '1' }}
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and validate selected Japan ERA5 batch
+        run: python scripts/stage4m_download_japan_era5_batch.py
+
+      - name: Preserve raw ERA5 responses and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4m-japan-era5-batch-${{ env.BATCH_INDEX }}
+          path: stage4m-output/
+          if-no-files-found: warn
+          retention-days: 30
