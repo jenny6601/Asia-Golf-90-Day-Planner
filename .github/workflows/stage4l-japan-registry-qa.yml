@@ -1,0 +1,26 @@
+name: Stage 4-L Japan Registry QA
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - 'config/global/era5-grid-points-japan.json'
+      - 'config/global/weather-subregions.json'
+      - 'config/global/japan-golf-clusters.json'
+      - 'scripts/stage4l_validate_japan_registry.py'
+      - '.github/workflows/stage4l-japan-registry-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Japan region and cluster alignment
+        run: python scripts/stage4l_validate_japan_registry.py
