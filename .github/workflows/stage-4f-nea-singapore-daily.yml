@@ -1,6 +1,13 @@
 name: Stage 4F Singapore NEA Official Daily Gauge Pilot
 
 on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - ".github/workflows/stage-4f-nea-singapore-daily.yml"
+      - "scripts/audit_nea_singapore_daily.py"
+      - "tests/test_audit_nea_singapore_daily.py"
   workflow_dispatch:
 
 permissions:
