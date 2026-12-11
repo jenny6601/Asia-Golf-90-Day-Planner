@@ -24,7 +24,7 @@ class Stage4DTests(unittest.TestCase):
     def test_dly_quality_missing_and_trace(self):
         station = "JA000047936"
         # Each daily cell is value(5), M, Q, S. Trace is valid zero; Q flag excluded.
-        cells = ["00000TS0", "00020  0", "-9999  0", "00030  0"]
+        cells = ["00000T 0", "00020  0", "-9999  0", "00030  0"]
         line = station + "199101PRCP" + "".join(cells)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "station.dly"
