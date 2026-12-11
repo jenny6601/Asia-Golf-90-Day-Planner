@@ -1,33 +1,23 @@
 # Stage 4-B — ERA5 × GHCN-Daily pilot
 
 ## Purpose
-Run an offline, diagnostic comparison of ERA5 daily precipitation against NOAA GHCN-Daily station observations for a small set of the eight-country project's existing subregions.
+Run an offline, diagnostic comparison of ERA5 daily precipitation against NOAA GHCN-Daily station observations for six existing subregions in the eight-country project.
 
-## Inputs
-- ERA5 archive JSON files from `public/data/long-range/analog-daily-history/`.
-- NOAA GHCN-Daily `.dly` files, one per station, supplied locally under a directory.
-- `data/observation-stations/ghcnd-daily-record-quality-1991-2020.json`.
+## Pilot regions
+- Japan: `JP-OKI-MAIN-CENTRAL`
+- Korea: `KR-CAP-01`, `KR-JJ-01`
+- Thailand: `TH-BKK-01`
+- Singapore: `SG-ISLAND-01`
+- Indonesia: `ID-BALI-01`
 
-## Pilot selection
-Use existing project IDs only. Initial pilot: `JP-OKI-MAIN-CENTRAL`, `KR-CAP-01`, `KR-JJ-01`, `TH-BKK-01`, `SG-ISLAND-01`, and `ID-BALI-01`.
-
-These are diagnostic candidates, not approved station-region pairs. The current quality audit marks the listed candidates as limited; therefore results must be interpreted cautiously. Distance and completeness warnings are retained in output.
+## Automated data flow
+The development-only GitHub Actions workflow downloads the candidate NOAA NCEI GHCN-Daily `.dly` files to the ephemeral runner, pairs unflagged PRCP observations with the existing ERA5 archive by ISO date, and publishes diagnostic JSON reports as a 30-day workflow artifact. Station data are not committed to the repository.
 
 ## Metrics
 - Wet-day threshold: 1.0 mm/day.
 - POD, FAR, CSI for wet-day detection.
 - Mean bias, MAE and RMSE for daily rainfall amount.
-- Pair only valid, unflagged GHCN PRCP records on matching ISO dates.
-
-## Run
-```bash
-python scripts/compare_era5_ghcnd_daily.py \
-  --era5-dir public/data/long-range/analog-daily-history \
-  --ghcnd-dir /path/to/ghcnd-dly \
-  --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
-  --output reports/stage-4b-era5-ghcnd-pilot.json \
-  --regions JP-OKI-MAIN-CENTRAL KR-CAP-01 KR-JJ-01 TH-BKK-01 SG-ISLAND-01 ID-BALI-01
-```
+- GHCN quality-flagged and missing PRCP records are excluded.
 
 ## Guardrails
-This script does not download station data, approve stations, modify ERA5 archives, alter the forecast engine, or perform bias correction. A station marked limited remains diagnostic-only. Same-date pairing does not resolve local-day boundary differences. Regional representativeness must be reviewed before drawing conclusions. No UI or production deployment is included.
+All current pilot station candidates are marked `limited` in the station-quality audit. Outputs are diagnostic-only and must not be used to approve stations, train or correct the forecast engine, or alter regional forecast values. Same-ISO-date matching does not harmonize station-local and ERA5 daily boundaries. Review station representativeness and coverage before interpreting regional performance. No UI changes, production deployment, or merge to `main`.
