@@ -15,8 +15,8 @@ class Stage4GTests(unittest.TestCase):
 
     def test_parse_daily_rows(self):
         rows=[["Day","Daily Rainfall Total"],["1","0"],["2","13.8"],["3","_"],["31","2.4"]]
-        self.assertEqual(parse_table_rows(rows,2024,1),{"2024-01-01":0.0,"2024-01-02":13.8})
-        self.assertNotIn("2024-01-31",parse_table_rows(rows,2024,1))
+        self.assertEqual(parse_table_rows(rows,2024,2),{"2024-02-01":0.0,"2024-02-02":13.8})
+        self.assertNotIn("2024-02-31",parse_table_rows(rows,2024,2))
 
     def test_duplicate_day_rejected(self):
         with self.assertRaises(ValueError):
