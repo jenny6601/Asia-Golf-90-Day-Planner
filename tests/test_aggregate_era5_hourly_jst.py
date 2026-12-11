@@ -10,7 +10,7 @@ class Era5HourlyJstTests(unittest.TestCase):
   temps,rains=M.expected_times("2020-01-02")
   for ts in sorted(set(temps+rains)):
    self.region["hourlyRecords"].append({"validTimeUtc":ts.isoformat().replace("+00:00","Z"),
-    "temperature2mK":283.15 if ts in temps else None,"totalPrecipitationM":0.001 if ts in rains else None})
+    **({"temperature2mK":283.15} if ts in temps else {}),**({"totalPrecipitationM":0.001} if ts in rains else {})})
   self.doc={"sourceId":M.SOURCE,"dataset":M.DATASET,"timezone":"Asia/Tokyo","dayBoundary":"00:00-24:00 Asia/Tokyo",
    "precipitationUnit":"m","temperatureUnit":"K","precipitationTemporalSemantics":M.PRECIP_SEMANTICS,
    "temperatureTemporalSemantics":M.TEMP_SEMANTICS,"regions":[self.region]}
@@ -18,6 +18,8 @@ class Era5HourlyJstTests(unittest.TestCase):
   r=M.build_daily(self.doc,self.mapping)["records"][0]
   self.assertEqual(r["validDate"],"2020-01-02"); self.assertEqual(r["precipitationMm"],24.0)
   self.assertEqual(r["temperatureMinC"],10.0); self.assertEqual(r["hourlyTemperatureSamples"],24)
+  self.assertEqual(len(M.build_daily(self.doc,self.mapping)["records"]),1)
+  self.assertEqual(M.build_daily(self.doc,self.mapping)["qualitySummary"]["rejectedDays"],0)
  def test_missing_hour_rejects_day(self):
   self.region["hourlyRecords"].pop()
   r=M.build_daily(self.doc,self.mapping)
