@@ -19,7 +19,8 @@ def parse_utc(v):
     try: d=datetime.fromisoformat(v.replace("Z","+00:00"))
     except ValueError as e: raise ValueError("invalid validTimeUtc") from e
     if d.tzinfo is None or d.utcoffset()!=timedelta(0): raise ValueError("validTimeUtc must be explicit UTC")
-    return d.astimezone(UTC).replace(minute=0,second=0,microsecond=0)
+    if d.minute or d.second or d.microsecond: raise ValueError("validTimeUtc must be on an exact hour")
+    return d.astimezone(UTC)
 def expected_times(day):
     d=date.fromisoformat(day); start=datetime.combine(d,time.min,TZ)
     temps=[(start+timedelta(hours=h)).astimezone(UTC) for h in range(24)]
@@ -77,6 +78,7 @@ def build_daily(doc,mapping):
         if ge: rejected.append({"subregionId":sid,"reason":ge}); continue
         days=set()
         for r in region.get("hourlyRecords",[]):
+            if "temperature2mK" not in r: continue
             try: days.add(parse_utc(r["validTimeUtc"]).astimezone(TZ).date().isoformat())
             except (ValueError,KeyError,TypeError): pass
         for day in sorted(days):
