@@ -1,0 +1,50 @@
+name: Stage 4-Q Japan ERA5 seasonal profile analysis
+
+on:
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "scripts/stage4q_analyze_japan_seasonal_profiles.py"
+      - ".github/workflows/stage4q-japan-seasonal-profile-analysis.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  seasonal-profile-analysis:
+    name: Analyze Japan 36-region seasonal profiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_RUN_ID: "48745240381"
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download verified Stage 4-O seasonal ERA5 artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: stage4o-japan-era5-seasonal-batch-*
+          path: stage4o-artifacts/
+          merge-multiple: true
+          repository: jenny6601/Asia-Golf-90-Day-Planner
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Analyze rainfall and golf-window temperature profiles
+        run: python scripts/stage4q_analyze_japan_seasonal_profiles.py
+
+      - name: Preserve Stage 4-Q profile outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4q-japan-seasonal-profiles
+          path: stage4q-output/
+          if-no-files-found: error
+          retention-days: 30
