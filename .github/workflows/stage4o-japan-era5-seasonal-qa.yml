@@ -5,6 +5,7 @@ on:
     branches: [asia-eight-country-shared-engine]
     paths:
       - "scripts/stage4o_validate_japan_era5_seasons.py"
+      - "scripts/stage4p_validate_japan_seasonal_integrity.py"
       - ".github/workflows/stage4o-japan-era5-seasonal-qa.yml"
   workflow_dispatch:
 
