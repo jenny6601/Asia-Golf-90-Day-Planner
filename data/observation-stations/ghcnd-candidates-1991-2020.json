@@ -26114,7 +26114,7 @@
               "overlap1991_2020Years": 30
             },
             "SNWD": {
-              "startYear": 1982,
+              "startYear": 1985,
               "endYear": 2026,
               "overlap1991_2020Years": 30
             },
@@ -39679,5 +39679,5 @@
     "regionsWithCompleteCandidateWithin75Km": 76,
     "regionsNeedingNationalNetworkSearch": 4
   },
-  "retrievedAtUtc": "2026-11-27T14:58:39.893118+00:00"
+  "retrievedAtUtc": "2026-12-11T05:39:43.431674+00:00"
 }
