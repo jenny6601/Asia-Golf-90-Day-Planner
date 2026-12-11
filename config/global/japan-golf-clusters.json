@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-11-27",
-  "status": "proposed_backend_taxonomy",
+  "updatedOn": "2026-12-11",
+  "status": "proposed_backend_taxonomy_with_36_active_clusters",
   "purpose": "Japan golf course cluster layer for regional golf climate analysis. This is a practical travel/course-cluster taxonomy, not a prefectural or official administrative classification.",
   "designRules": [
     "Group courses by practical golf travel cluster and course concentration, not only by broad administrative regions.",
@@ -32,7 +32,7 @@
       "use": "Practical golf travel cluster examples such as Mount Fuji, Kawana/Izu, Chiba/Ibaraki, Tokyo/Kanagawa."
     }
   ],
-  "count": 33,
+  "count": 36,
   "clusters": [
     {
       "id": "JP-HKD-SAPPORO",
@@ -437,6 +437,42 @@
       "prefectures": [],
       "rationale": "宮古島、石垣島及八重山離島球場群",
       "weatherPointStatus": "pending_representative_selection",
+      "weatherEnabled": false
+    },
+    {
+      "id": "JP-HKD-CHITOSE-TOMAKOMAI",
+      "countryCode": "JP",
+      "region": "北海道",
+      "label": "千歲／苫小牧球場群",
+      "prefectures": [
+        "Hokkaido"
+      ],
+      "rationale": "千歲、苫小牧及新千歲機場周邊球場群；與札幌市球場群分開處理。",
+      "weatherPointStatus": "representative-coordinate-reviewed-pending-era5-sample",
+      "weatherEnabled": false
+    },
+    {
+      "id": "JP-THK-AKITA",
+      "countryCode": "JP",
+      "region": "東北",
+      "label": "秋田球場群",
+      "prefectures": [
+        "Akita"
+      ],
+      "rationale": "秋田縣球場群，獨立於青森及北東北其他目的地群。",
+      "weatherPointStatus": "representative-coordinate-pending-review",
+      "weatherEnabled": false
+    },
+    {
+      "id": "JP-KNT-IZU-OSHIMA",
+      "countryCode": "JP",
+      "region": "關東",
+      "label": "伊豆大島球場群",
+      "prefectures": [
+        "Tokyo"
+      ],
+      "rationale": "伊豆大島離島球場群；保留為關東目的地的獨立氣候區。",
+      "weatherPointStatus": "representative-coordinate-pending-review",
       "weatherEnabled": false
     }
   ],
