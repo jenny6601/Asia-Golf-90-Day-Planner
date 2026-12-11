@@ -6,7 +6,7 @@
 - Unit tests: success (https://github.com/jenny6601/Asia-Golf-90-Day-Planner/actions/runs/48718431779)
 - Branch: `asia-eight-country-shared-engine`
 - ERA5 archive: 79/79 active regions, 10,958 daily records per region, 1991-01-01 through 2020-12-31
-- GHCN pilot: six active regions, seven station-region pairings (Jeju and Bangkok include alternates)
+- GHCN pilot: six active regions, eight station-region pairings (Jeju and Bangkok include alternates)
 - Output artifact: `stage-4d-era5-ghcn-monthly`, run artifact ID `16489770733`
 
 ## Overall scores
