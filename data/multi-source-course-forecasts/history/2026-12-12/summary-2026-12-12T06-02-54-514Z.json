@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T06:03:38.846Z",
+  "range": {
+    "startDate": "2026-12-12",
+    "endDate": "2026-12-27"
+  },
+  "requestedCourseId": "all",
+  "total": 80,
+  "success": 80,
+  "partial": 0,
+  "failed": 0,
+  "results": [
+    {
+      "courseId": "southern-links",
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "pgm-okinawa",
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-CENTRAL",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kise",
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-NORTH",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-hokkaido-country",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-HAKODATE",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-appi-kogen",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-IWATE-APPI",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-rifu",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-MIYAGI-SENDAI",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-seven-hundred",
+      "countryCode": "JP",
+      "subregionId": "JP-KNT-TOCHIGI-NASU",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-narita-hills",
+      "countryCode": "JP",
+      "subregionId": "JP-KNT-CHIBA-NARITA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-kawaguchiko",
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-FUJI-YAMANASHI",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-tsu",
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-MIE-ISE",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-tokinodai",
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-HOKURIKU",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-arima-royal",
+      "countryCode": "JP",
+      "subregionId": "JP-KNS-OSAKA-HYOGO",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-leograd",
+      "countryCode": "JP",
+      "subregionId": "JP-KNS-WAKAYAMA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-green-park-daisen",
+      "countryCode": "JP",
+      "subregionId": "JP-CHG-SANIN",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-setouchi",
+      "countryCode": "JP",
+      "subregionId": "JP-CHG-SANYO",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-tosa",
+      "countryCode": "JP",
+      "subregionId": "JP-SHK-EHIME-KOCHI",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-the-classic",
+      "countryCode": "JP",
+      "subregionId": "JP-KYS-FUKUOKA-SAGA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-phoenix",
+      "countryCode": "JP",
+      "subregionId": "JP-KYS-MIYAZAKI-KAGOSHIMA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kr-kr-cap-01",
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kr-kr-gw-01",
+      "countryCode": "KR",
+      "subregionId": "KR-GW-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kr-kr-cc-01",
+      "countryCode": "KR",
+      "subregionId": "KR-CC-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kr-kr-yn-01",
+      "countryCode": "KR",
+      "subregionId": "KR-YN-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kr-kr-hn-01",
+      "countryCode": "KR",
+      "subregionId": "KR-HN-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "kr-kr-jj-01",
+      "countryCode": "KR",
+      "subregionId": "KR-JJ-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-hn-north",
+      "countryCode": "CN",
+      "subregionId": "CN-HN-NORTH",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-hn-east",
+      "countryCode": "CN",
+      "subregionId": "CN-HN-EAST",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-hn-south",
+      "countryCode": "CN",
+      "subregionId": "CN-HN-SOUTH",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-sh-01",
+      "countryCode": "CN",
+      "subregionId": "CN-SH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-bj-01",
+      "countryCode": "CN",
+      "subregionId": "CN-BJ-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-gd-01",
+      "countryCode": "CN",
+      "subregionId": "CN-GD-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "cn-cn-yn-01",
+      "countryCode": "CN",
+      "subregionId": "CN-YN-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "vn-vn-north-01",
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "vn-vn-central-01",
+      "countryCode": "VN",
+      "subregionId": "VN-CENTRAL-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "vn-vn-central-02",
+      "countryCode": "VN",
+      "subregionId": "VN-CENTRAL-02",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "vn-vn-south-01",
+      "countryCode": "VN",
+      "subregionId": "VN-SOUTH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "vn-vn-south-02",
+      "countryCode": "VN",
+      "subregionId": "VN-SOUTH-02",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "vn-vn-island-01",
+      "countryCode": "VN",
+      "subregionId": "VN-ISLAND-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-bkk-01",
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-east-01",
+      "countryCode": "TH",
+      "subregionId": "TH-EAST-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-west-01",
+      "countryCode": "TH",
+      "subregionId": "TH-WEST-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-south-01",
+      "countryCode": "TH",
+      "subregionId": "TH-SOUTH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-north-01",
+      "countryCode": "TH",
+      "subregionId": "TH-NORTH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-ne-01",
+      "countryCode": "TH",
+      "subregionId": "TH-NE-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "th-th-island-01",
+      "countryCode": "TH",
+      "subregionId": "TH-ISLAND-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-central-01",
+      "countryCode": "MY",
+      "subregionId": "MY-CENTRAL-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-north-01",
+      "countryCode": "MY",
+      "subregionId": "MY-NORTH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-south-01",
+      "countryCode": "MY",
+      "subregionId": "MY-SOUTH-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-island-01",
+      "countryCode": "MY",
+      "subregionId": "MY-ISLAND-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-borneo-01",
+      "countryCode": "MY",
+      "subregionId": "MY-BORNEO-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-borneo-02",
+      "countryCode": "MY",
+      "subregionId": "MY-BORNEO-02",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-east-01",
+      "countryCode": "MY",
+      "subregionId": "MY-EAST-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "my-my-highland-01",
+      "countryCode": "MY",
+      "subregionId": "MY-HIGHLAND-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "sg-sg-island-01",
+      "countryCode": "SG",
+      "subregionId": "SG-ISLAND-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-jkt-01",
+      "countryCode": "ID",
+      "subregionId": "ID-JKT-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-wjava-01",
+      "countryCode": "ID",
+      "subregionId": "ID-WJAVA-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-cjava-01",
+      "countryCode": "ID",
+      "subregionId": "ID-CJAVA-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-ejava-01",
+      "countryCode": "ID",
+      "subregionId": "ID-EJAVA-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-bali-01",
+      "countryCode": "ID",
+      "subregionId": "ID-BALI-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-riau-01",
+      "countryCode": "ID",
+      "subregionId": "ID-RIAU-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-sumatra-01",
+      "countryCode": "ID",
+      "subregionId": "ID-SUMATRA-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "id-id-kal-01",
+      "countryCode": "ID",
+      "subregionId": "ID-KAL-01",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-dai-atami-kokusai",
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-SHIZUOKA-FUJI-IZU",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-eau-sol-vert-karuizawa",
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-NAGANO-KARUIZAWA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-iruma-country",
+      "countryCode": "JP",
+      "subregionId": "JP-KNT-GUNMA-SAITAMA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-31-country",
+      "countryCode": "JP",
+      "subregionId": "JP-KNT-IBARAKI-TSUKUBA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-adatara",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-FUKUSHIMA-YAMAGATA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-adonis",
+      "countryCode": "JP",
+      "subregionId": "JP-CHB-NAGOYA-GIFU",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-hachioji-cc",
+      "countryCode": "JP",
+      "subregionId": "JP-KNT-TOKYO-KANAGAWA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-izu-oshima",
+      "countryCode": "JP",
+      "subregionId": "JP-KNT-IZU-OSHIMA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-anan-cc",
+      "countryCode": "JP",
+      "subregionId": "JP-SHK-KAGAWA-TOKUSHIMA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-akita-kita-kuko",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-AKITA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-aomori-cc",
+      "countryCode": "JP",
+      "subregionId": "JP-THK-AOMORI-AKITA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-ocean-links-miyako",
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-OUTER-ISLANDS",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-risonare-kohamajima",
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-YAEYAMA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-aino-cc",
+      "countryCode": "JP",
+      "subregionId": "JP-KYS-NAGASAKI-KUMAMOTO",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-amagase-onsen",
+      "countryCode": "JP",
+      "subregionId": "JP-KYS-OITA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-niseko-village-golf",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-NISEKO",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-kyoto-golf-club",
+      "countryCode": "JP",
+      "subregionId": "JP-KNS-KYOTO-SHIGA-NARA",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-sapporo-teine",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-SAPPORO",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    },
+    {
+      "courseId": "jp-nidom-classic",
+      "countryCode": "JP",
+      "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
+      "sourceCount": 2,
+      "vcRows": 360,
+      "foreca3hRows": 113,
+      "errors": {}
+    }
+  ]
+}
