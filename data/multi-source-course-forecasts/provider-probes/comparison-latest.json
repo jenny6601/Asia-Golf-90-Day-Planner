@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reportType": "diagnostic-provider-spread-not-accuracy",
-  "generatedAt": "2026-12-12T07:10:22.485Z",
+  "generatedAt": "2026-12-12T17:20:30.074Z",
   "sourceScope": "8-country-one-region-per-country-provider-access-probe",
   "regions": [
     {
@@ -9,6 +9,13 @@
       "subregionId": "JP-OKI-MAIN-SOUTH",
       "representativeCourseId": "southern-links",
       "probeRetrievedAt": "2026-12-12T06:52:19.718Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:19.718Z",
+        "openWeather": "2026-12-12T06:52:20.990Z",
+        "visualCrossing": "2026-12-12T06:03:58.225Z",
+        "foreca": "2026-12-12T06:04:01.564Z"
+      },
+      "retrievalTimeSpreadHours": 0.81,
       "comparisonSnapshotAt": "2026-12-12T06:04:01.564Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -848,6 +855,13 @@
       "subregionId": "KR-CAP-01",
       "representativeCourseId": "kr-kr-cap-01",
       "probeRetrievedAt": "2026-12-12T06:52:22.320Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:22.320Z",
+        "openWeather": "2026-12-12T06:52:23.549Z",
+        "visualCrossing": "2026-12-12T06:05:46.961Z",
+        "foreca": "2026-12-12T06:05:50.771Z"
+      },
+      "retrievalTimeSpreadHours": 0.78,
       "comparisonSnapshotAt": "2026-12-12T06:05:50.771Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -1687,6 +1701,13 @@
       "subregionId": "CN-HN-NORTH",
       "representativeCourseId": "cn-cn-hn-north",
       "probeRetrievedAt": "2026-12-12T06:52:24.866Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:24.866Z",
+        "openWeather": "2026-12-12T06:52:26.099Z",
+        "visualCrossing": "2026-12-12T06:06:23.563Z",
+        "foreca": "2026-12-12T06:06:26.914Z"
+      },
+      "retrievalTimeSpreadHours": 0.77,
       "comparisonSnapshotAt": "2026-12-12T06:06:26.914Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -2526,6 +2547,13 @@
       "subregionId": "VN-NORTH-01",
       "representativeCourseId": "vn-vn-north-01",
       "probeRetrievedAt": "2026-12-12T06:52:27.441Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:27.441Z",
+        "openWeather": "2026-12-12T06:52:28.672Z",
+        "visualCrossing": "2026-12-12T06:07:05.728Z",
+        "foreca": "2026-12-12T06:07:09.060Z"
+      },
+      "retrievalTimeSpreadHours": 0.76,
       "comparisonSnapshotAt": "2026-12-12T06:07:09.061Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -3360,6 +3388,13 @@
       "subregionId": "TH-BKK-01",
       "representativeCourseId": "th-th-bkk-01",
       "probeRetrievedAt": "2026-12-12T06:52:29.996Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:29.996Z",
+        "openWeather": "2026-12-12T06:52:31.233Z",
+        "visualCrossing": "2026-12-12T06:07:42.297Z",
+        "foreca": "2026-12-12T06:07:45.649Z"
+      },
+      "retrievalTimeSpreadHours": 0.75,
       "comparisonSnapshotAt": "2026-12-12T06:07:45.649Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -4194,6 +4229,13 @@
       "subregionId": "MY-CENTRAL-01",
       "representativeCourseId": "my-my-central-01",
       "probeRetrievedAt": "2026-12-12T06:52:32.558Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:32.558Z",
+        "openWeather": "2026-12-12T06:52:33.803Z",
+        "visualCrossing": "2026-12-12T06:08:24.514Z",
+        "foreca": "2026-12-12T06:08:27.869Z"
+      },
+      "retrievalTimeSpreadHours": 0.74,
       "comparisonSnapshotAt": "2026-12-12T06:08:27.869Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -5033,6 +5075,13 @@
       "subregionId": "SG-ISLAND-01",
       "representativeCourseId": "sg-sg-island-01",
       "probeRetrievedAt": "2026-12-12T06:52:35.130Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:35.130Z",
+        "openWeather": "2026-12-12T06:52:36.365Z",
+        "visualCrossing": "2026-12-12T06:09:12.737Z",
+        "foreca": "2026-12-12T06:09:16.114Z"
+      },
+      "retrievalTimeSpreadHours": 0.72,
       "comparisonSnapshotAt": "2026-12-12T06:09:16.114Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -5872,6 +5921,13 @@
       "subregionId": "ID-JKT-01",
       "representativeCourseId": "id-id-jkt-01",
       "probeRetrievedAt": "2026-12-12T06:52:37.686Z",
+      "sourceRetrievedAt": {
+        "weatherApi": "2026-12-12T06:52:37.686Z",
+        "openWeather": "2026-12-12T06:52:38.921Z",
+        "visualCrossing": "2026-12-12T06:09:18.825Z",
+        "foreca": "2026-12-12T06:09:22.139Z"
+      },
+      "retrievalTimeSpreadHours": 0.72,
       "comparisonSnapshotAt": "2026-12-12T06:09:22.139Z",
       "sourceCoverage": {
         "weatherApi": 3,
