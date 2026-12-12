@@ -1,0 +1,44 @@
+name: Retry failed Foreca regional snapshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retry-foreca-failed
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Retry Foreca failures only
+        env:
+          FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
+        run: node scripts/retry-foreca-failed.mjs
+
+      - name: Commit recovered snapshots to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/
+          if ! git diff --cached --quiet; then
+            git commit -m "Retry failed Foreca regional forecasts"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          fi
