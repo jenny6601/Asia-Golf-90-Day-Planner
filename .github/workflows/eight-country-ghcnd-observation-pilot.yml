@@ -39,7 +39,7 @@ jobs:
             --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
             --output-dir data/observation-stations/daily-pilot \
             --lookback-days 120
-      - name: Pair archived forecasts with valid station observations
+      - name: Test forecast-observation pairing safeguards\n        run: node --test tests/forecast-observation-verification.test.mjs\n      - name: Pair archived forecasts with valid station observations
         run: node scripts/build-forecast-observation-verification.mjs
       - name: Commit observation archive and verification report on development branch
         run: |
