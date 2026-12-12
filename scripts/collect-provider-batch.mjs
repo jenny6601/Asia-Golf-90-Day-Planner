@@ -10,7 +10,7 @@ const batch = manifest.batches.find(item => item.batch === batchNumber);
 if (!batch) throw new Error(`Batch ${batchNumber} does not exist; expected 1-${manifest.totalBatches}`);
 
 const weatherApiKey = process.env.WEATHERAPI_KEY;
-const openWeatherKey = process.env.OPENWEATHER_API;
+const openWeatherKey = process.env.OPENWEATHER_API_KEY;
 if (!weatherApiKey) throw new Error("WEATHERAPI_KEY secret is missing");
 
 
@@ -98,7 +98,7 @@ for (const region of batch.regions) {
   try { item.providers.weatherApi = { status: "success", data: await fetchWeatherApi(region) }; }
   catch (error) { item.providers.weatherApi = { status: "error", error: error.message }; }
   await sleep(1000);
-  if (!openWeatherKey) item.providers.openWeather = { status: "blocked", error: "OPENWEATHER_API secret is not available to this workflow run" };
+  if (!openWeatherKey) item.providers.openWeather = { status: "blocked", error: "OPENWEATHER_API_KEY secret is not available to this workflow run" };
   else {
     try { item.providers.openWeather = { status: "success", data: await fetchOpenWeather(region) }; }
     catch (error) { item.providers.openWeather = { status: "error", error: error.message }; }
