@@ -83,36 +83,55 @@ async function fetchWeatherApi(course) {
   };
 }
 async function fetchOpenWeather(course) {
-  const url = new URL("https://api.openweathermap.org/data/3.0/onecall");
-  url.searchParams.set("lat", String(course.latitude));
-  url.searchParams.set("lon", String(course.longitude));
-  url.searchParams.set("appid", openWeatherKey);
-  url.searchParams.set("units", "metric");
-  url.searchParams.set("exclude", "minutely,alerts");
-  const data = await requestJson(url, "OpenWeather One Call 3.0 " + course.countryCode);
-  const offset = finite(data.timezone_offset) ? data.timezone_offset : 0;
-  const daily = (data.daily || []).map(row => ({
-    date: localDateFromEpoch(row.dt, offset),
-    precipitationMm: finite(row.rain) ? row.rain : 0,
+  async function fetchTimeline(step, targetCount, maxPages) {
+    let nextUrl = new URL("https://api.openweathermap.org/data/4.0/onecall/timeline/" + step);
+    nextUrl.searchParams.set("lat", String(course.latitude));
+    nextUrl.searchParams.set("lon", String(course.longitude));
+    nextUrl.searchParams.set("appid", openWeatherKey);
+    nextUrl.searchParams.set("units", "metric");
+    nextUrl.searchParams.set("cnt", String(step === "1day" ? 10 : 20));
+    const rows = [];
+    let timezone = course.timezone;
+    let offset = 0;
+    let pages = 0;
+    while (nextUrl && rows.length < targetCount && pages < maxPages) {
+      const data = await requestJson(nextUrl, "OpenWeather One Call 4.0 " + step + " " + course.countryCode);
+      timezone = data.timezone || timezone;
+      offset = finite(data.timezone_offset) ? data.timezone_offset : offset;
+      rows.push(...(data.data || []));
+      pages++;
+      nextUrl = data.next ? new URL(data.next) : null;
+      if (nextUrl) nextUrl.searchParams.set("appid", openWeatherKey);
+      await sleep(350);
+    }
+    return { rows: rows.slice(0, targetCount), timezone, offset, pages };
+  }
+  const dailyResult = await fetchTimeline("1day", 16, 3);
+  const hourlyResult = await fetchTimeline("1h", 48, 4);
+  const daily = dailyResult.rows.map(row => ({
+    date: localDateFromEpoch(row.dt, dailyResult.offset),
+    precipitationMm: finite(row.rain) ? row.rain : null,
     precipitationProbabilityPct: finite(row.pop) ? row.pop * 100 : null,
     temperatureMinC: finite(row.temp?.min) ? row.temp.min : null,
     temperatureMaxC: finite(row.temp?.max) ? row.temp.max : null,
     condition: row.weather?.[0]?.description || null
   }));
-  const hourly = (data.hourly || []).map(row => ({
-    time: localDateTimeFromEpoch(row.dt, offset),
-    precipitationMm: finite(row.rain?.["1h"]) ? row.rain["1h"] : 0,
+  const hourly = hourlyResult.rows.map(row => ({
+    time: localDateTimeFromEpoch(row.dt, hourlyResult.offset),
+    precipitationMm: finite(row.rain?.["1h"]) ? row.rain["1h"] : null,
     precipitationProbabilityPct: finite(row.pop) ? row.pop * 100 : null,
     temperatureC: finite(row.temp) ? row.temp : null,
     feelsLikeC: finite(row.feels_like) ? row.feels_like : null,
     condition: row.weather?.[0]?.description || null
   }));
   return {
-    provider: "OpenWeather One Call 3.0",
+    provider: "OpenWeather One Call 4.0",
     retrievedAt: new Date().toISOString(),
-    timezone: data.timezone || course.timezone,
+    timezone: dailyResult.timezone || hourlyResult.timezone,
     dailyCoverageDays: daily.length,
+    dailyPages: dailyResult.pages,
     hourlyCoverageHours: hourly.length,
+    hourlyPages: hourlyResult.pages,
     daily,
     hourly
   };
