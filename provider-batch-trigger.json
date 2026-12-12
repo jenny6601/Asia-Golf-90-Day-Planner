@@ -1,5 +1,5 @@
 {
-  "batch": 1,
-  "requestedAt": "2026-12-12T12:11:00Z",
-  "purpose": "retry first 10-region snapshot; archive WeatherAPI and record OpenWeather availability"
+  "batch": 2,
+  "requestedAt": "2026-12-12T12:13:00Z",
+  "purpose": "second 10-region WeatherAPI snapshot batch; OpenWeather captured as blocked until secret is available"
 }
