@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T01:44:18.873Z",
+  "generatedAt": "2026-12-12T05:49:19.822Z",
   "range": {
     "startDate": "2026-12-12",
     "endDate": "2026-12-27"
   },
   "requestedCourseId": "all",
   "total": 80,
-  "success": 80,
-  "partial": 0,
+  "success": 57,
+  "partial": 23,
   "failed": 0,
   "results": [
     {
@@ -177,64 +177,78 @@
       "courseId": "kr-kr-cap-01",
       "countryCode": "KR",
       "subregionId": "KR-CAP-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "kr-kr-gw-01",
       "countryCode": "KR",
       "subregionId": "KR-GW-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "kr-kr-cc-01",
       "countryCode": "KR",
       "subregionId": "KR-CC-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "kr-kr-yn-01",
       "countryCode": "KR",
       "subregionId": "KR-YN-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "kr-kr-hn-01",
       "countryCode": "KR",
       "subregionId": "KR-HN-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "kr-kr-jj-01",
       "countryCode": "KR",
       "subregionId": "KR-JJ-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "cn-cn-hn-north",
       "countryCode": "CN",
       "subregionId": "CN-HN-NORTH",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "cn-cn-hn-east",
@@ -258,64 +272,78 @@
       "courseId": "cn-cn-sh-01",
       "countryCode": "CN",
       "subregionId": "CN-SH-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "cn-cn-bj-01",
       "countryCode": "CN",
       "subregionId": "CN-BJ-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "cn-cn-gd-01",
       "countryCode": "CN",
       "subregionId": "CN-GD-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "cn-cn-yn-01",
       "countryCode": "CN",
       "subregionId": "CN-YN-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "vn-vn-north-01",
       "countryCode": "VN",
       "subregionId": "VN-NORTH-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "vn-vn-central-01",
       "countryCode": "VN",
       "subregionId": "VN-CENTRAL-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "vn-vn-central-02",
       "countryCode": "VN",
       "subregionId": "VN-CENTRAL-02",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "vn-vn-south-01",
@@ -339,82 +367,100 @@
       "courseId": "vn-vn-island-01",
       "countryCode": "VN",
       "subregionId": "VN-ISLAND-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-bkk-01",
       "countryCode": "TH",
       "subregionId": "TH-BKK-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-east-01",
       "countryCode": "TH",
       "subregionId": "TH-EAST-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-west-01",
       "countryCode": "TH",
       "subregionId": "TH-WEST-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-south-01",
       "countryCode": "TH",
       "subregionId": "TH-SOUTH-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-north-01",
       "countryCode": "TH",
       "subregionId": "TH-NORTH-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-ne-01",
       "countryCode": "TH",
       "subregionId": "TH-NE-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "th-th-island-01",
       "countryCode": "TH",
       "subregionId": "TH-ISLAND-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "my-my-central-01",
       "countryCode": "MY",
       "subregionId": "MY-CENTRAL-01",
-      "sourceCount": 2,
+      "sourceCount": 1,
       "vcRows": 360,
-      "foreca3hRows": 113,
-      "errors": {}
+      "foreca3hRows": 0,
+      "errors": {
+        "foreca": "HTTP 429 {\"error\":\"rate_limited\",\"message\":\"Rate limit exceeded. Slow down and try again in a few seconds.\"}"
+      }
     },
     {
       "courseId": "my-my-north-01",
