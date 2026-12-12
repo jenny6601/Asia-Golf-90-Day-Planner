@@ -20,7 +20,7 @@ jobs:
       - name: Probe WeatherAPI and OpenWeather on eight regional representatives
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
-          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
+          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API_KEY }}
         run: node scripts/probe-weatherapi-openweather.mjs
       - name: Commit probe snapshots to development branch
         run: |
