@@ -39,6 +39,74 @@ function normalizeDay(provider, row) {
   return null;
 }
 
+function localIntervalKey(value) {
+  if (typeof value !== "string") return null;
+  const match = value.match(/^(\\d{4}-\\d{2}-\\d{2})[ T](\\d{2}):\\d{2}/);
+  if (!match) return null;
+  const hour = Number(match[2]);
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) return null;
+  const startHour = Math.floor(hour / 3) * 3;
+  return { date: match[1], startHour, key: match[1] + "T" + String(startHour).padStart(2, "0") + ":00" };
+}
+
+function buildThreeHourIntervals(item, snapshot) {
+  const sourceRows = {
+    weatherApi: { rows: item.providers?.weatherApi?.data?.hourly || [], resolution: "hourly" },
+    openWeather: { rows: item.providers?.openWeather?.data?.hourly || [], resolution: "three-hourly" },
+    visualCrossing: { rows: snapshot?.sources?.visualCrossing?.hourly || [], resolution: "hourly" },
+    foreca: { rows: snapshot?.sources?.foreca?.threeHourly || [], resolution: "three-hourly" }
+  };
+  const grouped = {};
+  for (const [provider, config] of Object.entries(sourceRows)) {
+    const map = new Map();
+    for (const row of config.rows) {
+      const parsed = localIntervalKey(row.time);
+      if (!parsed) continue;
+      if (!map.has(parsed.key)) map.set(parsed.key, []);
+      map.get(parsed.key).push(row);
+    }
+    grouped[provider] = { map, resolution: config.resolution };
+  }
+  const keys = [...new Set(Object.values(grouped).flatMap(value => [...value.map.keys()]))].sort();
+  return keys.map(key => {
+    const sources = {};
+    for (const [provider, config] of Object.entries(grouped)) {
+      const rows = config.map.get(key) || [];
+      if (!rows.length) { sources[provider] = null; continue; }
+      const first = rows[0];
+      const hourly = config.resolution === "hourly";
+      const rainValues = rows.map(row => provider === "visualCrossing" || provider === "foreca" ? row.precipitation : row.precipitationMm);
+      const rainComplete = rainValues.length === (hourly ? 3 : 1) && rainValues.every(finite);
+      const precipitationMm = rainComplete
+        ? Math.round(rainValues.reduce((sum, value) => sum + value, 0) * 100) / 100
+        : null;
+      const startRow = rows.find(row => {
+        const parsed = localIntervalKey(row.time);
+        return parsed && parsed.startHour === Number(key.slice(11, 13));
+      });
+      const temperatureC = startRow
+        ? (provider === "visualCrossing" || provider === "foreca" ? startRow.temperature : startRow.temperatureC)
+        : null;
+      sources[provider] = {
+        precipitationMm,
+        temperatureAtIntervalStartC: finite(temperatureC) ? temperatureC : null,
+        sourceRows: rows.length,
+        expectedRows: hourly ? 3 : 1,
+        resolution: config.resolution
+      };
+    }
+    return {
+      intervalStartLocal: key,
+      intervalEndLocal: key.slice(0, 11) + String(Number(key.slice(11, 13)) + 3).padStart(2, "0") + ":00",
+      sources,
+      metrics: {
+        precipitationMm: metricSpread(sources, "precipitationMm"),
+        temperatureAtIntervalStartC: metricSpread(sources, "temperatureAtIntervalStartC")
+      }
+    };
+  });
+}
+
 function metricSpread(sourceRows, field) {
   const values = Object.values(sourceRows).map(row => row?.[field]).filter(finite).sort((a, b) => a - b);
   if (!values.length) return { sourceCount: 0, min: null, max: null, spread: null, median: null };
@@ -105,7 +173,8 @@ export function buildProviderProbeComparison(probe, snapshotsByCourseId = {}) {
       retrievalTimeSpreadHours,
       comparisonSnapshotAt: snapshot?.generatedAt || null,
       sourceCoverage: Object.fromEntries(Object.entries(normalized).map(([provider, map]) => [provider, map.size])),
-      days
+      days,
+      threeHourIntervals: buildThreeHourIntervals(item, snapshot)
     };
   });
   return {
