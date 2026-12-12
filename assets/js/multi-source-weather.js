@@ -1,10 +1,30 @@
 const VC_ENDPOINT="https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
 const FORECA_ENDPOINT="https://weatherapi.foreca.net/api/v1";
 
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function readJson(url,options={}) {
-  const response=await fetch(url,{...options,signal:AbortSignal.timeout(45000)});
-  if(!response.ok) throw new Error("HTTP "+response.status+" "+(await response.text()).slice(0,300));
-  return response.json();
+  const maxAttempts=4;
+  for(let attempt=0;attempt<maxAttempts;attempt++){
+    let response;
+    try{
+      response=await fetch(url,{...options,signal:AbortSignal.timeout(45000)});
+    }catch(error){
+      if(attempt===maxAttempts-1)throw error;
+      await sleep(Math.min(20000,2000*Math.pow(2,attempt)));
+      continue;
+    }
+    if(response.ok)return response.json();
+    const status=response.status,body=(await response.text()).slice(0,300);
+    if(status!==429&&status<500)throw new Error("HTTP "+status+" "+body);
+    if(attempt===maxAttempts-1)throw new Error("HTTP "+status+" "+body);
+    const retryAfter=Number(response.headers.get("retry-after"));
+    const waitMs=Number.isFinite(retryAfter)&&retryAfter>0
+      ?Math.min(60000,retryAfter*1000)
+      :Math.min(30000,5000*Math.pow(2,attempt));
+    console.warn("Weather API HTTP "+status+"; retry "+(attempt+1)+"/"+(maxAttempts-1)+" after "+waitMs+"ms");
+    await sleep(waitMs);
+  }
+  throw new Error("Weather API request exhausted retries");
 }
 const finite=value=>typeof value==="number"&&Number.isFinite(value);
 export async function fetchVisualCrossing(course,{apiKey,fetchImpl=readJson,startDate,endDate}={}) {
