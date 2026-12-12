@@ -22,7 +22,7 @@ for(let i=0;i<selected.length;i++){
  const names=["visualCrossing","foreca"],sources={},errors={};
  outcomes.forEach((x,j)=>{if(x.status==="fulfilled")sources[names[j]]=x.value;else errors[names[j]]=String(x.reason?.message||x.reason)});
  const output={schemaVersion:1,course:{id:selectedCourse.id,name:selectedCourse.name,countryCode:selectedCourse.countryCode,subregionId:selectedCourse.subregionId,latitude:selectedCourse.latitude,longitude:selectedCourse.longitude,timezone:selectedCourse.timezone},generatedAt:new Date().toISOString(),range:{startDate,endDate},sources,comparison:buildMultiSourceComparison(sources),errors,sourceCount:Object.keys(sources).length};
- const serialized=JSON.stringify(output,null,2)+"\\n";
+ const serialized=JSON.stringify(output,null,2)+"\n";
  await fs.writeFile(new URL(selectedCourse.id+".json",dir),serialized);
  await fs.writeFile(new URL(selectedCourse.id+"-"+runStamp+".json",historyDir),serialized);
  const result={courseId:selectedCourse.id,countryCode:selectedCourse.countryCode,subregionId:selectedCourse.subregionId,sourceCount:output.sourceCount,vcRows:sources.visualCrossing?.hourly?.length||0,foreca3hRows:sources.foreca?.threeHourly?.length||0,errors};
