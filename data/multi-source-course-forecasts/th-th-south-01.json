@@ -9,7 +9,7 @@
     "longitude": 98.328,
     "timezone": "Asia/Bangkok"
   },
-  "generatedAt": "2026-12-12T06:03:17.062Z",
+  "generatedAt": "2026-12-12T06:08:03.759Z",
   "range": {
     "startDate": "2026-12-12",
     "endDate": "2026-12-27"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-12T06:03:16.688Z",
+      "retrievedAt": "2026-12-12T06:08:00.396Z",
       "timezone": "Asia/Bangkok",
       "latitude": 8.103,
       "longitude": 98.328,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-12T06:03:17.062Z",
+      "retrievedAt": "2026-12-12T06:08:03.759Z",
       "timezone": "Asia/Bangkok",
       "latitude": 8.103,
       "longitude": 98.328,

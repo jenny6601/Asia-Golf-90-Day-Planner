@@ -9,7 +9,7 @@
     "longitude": 106.835495,
     "timezone": "Asia/Jakarta"
   },
-  "generatedAt": "2026-12-12T06:03:25.307Z",
+  "generatedAt": "2026-12-12T06:09:28.167Z",
   "range": {
     "startDate": "2026-12-12",
     "endDate": "2026-12-27"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-12T06:03:24.936Z",
+      "retrievedAt": "2026-12-12T06:09:24.817Z",
       "timezone": "Asia/Jakarta",
       "latitude": -6.601398,
       "longitude": 106.835495,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-12T06:03:25.307Z",
+      "retrievedAt": "2026-12-12T06:09:28.167Z",
       "timezone": "Asia/Jakarta",
       "latitude": -6.601398,
       "longitude": 106.835495,

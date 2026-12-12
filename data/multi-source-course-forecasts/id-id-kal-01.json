@@ -9,7 +9,7 @@
     "longitude": 116.8693,
     "timezone": "Asia/Makassar"
   },
-  "generatedAt": "2026-12-12T06:03:28.614Z",
+  "generatedAt": "2026-12-12T06:10:04.368Z",
   "range": {
     "startDate": "2026-12-12",
     "endDate": "2026-12-27"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-12T06:03:28.256Z",
+      "retrievedAt": "2026-12-12T06:10:01.044Z",
       "timezone": "Asia/Makassar",
       "latitude": -1.2706,
       "longitude": 116.8693,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-12T06:03:28.614Z",
+      "retrievedAt": "2026-12-12T06:10:04.368Z",
       "timezone": "Asia/Makassar",
       "latitude": -1.2706,
       "longitude": 116.8693,

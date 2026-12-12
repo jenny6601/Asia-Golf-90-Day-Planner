@@ -9,7 +9,7 @@
     "longitude": 127.820344,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-12-12T06:02:55.437Z",
+  "generatedAt": "2026-12-12T06:04:07.631Z",
   "range": {
     "startDate": "2026-12-12",
     "endDate": "2026-12-27"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-12T06:02:54.949Z",
+      "retrievedAt": "2026-12-12T06:04:04.283Z",
       "timezone": "Asia/Tokyo",
       "latitude": 26.455335,
       "longitude": 127.820344,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-12T06:02:55.437Z",
+      "retrievedAt": "2026-12-12T06:04:07.630Z",
       "timezone": "Asia/Tokyo",
       "latitude": 26.455335,
       "longitude": 127.820344,
