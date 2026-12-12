@@ -211,14 +211,11 @@ def main():
     era={d: float(v) for d,v in zip(era_payload["daily"]["time"], era_payload["daily"]["precipitationMm"]) if v is not None}
     # Same-date comparison window only. Daily accumulation cutoff is not yet harmonized.
     common=sorted(set(archive)&set(ghcn)&set(era))
-    fourway_common=sorted(set(archive)&set(ghcn)&set(nea)&set(era))
-    same_period=sorted(d for d in fourway_common if "2009-01-01" <= d <= "2017-11-30")
     result={
         "schemaVersion":1, "status":"diagnostic-only" if not failures else "partial-acquisition-diagnostic-only",
         "source":{"agency":"Meteorological Service Singapore","station":"Changi","stationCode":"S24",
                   "stationId":GHCN_ID,"officialPortal":REFERER,"officialRecordPeriod":"Jan 1981-current",
                   "requestedPeriod":f"{a.start_year}-01 through {a.end_year}-12"},
-        "neaAdmiraltyAcquisition":nea_meta,
         "acquisition":{"monthsRequested":len(month_sequence(a.start_year,a.end_year)),
                        "monthsParsed":sum(x["status"]=="parsed" for x in manifest),
                        "failedMonths":failures,"dailyRows":len(archive),
@@ -243,8 +240,7 @@ def main():
         "monthlyManifest":manifest
     }
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"
-",encoding="utf-8")
+    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     print(json.dumps({"status":result["status"],"monthsParsed":result["acquisition"]["monthsParsed"],
                       "failedMonths":len(failures),"dailyRows":len(archive),
                       "threeWayCommonDays":len(common)},ensure_ascii=False))
