@@ -42,7 +42,6 @@ jobs:
           OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
         run: |
           test -n "$WEATHERAPI_KEY" || { echo "::error::WEATHERAPI_KEY secret is missing"; exit 1; }
-          test -n "$OPENWEATHER_API" || { echo "::error::OPENWEATHER_API secret is missing"; exit 1; }
       - name: Collect one 10-region batch
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
