@@ -86,11 +86,23 @@ export function buildProviderProbeComparison(probe, snapshotsByCourseId = {}) {
         }
       };
     });
+    const sourceRetrievedAt = {
+      weatherApi: item.providers?.weatherApi?.data?.retrievedAt || null,
+      openWeather: item.providers?.openWeather?.data?.retrievedAt || null,
+      visualCrossing: snapshot?.sources?.visualCrossing?.retrievedAt || null,
+      foreca: snapshot?.sources?.foreca?.retrievedAt || null
+    };
+    const retrievalEpochs = Object.values(sourceRetrievedAt).map(value => Date.parse(value)).filter(Number.isFinite);
+    const retrievalTimeSpreadHours = retrievalEpochs.length > 1
+      ? Math.round((Math.max(...retrievalEpochs) - Math.min(...retrievalEpochs)) / 3600000 * 100) / 100
+      : null;
     return {
       countryCode: item.countryCode,
       subregionId: item.subregionId,
       representativeCourseId: item.representativeCourseId,
       probeRetrievedAt: item.providers?.weatherApi?.data?.retrievedAt || item.providers?.openWeather?.data?.retrievedAt || null,
+      sourceRetrievedAt,
+      retrievalTimeSpreadHours,
       comparisonSnapshotAt: snapshot?.generatedAt || null,
       sourceCoverage: Object.fromEntries(Object.entries(normalized).map(([provider, map]) => [provider, map.size])),
       days
