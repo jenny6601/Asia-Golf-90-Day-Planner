@@ -41,7 +41,7 @@ function normalizeDay(provider, row) {
 
 function localIntervalKey(value) {
   if (typeof value !== "string") return null;
-  const match = value.match(/^(\\d{4}-\\d{2}-\\d{2})[ T](\\d{2}):\\d{2}/);
+  const match = value.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):\d{2}/);
   if (!match) return null;
   const hour = Number(match[2]);
   if (!Number.isInteger(hour) || hour < 0 || hour > 23) return null;
