@@ -1,5 +1,5 @@
 {
   "batch": 2,
-  "requestedAt": "2026-12-12T12:13:00Z",
-  "purpose": "second 10-region WeatherAPI snapshot batch; OpenWeather captured as blocked until secret is available"
+  "requestedAt": "2026-12-12T17:15:00Z",
+  "purpose": "run batch 2 with corrected OPENWEATHER_API_KEY secret mapping"
 }
