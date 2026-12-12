@@ -196,7 +196,7 @@ export function buildForecastObservationVerification(snapshotReports, observatio
 
 async function main() {
   const observationReport = JSON.parse(await fs.readFile(observationPath, "utf8"));
-  const names = (await fs.readdir(snapshotDir)).filter(name => /^\\d{4}-\\d{2}-\\d{2}\\.json$/.test(name)).sort();
+  const names = (await fs.readdir(snapshotDir)).filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).sort();
   const snapshots = [];
   for (const name of names) {
     try { snapshots.push(JSON.parse(await fs.readFile(path.join(snapshotDir, name), "utf8"))); }
@@ -205,7 +205,7 @@ async function main() {
   const report = buildForecastObservationVerification(snapshots, observationReport);
   await fs.mkdir(outputDir, { recursive: true });
   const date = new Date().toISOString().slice(0, 10);
-  const serialized = JSON.stringify(report, null, 2) + "\\n";
+  const serialized = JSON.stringify(report, null, 2) + "\n";
   await fs.writeFile(path.join(outputDir, "verification-latest.json"), serialized);
   await fs.writeFile(path.join(outputDir, "verification-" + date + ".json"), serialized);
   console.log(JSON.stringify({ coverage: report.coverage, regionalSummaries: report.regionalSummaries }, null, 2));
