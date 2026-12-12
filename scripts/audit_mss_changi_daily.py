@@ -240,7 +240,7 @@ def main():
         "monthlyManifest":manifest
     }
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"status":result["status"],"monthsParsed":result["acquisition"]["monthsParsed"],
                       "failedMonths":len(failures),"dailyRows":len(archive),
                       "threeWayCommonDays":len(common)},ensure_ascii=False))
