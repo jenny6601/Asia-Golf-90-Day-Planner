@@ -35,26 +35,29 @@ jobs:
             echo "::error::Batch must be an integer from 1 to 8"
             exit 1
           fi
-          echo "batch=$BATCH" >> "$GITHUB_OUTPUT"
+          echo "start_batch=$BATCH" >> "$GITHUB_OUTPUT"
       - name: Validate API secrets
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
         run: |
           test -n "$WEATHERAPI_KEY" || { echo "::error::WEATHERAPI_KEY secret is missing"; exit 1; }
-      - name: Collect one 10-region batch
+      - name: Collect remaining 10-region batches
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
-          PROVIDER_BATCH: ${{ steps.request.outputs.batch }}
-        run: node scripts/collect-provider-batch.mjs
+        run: |
+          for BATCH in $(seq "${{ steps.request.outputs.start_batch }}" 8); do
+            echo "Collecting provider batch $BATCH of 8"
+            PROVIDER_BATCH="$BATCH" node scripts/collect-provider-batch.mjs || exit 1
+          done
       - name: Commit batch snapshots to development branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "data/multi-source-course-forecasts/provider-probes/batches/batch-$(printf '%02d' "${{ steps.request.outputs.batch }}")/"
+          git add "data/multi-source-course-forecasts/provider-probes/batches/"
           if ! git diff --cached --quiet; then
-            git commit -m "Archive provider forecast batch ${{ steps.request.outputs.batch }}"
+            git commit -m "Archive coordinated provider forecast batches"
             git fetch origin asia-eight-country-shared-engine
             git rebase origin/asia-eight-country-shared-engine
             git push origin HEAD:asia-eight-country-shared-engine
