@@ -70,8 +70,7 @@ def parse_pdf(data, year, month):
         raise RuntimeError("pdfplumber is required to parse official MSS PDFs") from exc
     import io
     with pdfplumber.open(io.BytesIO(data)) as pdf:
-        text = "
-".join(page.extract_text() or "" for page in pdf.pages)
+        text = "\n".join(page.extract_text() or "" for page in pdf.pages)
         if "Changi" not in text:
             raise ValueError(f"Station identity not Changi for {year}-{month:02d}")
         rows = []
