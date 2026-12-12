@@ -39,7 +39,9 @@ jobs:
             --quality-file data/observation-stations/ghcnd-daily-record-quality-1991-2020.json \
             --output-dir data/observation-stations/daily-pilot \
             --lookback-days 120
-      - name: Test forecast-observation pairing safeguards\n        run: node --test tests/forecast-observation-verification.test.mjs\n      - name: Pair archived forecasts with valid station observations
+      - name: Test forecast-observation pairing safeguards
+        run: node --test tests/forecast-observation-verification.test.mjs
+      - name: Pair archived forecasts with valid station observations
         run: node scripts/build-forecast-observation-verification.mjs
       - name: Commit observation archive and verification report on development branch
         run: |
@@ -57,6 +59,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: eight-country-ghcnd-observation-pilot
-          path: data/observation-stations/daily-pilot/\n                data/observation-stations/forecast-verification/
+          path: |
+            data/observation-stations/daily-pilot/
+            data/observation-stations/forecast-verification/
           if-no-files-found: warn
           retention-days: 90
