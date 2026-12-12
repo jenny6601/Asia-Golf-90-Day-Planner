@@ -83,55 +83,52 @@ async function fetchWeatherApi(course) {
   };
 }
 async function fetchOpenWeather(course) {
-  async function fetchTimeline(step, targetCount, maxPages) {
-    let nextUrl = new URL("https://api.openweathermap.org/data/4.0/onecall/timeline/" + step);
-    nextUrl.searchParams.set("lat", String(course.latitude));
-    nextUrl.searchParams.set("lon", String(course.longitude));
-    nextUrl.searchParams.set("appid", openWeatherKey);
-    nextUrl.searchParams.set("units", "metric");
-    nextUrl.searchParams.set("cnt", String(step === "1day" ? 10 : 20));
-    const rows = [];
-    let timezone = course.timezone;
-    let offset = 0;
-    let pages = 0;
-    while (nextUrl && rows.length < targetCount && pages < maxPages) {
-      const data = await requestJson(nextUrl, "OpenWeather One Call 4.0 " + step + " " + course.countryCode);
-      timezone = data.timezone || timezone;
-      offset = finite(data.timezone_offset) ? data.timezone_offset : offset;
-      rows.push(...(data.data || []));
-      pages++;
-      nextUrl = data.next ? new URL(data.next) : null;
-      if (nextUrl) nextUrl.searchParams.set("appid", openWeatherKey);
-      await sleep(350);
+  const url = new URL("https://api.openweathermap.org/data/2.5/forecast");
+  url.searchParams.set("lat", String(course.latitude));
+  url.searchParams.set("lon", String(course.longitude));
+  url.searchParams.set("appid", openWeatherKey);
+  url.searchParams.set("units", "metric");
+  const data = await requestJson(url, "OpenWeather 5-day/3-hour " + course.countryCode);
+  const offset = Number.isFinite(data.city?.timezone) ? data.city.timezone : 0;
+  const rows = data.list || [];
+  const dailyMap = new Map();
+  const hourly = rows.map(row => {
+    const time = localDateTimeFromEpoch(row.dt, offset);
+    const date = time.slice(0, 10);
+    const rain = finite(row.rain?.["3h"]) ? row.rain["3h"] : 0;
+    if (!dailyMap.has(date)) dailyMap.set(date, {
+      date, precipitationMm: 0, precipitationProbabilityPct: 0,
+      temperatureMinC: null, temperatureMaxC: null, condition: null
+    });
+    const day = dailyMap.get(date);
+    day.precipitationMm += rain;
+    day.precipitationProbabilityPct = Math.max(day.precipitationProbabilityPct, finite(row.pop) ? row.pop * 100 : 0);
+    const temp = row.main?.temp;
+    if (finite(temp)) {
+      day.temperatureMinC = day.temperatureMinC === null ? temp : Math.min(day.temperatureMinC, temp);
+      day.temperatureMaxC = day.temperatureMaxC === null ? temp : Math.max(day.temperatureMaxC, temp);
     }
-    return { rows: rows.slice(0, targetCount), timezone, offset, pages };
-  }
-  const dailyResult = await fetchTimeline("1day", 16, 3);
-  const hourlyResult = await fetchTimeline("1h", 48, 4);
-  const daily = dailyResult.rows.map(row => ({
-    date: localDateFromEpoch(row.dt, dailyResult.offset),
-    precipitationMm: finite(row.rain) ? row.rain : null,
-    precipitationProbabilityPct: finite(row.pop) ? row.pop * 100 : null,
-    temperatureMinC: finite(row.temp?.min) ? row.temp.min : null,
-    temperatureMaxC: finite(row.temp?.max) ? row.temp.max : null,
-    condition: row.weather?.[0]?.description || null
-  }));
-  const hourly = hourlyResult.rows.map(row => ({
-    time: localDateTimeFromEpoch(row.dt, hourlyResult.offset),
-    precipitationMm: finite(row.rain?.["1h"]) ? row.rain["1h"] : null,
-    precipitationProbabilityPct: finite(row.pop) ? row.pop * 100 : null,
-    temperatureC: finite(row.temp) ? row.temp : null,
-    feelsLikeC: finite(row.feels_like) ? row.feels_like : null,
-    condition: row.weather?.[0]?.description || null
+    if (!day.condition && row.weather?.[0]?.description) day.condition = row.weather[0].description;
+    return {
+      time,
+      precipitationMm: finite(row.rain?.["3h"]) ? row.rain["3h"] : 0,
+      precipitationProbabilityPct: finite(row.pop) ? row.pop * 100 : null,
+      temperatureC: finite(temp) ? temp : null,
+      feelsLikeC: finite(row.main?.feels_like) ? row.main.feels_like : null,
+      condition: row.weather?.[0]?.description || null
+    };
+  });
+  const daily = [...dailyMap.values()].map(day => ({
+    ...day,
+    precipitationMm: Math.round(day.precipitationMm * 100) / 100,
+    precipitationProbabilityPct: Math.round(day.precipitationProbabilityPct)
   }));
   return {
-    provider: "OpenWeather One Call 4.0",
+    provider: "OpenWeather 5-day/3-hour Forecast API",
     retrievedAt: new Date().toISOString(),
-    timezone: dailyResult.timezone || hourlyResult.timezone,
-    dailyCoverageDays: daily.length,
-    dailyPages: dailyResult.pages,
-    hourlyCoverageHours: hourly.length,
-    hourlyPages: hourlyResult.pages,
+    timezone: data.city?.timezone,
+    returnedDays: daily.length,
+    returnedPeriods: hourly.length,
     daily,
     hourly
   };
@@ -167,7 +164,7 @@ for (const course of selected) {
       ? { status: "success", daily: item.providers.weatherApi.data.daily.length, hourly: item.providers.weatherApi.data.hourly.length }
       : item.providers.weatherApi,
     openWeather: item.providers.openWeather.status === "success"
-      ? { status: "success", daily: item.providers.openWeather.data.daily.length, hourly: item.providers.openWeather.data.hourly.length }
+      ? { status: "success", daily: item.providers.openWeather.data.daily.length, periods: item.providers.openWeather.data.hourly.length }
       : item.providers.openWeather
   }));
   await sleep(1200);
