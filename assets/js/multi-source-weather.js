@@ -51,11 +51,13 @@ export async function fetchForeca(course,{apiKey,fetchImpl=readJson,periods=169}
   url.searchParams.set("periods",String(Math.min(169,Math.max(1,periods))));
   url.searchParams.set("tz",course.timezone||"UTC");
   const payload=await fetchImpl(url,{headers:{Authorization:"Bearer "+apiKey}});
+  await sleep(1500);
   const dailyUrl=new URL(FORECA_ENDPOINT+"/forecast/daily/"+location);
   dailyUrl.searchParams.set("periods","15");
   dailyUrl.searchParams.set("tz",course.timezone||"UTC");
   dailyUrl.searchParams.set("dataset","full");
   const dailyPayload=await fetchImpl(dailyUrl,{headers:{Authorization:"Bearer "+apiKey}});
+  await sleep(1500);
   const threeHourlyUrl=new URL(FORECA_ENDPOINT+"/forecast/3hourly/"+location);
   threeHourlyUrl.searchParams.set("periods","113");
   threeHourlyUrl.searchParams.set("tz",course.timezone||"UTC");
