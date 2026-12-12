@@ -5,10 +5,12 @@ on:
     branches: [asia-eight-country-shared-engine]
     paths:
       - "assets/js/provider-probe-comparison.js"
+      - "scripts/compare-provider-batches.mjs"
       - "scripts/compare-provider-probes.mjs"
       - "tests/provider-probe-comparison.test.js"
       - ".github/workflows/provider-probe-comparison.yml"
       - "data/multi-source-course-forecasts/provider-probes/latest.json"
+      - "data/multi-source-course-forecasts/provider-probes/batches/**/latest.json"
       - "data/multi-source-course-forecasts/*.json"
 permissions:
   contents: write
@@ -25,13 +27,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build diagnostic comparison report
-        run: node scripts/compare-provider-probes.mjs
+      - name: Build 80-region diagnostic comparison report
+        run: node scripts/compare-provider-batches.mjs
       - name: Commit comparison report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/multi-source-course-forecasts/provider-probes/comparison-*.json data/multi-source-course-forecasts/provider-probes/comparison-latest.json
+          git add data/multi-source-course-forecasts/provider-probes/combined-*.json data/multi-source-course-forecasts/provider-probes/combined-latest.json data/multi-source-course-forecasts/provider-probes/comparison-*.json data/multi-source-course-forecasts/provider-probes/comparison-latest.json
           if ! git diff --cached --quiet; then
             git commit -m "Add eight-country provider comparison report"
             git fetch origin asia-eight-country-shared-engine
