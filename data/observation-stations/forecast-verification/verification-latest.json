@@ -1,0 +1,3219 @@
+{
+  "schemaVersion": 1,
+  "reportType": "eight-country-forecast-observation-pilot",
+  "generatedAt": "2026-12-12T07:18:32.544Z",
+  "forecastSource": "Open-Meteo Forecast API archived daily snapshots",
+  "observationSource": "NOAA NCEI GHCN-Daily",
+  "scope": "Eight representative subregions only; diagnostic station candidates; no production forecast changes.",
+  "rules": {
+    "forecastIssueTime": "Provider issue time is unavailable; forecastAsOfLocalDate and retrievedAt are retained separately.",
+    "leadDay": "Only target dates after the snapshot's local as-of date are evaluated.",
+    "observationQuality": "Only valid unflagged GHCN values are used; missing/flagged values are excluded, not imputed.",
+    "rainEventThresholdMm": 1,
+    "stationApproval": "No station is approved by this pilot. Distance and record-quality tier remain visible.",
+    "metrics": "Rain amount MAE/bias, >1 mm wet-day contingency, precipitation-probability Brier score, and TMAX/TMIN MAE/bias."
+  },
+  "coverage": {
+    "forecastSnapshotFiles": 11,
+    "observationRegions": 8,
+    "regionsWithRecentObservationRecords": 4,
+    "regionsWithAtLeastOneForecastObservationPair": 4,
+    "pairedRows": 87
+  },
+  "regionalSummaries": [
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 12,
+      "precipitation": {
+        "n": 10,
+        "mae": 22.84,
+        "bias": -21.94
+      },
+      "rainEvents": {
+        "n": 10,
+        "thresholdMm": 1,
+        "hits": 2,
+        "falseAlarms": 1,
+        "misses": 5,
+        "correctNegatives": 2,
+        "precision": 0.667,
+        "recall": 0.286,
+        "brierScore": 0.5719,
+        "brierSampleCount": 10
+      },
+      "temperatureMax": {
+        "n": 11,
+        "mae": 1.127,
+        "bias": -1.109
+      },
+      "temperatureMin": {
+        "n": 11,
+        "mae": 1.136,
+        "bias": -0.955
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 4,
+      "precipitation": {
+        "n": 4,
+        "mae": 6.875,
+        "bias": -6.875
+      },
+      "rainEvents": {
+        "n": 4,
+        "thresholdMm": 1,
+        "hits": 0,
+        "falseAlarms": 0,
+        "misses": 3,
+        "correctNegatives": 1,
+        "precision": null,
+        "recall": 0,
+        "brierScore": 0.6024,
+        "brierSampleCount": 4
+      },
+      "temperatureMax": {
+        "n": 4,
+        "mae": 0.825,
+        "bias": -0.825
+      },
+      "temperatureMin": {
+        "n": 4,
+        "mae": 1,
+        "bias": -1
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 15,
+      "precipitation": {
+        "n": 15,
+        "mae": 8.933,
+        "bias": -0.973
+      },
+      "rainEvents": {
+        "n": 15,
+        "thresholdMm": 1,
+        "hits": 7,
+        "falseAlarms": 3,
+        "misses": 2,
+        "correctNegatives": 3,
+        "precision": 0.7,
+        "recall": 0.778,
+        "brierScore": 0.3719,
+        "brierSampleCount": 15
+      },
+      "temperatureMax": {
+        "n": 15,
+        "mae": 1.347,
+        "bias": -0.48
+      },
+      "temperatureMin": {
+        "n": 15,
+        "mae": 2.06,
+        "bias": 0.02
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 8,
+      "precipitation": {
+        "n": 8,
+        "mae": 28.162,
+        "bias": 8.688
+      },
+      "rainEvents": {
+        "n": 8,
+        "thresholdMm": 1,
+        "hits": 5,
+        "falseAlarms": 2,
+        "misses": 1,
+        "correctNegatives": 0,
+        "precision": 0.714,
+        "recall": 0.833,
+        "brierScore": 0.3931,
+        "brierSampleCount": 8
+      },
+      "temperatureMax": {
+        "n": 8,
+        "mae": 1.575,
+        "bias": 1.15
+      },
+      "temperatureMin": {
+        "n": 8,
+        "mae": 2.475,
+        "bias": 0.075
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 15,
+      "precipitation": {
+        "n": 11,
+        "mae": 0.7,
+        "bias": 0.7
+      },
+      "rainEvents": {
+        "n": 11,
+        "thresholdMm": 1,
+        "hits": 0,
+        "falseAlarms": 4,
+        "misses": 0,
+        "correctNegatives": 7,
+        "precision": 0,
+        "recall": null,
+        "brierScore": 0.2371,
+        "brierSampleCount": 11
+      },
+      "temperatureMax": {
+        "n": 15,
+        "mae": 2.593,
+        "bias": -2.593
+      },
+      "temperatureMin": {
+        "n": 15,
+        "mae": 2.253,
+        "bias": -2.253
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 9,
+      "precipitation": {
+        "n": 9,
+        "mae": 1.489,
+        "bias": 1.489
+      },
+      "rainEvents": {
+        "n": 9,
+        "thresholdMm": 1,
+        "hits": 0,
+        "falseAlarms": 4,
+        "misses": 0,
+        "correctNegatives": 5,
+        "precision": 0,
+        "recall": null,
+        "brierScore": 0.1984,
+        "brierSampleCount": 9
+      },
+      "temperatureMax": {
+        "n": 9,
+        "mae": 2.811,
+        "bias": -2.811
+      },
+      "temperatureMin": {
+        "n": 9,
+        "mae": 1.944,
+        "bias": -1.944
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 15,
+      "precipitation": {
+        "n": 0,
+        "mae": null,
+        "bias": null
+      },
+      "rainEvents": {
+        "n": 0,
+        "thresholdMm": 1,
+        "hits": 0,
+        "falseAlarms": 0,
+        "misses": 0,
+        "correctNegatives": 0,
+        "precision": null,
+        "recall": null,
+        "brierScore": null,
+        "brierSampleCount": 0
+      },
+      "temperatureMax": {
+        "n": 15,
+        "mae": 2.2,
+        "bias": 2.2
+      },
+      "temperatureMin": {
+        "n": 15,
+        "mae": 2.307,
+        "bias": -2.307
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "samplePairs": 9,
+      "precipitation": {
+        "n": 0,
+        "mae": null,
+        "bias": null
+      },
+      "rainEvents": {
+        "n": 0,
+        "thresholdMm": 1,
+        "hits": 0,
+        "falseAlarms": 0,
+        "misses": 0,
+        "correctNegatives": 0,
+        "precision": null,
+        "recall": null,
+        "brierScore": null,
+        "brierSampleCount": 0
+      },
+      "temperatureMax": {
+        "n": 9,
+        "mae": 2.989,
+        "bias": 2.989
+      },
+      "temperatureMin": {
+        "n": 9,
+        "mae": 3.211,
+        "bias": -3.211
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:18.346Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 4.9,
+        "precipitationProbabilityPct": 90,
+        "temperatureMaxC": 24.6,
+        "temperatureMinC": 20.8
+      },
+      "observed": {
+        "precipitationMm": 0.5,
+        "temperatureMaxC": 24.5,
+        "temperatureMinC": 19.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:18.346Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.4,
+        "precipitationProbabilityPct": 69,
+        "temperatureMaxC": 25.2,
+        "temperatureMinC": 20.8
+      },
+      "observed": {
+        "precipitationMm": 169.5,
+        "temperatureMaxC": null,
+        "temperatureMinC": null
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": false,
+        "temperatureMin": false
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:31.759Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.2,
+        "precipitationProbabilityPct": 13,
+        "temperatureMaxC": 24.3,
+        "temperatureMinC": 20.8
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 25.6,
+        "temperatureMinC": 21.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:18.346Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 10,
+        "temperatureMaxC": 25.4,
+        "temperatureMinC": 20.7
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 25.6,
+        "temperatureMinC": 21.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:37.162Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.1,
+        "precipitationProbabilityPct": 4,
+        "temperatureMaxC": 25.5,
+        "temperatureMinC": 22.2
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 24.1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:31.759Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 12,
+        "temperatureMaxC": 25.5,
+        "temperatureMinC": 22
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 24.1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:18.346Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 29,
+        "temperatureMaxC": 26.2,
+        "temperatureMinC": 22.3
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 24.1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:27.557Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.6,
+        "precipitationProbabilityPct": 12,
+        "temperatureMaxC": 25.7,
+        "temperatureMinC": 23
+      },
+      "observed": {
+        "precipitationMm": 11.5,
+        "temperatureMaxC": 27.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:37.162Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.2,
+        "precipitationProbabilityPct": 8,
+        "temperatureMaxC": 25.5,
+        "temperatureMinC": 23.2
+      },
+      "observed": {
+        "precipitationMm": 11.5,
+        "temperatureMaxC": 27.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:31.759Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.3,
+        "precipitationProbabilityPct": 8,
+        "temperatureMaxC": 25.9,
+        "temperatureMinC": 22.6
+      },
+      "observed": {
+        "precipitationMm": 11.5,
+        "temperatureMaxC": 27.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:18.346Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 14,
+        "temperatureMaxC": 25.9,
+        "temperatureMinC": 23
+      },
+      "observed": {
+        "precipitationMm": 11.5,
+        "temperatureMaxC": 27.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-06",
+      "forecastRetrievedAt": "2026-12-06T01:49:38.684Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.2,
+        "precipitationProbabilityPct": 25,
+        "temperatureMaxC": 25.8,
+        "temperatureMinC": 23.1
+      },
+      "observed": {
+        "precipitationMm": 8,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 23.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:27.557Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.4,
+        "precipitationProbabilityPct": 6,
+        "temperatureMaxC": 25.7,
+        "temperatureMinC": 23.1
+      },
+      "observed": {
+        "precipitationMm": 8,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 23.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:37.162Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 6,
+        "temperatureMaxC": 25.4,
+        "temperatureMinC": 23
+      },
+      "observed": {
+        "precipitationMm": 8,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 23.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:31.759Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 8,
+        "temperatureMaxC": 26.1,
+        "temperatureMinC": 23.2
+      },
+      "observed": {
+        "precipitationMm": 8,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 23.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:18.346Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "JA000047936",
+        "name": "NAHA",
+        "distanceKm": 11.1,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 14,
+        "temperatureMaxC": 25.9,
+        "temperatureMinC": 23.2
+      },
+      "observed": {
+        "precipitationMm": 8,
+        "temperatureMaxC": 26.6,
+        "temperatureMinC": 23.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-01",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 2,
+        "temperatureMaxC": 12.6,
+        "temperatureMinC": 5.1
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 12.1,
+        "temperatureMinC": 4.4
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:25.083Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 68,
+        "temperatureMaxC": 10.6,
+        "temperatureMinC": 2.8
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 16,
+        "temperatureMinC": 6.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 42,
+        "temperatureMaxC": 12.2,
+        "temperatureMinC": 3
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 16,
+        "temperatureMinC": 6.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:25.083Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.7,
+        "precipitationProbabilityPct": 97,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 1.8
+      },
+      "observed": {
+        "precipitationMm": 19.7,
+        "temperatureMaxC": 10.8,
+        "temperatureMinC": 3.3
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 6.25,
+        "precipitationProbabilityPct": 82,
+        "temperatureMaxC": 12.9,
+        "temperatureMinC": 2.5
+      },
+      "observed": {
+        "precipitationMm": 19.7,
+        "temperatureMaxC": 10.8,
+        "temperatureMinC": 3.3
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:36.595Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 9.4,
+        "temperatureMinC": 2.8
+      },
+      "observed": {
+        "precipitationMm": 8.1,
+        "temperatureMaxC": 10,
+        "temperatureMinC": -1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:25.083Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 9.2,
+        "temperatureMinC": 0.6
+      },
+      "observed": {
+        "precipitationMm": 8.1,
+        "temperatureMaxC": 10,
+        "temperatureMinC": -1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 9.3,
+        "temperatureMinC": 1
+      },
+      "observed": {
+        "precipitationMm": 8.1,
+        "temperatureMaxC": 10,
+        "temperatureMinC": -1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:41.875Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 49.8,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 10.1,
+        "temperatureMinC": 5.9
+      },
+      "observed": {
+        "precipitationMm": 38,
+        "temperatureMaxC": 9.9,
+        "temperatureMinC": 7.3
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:36.595Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 48.2,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 9.6,
+        "temperatureMinC": 4.1
+      },
+      "observed": {
+        "precipitationMm": 38,
+        "temperatureMaxC": 9.9,
+        "temperatureMinC": 7.3
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:25.083Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 40.7,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 9.7,
+        "temperatureMinC": 2.6
+      },
+      "observed": {
+        "precipitationMm": 38,
+        "temperatureMaxC": 9.9,
+        "temperatureMinC": 7.3
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 25.8,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 12.2,
+        "temperatureMinC": 3.6
+      },
+      "observed": {
+        "precipitationMm": 38,
+        "temperatureMaxC": 9.9,
+        "temperatureMinC": 7.3
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:32.837Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.7,
+        "precipitationProbabilityPct": 92,
+        "temperatureMaxC": 11,
+        "temperatureMinC": 9.2
+      },
+      "observed": {
+        "precipitationMm": 0.1,
+        "temperatureMaxC": 12.9,
+        "temperatureMinC": 9.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:41.875Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 12.6,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 12,
+        "temperatureMinC": 9.7
+      },
+      "observed": {
+        "precipitationMm": 0.1,
+        "temperatureMaxC": 12.9,
+        "temperatureMinC": 9.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:36.595Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 22.7,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 14.1,
+        "temperatureMinC": 8.6
+      },
+      "observed": {
+        "precipitationMm": 0.1,
+        "temperatureMaxC": 12.9,
+        "temperatureMinC": 9.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:25.083Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 58.6,
+        "precipitationProbabilityPct": 100,
+        "temperatureMaxC": 12.1,
+        "temperatureMinC": 8.3
+      },
+      "observed": {
+        "precipitationMm": 0.1,
+        "temperatureMaxC": 12.9,
+        "temperatureMinC": 9.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 86.3,
+        "precipitationProbabilityPct": 98,
+        "temperatureMaxC": 17.1,
+        "temperatureMinC": 9.7
+      },
+      "observed": {
+        "precipitationMm": 0.1,
+        "temperatureMaxC": 12.9,
+        "temperatureMinC": 9.5
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-06",
+      "forecastRetrievedAt": "2026-12-06T01:49:43.958Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 19.8,
+        "precipitationProbabilityPct": 97,
+        "temperatureMaxC": 11.8,
+        "temperatureMinC": 8.3
+      },
+      "observed": {
+        "precipitationMm": 24,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 5.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:32.837Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 13.6,
+        "precipitationProbabilityPct": 92,
+        "temperatureMaxC": 11.6,
+        "temperatureMinC": 8.4
+      },
+      "observed": {
+        "precipitationMm": 24,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 5.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:41.875Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 10.95,
+        "precipitationProbabilityPct": 77,
+        "temperatureMaxC": 11.7,
+        "temperatureMinC": 10
+      },
+      "observed": {
+        "precipitationMm": 24,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 5.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-03",
+      "forecastRetrievedAt": "2026-12-02T16:18:36.595Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 6.6,
+        "precipitationProbabilityPct": 78,
+        "temperatureMaxC": 11.6,
+        "temperatureMinC": 9.2
+      },
+      "observed": {
+        "precipitationMm": 24,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 5.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:25.083Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 4.4,
+        "precipitationProbabilityPct": 76,
+        "temperatureMaxC": 11.9,
+        "temperatureMinC": 7
+      },
+      "observed": {
+        "precipitationMm": 24,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 5.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:46:54.304Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 7,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "KS000047112",
+        "name": "INCHEON",
+        "distanceKm": 9.72,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 3.4,
+        "precipitationProbabilityPct": 72,
+        "temperatureMaxC": 13.6,
+        "temperatureMinC": 9.2
+      },
+      "observed": {
+        "precipitationMm": 24,
+        "temperatureMaxC": 10.9,
+        "temperatureMinC": 5.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-01",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 29,
+        "temperatureMaxC": 30.4,
+        "temperatureMinC": 24.1
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 33.5,
+        "temperatureMinC": 26.5
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:38.021Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 2,
+        "temperatureMaxC": 33.2,
+        "temperatureMinC": 24.7
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 29,
+        "temperatureMaxC": 33.2,
+        "temperatureMinC": 24.2
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:45.796Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 10,
+        "temperatureMaxC": 33.1,
+        "temperatureMinC": 24.5
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:38.021Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.2,
+        "precipitationProbabilityPct": 10,
+        "temperatureMaxC": 32.9,
+        "temperatureMinC": 24.5
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.2,
+        "precipitationProbabilityPct": 18,
+        "temperatureMaxC": 33,
+        "temperatureMinC": 24.6
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:45.796Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.5,
+        "precipitationProbabilityPct": 35,
+        "temperatureMaxC": 32.8,
+        "temperatureMinC": 24.9
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 27.1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:38.021Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1,
+        "precipitationProbabilityPct": 39,
+        "temperatureMaxC": 31.9,
+        "temperatureMinC": 24.7
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 27.1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.6,
+        "precipitationProbabilityPct": 35,
+        "temperatureMaxC": 32.7,
+        "temperatureMinC": 25.1
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 27.1
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:50.893Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.1,
+        "precipitationProbabilityPct": 14,
+        "temperatureMaxC": 33,
+        "temperatureMinC": 24.8
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 26.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:45.796Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.1,
+        "precipitationProbabilityPct": 14,
+        "temperatureMaxC": 33,
+        "temperatureMinC": 24.5
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 26.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:38.021Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.9,
+        "precipitationProbabilityPct": 28,
+        "temperatureMaxC": 32.6,
+        "temperatureMinC": 24.5
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 26.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.6,
+        "precipitationProbabilityPct": 24,
+        "temperatureMaxC": 32.4,
+        "temperatureMinC": 25
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.3,
+        "temperatureMinC": 26.8
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:42.881Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.3,
+        "precipitationProbabilityPct": 82,
+        "temperatureMaxC": 34.2,
+        "temperatureMinC": 25.7
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:50.893Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1,
+        "precipitationProbabilityPct": 59,
+        "temperatureMaxC": 33.6,
+        "temperatureMinC": 25.9
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:45.796Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.6,
+        "precipitationProbabilityPct": 31,
+        "temperatureMaxC": 33.6,
+        "temperatureMinC": 24.5
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:38.021Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.4,
+        "precipitationProbabilityPct": 63,
+        "temperatureMaxC": 32.8,
+        "temperatureMinC": 25.4
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.6,
+        "precipitationProbabilityPct": 43,
+        "temperatureMaxC": 32.2,
+        "temperatureMinC": 25.3
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.7,
+        "temperatureMinC": 27
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-06",
+      "forecastRetrievedAt": "2026-12-06T01:49:53.983Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.4,
+        "precipitationProbabilityPct": 56,
+        "temperatureMaxC": 32.1,
+        "temperatureMinC": 25.8
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.5,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:42.881Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.2,
+        "precipitationProbabilityPct": 56,
+        "temperatureMaxC": 32.2,
+        "temperatureMinC": 26.3
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.5,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:50.893Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.1,
+        "precipitationProbabilityPct": 75,
+        "temperatureMaxC": 32.4,
+        "temperatureMinC": 26.1
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.5,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:45.796Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.7,
+        "precipitationProbabilityPct": 57,
+        "temperatureMaxC": 32.6,
+        "temperatureMinC": 26
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.5,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:38.021Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 3.2,
+        "precipitationProbabilityPct": 59,
+        "temperatureMaxC": 32.4,
+        "temperatureMinC": 25.8
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.5,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:07.826Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 7,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "TH000048455",
+        "name": "BANGKOK METROPOLIS",
+        "distanceKm": 26.4,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.8,
+        "precipitationProbabilityPct": 42,
+        "temperatureMaxC": 32.9,
+        "temperatureMinC": 25.4
+      },
+      "observed": {
+        "precipitationMm": 0,
+        "temperatureMaxC": 35.5,
+        "temperatureMinC": 27.6
+      },
+      "validMetrics": {
+        "precipitation": true,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-01",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.1,
+        "precipitationProbabilityPct": 26,
+        "temperatureMaxC": 25.7,
+        "temperatureMinC": 19.4
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 24.2,
+        "temperatureMinC": 21.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:36.034Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.8,
+        "precipitationProbabilityPct": 35,
+        "temperatureMaxC": 28.8,
+        "temperatureMinC": 21.4
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 25.6,
+        "temperatureMinC": 22.7
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-02",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.7,
+        "precipitationProbabilityPct": 45,
+        "temperatureMaxC": 28.4,
+        "temperatureMinC": 21.7
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 25.6,
+        "temperatureMinC": 22.7
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:44.343Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.5,
+        "precipitationProbabilityPct": 94,
+        "temperatureMaxC": 27.6,
+        "temperatureMinC": 21.8
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 22.5
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:36.034Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.4,
+        "precipitationProbabilityPct": 69,
+        "temperatureMaxC": 28.2,
+        "temperatureMinC": 21.9
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 22.5
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-03",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 2.5,
+        "precipitationProbabilityPct": 76,
+        "temperatureMaxC": 27.9,
+        "temperatureMinC": 21.3
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 22.5
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:44.343Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 2,
+        "temperatureMaxC": 28.2,
+        "temperatureMinC": 20.5
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 26.2,
+        "temperatureMinC": 22.3
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:36.034Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0.7,
+        "precipitationProbabilityPct": 25,
+        "temperatureMaxC": 27.7,
+        "temperatureMinC": 20.2
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 26.2,
+        "temperatureMinC": 22.3
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-04",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 1.8,
+        "precipitationProbabilityPct": 45,
+        "temperatureMaxC": 27.3,
+        "temperatureMinC": 20.4
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 26.2,
+        "temperatureMinC": 22.3
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:49.472Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30,
+        "temperatureMinC": 21.3
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 23.7
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:44.343Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.3,
+        "temperatureMinC": 21.2
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 23.7
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:36.034Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.4,
+        "temperatureMinC": 21.8
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 23.7
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-05",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 2,
+        "temperatureMaxC": 30.6,
+        "temperatureMinC": 22.2
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.2,
+        "temperatureMinC": 23.7
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:41.297Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 32.3,
+        "temperatureMinC": 20.6
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.8,
+        "temperatureMinC": 24.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:49.472Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 32.3,
+        "temperatureMinC": 20.9
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.8,
+        "temperatureMinC": 24.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:44.343Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 4,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 32.6,
+        "temperatureMinC": 20.3
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.8,
+        "temperatureMinC": 24.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:36.034Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.7,
+        "temperatureMinC": 19.9
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.8,
+        "temperatureMinC": 24.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-06",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 32.1,
+        "temperatureMinC": 20.8
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 27.8,
+        "temperatureMinC": 24.8
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-06",
+      "forecastRetrievedAt": "2026-12-06T01:49:52.401Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 1,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.1,
+        "temperatureMinC": 21.1
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 28.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-05",
+      "forecastRetrievedAt": "2026-12-05T02:34:41.297Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 2,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.4,
+        "temperatureMinC": 20.3
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 28.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-04",
+      "forecastRetrievedAt": "2026-12-03T20:38:49.472Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 3,
+      "leadBand": "D01-D03",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.3,
+        "temperatureMinC": 20.1
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 28.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-02",
+      "forecastRetrievedAt": "2026-12-02T16:18:44.343Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 5,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 29.9,
+        "temperatureMinC": 20.4
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 28.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-12-01",
+      "forecastRetrievedAt": "2026-11-30T23:49:36.034Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 6,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 30.1,
+        "temperatureMinC": 21
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 28.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "forecastProvider": "Open-Meteo Forecast API",
+      "forecastAsOfLocalDate": "2026-11-30",
+      "forecastRetrievedAt": "2026-11-30T04:47:05.707Z",
+      "targetDate": "2026-12-07",
+      "leadDays": 7,
+      "leadBand": "D04-D07",
+      "station": {
+        "stationId": "VMM00048826",
+        "name": "PHU LIEN",
+        "distanceKm": 123.99,
+        "qualityTier": "limited",
+        "approvalStatus": "not-approved-diagnostic-only"
+      },
+      "forecast": {
+        "precipitationMm": 0,
+        "precipitationProbabilityPct": 0,
+        "temperatureMaxC": 33,
+        "temperatureMinC": 20.4
+      },
+      "observed": {
+        "precipitationMm": null,
+        "temperatureMaxC": 28.6,
+        "temperatureMinC": 24
+      },
+      "validMetrics": {
+        "precipitation": false,
+        "temperatureMax": true,
+        "temperatureMin": true
+      }
+    }
+  ],
+  "interpretation": "Pilot diagnostics only. Sparse or non-representative station records cannot establish provider accuracy or justify source weighting. The archived forecasts currently cover Open-Meteo only; VC, Foreca, WeatherAPI and OpenWeather require their own issue-time archives before comparable verification."
+}
