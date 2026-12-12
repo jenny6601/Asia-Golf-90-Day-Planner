@@ -1,0 +1,39 @@
+name: Eight-country provider forecast comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "assets/js/provider-probe-comparison.js"
+      - "scripts/compare-provider-probes.mjs"
+      - "tests/provider-probe-comparison.test.js"
+      - "data/multi-source-course-forecasts/provider-probes/latest.json"
+      - "data/multi-source-course-forecasts/*.json"
+permissions:
+  contents: write
+concurrency:
+  group: provider-probe-comparison
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build diagnostic comparison report
+        run: node scripts/compare-provider-probes.mjs
+      - name: Commit comparison report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/provider-probes/comparison-*.json data/multi-source-course-forecasts/provider-probes/comparison-latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add eight-country provider comparison report"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          fi
