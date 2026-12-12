@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reportType": "eight-country-forecast-observation-pilot",
-  "generatedAt": "2026-12-12T07:18:32.544Z",
+  "generatedAt": "2026-12-12T07:19:28.689Z",
   "forecastSource": "Open-Meteo Forecast API archived daily snapshots",
   "observationSource": "NOAA NCEI GHCN-Daily",
   "scope": "Eight representative subregions only; diagnostic station candidates; no production forecast changes.",
