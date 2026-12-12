@@ -1,0 +1,64 @@
+name: Eight-country provider batch snapshots
+
+on:
+  push:
+    branches:
+      - asia-eight-country-shared-engine
+    paths:
+      - "provider-batch-trigger.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: provider-batch-snapshot
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read requested batch
+        id: request
+        run: |
+          BATCH=$(node -p "require('./provider-batch-trigger.json').batch")
+          if ! [[ "$BATCH" =~ ^[1-8]$ ]]; then
+            echo "::error::Batch must be an integer from 1 to 8"
+            exit 1
+          fi
+          echo "batch=$BATCH" >> "$GITHUB_OUTPUT"
+      - name: Validate API secrets
+        env:
+          WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
+          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
+        run: |
+          test -n "$WEATHERAPI_KEY" || { echo "::error::WEATHERAPI_KEY secret is missing"; exit 1; }
+          test -n "$OPENWEATHER_API" || { echo "::error::OPENWEATHER_API secret is missing"; exit 1; }
+      - name: Collect one 10-region batch
+        env:
+          WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
+          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
+          PROVIDER_BATCH: ${{ steps.request.outputs.batch }}
+        run: node scripts/collect-provider-batch.mjs
+      - name: Commit batch snapshots to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/multi-source-course-forecasts/provider-probes/batches/batch-$(printf '%02d' "${{ steps.request.outputs.batch }}")/"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive provider forecast batch ${{ steps.request.outputs.batch }}"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          else
+            echo "No snapshot changes to commit."
+          fi
