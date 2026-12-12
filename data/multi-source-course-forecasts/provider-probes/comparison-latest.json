@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "reportType": "diagnostic-provider-spread-not-accuracy",
-  "generatedAt": "2026-12-12T17:21:17.574Z",
+  "generatedAt": "2026-12-12T22:29:34.735Z",
   "sourceScope": "eight-country-80-region-provider-batch-snapshots",
   "regions": [
     {
       "countryCode": "JP",
       "subregionId": "JP-CHB-FUJI-YAMANASHI",
       "representativeCourseId": "jp-kawaguchiko",
-      "probeRetrievedAt": "2026-12-12T17:12:19.485Z",
+      "probeRetrievedAt": "2026-12-12T22:27:34.668Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:19.485Z",
-        "openWeather": "2026-12-12T17:12:20.599Z",
+        "weatherApi": "2026-12-12T22:27:34.668Z",
+        "openWeather": "2026-12-12T22:27:35.905Z",
         "visualCrossing": "2026-12-12T06:04:46.623Z",
         "foreca": "2026-12-12T06:04:49.990Z"
       },
-      "retrievalTimeSpreadHours": 11.13,
+      "retrievalTimeSpreadHours": 16.38,
       "comparisonSnapshotAt": "2026-12-12T06:04:49.990Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -77,16 +77,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.21,
-              "precipitationProbabilityPct": 39,
+              "precipitationMm": 0.23,
+              "precipitationProbabilityPct": 42,
               "temperatureMaxC": 7.5,
-              "temperatureMinC": 3.3
+              "temperatureMinC": 3.2
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 9.21,
-              "temperatureMinC": 2.59
+              "temperatureMaxC": 8.16,
+              "temperatureMinC": 2.41
             },
             "visualCrossing": {
               "precipitationMm": 0.3,
@@ -107,28 +107,28 @@
               "min": 0,
               "max": 0.3,
               "spread": 0.3,
-              "median": 0.16499999999999998
+              "median": 0.175
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 0,
               "max": 74,
               "spread": 74,
-              "median": 50
+              "median": 51.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 7.5,
-              "max": 9.21,
-              "spread": 1.7100000000000009,
-              "median": 9
+              "max": 9,
+              "spread": 1.5,
+              "median": 8.58
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 2,
               "max": 3.6,
               "spread": 1.6,
-              "median": 2.945
+              "median": 2.805
             }
           }
         },
@@ -136,16 +136,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 26.27,
+              "precipitationMm": 27.56,
               "precipitationProbabilityPct": 95,
-              "temperatureMaxC": 5.9,
+              "temperatureMaxC": 6.8,
               "temperatureMinC": 3.1
             },
             "openWeather": {
-              "precipitationMm": 19.08,
+              "precipitationMm": 20.38,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 8.92,
-              "temperatureMinC": 5.86
+              "temperatureMaxC": 8.55,
+              "temperatureMinC": 5.13
             },
             "visualCrossing": {
               "precipitationMm": 5.8,
@@ -164,9 +164,9 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 5.8,
-              "max": 26.27,
-              "spread": 20.47,
-              "median": 18.284999999999997
+              "max": 27.56,
+              "spread": 21.759999999999998,
+              "median": 18.935
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -177,16 +177,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 5.9,
-              "max": 8.92,
-              "spread": 3.0199999999999996,
-              "median": 6.9
+              "min": 6,
+              "max": 8.55,
+              "spread": 2.5500000000000007,
+              "median": 7.3
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 2,
-              "max": 5.86,
-              "spread": 3.8600000000000003,
+              "max": 5.13,
+              "spread": 3.13,
               "median": 3.9000000000000004
             }
           }
@@ -195,16 +195,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.94,
-              "precipitationProbabilityPct": 69,
-              "temperatureMaxC": 3.1,
-              "temperatureMinC": -0.9
+              "precipitationMm": 1.39,
+              "precipitationProbabilityPct": 70,
+              "temperatureMaxC": 3,
+              "temperatureMinC": -1.5
             },
             "openWeather": {
-              "precipitationMm": 3.09,
+              "precipitationMm": 3.34,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 5.02,
-              "temperatureMinC": -0.79
+              "temperatureMaxC": 4.98,
+              "temperatureMinC": -0.41
             },
             "visualCrossing": {
               "precipitationMm": 1.9,
@@ -222,31 +222,31 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 0.94,
-              "max": 3.09,
-              "spread": 2.15,
-              "median": 1.455
+              "min": 1.01,
+              "max": 3.34,
+              "spread": 2.33,
+              "median": 1.645
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 49,
               "max": 100,
               "spread": 51,
-              "median": 73
+              "median": 73.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 3,
-              "max": 5.02,
-              "spread": 2.0199999999999996,
-              "median": 3.75
+              "max": 4.98,
+              "spread": 1.9800000000000004,
+              "median": 3.7
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -2,
               "max": 0.3,
               "spread": 2.3,
-              "median": -0.845
+              "median": -0.955
             }
           }
         },
@@ -255,10 +255,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 6.75,
+              "precipitationMm": 5.23,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 3.76,
-              "temperatureMinC": -1.61
+              "temperatureMaxC": 5.07,
+              "temperatureMinC": -1.23
             },
             "visualCrossing": {
               "precipitationMm": 12,
@@ -279,7 +279,7 @@
               "min": 0,
               "max": 12,
               "spread": 12,
-              "median": 6.75
+              "median": 5.23
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -290,16 +290,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 3.76,
+              "min": 5.07,
               "max": 6,
-              "spread": 2.24,
+              "spread": 0.9299999999999997,
               "median": 5.2
             },
             "temperatureMinC": {
               "sourceCount": 3,
-              "min": -1.61,
+              "min": -1.23,
               "max": -0.1,
-              "spread": 1.51,
+              "spread": 1.13,
               "median": -1
             }
           }
@@ -309,10 +309,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 31.29,
+              "precipitationMm": 32.27,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 8.01,
-              "temperatureMinC": 3.99
+              "temperatureMaxC": 8.42,
+              "temperatureMinC": 3.89
             },
             "visualCrossing": {
               "precipitationMm": 14.9,
@@ -331,8 +331,8 @@
             "precipitationMm": {
               "sourceCount": 3,
               "min": 14.9,
-              "max": 31.29,
-              "spread": 16.39,
+              "max": 32.27,
+              "spread": 17.370000000000005,
               "median": 22.35
             },
             "precipitationProbabilityPct": {
@@ -347,14 +347,14 @@
               "min": 8,
               "max": 8.9,
               "spread": 0.9000000000000004,
-              "median": 8.01
+              "median": 8.42
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 1,
               "max": 4.1,
               "spread": 3.0999999999999996,
-              "median": 3.99
+              "median": 3.89
             }
           }
         },
@@ -364,9 +364,9 @@
             "weatherApi": null,
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 3,
-              "temperatureMaxC": 8.21,
-              "temperatureMinC": 8.21
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 7.52,
+              "temperatureMinC": 6.48
             },
             "visualCrossing": {
               "precipitationMm": 0.501,
@@ -391,23 +391,23 @@
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
-              "min": 3,
+              "min": 0,
               "max": 65,
-              "spread": 62,
+              "spread": 65,
               "median": 4
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 8.21,
+              "min": 7.52,
               "max": 11.3,
-              "spread": 3.09,
+              "spread": 3.780000000000001,
               "median": 11
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 3,
-              "max": 8.21,
-              "spread": 5.210000000000001,
+              "max": 6.48,
+              "spread": 3.4800000000000004,
               "median": 4.9
             }
           }
@@ -848,20 +848,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHB-HOKURIKU",
       "representativeCourseId": "jp-tokinodai",
-      "probeRetrievedAt": "2026-12-12T17:12:21.792Z",
+      "probeRetrievedAt": "2026-12-12T22:27:37.072Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:21.792Z",
-        "openWeather": "2026-12-12T17:12:22.893Z",
+        "weatherApi": "2026-12-12T22:27:37.072Z",
+        "openWeather": "2026-12-12T22:27:38.215Z",
         "visualCrossing": "2026-12-12T06:04:58.712Z",
         "foreca": "2026-12-12T06:05:02.068Z"
       },
-      "retrievalTimeSpreadHours": 11.12,
+      "retrievalTimeSpreadHours": 16.38,
       "comparisonSnapshotAt": "2026-12-12T06:05:02.068Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -923,16 +924,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 1.86,
-              "precipitationProbabilityPct": 70,
-              "temperatureMaxC": 10.6,
-              "temperatureMinC": 8.3
+              "precipitationMm": 1.48,
+              "precipitationProbabilityPct": 67,
+              "temperatureMaxC": 11.2,
+              "temperatureMinC": 8.2
             },
             "openWeather": {
-              "precipitationMm": 0.26,
-              "precipitationProbabilityPct": 20,
-              "temperatureMaxC": 9.82,
-              "temperatureMinC": 7.62
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 10.26,
+              "temperatureMinC": 7.73
             },
             "visualCrossing": {
               "precipitationMm": 1.7,
@@ -950,31 +951,31 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 0.26,
+              "min": 0,
               "max": 1.87,
-              "spread": 1.61,
-              "median": 1.78
+              "spread": 1.87,
+              "median": 1.5899999999999999
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
-              "min": 20,
+              "min": 0,
               "max": 94,
-              "spread": 74,
-              "median": 58.5
+              "spread": 94,
+              "median": 57
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 9.82,
+              "min": 10.26,
               "max": 12,
-              "spread": 2.1799999999999997,
-              "median": 10.6
+              "spread": 1.7400000000000002,
+              "median": 10.899999999999999
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 6,
               "max": 8.4,
               "spread": 2.4000000000000004,
-              "median": 7.960000000000001
+              "median": 7.965
             }
           }
         },
@@ -982,16 +983,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 15.05,
+              "precipitationMm": 13.93,
               "precipitationProbabilityPct": 91,
-              "temperatureMaxC": 9.7,
-              "temperatureMinC": 7
+              "temperatureMaxC": 10.2,
+              "temperatureMinC": 6.8
             },
             "openWeather": {
-              "precipitationMm": 12.25,
+              "precipitationMm": 7.49,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 9.89,
-              "temperatureMinC": 6.11
+              "temperatureMaxC": 10.36,
+              "temperatureMinC": 5.83
             },
             "visualCrossing": {
               "precipitationMm": 14.7,
@@ -1009,10 +1010,10 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 12.25,
-              "max": 15.05,
-              "spread": 2.8000000000000007,
-              "median": 14.055
+              "min": 7.49,
+              "max": 14.7,
+              "spread": 7.209999999999999,
+              "median": 13.67
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -1023,17 +1024,17 @@
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 9.7,
-              "max": 10.1,
-              "spread": 0.40000000000000036,
-              "median": 9.945
+              "min": 10,
+              "max": 10.36,
+              "spread": 0.35999999999999943,
+              "median": 10.149999999999999
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 4,
-              "max": 7,
-              "spread": 3,
-              "median": 6.455
+              "max": 6.8,
+              "spread": 2.8,
+              "median": 6.3149999999999995
             }
           }
         },
@@ -1041,16 +1042,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 1.22,
-              "precipitationProbabilityPct": 59,
-              "temperatureMaxC": 7.4,
-              "temperatureMinC": 5.2
+              "precipitationMm": 1.26,
+              "precipitationProbabilityPct": 58,
+              "temperatureMaxC": 7.3,
+              "temperatureMinC": 5.1
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 6.89,
-              "temperatureMinC": 2.7
+              "temperatureMaxC": 6.82,
+              "temperatureMinC": 3.01
             },
             "visualCrossing": {
               "precipitationMm": 0.1,
@@ -1069,8 +1070,8 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 0,
-              "max": 1.22,
-              "spread": 1.22,
+              "max": 1.26,
+              "spread": 1.26,
               "median": 0.060000000000000005
             },
             "precipitationProbabilityPct": {
@@ -1078,21 +1079,21 @@
               "min": 0,
               "max": 90,
               "spread": 90,
-              "median": 40
+              "median": 39.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 6.89,
+              "min": 6.82,
               "max": 8,
-              "spread": 1.1100000000000003,
-              "median": 7.5
+              "spread": 1.1799999999999997,
+              "median": 7.449999999999999
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": 2.7,
+              "min": 3,
               "max": 5.3,
-              "spread": 2.5999999999999996,
-              "median": 4.1
+              "spread": 2.3,
+              "median": 4.055
             }
           }
         },
@@ -1103,8 +1104,8 @@
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 8.9,
-              "temperatureMinC": 4.02
+              "temperatureMaxC": 9.29,
+              "temperatureMinC": 4.27
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -1139,14 +1140,14 @@
               "min": 8.9,
               "max": 11,
               "spread": 2.0999999999999996,
-              "median": 8.9
+              "median": 9.29
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 4,
               "max": 6.2,
               "spread": 2.2,
-              "median": 4.02
+              "median": 4.27
             }
           }
         },
@@ -1155,10 +1156,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 9.65,
+              "precipitationMm": 14.28,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 14.47,
-              "temperatureMinC": 7.61
+              "temperatureMaxC": 14.61,
+              "temperatureMinC": 7.25
             },
             "visualCrossing": {
               "precipitationMm": 19.497,
@@ -1176,9 +1177,9 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 9.65,
+              "min": 14.28,
               "max": 19.497,
-              "spread": 9.847,
+              "spread": 5.2170000000000005,
               "median": 14.28
             },
             "precipitationProbabilityPct": {
@@ -1191,8 +1192,8 @@
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 12.5,
-              "max": 14.47,
-              "spread": 1.9700000000000006,
+              "max": 14.61,
+              "spread": 2.1099999999999994,
               "median": 14
             },
             "temperatureMinC": {
@@ -1200,7 +1201,7 @@
               "min": 7,
               "max": 9,
               "spread": 2,
-              "median": 7.61
+              "median": 7.25
             }
           }
         },
@@ -1209,10 +1210,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 0.39,
-              "precipitationProbabilityPct": 92,
-              "temperatureMaxC": 13.92,
-              "temperatureMinC": 13.92
+              "precipitationMm": 0.72,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 13.44,
+              "temperatureMinC": 11.38
             },
             "visualCrossing": {
               "precipitationMm": 3.897,
@@ -1230,30 +1231,30 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 0.39,
+              "min": 0.72,
               "max": 3.897,
-              "spread": 3.5069999999999997,
+              "spread": 3.1769999999999996,
               "median": 0.99
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
               "min": 84,
-              "max": 92,
-              "spread": 8,
+              "max": 100,
+              "spread": 16,
               "median": 88
             },
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 13,
-              "max": 13.92,
-              "spread": 0.9199999999999999,
+              "max": 13.44,
+              "spread": 0.4399999999999995,
               "median": 13.2
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 8,
-              "max": 13.92,
-              "spread": 5.92,
+              "max": 11.38,
+              "spread": 3.380000000000001,
               "median": 8.2
             }
           }
@@ -1694,20 +1695,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHB-MIE-ISE",
       "representativeCourseId": "jp-tsu",
-      "probeRetrievedAt": "2026-12-12T17:12:24.236Z",
+      "probeRetrievedAt": "2026-12-12T22:27:39.534Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:24.236Z",
-        "openWeather": "2026-12-12T17:12:25.385Z",
+        "weatherApi": "2026-12-12T22:27:39.534Z",
+        "openWeather": "2026-12-12T22:27:40.678Z",
         "visualCrossing": "2026-12-12T06:04:52.698Z",
         "foreca": "2026-12-12T06:04:56.033Z"
       },
-      "retrievalTimeSpreadHours": 11.13,
+      "retrievalTimeSpreadHours": 16.38,
       "comparisonSnapshotAt": "2026-12-12T06:04:56.033Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -1769,16 +1771,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 2.43,
-              "precipitationProbabilityPct": 73,
-              "temperatureMaxC": 13.4,
-              "temperatureMinC": 5.5
+              "precipitationMm": 5.15,
+              "precipitationProbabilityPct": 83,
+              "temperatureMaxC": 13.8,
+              "temperatureMinC": 5.7
             },
             "openWeather": {
-              "precipitationMm": 0.58,
-              "precipitationProbabilityPct": 37,
-              "temperatureMaxC": 12.49,
-              "temperatureMinC": 8.25
+              "precipitationMm": 1.18,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 13.42,
+              "temperatureMinC": 6.09
             },
             "visualCrossing": {
               "precipitationMm": 2.6,
@@ -1796,31 +1798,31 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 0.58,
-              "max": 2.6,
-              "spread": 2.02,
-              "median": 1.81
+              "min": 1.18,
+              "max": 5.15,
+              "spread": 3.9700000000000006,
+              "median": 1.895
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 12,
-              "max": 94,
-              "spread": 82,
-              "median": 55
+              "max": 100,
+              "spread": 88,
+              "median": 88.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 12.1,
               "max": 15,
               "spread": 2.9000000000000004,
-              "median": 12.945
+              "median": 13.61
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 4,
-              "max": 8.25,
-              "spread": 4.25,
-              "median": 5.95
+              "max": 6.4,
+              "spread": 2.4000000000000004,
+              "median": 5.895
             }
           }
         },
@@ -1828,16 +1830,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 31.67,
-              "precipitationProbabilityPct": 87,
-              "temperatureMaxC": 15.6,
-              "temperatureMinC": 9.6
+              "precipitationMm": 30.45,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 15,
+              "temperatureMinC": 9.1
             },
             "openWeather": {
-              "precipitationMm": 31.64,
+              "precipitationMm": 25.96,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 13.83,
-              "temperatureMinC": 9.85
+              "temperatureMaxC": 13.24,
+              "temperatureMinC": 10.29
             },
             "visualCrossing": {
               "precipitationMm": 16.2,
@@ -1856,30 +1858,30 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 16.2,
-              "max": 31.67,
-              "spread": 15.470000000000002,
-              "median": 29.450000000000003
+              "max": 30.45,
+              "spread": 14.25,
+              "median": 26.61
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
-              "min": 87,
+              "min": 88,
               "max": 100,
-              "spread": 13,
+              "spread": 12,
               "median": 99
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 13,
-              "max": 15.6,
-              "spread": 2.5999999999999996,
-              "median": 13.465
+              "max": 15,
+              "spread": 2,
+              "median": 13.17
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 7,
-              "max": 9.85,
-              "spread": 2.8499999999999996,
-              "median": 9.3
+              "max": 10.29,
+              "spread": 3.289999999999999,
+              "median": 9.05
             }
           }
         },
@@ -1888,15 +1890,15 @@
           "sources": {
             "weatherApi": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 10,
+              "precipitationProbabilityPct": 7,
               "temperatureMaxC": 10.7,
               "temperatureMinC": 5.8
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 8.78,
-              "temperatureMinC": 4.08
+              "temperatureMaxC": 9.1,
+              "temperatureMinC": 5.21
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -1924,20 +1926,20 @@
               "min": 0,
               "max": 19,
               "spread": 19,
-              "median": 6
+              "median": 4.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 8.78,
+              "min": 9.1,
               "max": 12,
-              "spread": 3.2200000000000006,
+              "spread": 2.9000000000000004,
               "median": 10.2
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": 4.08,
+              "min": 5.21,
               "max": 6.5,
-              "spread": 2.42,
+              "spread": 1.29,
               "median": 5.9
             }
           }
@@ -1947,10 +1949,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 1.61,
-              "precipitationProbabilityPct": 45,
-              "temperatureMaxC": 7.13,
-              "temperatureMinC": 5.63
+              "precipitationMm": 1.63,
+              "precipitationProbabilityPct": 54,
+              "temperatureMaxC": 7.04,
+              "temperatureMinC": 6
             },
             "visualCrossing": {
               "precipitationMm": 10.3,
@@ -1971,20 +1973,20 @@
               "min": 0,
               "max": 10.3,
               "spread": 10.3,
-              "median": 1.61
+              "median": 1.63
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
               "min": 16,
-              "max": 45,
-              "spread": 29,
+              "max": 54,
+              "spread": 38,
               "median": 36
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 7.13,
+              "min": 7.04,
               "max": 13,
-              "spread": 5.87,
+              "spread": 5.96,
               "median": 9.2
             },
             "temperatureMinC": {
@@ -1992,7 +1994,7 @@
               "min": 2,
               "max": 6.5,
               "spread": 4.5,
-              "median": 5.63
+              "median": 6
             }
           }
         },
@@ -2001,10 +2003,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 11.76,
+              "precipitationMm": 7.27,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 11.42,
-              "temperatureMinC": 7.36
+              "temperatureMaxC": 11.51,
+              "temperatureMinC": 7.5
             },
             "visualCrossing": {
               "precipitationMm": 15.798,
@@ -2022,10 +2024,10 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 11.37,
+              "min": 7.27,
               "max": 15.798,
-              "spread": 4.428000000000001,
-              "median": 11.76
+              "spread": 8.528,
+              "median": 11.37
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -2037,16 +2039,16 @@
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 10,
-              "max": 11.5,
-              "spread": 1.5,
-              "median": 11.42
+              "max": 11.51,
+              "spread": 1.5099999999999998,
+              "median": 11.5
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 3,
               "max": 7.9,
               "spread": 4.9,
-              "median": 7.36
+              "median": 7.5
             }
           }
         },
@@ -2055,10 +2057,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 0.24,
-              "precipitationProbabilityPct": 25,
-              "temperatureMaxC": 12.46,
-              "temperatureMinC": 12.46
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 12.23,
+              "temperatureMinC": 9.88
             },
             "visualCrossing": {
               "precipitationMm": 0.699,
@@ -2076,30 +2078,30 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 0.04,
+              "min": 0,
               "max": 0.699,
-              "spread": 0.6589999999999999,
-              "median": 0.24
+              "spread": 0.699,
+              "median": 0.04
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
-              "min": 9,
+              "min": 0,
               "max": 74,
-              "spread": 65,
-              "median": 25
+              "spread": 74,
+              "median": 9
             },
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 12.1,
               "max": 14,
               "spread": 1.9000000000000004,
-              "median": 12.46
+              "median": 12.23
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 7.6,
-              "max": 12.46,
-              "spread": 4.860000000000001,
+              "max": 9.88,
+              "spread": 2.280000000000001,
               "median": 8
             }
           }
@@ -2540,20 +2542,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHB-NAGANO-KARUIZAWA",
       "representativeCourseId": "jp-eau-sol-vert-karuizawa",
-      "probeRetrievedAt": "2026-12-12T17:12:26.715Z",
+      "probeRetrievedAt": "2026-12-12T22:27:41.831Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:26.715Z",
-        "openWeather": "2026-12-12T17:12:27.815Z",
+        "weatherApi": "2026-12-12T22:27:41.831Z",
+        "openWeather": "2026-12-12T22:27:43.043Z",
         "visualCrossing": "2026-12-12T06:10:13.049Z",
         "foreca": "2026-12-12T06:10:16.445Z"
       },
-      "retrievalTimeSpreadHours": 11.04,
+      "retrievalTimeSpreadHours": 16.29,
       "comparisonSnapshotAt": "2026-12-12T06:10:16.445Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -2615,16 +2618,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.17,
-              "precipitationProbabilityPct": 32,
-              "temperatureMaxC": 6.4,
-              "temperatureMinC": -0.1
+              "precipitationMm": 0.16,
+              "precipitationProbabilityPct": 31,
+              "temperatureMaxC": 6.5,
+              "temperatureMinC": -0.5
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 11.24,
-              "temperatureMinC": 1.12
+              "temperatureMaxC": 6.83,
+              "temperatureMinC": 2.23
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -2645,28 +2648,28 @@
               "min": 0,
               "max": 0.45,
               "spread": 0.45,
-              "median": 0.085
+              "median": 0.08
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 0,
               "max": 67,
               "spread": 67,
-              "median": 43.5
+              "median": 43
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 5,
-              "max": 11.24,
-              "spread": 6.24,
-              "median": 6.45
+              "max": 6.83,
+              "spread": 1.83,
+              "median": 6.5
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -1,
-              "max": 1.12,
-              "spread": 2.12,
-              "median": 0
+              "max": 2.23,
+              "spread": 3.23,
+              "median": -0.2
             }
           }
         },
@@ -2674,16 +2677,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 6.24,
-              "precipitationProbabilityPct": 90,
-              "temperatureMaxC": 5.6,
-              "temperatureMinC": 0.5
+              "precipitationMm": 12.27,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 5.8,
+              "temperatureMinC": 0.6
             },
             "openWeather": {
-              "precipitationMm": 6.98,
+              "precipitationMm": 10.72,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 7.47,
-              "temperatureMinC": 0.74
+              "temperatureMaxC": 11.11,
+              "temperatureMinC": 2.82
             },
             "visualCrossing": {
               "precipitationMm": 5.9,
@@ -2702,30 +2705,30 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 5.9,
-              "max": 8.95,
-              "spread": 3.049999999999999,
-              "median": 6.61
+              "max": 12.27,
+              "spread": 6.369999999999999,
+              "median": 9.835
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
-              "min": 90,
+              "min": 92,
               "max": 100,
-              "spread": 10,
+              "spread": 8,
               "median": 99
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 5,
-              "max": 7.47,
-              "spread": 2.4699999999999998,
-              "median": 5.85
+              "max": 11.11,
+              "spread": 6.109999999999999,
+              "median": 5.949999999999999
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -1,
-              "max": 0.8,
-              "spread": 1.8,
-              "median": 0.62
+              "max": 2.82,
+              "spread": 3.82,
+              "median": 0.7
             }
           }
         },
@@ -2733,16 +2736,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.03,
-              "precipitationProbabilityPct": 15,
-              "temperatureMaxC": 3.5,
+              "precipitationMm": 0.06,
+              "precipitationProbabilityPct": 17,
+              "temperatureMaxC": 3.6,
               "temperatureMinC": -2.2
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 2.23,
-              "temperatureMinC": -2.84
+              "temperatureMaxC": 2.46,
+              "temperatureMinC": -2.61
             },
             "visualCrossing": {
               "precipitationMm": 0.4,
@@ -2763,28 +2766,28 @@
               "min": 0,
               "max": 0.4,
               "spread": 0.4,
-              "median": 0.015
+              "median": 0.03
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 0,
               "max": 58,
               "spread": 58,
-              "median": 9.5
+              "median": 10.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 2.23,
+              "min": 2.46,
               "max": 4,
-              "spread": 1.77,
-              "median": 3.3
+              "spread": 1.54,
+              "median": 3.35
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -4,
               "max": -1.1,
               "spread": 2.9,
-              "median": -2.52
+              "median": -2.4050000000000002
             }
           }
         },
@@ -2794,9 +2797,9 @@
             "weatherApi": null,
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 95,
-              "temperatureMaxC": 0.74,
-              "temperatureMinC": -2.79
+              "precipitationProbabilityPct": 60,
+              "temperatureMaxC": 2.23,
+              "temperatureMinC": -2.78
             },
             "visualCrossing": {
               "precipitationMm": 5.4,
@@ -2822,22 +2825,22 @@
             "precipitationProbabilityPct": {
               "sourceCount": 3,
               "min": 4,
-              "max": 95,
-              "spread": 91,
+              "max": 60,
+              "spread": 56,
               "median": 23
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 0.74,
+              "min": 2.23,
               "max": 5,
-              "spread": 4.26,
+              "spread": 2.77,
               "median": 2.7
             },
             "temperatureMinC": {
               "sourceCount": 3,
-              "min": -2.79,
+              "min": -2.78,
               "max": -1.3,
-              "spread": 1.49,
+              "spread": 1.4799999999999998,
               "median": -2
             }
           }
@@ -2847,10 +2850,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 10.69,
+              "precipitationMm": 8.75,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 5.66,
-              "temperatureMinC": -0.1
+              "temperatureMaxC": 6.04,
+              "temperatureMinC": -0.64
             },
             "visualCrossing": {
               "precipitationMm": 9.3,
@@ -2868,10 +2871,10 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 9.3,
-              "max": 10.69,
-              "spread": 1.3899999999999988,
-              "median": 9.63
+              "min": 8.75,
+              "max": 9.63,
+              "spread": 0.8800000000000008,
+              "median": 9.3
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -2882,16 +2885,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 5.66,
+              "min": 6.04,
               "max": 11,
-              "spread": 5.34,
+              "spread": 4.96,
               "median": 7.2
             },
             "temperatureMinC": {
               "sourceCount": 3,
-              "min": -0.1,
+              "min": -0.64,
               "max": 1.6,
-              "spread": 1.7000000000000002,
+              "spread": 2.24,
               "median": 0
             }
           }
@@ -2903,8 +2906,8 @@
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 6.52,
-              "temperatureMinC": 6.52
+              "temperatureMaxC": 5.14,
+              "temperatureMinC": 3.01
             },
             "visualCrossing": {
               "precipitationMm": 0.099,
@@ -2936,16 +2939,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 6.52,
+              "min": 5.14,
               "max": 9.2,
-              "spread": 2.6799999999999997,
+              "spread": 4.06,
               "median": 9
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 1.5,
-              "max": 6.52,
-              "spread": 5.02,
+              "max": 3.01,
+              "spread": 1.5099999999999998,
               "median": 2
             }
           }
@@ -3386,20 +3389,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHB-NAGOYA-GIFU",
       "representativeCourseId": "jp-adonis",
-      "probeRetrievedAt": "2026-12-12T17:12:29.161Z",
+      "probeRetrievedAt": "2026-12-12T22:27:44.251Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:29.161Z",
-        "openWeather": "2026-12-12T17:12:30.260Z",
+        "weatherApi": "2026-12-12T22:27:44.251Z",
+        "openWeather": "2026-12-12T22:27:45.402Z",
         "visualCrossing": "2026-12-12T06:10:37.240Z",
         "foreca": "2026-12-12T06:10:40.606Z"
       },
-      "retrievalTimeSpreadHours": 11.03,
+      "retrievalTimeSpreadHours": 16.29,
       "comparisonSnapshotAt": "2026-12-12T06:10:40.606Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -3461,16 +3465,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.83,
-              "precipitationProbabilityPct": 60,
-              "temperatureMaxC": 11.4,
-              "temperatureMinC": 2.6
+              "precipitationMm": 0.43,
+              "precipitationProbabilityPct": 47,
+              "temperatureMaxC": 11.6,
+              "temperatureMinC": 2.7
             },
             "openWeather": {
-              "precipitationMm": 0.32,
-              "precipitationProbabilityPct": 20,
-              "temperatureMaxC": 11.96,
-              "temperatureMinC": 5.9
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 11.28,
+              "temperatureMinC": 6.99
             },
             "visualCrossing": {
               "precipitationMm": 0.4,
@@ -3488,31 +3492,31 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 0.32,
-              "max": 0.83,
-              "spread": 0.51,
+              "min": 0,
+              "max": 0.43,
+              "spread": 0.43,
               "median": 0.37
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
-              "min": 20,
+              "min": 0,
               "max": 84,
-              "spread": 64,
-              "median": 47
+              "spread": 84,
+              "median": 40.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 11.1,
               "max": 13,
               "spread": 1.9000000000000004,
-              "median": 11.68
+              "median": 11.44
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": 2.6,
+              "min": 2.7,
               "max": 7,
-              "spread": 4.4,
-              "median": 4.35
+              "spread": 4.3,
+              "median": 4.895
             }
           }
         },
@@ -3520,16 +3524,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 14.9,
+              "precipitationMm": 20.5,
               "precipitationProbabilityPct": 91,
-              "temperatureMaxC": 11.7,
-              "temperatureMinC": 5.6
+              "temperatureMaxC": 11.5,
+              "temperatureMinC": 5.8
             },
             "openWeather": {
-              "precipitationMm": 22.82,
+              "precipitationMm": 18.09,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 10.16,
-              "temperatureMinC": 6.94
+              "temperatureMaxC": 11.25,
+              "temperatureMinC": 7.23
             },
             "visualCrossing": {
               "precipitationMm": 8.5,
@@ -3548,9 +3552,9 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 8.5,
-              "max": 22.82,
-              "spread": 14.32,
-              "median": 15.774999999999999
+              "max": 20.5,
+              "spread": 12,
+              "median": 17.369999999999997
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -3561,17 +3565,17 @@
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 10.16,
+              "min": 11.25,
               "max": 12,
-              "spread": 1.8399999999999999,
-              "median": 11.5
+              "spread": 0.75,
+              "median": 11.4
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 5,
-              "max": 6.94,
-              "spread": 1.9400000000000004,
-              "median": 6.25
+              "max": 7.23,
+              "spread": 2.2300000000000004,
+              "median": 6.35
             }
           }
         },
@@ -3581,14 +3585,14 @@
             "weatherApi": {
               "precipitationMm": 0.01,
               "precipitationProbabilityPct": 14,
-              "temperatureMaxC": 9.1,
-              "temperatureMinC": 2.2
+              "temperatureMaxC": 8.7,
+              "temperatureMinC": 2.6
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 7.06,
-              "temperatureMinC": 2.25
+              "temperatureMaxC": 8.43,
+              "temperatureMinC": 3.06
             },
             "visualCrossing": {
               "precipitationMm": 0.1,
@@ -3620,17 +3624,17 @@
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 7.06,
+              "min": 8.2,
               "max": 10,
-              "spread": 2.9400000000000004,
-              "median": 8.649999999999999
+              "spread": 1.8000000000000007,
+              "median": 8.565
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 2,
               "max": 4.1,
               "spread": 2.0999999999999996,
-              "median": 2.225
+              "median": 2.83
             }
           }
         },
@@ -3639,10 +3643,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 8.21,
+              "precipitationMm": 6.77,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 6.48,
-              "temperatureMinC": 3.74
+              "temperatureMaxC": 6.51,
+              "temperatureMinC": 3.52
             },
             "visualCrossing": {
               "precipitationMm": 13.3,
@@ -3663,7 +3667,7 @@
               "min": 0,
               "max": 13.3,
               "spread": 13.3,
-              "median": 8.21
+              "median": 6.77
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -3674,16 +3678,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 6.48,
+              "min": 6.51,
               "max": 10,
-              "spread": 3.5199999999999996,
+              "spread": 3.49,
               "median": 8.3
             },
             "temperatureMinC": {
               "sourceCount": 3,
-              "min": 3.74,
+              "min": 3.52,
               "max": 4.3,
-              "spread": 0.5599999999999996,
+              "spread": 0.7799999999999998,
               "median": 4
             }
           }
@@ -3693,10 +3697,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 28.49,
+              "precipitationMm": 26.23,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 9.94,
-              "temperatureMinC": 6.69
+              "temperatureMaxC": 9.7,
+              "temperatureMinC": 6.79
             },
             "visualCrossing": {
               "precipitationMm": 12.001,
@@ -3715,8 +3719,8 @@
             "precipitationMm": {
               "sourceCount": 3,
               "min": 12.001,
-              "max": 28.49,
-              "spread": 16.488999999999997,
+              "max": 26.23,
+              "spread": 14.229000000000001,
               "median": 14.88
             },
             "precipitationProbabilityPct": {
@@ -3728,16 +3732,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 9.8,
+              "min": 9.7,
               "max": 11,
-              "spread": 1.1999999999999993,
-              "median": 9.94
+              "spread": 1.3000000000000007,
+              "median": 9.8
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 5,
-              "max": 6.69,
-              "spread": 1.6900000000000004,
+              "max": 6.79,
+              "spread": 1.79,
               "median": 6
             }
           }
@@ -3747,10 +3751,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 0.51,
-              "precipitationProbabilityPct": 75,
-              "temperatureMaxC": 9.37,
-              "temperatureMinC": 9.37
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 8.41,
+              "temperatureMinC": 5.39
             },
             "visualCrossing": {
               "precipitationMm": 0.999,
@@ -3768,30 +3772,30 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 0.22,
+              "min": 0,
               "max": 0.999,
-              "spread": 0.779,
-              "median": 0.51
+              "spread": 0.999,
+              "median": 0.22
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
-              "min": 37,
+              "min": 0,
               "max": 84,
-              "spread": 47,
-              "median": 75
+              "spread": 84,
+              "median": 37
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 9.37,
+              "min": 8.41,
               "max": 11,
-              "spread": 1.6300000000000008,
+              "spread": 2.59,
               "median": 9.5
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 4.2,
-              "max": 9.37,
-              "spread": 5.169999999999999,
+              "max": 5.39,
+              "spread": 1.1899999999999995,
               "median": 5
             }
           }
@@ -4232,20 +4236,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHB-SHIZUOKA-FUJI-IZU",
       "representativeCourseId": "jp-dai-atami-kokusai",
-      "probeRetrievedAt": "2026-12-12T17:12:31.464Z",
+      "probeRetrievedAt": "2026-12-12T22:27:46.714Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:31.464Z",
-        "openWeather": "2026-12-12T17:12:32.615Z",
+        "weatherApi": "2026-12-12T22:27:46.714Z",
+        "openWeather": "2026-12-12T22:27:47.917Z",
         "visualCrossing": "2026-12-12T06:10:07.058Z",
         "foreca": "2026-12-12T06:10:10.410Z"
       },
-      "retrievalTimeSpreadHours": 11.04,
+      "retrievalTimeSpreadHours": 16.29,
       "comparisonSnapshotAt": "2026-12-12T06:10:10.410Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -4307,16 +4312,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.11,
-              "precipitationProbabilityPct": 32,
-              "temperatureMaxC": 11.9,
-              "temperatureMinC": 7.1
+              "precipitationMm": 1.81,
+              "precipitationProbabilityPct": 74,
+              "temperatureMaxC": 11.5,
+              "temperatureMinC": 7.4
             },
             "openWeather": {
-              "precipitationMm": 0,
-              "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 12.97,
-              "temperatureMinC": 7.35
+              "precipitationMm": 1.11,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 12.59,
+              "temperatureMinC": 6.85
             },
             "visualCrossing": {
               "precipitationMm": 0.4,
@@ -4334,31 +4339,31 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 0,
-              "max": 0.4,
-              "spread": 0.4,
-              "median": 0.17
+              "min": 0.23,
+              "max": 1.81,
+              "spread": 1.58,
+              "median": 0.7550000000000001
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
-              "min": 0,
+              "min": 74,
               "max": 77,
-              "spread": 77,
-              "median": 53
+              "spread": 3,
+              "median": 75.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 11,
-              "max": 12.97,
-              "spread": 1.9700000000000006,
-              "median": 11.55
+              "max": 12.59,
+              "spread": 1.5899999999999999,
+              "median": 11.35
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 4,
               "max": 8.8,
               "spread": 4.800000000000001,
-              "median": 7.225
+              "median": 7.125
             }
           }
         },
@@ -4366,16 +4371,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 34.08,
+              "precipitationMm": 34.73,
               "precipitationProbabilityPct": 93,
-              "temperatureMaxC": 10.2,
-              "temperatureMinC": 7.9
+              "temperatureMaxC": 10.8,
+              "temperatureMinC": 8.2
             },
             "openWeather": {
-              "precipitationMm": 30.29,
+              "precipitationMm": 33.79,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 13.05,
-              "temperatureMinC": 6.36
+              "temperatureMaxC": 11.08,
+              "temperatureMinC": 8.56
             },
             "visualCrossing": {
               "precipitationMm": 14.9,
@@ -4394,9 +4399,9 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 14.9,
-              "max": 34.08,
-              "spread": 19.18,
-              "median": 29.545
+              "max": 34.73,
+              "spread": 19.83,
+              "median": 31.295
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -4408,16 +4413,16 @@
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 9,
-              "max": 13.05,
-              "spread": 4.050000000000001,
-              "median": 10.7
+              "max": 11.2,
+              "spread": 2.1999999999999993,
+              "median": 10.940000000000001
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 6,
-              "max": 8.1,
-              "spread": 2.0999999999999996,
-              "median": 7.130000000000001
+              "max": 8.56,
+              "spread": 2.5600000000000005,
+              "median": 8.149999999999999
             }
           }
         },
@@ -4425,16 +4430,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.61,
-              "precipitationProbabilityPct": 52,
-              "temperatureMaxC": 7.8,
-              "temperatureMinC": 5.1
+              "precipitationMm": 0.62,
+              "precipitationProbabilityPct": 53,
+              "temperatureMaxC": 8.1,
+              "temperatureMinC": 5.3
             },
             "openWeather": {
-              "precipitationMm": 2.52,
-              "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 5.82,
-              "temperatureMinC": 4.06
+              "precipitationMm": 1.81,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 6.45,
+              "temperatureMinC": 4.01
             },
             "visualCrossing": {
               "precipitationMm": 2.5,
@@ -4453,30 +4458,30 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 0.08,
-              "max": 2.52,
-              "spread": 2.44,
-              "median": 1.555
+              "max": 2.5,
+              "spread": 2.42,
+              "median": 1.215
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 46,
-              "max": 100,
-              "spread": 54,
-              "median": 69.5
+              "max": 97,
+              "spread": 51,
+              "median": 70
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 5.82,
-              "max": 7.9,
-              "spread": 2.08,
-              "median": 7.4
+              "min": 6.45,
+              "max": 8.1,
+              "spread": 1.6499999999999995,
+              "median": 7.45
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 2,
               "max": 5.6,
               "spread": 3.5999999999999996,
-              "median": 4.58
+              "median": 4.654999999999999
             }
           }
         },
@@ -4485,10 +4490,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 11.27,
+              "precipitationMm": 17.85,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 5.51,
-              "temperatureMinC": 2.58
+              "temperatureMaxC": 5.49,
+              "temperatureMinC": 2.55
             },
             "visualCrossing": {
               "precipitationMm": 7,
@@ -4507,8 +4512,8 @@
             "precipitationMm": {
               "sourceCount": 3,
               "min": 0,
-              "max": 11.27,
-              "spread": 11.27,
+              "max": 17.85,
+              "spread": 17.85,
               "median": 7
             },
             "precipitationProbabilityPct": {
@@ -4520,16 +4525,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 5.51,
+              "min": 5.49,
               "max": 9,
-              "spread": 3.49,
+              "spread": 3.51,
               "median": 8
             },
             "temperatureMinC": {
               "sourceCount": 3,
-              "min": 2.58,
+              "min": 2.55,
               "max": 5.3,
-              "spread": 2.7199999999999998,
+              "spread": 2.75,
               "median": 3
             }
           }
@@ -4539,10 +4544,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 23.52,
+              "precipitationMm": 24.51,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 10.61,
-              "temperatureMinC": 6.19
+              "temperatureMaxC": 10.83,
+              "temperatureMinC": 5.89
             },
             "visualCrossing": {
               "precipitationMm": 11.299,
@@ -4561,8 +4566,8 @@
             "precipitationMm": {
               "sourceCount": 3,
               "min": 11.299,
-              "max": 23.52,
-              "spread": 12.221,
+              "max": 24.51,
+              "spread": 13.211000000000002,
               "median": 14.33
             },
             "precipitationProbabilityPct": {
@@ -4574,9 +4579,9 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 10.61,
+              "min": 10.83,
               "max": 13,
-              "spread": 2.3900000000000006,
+              "spread": 2.17,
               "median": 11.7
             },
             "temperatureMinC": {
@@ -4584,7 +4589,7 @@
               "min": 5,
               "max": 9.1,
               "spread": 4.1,
-              "median": 6.19
+              "median": 5.89
             }
           }
         },
@@ -4595,8 +4600,8 @@
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 12.51,
-              "temperatureMinC": 12.51
+              "temperatureMaxC": 10.68,
+              "temperatureMinC": 9.49
             },
             "visualCrossing": {
               "precipitationMm": 0.099,
@@ -4628,17 +4633,17 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 12.51,
+              "min": 10.68,
               "max": 15,
-              "spread": 2.49,
+              "spread": 4.32,
               "median": 13.9
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 9,
-              "max": 12.51,
-              "spread": 3.51,
-              "median": 10.6
+              "max": 10.6,
+              "spread": 1.5999999999999996,
+              "median": 9.49
             }
           }
         },
@@ -5078,20 +5083,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHG-SANIN",
       "representativeCourseId": "jp-green-park-daisen",
-      "probeRetrievedAt": "2026-12-12T17:12:33.823Z",
+      "probeRetrievedAt": "2026-12-12T22:27:49.089Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:33.823Z",
-        "openWeather": "2026-12-12T17:12:34.921Z",
+        "weatherApi": "2026-12-12T22:27:49.089Z",
+        "openWeather": "2026-12-12T22:27:50.297Z",
         "visualCrossing": "2026-12-12T06:05:16.823Z",
         "foreca": "2026-12-12T06:05:20.194Z"
       },
-      "retrievalTimeSpreadHours": 11.12,
+      "retrievalTimeSpreadHours": 16.38,
       "comparisonSnapshotAt": "2026-12-12T06:05:20.194Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -5153,16 +5159,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 6.06,
-              "precipitationProbabilityPct": 84,
-              "temperatureMaxC": 13.1,
+              "precipitationMm": 6.07,
+              "precipitationProbabilityPct": 85,
+              "temperatureMaxC": 13.8,
               "temperatureMinC": 8.2
             },
             "openWeather": {
-              "precipitationMm": 2.16,
+              "precipitationMm": 2.24,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 14.55,
-              "temperatureMinC": 9.43
+              "temperatureMaxC": 14.39,
+              "temperatureMinC": 7.55
             },
             "visualCrossing": {
               "precipitationMm": 4.3,
@@ -5180,9 +5186,9 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 2.16,
-              "max": 6.06,
-              "spread": 3.8999999999999995,
+              "min": 2.24,
+              "max": 6.07,
+              "spread": 3.83,
               "median": 3.4349999999999996
             },
             "precipitationProbabilityPct": {
@@ -5190,21 +5196,21 @@
               "min": 74,
               "max": 100,
               "spread": 26,
-              "median": 92
+              "median": 92.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 11.4,
-              "max": 14.55,
-              "spread": 3.1500000000000004,
-              "median": 13.05
+              "max": 14.39,
+              "spread": 2.99,
+              "median": 13.4
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 4,
-              "max": 9.43,
-              "spread": 5.43,
-              "median": 7.05
+              "max": 8.2,
+              "spread": 4.199999999999999,
+              "median": 6.725
             }
           }
         },
@@ -5212,16 +5218,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 19.39,
+              "precipitationMm": 23.9,
               "precipitationProbabilityPct": 93,
-              "temperatureMaxC": 12.3,
-              "temperatureMinC": 8.3
+              "temperatureMaxC": 12.2,
+              "temperatureMinC": 8.1
             },
             "openWeather": {
-              "precipitationMm": 14.18,
+              "precipitationMm": 23.11,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 12.65,
-              "temperatureMinC": 8.13
+              "temperatureMaxC": 12.08,
+              "temperatureMinC": 8.59
             },
             "visualCrossing": {
               "precipitationMm": 13.5,
@@ -5240,9 +5246,9 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 13.5,
-              "max": 19.39,
-              "spread": 5.890000000000001,
-              "median": 15.12
+              "max": 23.9,
+              "spread": 10.399999999999999,
+              "median": 19.585
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -5254,16 +5260,16 @@
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 10.3,
-              "max": 12.65,
-              "spread": 2.3499999999999996,
-              "median": 12.15
+              "max": 12.2,
+              "spread": 1.8999999999999986,
+              "median": 12.04
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 6,
-              "max": 8.3,
-              "spread": 2.3000000000000007,
-              "median": 7.415000000000001
+              "max": 8.59,
+              "spread": 2.59,
+              "median": 7.4
             }
           }
         },
@@ -5271,16 +5277,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 3.75,
-              "precipitationProbabilityPct": 78,
-              "temperatureMaxC": 8.1,
-              "temperatureMinC": 6.4
+              "precipitationMm": 3.14,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 7.9,
+              "temperatureMinC": 6.3
             },
             "openWeather": {
-              "precipitationMm": 3.7,
+              "precipitationMm": 4.64,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 7.67,
-              "temperatureMinC": 6.13
+              "temperatureMaxC": 8.19,
+              "temperatureMinC": 6.75
             },
             "visualCrossing": {
               "precipitationMm": 4,
@@ -5298,31 +5304,31 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 4,
-              "min": 3.7,
-              "max": 4,
-              "spread": 0.2999999999999998,
-              "median": 3.8049999999999997
+              "min": 3.14,
+              "max": 4.64,
+              "spread": 1.4999999999999996,
+              "median": 3.9299999999999997
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 77,
               "max": 100,
               "spread": 23,
-              "median": 86
+              "median": 85.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": 6.6,
-              "max": 8.1,
-              "spread": 1.5,
-              "median": 7.835
+              "max": 8.19,
+              "spread": 1.5899999999999999,
+              "median": 7.95
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": 3,
-              "max": 6.4,
-              "spread": 3.4000000000000004,
-              "median": 4.865
+              "max": 6.75,
+              "spread": 3.75,
+              "median": 4.95
             }
           }
         },
@@ -5331,10 +5337,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 0.39,
-              "precipitationProbabilityPct": 22,
-              "temperatureMaxC": 10.88,
-              "temperatureMinC": 4.93
+              "precipitationMm": 1.24,
+              "precipitationProbabilityPct": 89,
+              "temperatureMaxC": 11.38,
+              "temperatureMinC": 5.64
             },
             "visualCrossing": {
               "precipitationMm": 1.7,
@@ -5352,30 +5358,30 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 0.39,
+              "min": 1.24,
               "max": 2.45,
-              "spread": 2.06,
+              "spread": 1.2100000000000002,
               "median": 1.7
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
-              "min": 22,
-              "max": 39,
-              "spread": 17,
-              "median": 27
+              "min": 27,
+              "max": 89,
+              "spread": 62,
+              "median": 39
             },
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 7.5,
-              "max": 10.88,
-              "spread": 3.380000000000001,
+              "max": 11.38,
+              "spread": 3.880000000000001,
               "median": 9
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 3,
-              "max": 4.93,
-              "spread": 1.9299999999999997,
+              "max": 5.64,
+              "spread": 2.6399999999999997,
               "median": 3.4
             }
           }
@@ -5385,10 +5391,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 13.48,
+              "precipitationMm": 15.14,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 13.67,
-              "temperatureMinC": 8.5
+              "temperatureMaxC": 13.21,
+              "temperatureMinC": 8.31
             },
             "visualCrossing": {
               "precipitationMm": 17.802,
@@ -5406,9 +5412,9 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 13.48,
+              "min": 15.14,
               "max": 21.71,
-              "spread": 8.23,
+              "spread": 6.57,
               "median": 17.802
             },
             "precipitationProbabilityPct": {
@@ -5421,15 +5427,15 @@
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 11.6,
-              "max": 13.67,
-              "spread": 2.0700000000000003,
+              "max": 13.21,
+              "spread": 1.6100000000000012,
               "median": 12
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 5,
-              "max": 8.5,
-              "spread": 3.5,
+              "max": 8.31,
+              "spread": 3.3100000000000005,
               "median": 6.7
             }
           }
@@ -5439,10 +5445,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 0.45,
-              "precipitationProbabilityPct": 74,
-              "temperatureMaxC": 11.59,
-              "temperatureMinC": 11.59
+              "precipitationMm": 0.39,
+              "precipitationProbabilityPct": 24,
+              "temperatureMaxC": 11.88,
+              "temperatureMinC": 10.79
             },
             "visualCrossing": {
               "precipitationMm": 0.996,
@@ -5463,27 +5469,27 @@
               "min": 0.2,
               "max": 0.996,
               "spread": 0.796,
-              "median": 0.45
+              "median": 0.39
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
-              "min": 30,
+              "min": 24,
               "max": 81,
-              "spread": 51,
-              "median": 74
+              "spread": 57,
+              "median": 30
             },
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 9.6,
               "max": 12,
               "spread": 2.4000000000000004,
-              "median": 11.59
+              "median": 11.88
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 5.8,
-              "max": 11.59,
-              "spread": 5.79,
+              "max": 10.79,
+              "spread": 4.989999999999999,
               "median": 7
             }
           }
@@ -5924,20 +5930,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-CHG-SANYO",
       "representativeCourseId": "jp-setouchi",
-      "probeRetrievedAt": "2026-12-12T17:12:36.104Z",
+      "probeRetrievedAt": "2026-12-12T22:27:51.587Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:36.104Z",
-        "openWeather": "2026-12-12T17:12:37.261Z",
+        "weatherApi": "2026-12-12T22:27:51.587Z",
+        "openWeather": "2026-12-12T22:27:52.746Z",
         "visualCrossing": "2026-12-12T06:05:22.877Z",
         "foreca": "2026-12-12T06:05:26.227Z"
       },
-      "retrievalTimeSpreadHours": 11.12,
+      "retrievalTimeSpreadHours": 16.37,
       "comparisonSnapshotAt": "2026-12-12T06:05:26.227Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -5999,16 +6006,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 10.26,
+              "precipitationMm": 15.61,
               "precipitationProbabilityPct": 89,
-              "temperatureMaxC": 10.6,
-              "temperatureMinC": 5.1
+              "temperatureMaxC": 11.1,
+              "temperatureMinC": 5.4
             },
             "openWeather": {
-              "precipitationMm": 4.91,
+              "precipitationMm": 7.63,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 12.67,
-              "temperatureMinC": 10.34
+              "temperatureMaxC": 13.03,
+              "temperatureMinC": 9.45
             },
             "visualCrossing": {
               "precipitationMm": 8.4,
@@ -6027,9 +6034,9 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 4.53,
-              "max": 10.26,
-              "spread": 5.7299999999999995,
-              "median": 6.655
+              "max": 15.61,
+              "spread": 11.079999999999998,
+              "median": 8.015
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -6040,16 +6047,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 10.6,
-              "max": 12.67,
-              "spread": 2.0700000000000003,
+              "min": 11.1,
+              "max": 13.03,
+              "spread": 1.9299999999999997,
               "median": 12.25
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": 5.1,
-              "max": 10.34,
-              "spread": 5.24,
+              "min": 5.4,
+              "max": 9.45,
+              "spread": 4.049999999999999,
               "median": 8.2
             }
           }
@@ -6058,16 +6065,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 10.94,
+              "precipitationMm": 14.9,
               "precipitationProbabilityPct": 88,
-              "temperatureMaxC": 15,
-              "temperatureMinC": 8.9
+              "temperatureMaxC": 14.7,
+              "temperatureMinC": 8.8
             },
             "openWeather": {
-              "precipitationMm": 15.86,
+              "precipitationMm": 20.52,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 14.7,
-              "temperatureMinC": 10.29
+              "temperatureMaxC": 14.42,
+              "temperatureMinC": 11.71
             },
             "visualCrossing": {
               "precipitationMm": 9.9,
@@ -6086,9 +6093,9 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 6.42,
-              "max": 15.86,
-              "spread": 9.44,
-              "median": 10.42
+              "max": 20.52,
+              "spread": 14.1,
+              "median": 12.4
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
@@ -6102,14 +6109,14 @@
               "min": 14,
               "max": 15,
               "spread": 1,
-              "median": 14.85
+              "median": 14.559999999999999
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": 8.9,
-              "max": 11,
-              "spread": 2.0999999999999996,
-              "median": 9.645
+              "min": 8.8,
+              "max": 11.71,
+              "spread": 2.91,
+              "median": 10
             }
           }
         },
@@ -6117,16 +6124,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.02,
-              "precipitationProbabilityPct": 11,
-              "temperatureMaxC": 10.9,
-              "temperatureMinC": 4.1
+              "precipitationMm": 0.04,
+              "precipitationProbabilityPct": 12,
+              "temperatureMaxC": 9.8,
+              "temperatureMinC": 3.9
             },
             "openWeather": {
-              "precipitationMm": 0.11,
-              "precipitationProbabilityPct": 20,
-              "temperatureMaxC": 10.41,
-              "temperatureMinC": 7.66
+              "precipitationMm": 0.29,
+              "precipitationProbabilityPct": 21,
+              "temperatureMaxC": 10.11,
+              "temperatureMinC": 8.12
             },
             "visualCrossing": {
               "precipitationMm": 0.1,
@@ -6145,30 +6152,30 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 0,
-              "max": 0.11,
-              "spread": 0.11,
-              "median": 0.060000000000000005
+              "max": 0.29,
+              "spread": 0.29,
+              "median": 0.07
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 3,
-              "max": 20,
-              "spread": 17,
-              "median": 10.5
+              "max": 21,
+              "spread": 18,
+              "median": 11
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": 10.41,
+              "min": 9.8,
               "max": 12,
-              "spread": 1.5899999999999999,
-              "median": 11.2
+              "spread": 2.1999999999999993,
+              "median": 10.805
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": 4.1,
+              "min": 3.9,
               "max": 9.2,
-              "spread": 5.1,
-              "median": 6.83
+              "spread": 5.299999999999999,
+              "median": 7.06
             }
           }
         },
@@ -6177,10 +6184,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 4.54,
+              "precipitationMm": 1.65,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 9.68,
-              "temperatureMinC": 7.33
+              "temperatureMaxC": 10.75,
+              "temperatureMinC": 7.63
             },
             "visualCrossing": {
               "precipitationMm": 5.7,
@@ -6198,10 +6205,10 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 4.05,
+              "min": 1.65,
               "max": 5.7,
-              "spread": 1.6500000000000004,
-              "median": 4.54
+              "spread": 4.050000000000001,
+              "median": 4.05
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -6212,17 +6219,17 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 9.68,
+              "min": 10.3,
               "max": 11,
-              "spread": 1.3200000000000003,
-              "median": 10.3
+              "spread": 0.6999999999999993,
+              "median": 10.75
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 6,
               "max": 8.6,
               "spread": 2.5999999999999996,
-              "median": 7.33
+              "median": 7.63
             }
           }
         },
@@ -6231,10 +6238,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 4.8,
+              "precipitationMm": 3.7,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 13.89,
-              "temperatureMinC": 9.08
+              "temperatureMaxC": 13.74,
+              "temperatureMinC": 9.53
             },
             "visualCrossing": {
               "precipitationMm": 8.4,
@@ -6252,9 +6259,9 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 4.8,
+              "min": 3.7,
               "max": 9.52,
-              "spread": 4.72,
+              "spread": 5.819999999999999,
               "median": 8.4
             },
             "precipitationProbabilityPct": {
@@ -6269,14 +6276,14 @@
               "min": 12,
               "max": 13.9,
               "spread": 1.9000000000000004,
-              "median": 13.89
+              "median": 13.74
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 7,
               "max": 10.3,
               "spread": 3.3000000000000007,
-              "median": 9.08
+              "median": 9.53
             }
           }
         },
@@ -6285,10 +6292,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 0.12,
+              "precipitationMm": 0.24,
               "precipitationProbabilityPct": 20,
-              "temperatureMaxC": 12.54,
-              "temperatureMinC": 12.54
+              "temperatureMaxC": 13.71,
+              "temperatureMinC": 10.71
             },
             "visualCrossing": {
               "precipitationMm": 0.099,
@@ -6307,8 +6314,8 @@
             "precipitationMm": {
               "sourceCount": 3,
               "min": 0,
-              "max": 0.12,
-              "spread": 0.12,
+              "max": 0.24,
+              "spread": 0.24,
               "median": 0.099
             },
             "precipitationProbabilityPct": {
@@ -6320,16 +6327,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 12.54,
+              "min": 13,
               "max": 14,
-              "spread": 1.4600000000000009,
-              "median": 13
+              "spread": 1,
+              "median": 13.71
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": 7,
-              "max": 12.54,
-              "spread": 5.539999999999999,
+              "max": 10.71,
+              "spread": 3.710000000000001,
               "median": 10.3
             }
           }
@@ -6770,20 +6777,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
       "representativeCourseId": "jp-nidom-classic",
-      "probeRetrievedAt": "2026-12-12T17:12:38.464Z",
+      "probeRetrievedAt": "2026-12-12T22:27:53.929Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:38.464Z",
-        "openWeather": "2026-12-12T17:12:39.557Z",
+        "weatherApi": "2026-12-12T22:27:53.929Z",
+        "openWeather": "2026-12-12T22:27:55.085Z",
         "visualCrossing": "2026-12-12T06:11:55.703Z",
         "foreca": "2026-12-12T06:11:59.069Z"
       },
-      "retrievalTimeSpreadHours": 11.01,
+      "retrievalTimeSpreadHours": 16.27,
       "comparisonSnapshotAt": "2026-12-12T06:11:59.069Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -6845,16 +6853,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.1,
-              "precipitationProbabilityPct": 31,
-              "temperatureMaxC": -0.7,
-              "temperatureMinC": -9.5
+              "precipitationMm": 0.08,
+              "precipitationProbabilityPct": 29,
+              "temperatureMaxC": -0.8,
+              "temperatureMinC": -9.9
             },
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 0,
-              "temperatureMaxC": -0.3,
-              "temperatureMinC": -8.2
+              "precipitationProbabilityPct": 20,
+              "temperatureMaxC": -1.17,
+              "temperatureMinC": -7.76
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -6875,28 +6883,28 @@
               "min": 0,
               "max": 0.26,
               "spread": 0.26,
-              "median": 0.05
+              "median": 0.04
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 0,
-              "max": 31,
-              "spread": 31,
-              "median": 12
+              "max": 29,
+              "spread": 29,
+              "median": 22
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": -0.7,
+              "min": -1.17,
               "max": 1,
-              "spread": 1.7,
-              "median": -0.5
+              "spread": 2.17,
+              "median": -0.75
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -10,
-              "max": -8.2,
-              "spread": 1.8000000000000007,
-              "median": -9.6
+              "max": -7.76,
+              "spread": 2.24,
+              "median": -9.8
             }
           }
         },
@@ -6904,16 +6912,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.55,
-              "precipitationProbabilityPct": 52,
-              "temperatureMaxC": -2.7,
+              "precipitationMm": 0.56,
+              "precipitationProbabilityPct": 55,
+              "temperatureMaxC": -2.5,
               "temperatureMinC": -9.4
             },
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 38,
-              "temperatureMaxC": -1.42,
-              "temperatureMinC": -7.33
+              "precipitationProbabilityPct": 41,
+              "temperatureMaxC": -1.43,
+              "temperatureMinC": -7.19
             },
             "visualCrossing": {
               "precipitationMm": 0.2,
@@ -6934,27 +6942,27 @@
               "min": 0,
               "max": 0.79,
               "spread": 0.79,
-              "median": 0.375
+              "median": 0.38
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 10,
-              "max": 52,
-              "spread": 42,
-              "median": 43.5
+              "max": 55,
+              "spread": 45,
+              "median": 45
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": -2.7,
+              "min": -2.5,
               "max": -1,
-              "spread": 1.7000000000000002,
-              "median": -1.6099999999999999
+              "spread": 1.5,
+              "median": -1.615
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -10,
-              "max": -7.33,
-              "spread": 2.67,
+              "max": -7.19,
+              "spread": 2.8099999999999996,
               "median": -9.55
             }
           }
@@ -6963,16 +6971,16 @@
           "date": "2026-12-15",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.16,
-              "precipitationProbabilityPct": 27,
-              "temperatureMaxC": -3.6,
-              "temperatureMinC": -11.3
+              "precipitationMm": 0.24,
+              "precipitationProbabilityPct": 31,
+              "temperatureMaxC": -4.1,
+              "temperatureMinC": -11.8
             },
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 57,
-              "temperatureMaxC": -2.1,
-              "temperatureMinC": -7.49
+              "precipitationProbabilityPct": 72,
+              "temperatureMaxC": -2.62,
+              "temperatureMinC": -7.67
             },
             "visualCrossing": {
               "precipitationMm": 0.6,
@@ -6993,27 +7001,27 @@
               "min": 0,
               "max": 0.6,
               "spread": 0.6,
-              "median": 0.115
+              "median": 0.155
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 3,
-              "max": 57,
-              "spread": 54,
-              "median": 19.5
+              "max": 72,
+              "spread": 69,
+              "median": 21.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
-              "min": -3.6,
+              "min": -4.1,
               "max": -2,
-              "spread": 1.6,
-              "median": -2.7
+              "spread": 2.0999999999999996,
+              "median": -2.96
             },
             "temperatureMinC": {
               "sourceCount": 4,
-              "min": -11.3,
-              "max": -7.49,
-              "spread": 3.8100000000000005,
+              "min": -11.8,
+              "max": -7.67,
+              "spread": 4.130000000000001,
               "median": -10
             }
           }
@@ -7025,8 +7033,8 @@
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 1.36,
-              "temperatureMinC": -7.73
+              "temperatureMaxC": 1.04,
+              "temperatureMinC": -7.96
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -7061,13 +7069,13 @@
               "min": 0.3,
               "max": 2,
               "spread": 1.7,
-              "median": 1.36
+              "median": 1.04
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": -10,
-              "max": -7.73,
-              "spread": 2.2699999999999996,
+              "max": -7.96,
+              "spread": 2.04,
               "median": -9.7
             }
           }
@@ -7077,10 +7085,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 9.34,
+              "precipitationMm": 11.43,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 5.82,
-              "temperatureMinC": -5.25
+              "temperatureMaxC": 4.67,
+              "temperatureMinC": -5.3
             },
             "visualCrossing": {
               "precipitationMm": 3.498,
@@ -7099,8 +7107,8 @@
             "precipitationMm": {
               "sourceCount": 3,
               "min": 3.498,
-              "max": 9.34,
-              "spread": 5.842,
+              "max": 11.43,
+              "spread": 7.9319999999999995,
               "median": 5.68
             },
             "precipitationProbabilityPct": {
@@ -7113,15 +7121,15 @@
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 1.6,
-              "max": 5.82,
-              "spread": 4.220000000000001,
+              "max": 4.67,
+              "spread": 3.07,
               "median": 3
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": -8,
-              "max": -5.25,
-              "spread": 2.75,
+              "max": -5.3,
+              "spread": 2.7,
               "median": -7.8
             }
           }
@@ -7131,10 +7139,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 9.69,
+              "precipitationMm": 7.74,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 5.5,
-              "temperatureMinC": 5.5
+              "temperatureMaxC": 1.83,
+              "temperatureMinC": 1.71
             },
             "visualCrossing": {
               "precipitationMm": 31.896,
@@ -7155,7 +7163,7 @@
               "min": 6.45,
               "max": 31.896,
               "spread": 25.446,
-              "median": 9.69
+              "median": 7.74
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -7166,16 +7174,16 @@
             },
             "temperatureMaxC": {
               "sourceCount": 3,
-              "min": 2.3,
+              "min": 1.83,
               "max": 6,
-              "spread": 3.7,
-              "median": 5.5
+              "spread": 4.17,
+              "median": 2.3
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": -3.1,
-              "max": 5.5,
-              "spread": 8.6,
+              "max": 1.71,
+              "spread": 4.8100000000000005,
               "median": -3
             }
           }
@@ -7616,20 +7624,21 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
       "subregionId": "JP-HKD-HAKODATE",
       "representativeCourseId": "jp-hokkaido-country",
-      "probeRetrievedAt": "2026-12-12T17:12:40.743Z",
+      "probeRetrievedAt": "2026-12-12T22:27:56.241Z",
       "sourceRetrievedAt": {
-        "weatherApi": "2026-12-12T17:12:40.743Z",
-        "openWeather": "2026-12-12T17:12:41.902Z",
+        "weatherApi": "2026-12-12T22:27:56.241Z",
+        "openWeather": "2026-12-12T22:27:57.451Z",
         "visualCrossing": "2026-12-12T06:04:16.378Z",
         "foreca": "2026-12-12T06:04:19.739Z"
       },
-      "retrievalTimeSpreadHours": 11.14,
+      "retrievalTimeSpreadHours": 16.39,
       "comparisonSnapshotAt": "2026-12-12T06:04:19.739Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -7691,16 +7700,16 @@
           "date": "2026-12-13",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.32,
+              "precipitationMm": 0.31,
               "precipitationProbabilityPct": 36,
               "temperatureMaxC": 1.9,
-              "temperatureMinC": -1.1
+              "temperatureMinC": -1.8
             },
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 0.67,
-              "temperatureMinC": -2.98
+              "temperatureMaxC": 0.68,
+              "temperatureMinC": -1.99
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -7719,8 +7728,8 @@
             "precipitationMm": {
               "sourceCount": 4,
               "min": 0,
-              "max": 0.32,
-              "spread": 0.32,
+              "max": 0.31,
+              "spread": 0.31,
               "median": 0.065
             },
             "precipitationProbabilityPct": {
@@ -7735,14 +7744,14 @@
               "min": -1.2,
               "max": 1.9,
               "spread": 3.0999999999999996,
-              "median": 0.335
+              "median": 0.34
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -5,
-              "max": -1.1,
-              "spread": 3.9,
-              "median": -3.9400000000000004
+              "max": -1.8,
+              "spread": 3.2,
+              "median": -3.4450000000000003
             }
           }
         },
@@ -7750,16 +7759,16 @@
           "date": "2026-12-14",
           "sources": {
             "weatherApi": {
-              "precipitationMm": 0.07,
+              "precipitationMm": 0.1,
               "precipitationProbabilityPct": 17,
-              "temperatureMaxC": 0.7,
-              "temperatureMinC": -3.9
+              "temperatureMaxC": 0.6,
+              "temperatureMinC": -3.8
             },
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 51,
-              "temperatureMaxC": -0.54,
-              "temperatureMinC": -4.23
+              "precipitationProbabilityPct": 20,
+              "temperatureMaxC": -0.29,
+              "temperatureMinC": -3.6
             },
             "visualCrossing": {
               "precipitationMm": 0.7,
@@ -7780,28 +7789,28 @@
               "min": 0,
               "max": 0.7,
               "spread": 0.7,
-              "median": 0.31500000000000006
+              "median": 0.33
             },
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 17,
-              "max": 51,
-              "spread": 34,
-              "median": 36
+              "max": 45,
+              "spread": 28,
+              "median": 23.5
             },
             "temperatureMaxC": {
               "sourceCount": 4,
               "min": -3,
-              "max": 0.7,
-              "spread": 3.7,
-              "median": -0.77
+              "max": 0.6,
+              "spread": 3.6,
+              "median": -0.645
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -6,
-              "max": -3.9,
-              "spread": 2.1,
-              "median": -5.115
+              "max": -3.6,
+              "spread": 2.4,
+              "median": -4.9
             }
           }
         },
@@ -7812,13 +7821,13 @@
               "precipitationMm": 0,
               "precipitationProbabilityPct": 5,
               "temperatureMaxC": 1.5,
-              "temperatureMinC": -4.7
+              "temperatureMinC": -4.9
             },
             "openWeather": {
               "precipitationMm": 0,
-              "precipitationProbabilityPct": 35,
-              "temperatureMaxC": -0.23,
-              "temperatureMinC": -4.03
+              "precipitationProbabilityPct": 20,
+              "temperatureMaxC": -0.24,
+              "temperatureMinC": -3.91
             },
             "visualCrossing": {
               "precipitationMm": 0.1,
@@ -7844,8 +7853,8 @@
             "precipitationProbabilityPct": {
               "sourceCount": 4,
               "min": 3,
-              "max": 35,
-              "spread": 32,
+              "max": 20,
+              "spread": 17,
               "median": 9.5
             },
             "temperatureMaxC": {
@@ -7853,14 +7862,14 @@
               "min": -2.2,
               "max": 1.5,
               "spread": 3.7,
-              "median": -0.115
+              "median": -0.12
             },
             "temperatureMinC": {
               "sourceCount": 4,
               "min": -7,
-              "max": -4.03,
-              "spread": 2.9699999999999998,
-              "median": -5.35
+              "max": -3.91,
+              "spread": 3.09,
+              "median": -5.45
             }
           }
         },
@@ -7871,8 +7880,8 @@
             "openWeather": {
               "precipitationMm": 0,
               "precipitationProbabilityPct": 0,
-              "temperatureMaxC": 3.36,
-              "temperatureMinC": -3.19
+              "temperatureMaxC": 3.5,
+              "temperatureMinC": -3.07
             },
             "visualCrossing": {
               "precipitationMm": 0,
@@ -7907,13 +7916,13 @@
               "min": 1.2,
               "max": 4,
               "spread": 2.8,
-              "median": 3.36
+              "median": 3.5
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": -7,
-              "max": -3.19,
-              "spread": 3.81,
+              "max": -3.07,
+              "spread": 3.93,
               "median": -5.9
             }
           }
@@ -7923,10 +7932,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 1.29,
+              "precipitationMm": 1.68,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 4.85,
-              "temperatureMinC": -1.13
+              "temperatureMaxC": 6.01,
+              "temperatureMinC": -0.74
             },
             "visualCrossing": {
               "precipitationMm": 1.398,
@@ -7944,10 +7953,10 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 1.29,
+              "min": 1.398,
               "max": 6.69,
-              "spread": 5.4,
-              "median": 1.398
+              "spread": 5.292000000000001,
+              "median": 1.68
             },
             "precipitationProbabilityPct": {
               "sourceCount": 3,
@@ -7959,15 +7968,15 @@
             "temperatureMaxC": {
               "sourceCount": 3,
               "min": 2.3,
-              "max": 4.85,
-              "spread": 2.55,
+              "max": 6.01,
+              "spread": 3.71,
               "median": 4
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": -5,
-              "max": -1.13,
-              "spread": 3.87,
+              "max": -0.74,
+              "spread": 4.26,
               "median": -3.2
             }
           }
@@ -7977,10 +7986,10 @@
           "sources": {
             "weatherApi": null,
             "openWeather": {
-              "precipitationMm": 1.02,
+              "precipitationMm": 1.77,
               "precipitationProbabilityPct": 100,
-              "temperatureMaxC": 3.15,
-              "temperatureMinC": 3.15
+              "temperatureMaxC": 1.84,
+              "temperatureMinC": 1.81
             },
             "visualCrossing": {
               "precipitationMm": 3.999,
@@ -7998,9 +8007,9 @@
           "metrics": {
             "precipitationMm": {
               "sourceCount": 3,
-              "min": 1.02,
+              "min": 1.77,
               "max": 7.25,
-              "spread": 6.23,
+              "spread": 5.48,
               "median": 3.999
             },
             "precipitationProbabilityPct": {
@@ -8015,13 +8024,13 @@
               "min": 1.8,
               "max": 4,
               "spread": 2.2,
-              "median": 3.15
+              "median": 1.84
             },
             "temperatureMinC": {
               "sourceCount": 3,
               "min": -3.7,
-              "max": 3.15,
-              "spread": 6.85,
+              "max": 1.81,
+              "spread": 5.51,
               "median": -2
             }
           }
@@ -8462,7 +8471,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -9308,7 +9318,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -10154,7 +10165,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -11000,7 +11012,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -11846,7 +11859,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -12692,7 +12706,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -13538,7 +13553,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -14384,7 +14400,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -15230,7 +15247,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -16076,7 +16094,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -16922,7 +16941,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -17768,7 +17788,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -18614,7 +18635,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -19460,7 +19482,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -20306,7 +20329,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -21152,7 +21176,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -21998,7 +22023,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -22844,7 +22870,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -23690,7 +23717,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -24536,7 +24564,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -25382,7 +25411,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -26228,7 +26258,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -27074,7 +27105,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -27920,7 +27952,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -28766,7 +28799,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -29612,7 +29646,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -30458,7 +30493,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "JP",
@@ -31304,7 +31340,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "KR",
@@ -32150,7 +32187,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "KR",
@@ -32996,7 +33034,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "KR",
@@ -33842,7 +33881,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "KR",
@@ -34688,7 +34728,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "KR",
@@ -35534,7 +35575,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "KR",
@@ -36380,7 +36422,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -37221,7 +37264,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -38062,7 +38106,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -38903,7 +38948,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -39744,7 +39790,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -40585,7 +40632,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -41426,7 +41474,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "CN",
@@ -42267,7 +42316,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "VN",
@@ -43103,7 +43153,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "VN",
@@ -43939,7 +43990,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "VN",
@@ -44775,7 +44827,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "VN",
@@ -45611,7 +45664,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "VN",
@@ -46447,7 +46501,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "VN",
@@ -47283,7 +47338,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -48119,7 +48175,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -48955,7 +49012,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -49791,7 +49849,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -50627,7 +50686,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -51463,7 +51523,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -52299,7 +52360,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "TH",
@@ -53135,7 +53197,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -53976,7 +54039,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -54817,7 +54881,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -55658,7 +55723,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -56499,7 +56565,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -57340,7 +57407,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -58181,7 +58249,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -59022,7 +59091,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "MY",
@@ -59863,7 +59933,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "SG",
@@ -60704,7 +60775,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -61545,7 +61617,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -62381,7 +62454,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -63217,7 +63291,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -64053,7 +64128,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -64894,7 +64970,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -65730,7 +65807,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -66566,7 +66644,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     },
     {
       "countryCode": "ID",
@@ -67402,7 +67481,8 @@
             }
           }
         }
-      ]
+      ],
+      "threeHourIntervals": []
     }
   ],
   "totals": {
@@ -67432,6 +67512,6 @@
   "retrievalTiming": {
     "note": "Provider retrieval times are preserved per region. Daily forecast spread is diagnostic only; differing retrieval times and forecast horizons mean it is not an accuracy score.",
     "regionsWithAllFourRetrievalTimes": 80,
-    "maximumRetrievalTimeSpreadHours": 11.17
+    "maximumRetrievalTimeSpreadHours": 16.39
   }
 }
