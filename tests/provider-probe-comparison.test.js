@@ -23,6 +23,34 @@ test("compares four providers on overlapping dates without imputing missing data
   assert.equal(report.regions[0].sourceRetrievedAt.visualCrossing, "2026-12-12T05:00:00Z");
 });
 
+test("aligns hourly sources into three-hour local precipitation windows", () => {
+  const hourly = (prefix, rain, tempField) => [0, 1, 2].map((hour, index) => ({
+    time: `2026-12-13T${String(hour).padStart(2, "0")}:00:00`,
+    [rain.field]: rain.values[index],
+    [tempField]: 10 + hour
+  }));
+  const probe = { results: [{
+    countryCode: "JP", subregionId: "JP-1", representativeCourseId: "course-3",
+    providers: {
+      weatherApi: { data: { hourly: hourly("wa", { field: "precipitationMm", values: [1, 2, 3] }, "temperatureC") } },
+      openWeather: { data: { hourly: [{ time: "2026-12-13 00:00", precipitationMm: 6, temperatureC: 10 }] } }
+    }
+  }] };
+  const snapshots = { "course-3": { sources: {
+    visualCrossing: { hourly: hourly("vc", { field: "precipitation", values: [0.5, 1, 1.5] }, "temperature") },
+    foreca: { threeHourly: [{ time: "2026-12-13T00:00+09:00", precipitation: 3, temperature: 10 }] }
+  } } };
+  const report = buildProviderProbeComparison(probe, snapshots);
+  const interval = report.regions[0].threeHourIntervals.find(row => row.intervalStartLocal === "2026-12-13T00:00");
+  assert.ok(interval);
+  assert.equal(interval.sources.weatherApi.precipitationMm, 6);
+  assert.equal(interval.sources.visualCrossing.precipitationMm, 3);
+  assert.equal(interval.sources.openWeather.precipitationMm, 6);
+  assert.equal(interval.sources.foreca.precipitationMm, 3);
+  assert.equal(interval.metrics.precipitationMm.spread, 3);
+  assert.equal(interval.metrics.temperatureAtIntervalStartC.sourceCount, 4);
+});
+
 test("keeps missing provider data null and reports incomplete coverage", () => {
   const probe = { results: [{
     countryCode: "SG", subregionId: "SG-1", representativeCourseId: "course-2",
