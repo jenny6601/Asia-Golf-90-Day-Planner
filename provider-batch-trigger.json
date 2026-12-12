@@ -1,5 +1,6 @@
 {
-  "batch": 8,
-  "requestedAt": "2026-12-12T17:50:00Z",
-  "purpose": "collect eighth and final 10-region batch using WeatherAPI and OpenWeather"
+  "batch": 1,
+  "requestedAt": "2026-12-12T22:27:00Z",
+  "purpose": "coordinated four-provider refresh: start VC and Foreca once, then collect WeatherAPI and OpenWeather in eight 10-region batches",
+  "refreshMultiSource": true
 }
