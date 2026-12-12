@@ -17,7 +17,7 @@ if (selected.length !== 8) throw new Error("Expected one regional representative
 const weatherApiKey = process.env.WEATHERAPI_KEY;
 const openWeatherKey = process.env.OPENWEATHER_API;
 if (!weatherApiKey) throw new Error("WEATHERAPI_KEY secret is missing");
-if (!openWeatherKey) throw new Error("OPENWEATHER_API secret is missing");
+
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const finite = value => typeof value === "number" && Number.isFinite(value);
@@ -151,10 +151,14 @@ for (const course of selected) {
     item.providers.weatherApi = { status: "error", error: error.message };
   }
   await sleep(1200);
-  try {
-    item.providers.openWeather = { status: "success", data: await fetchOpenWeather(course) };
-  } catch (error) {
-    item.providers.openWeather = { status: "error", error: error.message };
+  if (!openWeatherKey) {
+    item.providers.openWeather = { status: "blocked", error: "OPENWEATHER_API secret is missing in this repository" };
+  } else {
+    try {
+      item.providers.openWeather = { status: "success", data: await fetchOpenWeather(course) };
+    } catch (error) {
+      item.providers.openWeather = { status: "error", error: error.message };
+    }
   }
   results.push(item);
   console.log(JSON.stringify({
@@ -179,6 +183,7 @@ const summary = {
     regions: results.length,
     weatherApiSuccess: results.filter(x => x.providers.weatherApi.status === "success").length,
     openWeatherSuccess: results.filter(x => x.providers.openWeather.status === "success").length,
+    openWeatherBlocked: results.filter(x => x.providers.openWeather.status === "blocked").length,
     weatherApiDailyRows: results.reduce((n, x) => n + (x.providers.weatherApi.data?.daily.length || 0), 0),
     weatherApiHourlyRows: results.reduce((n, x) => n + (x.providers.weatherApi.data?.hourly.length || 0), 0),
     openWeatherDailyRows: results.reduce((n, x) => n + (x.providers.openWeather.data?.daily.length || 0), 0),
