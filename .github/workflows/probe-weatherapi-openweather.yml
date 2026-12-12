@@ -1,0 +1,35 @@
+name: Probe WeatherAPI and OpenWeather regional access
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: asia-eight-country-provider-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe WeatherAPI and OpenWeather on eight regional representatives
+        env:
+          WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
+          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
+        run: node scripts/probe-weatherapi-openweather.mjs
+      - name: Commit probe snapshots to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/provider-probes/
+          if ! git diff --cached --quiet; then
+            git commit -m "Probe WeatherAPI and OpenWeather regional forecast access"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          fi
