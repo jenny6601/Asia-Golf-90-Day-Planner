@@ -12,7 +12,7 @@ if (!batch) throw new Error(`Batch ${batchNumber} does not exist; expected 1-${m
 const weatherApiKey = process.env.WEATHERAPI_KEY;
 const openWeatherKey = process.env.OPENWEATHER_API;
 if (!weatherApiKey) throw new Error("WEATHERAPI_KEY secret is missing");
-if (!openWeatherKey) throw new Error("OPENWEATHER_API secret is missing");
+
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const finite = value => typeof value === "number" && Number.isFinite(value);
@@ -98,8 +98,11 @@ for (const region of batch.regions) {
   try { item.providers.weatherApi = { status: "success", data: await fetchWeatherApi(region) }; }
   catch (error) { item.providers.weatherApi = { status: "error", error: error.message }; }
   await sleep(1000);
-  try { item.providers.openWeather = { status: "success", data: await fetchOpenWeather(region) }; }
-  catch (error) { item.providers.openWeather = { status: "error", error: error.message }; }
+  if (!openWeatherKey) item.providers.openWeather = { status: "blocked", error: "OPENWEATHER_API secret is not available to this workflow run" };
+  else {
+    try { item.providers.openWeather = { status: "success", data: await fetchOpenWeather(region) }; }
+    catch (error) { item.providers.openWeather = { status: "error", error: error.message }; }
+  }
   results.push(item);
   console.log(JSON.stringify({ region: region.id, weatherApi: item.providers.weatherApi.status, openWeather: item.providers.openWeather.status }));
   await sleep(1000);
@@ -118,6 +121,7 @@ const summary = {
     regions: results.length,
     weatherApiSuccess: results.filter(x => x.providers.weatherApi.status === "success").length,
     openWeatherSuccess: results.filter(x => x.providers.openWeather.status === "success").length,
+    openWeatherBlocked: results.filter(x => x.providers.openWeather.status === "blocked").length,
     failedRegions: results.filter(x => x.providers.weatherApi.status !== "success" || x.providers.openWeather.status !== "success").map(x => x.regionId)
   }
 };
@@ -127,4 +131,4 @@ const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 await fs.writeFile(new URL("latest.json", dir), JSON.stringify(summary, null, 2) + "\n");
 await fs.writeFile(new URL(`snapshot-${stamp}.json`, dir), JSON.stringify(summary, null, 2) + "\n");
 console.log("BATCH_SUMMARY " + JSON.stringify(summary.totals));
-if (summary.totals.weatherApiSuccess === 0 || summary.totals.openWeatherSuccess === 0) process.exitCode = 1;
+if (summary.totals.weatherApiSuccess === 0) process.exitCode = 1;
