@@ -7,6 +7,7 @@ on:
       - "assets/js/provider-probe-comparison.js"
       - "scripts/compare-provider-probes.mjs"
       - "tests/provider-probe-comparison.test.js"
+      - ".github/workflows/provider-probe-comparison.yml"
       - "data/multi-source-course-forecasts/provider-probes/latest.json"
       - "data/multi-source-course-forecasts/*.json"
 permissions:
