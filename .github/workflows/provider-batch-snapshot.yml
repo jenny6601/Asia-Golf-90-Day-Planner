@@ -39,13 +39,13 @@ jobs:
       - name: Validate API secrets
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
-          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
         run: |
           test -n "$WEATHERAPI_KEY" || { echo "::error::WEATHERAPI_KEY secret is missing"; exit 1; }
       - name: Collect one 10-region batch
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
-          OPENWEATHER_API: ${{ secrets.OPENWEATHER_API }}
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
           PROVIDER_BATCH: ${{ steps.request.outputs.batch }}
         run: node scripts/collect-provider-batch.mjs
       - name: Commit batch snapshots to development branch
