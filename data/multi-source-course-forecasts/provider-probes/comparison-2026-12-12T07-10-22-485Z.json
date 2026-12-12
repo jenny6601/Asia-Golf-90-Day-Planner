@@ -1,0 +1,6712 @@
+{
+  "schemaVersion": 1,
+  "reportType": "diagnostic-provider-spread-not-accuracy",
+  "generatedAt": "2026-12-12T07:10:22.485Z",
+  "sourceScope": "8-country-one-region-per-country-provider-access-probe",
+  "regions": [
+    {
+      "countryCode": "JP",
+      "subregionId": "JP-OKI-MAIN-SOUTH",
+      "representativeCourseId": "southern-links",
+      "probeRetrievedAt": "2026-12-12T06:52:19.718Z",
+      "comparisonSnapshotAt": "2026-12-12T06:04:01.564Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 15
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 1.27,
+              "precipitationProbabilityPct": 67,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 20.7
+            },
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 22.25,
+              "temperatureMinC": 22.21
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.5,
+              "precipitationProbabilityPct": 45,
+              "temperatureMaxC": 23.6,
+              "temperatureMinC": 20.8
+            },
+            "foreca": {
+              "precipitationMm": 6.89,
+              "precipitationProbabilityPct": 52,
+              "temperatureMaxC": 24,
+              "temperatureMinC": 20
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 6.89,
+              "spread": 6.89,
+              "median": 0.885
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 67,
+              "spread": 67,
+              "median": 48.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 22,
+              "max": 24,
+              "spread": 2,
+              "median": 22.925
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 20,
+              "max": 22.21,
+              "spread": 2.210000000000001,
+              "median": 20.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 3.93,
+              "precipitationProbabilityPct": 81,
+              "temperatureMaxC": 24.5,
+              "temperatureMinC": 21.4
+            },
+            "openWeather": {
+              "precipitationMm": 7.49,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 24.33,
+              "temperatureMinC": 22.26
+            },
+            "visualCrossing": {
+              "precipitationMm": 9.1,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 25.1,
+              "temperatureMinC": 23.2
+            },
+            "foreca": {
+              "precipitationMm": 5.85,
+              "precipitationProbabilityPct": 91,
+              "temperatureMaxC": 26,
+              "temperatureMinC": 21
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 3.93,
+              "max": 9.1,
+              "spread": 5.17,
+              "median": 6.67
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 81,
+              "max": 100,
+              "spread": 19,
+              "median": 90.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 24.33,
+              "max": 26,
+              "spread": 1.6700000000000017,
+              "median": 24.8
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 21,
+              "max": 23.2,
+              "spread": 2.1999999999999993,
+              "median": 21.83
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 5.68,
+              "precipitationProbabilityPct": 83,
+              "temperatureMaxC": 23.8,
+              "temperatureMinC": 21.4
+            },
+            "openWeather": {
+              "precipitationMm": 0.39,
+              "precipitationProbabilityPct": 25,
+              "temperatureMaxC": 23.4,
+              "temperatureMinC": 21.83
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.4,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 24.5,
+              "temperatureMinC": 22.5
+            },
+            "foreca": {
+              "precipitationMm": 6.03,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 26,
+              "temperatureMinC": 21
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0.39,
+              "max": 6.03,
+              "spread": 5.640000000000001,
+              "median": 3.04
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 25,
+              "max": 87,
+              "spread": 62,
+              "median": 83.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 23.4,
+              "max": 26,
+              "spread": 2.6000000000000014,
+              "median": 24.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 21,
+              "max": 22.5,
+              "spread": 1.5,
+              "median": 21.615
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0.21,
+              "precipitationProbabilityPct": 20,
+              "temperatureMaxC": 22.23,
+              "temperatureMinC": 20.63
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.3,
+              "precipitationProbabilityPct": 39,
+              "temperatureMaxC": 22.6,
+              "temperatureMinC": 21.8
+            },
+            "foreca": {
+              "precipitationMm": 0.89,
+              "precipitationProbabilityPct": 16,
+              "temperatureMaxC": 25,
+              "temperatureMinC": 19
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.21,
+              "max": 0.89,
+              "spread": 0.68,
+              "median": 0.3
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 16,
+              "max": 39,
+              "spread": 23,
+              "median": 20
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 22.23,
+              "max": 25,
+              "spread": 2.7699999999999996,
+              "median": 22.6
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 19,
+              "max": 21.8,
+              "spread": 2.8000000000000007,
+              "median": 20.63
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 22.7,
+              "temperatureMinC": 20.82
+            },
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 16,
+              "temperatureMaxC": 23,
+              "temperatureMinC": 21.5
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 9,
+              "temperatureMaxC": 25,
+              "temperatureMinC": 18
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 0,
+              "max": 16,
+              "spread": 16,
+              "median": 9
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 22.7,
+              "max": 25,
+              "spread": 2.3000000000000007,
+              "median": 23
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 18,
+              "max": 21.5,
+              "spread": 3.5,
+              "median": 20.82
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 4.81,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 23.58,
+              "temperatureMinC": 21.38
+            },
+            "visualCrossing": {
+              "precipitationMm": 8.603,
+              "precipitationProbabilityPct": 45,
+              "temperatureMaxC": 22.9,
+              "temperatureMinC": 21.8
+            },
+            "foreca": {
+              "precipitationMm": 4.06,
+              "precipitationProbabilityPct": 49,
+              "temperatureMaxC": 24,
+              "temperatureMinC": 19
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 4.06,
+              "max": 8.603,
+              "spread": 4.543,
+              "median": 4.81
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 45,
+              "max": 100,
+              "spread": 55,
+              "median": 49
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 22.9,
+              "max": 24,
+              "spread": 1.1000000000000014,
+              "median": 23.58
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 19,
+              "max": 21.8,
+              "spread": 2.8000000000000007,
+              "median": 21.38
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.098,
+              "precipitationProbabilityPct": 61,
+              "temperatureMaxC": 23.5,
+              "temperatureMinC": 22.4
+            },
+            "foreca": {
+              "precipitationMm": 20.4,
+              "precipitationProbabilityPct": 70,
+              "temperatureMaxC": 25,
+              "temperatureMinC": 20
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 1.098,
+              "max": 20.4,
+              "spread": 19.302,
+              "median": 10.748999999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 61,
+              "max": 70,
+              "spread": 9,
+              "median": 65.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 23.5,
+              "max": 25,
+              "spread": 1.5,
+              "median": 24.25
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 20,
+              "max": 22.4,
+              "spread": 2.3999999999999986,
+              "median": 21.2
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.499,
+              "precipitationProbabilityPct": 61,
+              "temperatureMaxC": 24.2,
+              "temperatureMinC": 23
+            },
+            "foreca": {
+              "precipitationMm": 3.36,
+              "precipitationProbabilityPct": 72,
+              "temperatureMaxC": 25,
+              "temperatureMinC": 21
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 2.499,
+              "max": 3.36,
+              "spread": 0.8609999999999998,
+              "median": 2.9295
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 61,
+              "max": 72,
+              "spread": 11,
+              "median": 66.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 24.2,
+              "max": 25,
+              "spread": 0.8000000000000007,
+              "median": 24.6
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 21,
+              "max": 23,
+              "spread": 2,
+              "median": 22
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 4.197,
+              "precipitationProbabilityPct": 74,
+              "temperatureMaxC": 24.1,
+              "temperatureMinC": 20.9
+            },
+            "foreca": {
+              "precipitationMm": 17.99,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 23,
+              "temperatureMinC": 18
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 4.197,
+              "max": 17.99,
+              "spread": 13.793,
+              "median": 11.093499999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 74,
+              "max": 92,
+              "spread": 18,
+              "median": 83
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 23,
+              "max": 24.1,
+              "spread": 1.1000000000000014,
+              "median": 23.55
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 18,
+              "max": 20.9,
+              "spread": 2.8999999999999986,
+              "median": 19.45
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.699,
+              "precipitationProbabilityPct": 55,
+              "temperatureMaxC": 20.7,
+              "temperatureMinC": 20.1
+            },
+            "foreca": {
+              "precipitationMm": 0.33,
+              "precipitationProbabilityPct": 78,
+              "temperatureMaxC": 21,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.33,
+              "max": 0.699,
+              "spread": 0.36899999999999994,
+              "median": 0.5145
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 55,
+              "max": 78,
+              "spread": 23,
+              "median": 66.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 20.7,
+              "max": 21,
+              "spread": 0.3000000000000007,
+              "median": 20.85
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 20.1,
+              "spread": 3.1000000000000014,
+              "median": 18.55
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 17.298,
+              "precipitationProbabilityPct": 68,
+              "temperatureMaxC": 21,
+              "temperatureMinC": 20.5
+            },
+            "foreca": {
+              "precipitationMm": 0.63,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 18
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.63,
+              "max": 17.298,
+              "spread": 16.668,
+              "median": 8.963999999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 68,
+              "max": 84,
+              "spread": 16,
+              "median": 76
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 21,
+              "max": 22,
+              "spread": 1,
+              "median": 21.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 18,
+              "max": 20.5,
+              "spread": 2.5,
+              "median": 19.25
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 6.999,
+              "precipitationProbabilityPct": 68,
+              "temperatureMaxC": 21.2,
+              "temperatureMinC": 20.5
+            },
+            "foreca": {
+              "precipitationMm": 20.13,
+              "precipitationProbabilityPct": 81,
+              "temperatureMaxC": 23,
+              "temperatureMinC": 19
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 6.999,
+              "max": 20.13,
+              "spread": 13.131,
+              "median": 13.564499999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 68,
+              "max": 81,
+              "spread": 13,
+              "median": 74.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 21.2,
+              "max": 23,
+              "spread": 1.8000000000000007,
+              "median": 22.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 20.5,
+              "spread": 1.5,
+              "median": 19.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 6.096,
+              "precipitationProbabilityPct": 74,
+              "temperatureMaxC": 21.6,
+              "temperatureMinC": 20.5
+            },
+            "foreca": {
+              "precipitationMm": 5.7,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 19
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 5.7,
+              "max": 6.096,
+              "spread": 0.3959999999999999,
+              "median": 5.898
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 74,
+              "max": 87,
+              "spread": 13,
+              "median": 80.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 21.6,
+              "max": 22,
+              "spread": 0.3999999999999986,
+              "median": 21.8
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 20.5,
+              "spread": 1.5,
+              "median": 19.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.298,
+              "precipitationProbabilityPct": 42,
+              "temperatureMaxC": 20.5,
+              "temperatureMinC": 19.1
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 70,
+              "temperatureMaxC": 21,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 2.298,
+              "spread": 2.298,
+              "median": 1.149
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 42,
+              "max": 70,
+              "spread": 28,
+              "median": 56
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 20.5,
+              "max": 21,
+              "spread": 0.5,
+              "median": 20.75
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 19.1,
+              "spread": 2.1000000000000014,
+              "median": 18.05
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.999,
+              "precipitationProbabilityPct": 48,
+              "temperatureMaxC": 19.1,
+              "temperatureMinC": 17.8
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 80,
+              "temperatureMaxC": 20,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.999,
+              "spread": 0.999,
+              "median": 0.4995
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 48,
+              "max": 80,
+              "spread": 32,
+              "median": 64
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 19.1,
+              "max": 20,
+              "spread": 0.8999999999999986,
+              "median": 19.55
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 17.8,
+              "spread": 0.8000000000000007,
+              "median": 17.4
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 4.4,
+              "precipitationProbabilityPct": 13.9,
+              "temperatureMaxC": 20.5,
+              "temperatureMinC": 17.7
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 4.4,
+              "max": 4.4,
+              "spread": 0,
+              "median": 4.4
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 13.9,
+              "max": 13.9,
+              "spread": 0,
+              "median": 13.9
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 20.5,
+              "max": 20.5,
+              "spread": 0,
+              "median": 20.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 17.7,
+              "max": 17.7,
+              "spread": 0,
+              "median": 17.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "KR",
+      "subregionId": "KR-CAP-01",
+      "representativeCourseId": "kr-kr-cap-01",
+      "probeRetrievedAt": "2026-12-12T06:52:22.320Z",
+      "comparisonSnapshotAt": "2026-12-12T06:05:50.771Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 15
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 9,
+              "temperatureMaxC": 4.8,
+              "temperatureMinC": 0.5
+            },
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 5,
+              "temperatureMinC": 4.54
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.1,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 6,
+              "temperatureMinC": -0.1
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 2,
+              "temperatureMaxC": 6,
+              "temperatureMinC": -1
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 0.1,
+              "spread": 0.1,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 9,
+              "spread": 9,
+              "median": 1
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 4.8,
+              "max": 6,
+              "spread": 1.2000000000000002,
+              "median": 5.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": -1,
+              "max": 4.54,
+              "spread": 5.54,
+              "median": 0.2
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0.01,
+              "precipitationProbabilityPct": 16,
+              "temperatureMaxC": 8.1,
+              "temperatureMinC": 3.1
+            },
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 7.93,
+              "temperatureMinC": 2.88
+            },
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 3,
+              "temperatureMaxC": 7,
+              "temperatureMinC": 4.1
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 3,
+              "temperatureMaxC": 9,
+              "temperatureMinC": 1
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 0.01,
+              "spread": 0.01,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 16,
+              "spread": 16,
+              "median": 3
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 7,
+              "max": 9,
+              "spread": 2,
+              "median": 8.015
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 1,
+              "max": 4.1,
+              "spread": 3.0999999999999996,
+              "median": 2.99
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 15,
+              "temperatureMaxC": 8.5,
+              "temperatureMinC": 4.3
+            },
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 7.92,
+              "temperatureMinC": 5.74
+            },
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 29,
+              "temperatureMaxC": 7.6,
+              "temperatureMinC": 5.5
+            },
+            "foreca": {
+              "precipitationMm": 0.04,
+              "precipitationProbabilityPct": 4,
+              "temperatureMaxC": 11,
+              "temperatureMinC": 3
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 0.04,
+              "spread": 0.04,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 29,
+              "spread": 29,
+              "median": 9.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 7.6,
+              "max": 11,
+              "spread": 3.4000000000000004,
+              "median": 8.21
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 3,
+              "max": 5.74,
+              "spread": 2.74,
+              "median": 4.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 7.34,
+              "temperatureMinC": 4.72
+            },
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 39,
+              "temperatureMaxC": 6.8,
+              "temperatureMinC": 4.7
+            },
+            "foreca": {
+              "precipitationMm": 0.47,
+              "precipitationProbabilityPct": 12,
+              "temperatureMaxC": 9,
+              "temperatureMinC": 2
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0,
+              "max": 0.47,
+              "spread": 0.47,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 0,
+              "max": 39,
+              "spread": 39,
+              "median": 12
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 6.8,
+              "max": 9,
+              "spread": 2.2,
+              "median": 7.34
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 2,
+              "max": 4.72,
+              "spread": 2.7199999999999998,
+              "median": 4.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 3.28,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 6.95,
+              "temperatureMinC": 4.82
+            },
+            "visualCrossing": {
+              "precipitationMm": 5.3,
+              "precipitationProbabilityPct": 52,
+              "temperatureMaxC": 6.2,
+              "temperatureMinC": 5.1
+            },
+            "foreca": {
+              "precipitationMm": 13.32,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 8,
+              "temperatureMinC": 3
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 3.28,
+              "max": 13.32,
+              "spread": 10.040000000000001,
+              "median": 5.3
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 52,
+              "max": 100,
+              "spread": 48,
+              "median": 97
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 6.2,
+              "max": 8,
+              "spread": 1.7999999999999998,
+              "median": 6.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 3,
+              "max": 5.1,
+              "spread": 2.0999999999999996,
+              "median": 4.82
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 6.86,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 5.63,
+              "temperatureMinC": 4.5
+            },
+            "visualCrossing": {
+              "precipitationMm": 6.598,
+              "precipitationProbabilityPct": 71,
+              "temperatureMaxC": 5.9,
+              "temperatureMinC": 5.1
+            },
+            "foreca": {
+              "precipitationMm": 3.2,
+              "precipitationProbabilityPct": 75,
+              "temperatureMaxC": 8,
+              "temperatureMinC": 3
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 3.2,
+              "max": 6.86,
+              "spread": 3.66,
+              "median": 6.598
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 71,
+              "max": 100,
+              "spread": 29,
+              "median": 75
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 5.63,
+              "max": 8,
+              "spread": 2.37,
+              "median": 5.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 3,
+              "max": 5.1,
+              "spread": 2.0999999999999996,
+              "median": 4.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 7,
+              "temperatureMaxC": 5.3,
+              "temperatureMinC": 1.4
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 2,
+              "temperatureMaxC": 5,
+              "temperatureMinC": 0
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 2,
+              "max": 7,
+              "spread": 5,
+              "median": 4.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 5,
+              "max": 5.3,
+              "spread": 0.2999999999999998,
+              "median": 5.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 1.4,
+              "spread": 1.4,
+              "median": 0.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.099,
+              "precipitationProbabilityPct": 10,
+              "temperatureMaxC": 3.4,
+              "temperatureMinC": 0.2
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 22,
+              "temperatureMaxC": 3,
+              "temperatureMinC": -2
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.099,
+              "spread": 0.099,
+              "median": 0.0495
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 10,
+              "max": 22,
+              "spread": 12,
+              "median": 16
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 3,
+              "max": 3.4,
+              "spread": 0.3999999999999999,
+              "median": 3.2
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -2,
+              "max": 0.2,
+              "spread": 2.2,
+              "median": -0.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 4.8,
+              "temperatureMinC": 2.8
+            },
+            "foreca": {
+              "precipitationMm": 9.48,
+              "precipitationProbabilityPct": 26,
+              "temperatureMaxC": 3,
+              "temperatureMinC": -3
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 9.48,
+              "spread": 9.48,
+              "median": 4.74
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 26,
+              "spread": 7,
+              "median": 22.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 3,
+              "max": 4.8,
+              "spread": 1.7999999999999998,
+              "median": 3.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -3,
+              "max": 2.8,
+              "spread": 5.8,
+              "median": -0.10000000000000009
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 13,
+              "temperatureMaxC": 5.6,
+              "temperatureMinC": 3.1
+            },
+            "foreca": {
+              "precipitationMm": 2.36,
+              "precipitationProbabilityPct": 14,
+              "temperatureMaxC": 3,
+              "temperatureMinC": -4
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 2.36,
+              "spread": 2.36,
+              "median": 1.18
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 13,
+              "max": 14,
+              "spread": 1,
+              "median": 13.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 3,
+              "max": 5.6,
+              "spread": 2.5999999999999996,
+              "median": 4.3
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -4,
+              "max": 3.1,
+              "spread": 7.1,
+              "median": -0.44999999999999996
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.999,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 4.9,
+              "temperatureMinC": -0.6
+            },
+            "foreca": {
+              "precipitationMm": 0.13,
+              "precipitationProbabilityPct": 35,
+              "temperatureMaxC": 5,
+              "temperatureMinC": -3
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.13,
+              "max": 3.999,
+              "spread": 3.869,
+              "median": 2.0645000000000002
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 35,
+              "spread": 16,
+              "median": 27
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 4.9,
+              "max": 5,
+              "spread": 0.09999999999999964,
+              "median": 4.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -3,
+              "max": -0.6,
+              "spread": 2.4,
+              "median": -1.8
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 0.6,
+              "temperatureMinC": -2
+            },
+            "foreca": {
+              "precipitationMm": 0.64,
+              "precipitationProbabilityPct": 29,
+              "temperatureMaxC": 5,
+              "temperatureMinC": -1
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.64,
+              "spread": 0.64,
+              "median": 0.32
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 29,
+              "spread": 10,
+              "median": 24
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 0.6,
+              "max": 5,
+              "spread": 4.4,
+              "median": 2.8
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -2,
+              "max": -1,
+              "spread": 1,
+              "median": -1.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 23,
+              "temperatureMaxC": 0.4,
+              "temperatureMinC": -0.3
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 25,
+              "temperatureMaxC": 4,
+              "temperatureMinC": -1
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 23,
+              "max": 25,
+              "spread": 2,
+              "median": 24
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 0.4,
+              "max": 4,
+              "spread": 3.6,
+              "median": 2.2
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -1,
+              "max": -0.3,
+              "spread": 0.7,
+              "median": -0.65
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.099,
+              "precipitationProbabilityPct": 16,
+              "temperatureMaxC": 0.4,
+              "temperatureMinC": -1.7
+            },
+            "foreca": {
+              "precipitationMm": 1.5,
+              "precipitationProbabilityPct": 22,
+              "temperatureMaxC": 4,
+              "temperatureMinC": -2
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.099,
+              "max": 1.5,
+              "spread": 1.401,
+              "median": 0.7995
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 16,
+              "max": 22,
+              "spread": 6,
+              "median": 19
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 0.4,
+              "max": 4,
+              "spread": 3.6,
+              "median": 2.2
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -2,
+              "max": -1.7,
+              "spread": 0.30000000000000004,
+              "median": -1.85
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.099,
+              "precipitationProbabilityPct": 7,
+              "temperatureMaxC": 1.6,
+              "temperatureMinC": -2.1
+            },
+            "foreca": {
+              "precipitationMm": 1.47,
+              "precipitationProbabilityPct": 16,
+              "temperatureMaxC": 4,
+              "temperatureMinC": -3
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.099,
+              "max": 1.47,
+              "spread": 1.371,
+              "median": 0.7845
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 7,
+              "max": 16,
+              "spread": 9,
+              "median": 11.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 1.6,
+              "max": 4,
+              "spread": 2.4,
+              "median": 2.8
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": -3,
+              "max": -2.1,
+              "spread": 0.8999999999999999,
+              "median": -2.55
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.7,
+              "precipitationProbabilityPct": 2.9,
+              "temperatureMaxC": 2.7,
+              "temperatureMinC": -3.5
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 0.7,
+              "max": 0.7,
+              "spread": 0,
+              "median": 0.7
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 2.9,
+              "max": 2.9,
+              "spread": 0,
+              "median": 2.9
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 2.7,
+              "max": 2.7,
+              "spread": 0,
+              "median": 2.7
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": -3.5,
+              "max": -3.5,
+              "spread": 0,
+              "median": -3.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "CN",
+      "subregionId": "CN-HN-NORTH",
+      "representativeCourseId": "cn-cn-hn-north",
+      "probeRetrievedAt": "2026-12-12T06:52:24.866Z",
+      "comparisonSnapshotAt": "2026-12-12T06:06:26.914Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 15
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 7.07,
+              "precipitationProbabilityPct": 81,
+              "temperatureMaxC": 27,
+              "temperatureMinC": 22.5
+            },
+            "openWeather": {
+              "precipitationMm": 1.81,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 26.51,
+              "temperatureMinC": 23.11
+            },
+            "visualCrossing": {
+              "precipitationMm": 10.8,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 28,
+              "temperatureMinC": 22.6
+            },
+            "foreca": {
+              "precipitationMm": 3.3,
+              "precipitationProbabilityPct": 78,
+              "temperatureMaxC": 28,
+              "temperatureMinC": 22
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 1.81,
+              "max": 10.8,
+              "spread": 8.99,
+              "median": 5.1850000000000005
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 78,
+              "max": 100,
+              "spread": 22,
+              "median": 90.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 26.51,
+              "max": 28,
+              "spread": 1.4899999999999984,
+              "median": 27.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 22,
+              "max": 23.11,
+              "spread": 1.1099999999999994,
+              "median": 22.55
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0.7,
+              "precipitationProbabilityPct": 52,
+              "temperatureMaxC": 28.1,
+              "temperatureMinC": 22.5
+            },
+            "openWeather": {
+              "precipitationMm": 1.03,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 27.81,
+              "temperatureMinC": 22.69
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.9,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 28.1,
+              "temperatureMinC": 22.9
+            },
+            "foreca": {
+              "precipitationMm": 1.2,
+              "precipitationProbabilityPct": 48,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 21
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0.7,
+              "max": 1.2,
+              "spread": 0.5,
+              "median": 0.9650000000000001
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 48,
+              "max": 100,
+              "spread": 52,
+              "median": 64.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 27.81,
+              "max": 30,
+              "spread": 2.1900000000000013,
+              "median": 28.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 21,
+              "max": 22.9,
+              "spread": 1.8999999999999986,
+              "median": 22.595
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 1.28,
+              "precipitationProbabilityPct": 64,
+              "temperatureMaxC": 25.2,
+              "temperatureMinC": 23.3
+            },
+            "openWeather": {
+              "precipitationMm": 1.83,
+              "precipitationProbabilityPct": 75,
+              "temperatureMaxC": 27.15,
+              "temperatureMinC": 23.25
+            },
+            "visualCrossing": {
+              "precipitationMm": 1.2,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 25.8,
+              "temperatureMinC": 23.7
+            },
+            "foreca": {
+              "precipitationMm": 0.96,
+              "precipitationProbabilityPct": 48,
+              "temperatureMaxC": 26,
+              "temperatureMinC": 22
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0.96,
+              "max": 1.83,
+              "spread": 0.8700000000000001,
+              "median": 1.24
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 48,
+              "max": 94,
+              "spread": 46,
+              "median": 69.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 25.2,
+              "max": 27.15,
+              "spread": 1.9499999999999993,
+              "median": 25.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 22,
+              "max": 23.7,
+              "spread": 1.6999999999999993,
+              "median": 23.275
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 5.31,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 26.98,
+              "temperatureMinC": 22.72
+            },
+            "visualCrossing": {
+              "precipitationMm": 5,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 25.8,
+              "temperatureMinC": 23.3
+            },
+            "foreca": {
+              "precipitationMm": 2.39,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 27,
+              "temperatureMinC": 22
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 2.39,
+              "max": 5.31,
+              "spread": 2.9199999999999995,
+              "median": 5
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 84,
+              "max": 100,
+              "spread": 16,
+              "median": 94
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 25.8,
+              "max": 27,
+              "spread": 1.1999999999999993,
+              "median": 26.98
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 22,
+              "max": 23.3,
+              "spread": 1.3000000000000007,
+              "median": 22.72
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 5.61,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 25.74,
+              "temperatureMinC": 22.37
+            },
+            "visualCrossing": {
+              "precipitationMm": 5.5,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 25.7,
+              "temperatureMinC": 23.2
+            },
+            "foreca": {
+              "precipitationMm": 6.5,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 29,
+              "temperatureMinC": 21
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 5.5,
+              "max": 6.5,
+              "spread": 1,
+              "median": 5.61
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 90,
+              "max": 100,
+              "spread": 10,
+              "median": 92
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 25.7,
+              "max": 29,
+              "spread": 3.3000000000000007,
+              "median": 25.74
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 21,
+              "max": 23.2,
+              "spread": 2.1999999999999993,
+              "median": 22.37
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 1.54,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 22.47,
+              "temperatureMinC": 21.23
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.166,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 24.2,
+              "temperatureMinC": 22.5
+            },
+            "foreca": {
+              "precipitationMm": 3.08,
+              "precipitationProbabilityPct": 82,
+              "temperatureMaxC": 26,
+              "temperatureMinC": 20
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 1.54,
+              "max": 3.08,
+              "spread": 1.54,
+              "median": 2.166
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 77,
+              "max": 100,
+              "spread": 23,
+              "median": 82
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 22.47,
+              "max": 26,
+              "spread": 3.530000000000001,
+              "median": 24.2
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 20,
+              "max": 22.5,
+              "spread": 2.5,
+              "median": 21.23
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.538,
+              "precipitationProbabilityPct": 55,
+              "temperatureMaxC": 25.8,
+              "temperatureMinC": 23
+            },
+            "foreca": {
+              "precipitationMm": 5.8,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 25,
+              "temperatureMinC": 20
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 3.538,
+              "max": 5.8,
+              "spread": 2.262,
+              "median": 4.669
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 55,
+              "max": 97,
+              "spread": 42,
+              "median": 76
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 25.8,
+              "spread": 0.8000000000000007,
+              "median": 25.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 20,
+              "max": 23,
+              "spread": 3,
+              "median": 21.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.304,
+              "precipitationProbabilityPct": 48,
+              "temperatureMaxC": 24.7,
+              "temperatureMinC": 20
+            },
+            "foreca": {
+              "precipitationMm": 9.44,
+              "precipitationProbabilityPct": 91,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 16
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 2.304,
+              "max": 9.44,
+              "spread": 7.135999999999999,
+              "median": 5.872
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 48,
+              "max": 91,
+              "spread": 43,
+              "median": 69.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 22,
+              "max": 24.7,
+              "spread": 2.6999999999999993,
+              "median": 23.35
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 16,
+              "max": 20,
+              "spread": 4,
+              "median": 18
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.866,
+              "precipitationProbabilityPct": 61,
+              "temperatureMaxC": 20.3,
+              "temperatureMinC": 18
+            },
+            "foreca": {
+              "precipitationMm": 1.54,
+              "precipitationProbabilityPct": 78,
+              "temperatureMaxC": 19,
+              "temperatureMinC": 15
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 1.54,
+              "max": 2.866,
+              "spread": 1.326,
+              "median": 2.2030000000000003
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 61,
+              "max": 78,
+              "spread": 17,
+              "median": 69.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 20.3,
+              "spread": 1.3000000000000007,
+              "median": 19.65
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 15,
+              "max": 18,
+              "spread": 3,
+              "median": 16.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.568,
+              "precipitationProbabilityPct": 55,
+              "temperatureMaxC": 19.8,
+              "temperatureMinC": 18.6
+            },
+            "foreca": {
+              "precipitationMm": 0.05,
+              "precipitationProbabilityPct": 70,
+              "temperatureMaxC": 19,
+              "temperatureMinC": 15
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.05,
+              "max": 1.568,
+              "spread": 1.518,
+              "median": 0.809
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 55,
+              "max": 70,
+              "spread": 15,
+              "median": 62.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 19,
+              "max": 19.8,
+              "spread": 0.8000000000000007,
+              "median": 19.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 15,
+              "max": 18.6,
+              "spread": 3.6000000000000014,
+              "median": 16.8
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.364,
+              "precipitationProbabilityPct": 71,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 19.6
+            },
+            "foreca": {
+              "precipitationMm": 1.21,
+              "precipitationProbabilityPct": 95,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 16
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 1.21,
+              "max": 3.364,
+              "spread": 2.154,
+              "median": 2.287
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 71,
+              "max": 95,
+              "spread": 24,
+              "median": 83
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 22,
+              "max": 22,
+              "spread": 0,
+              "median": 22
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 16,
+              "max": 19.6,
+              "spread": 3.6000000000000014,
+              "median": 17.8
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 12.768,
+              "precipitationProbabilityPct": 61,
+              "temperatureMaxC": 20.8,
+              "temperatureMinC": 20.2
+            },
+            "foreca": {
+              "precipitationMm": 2.13,
+              "precipitationProbabilityPct": 91,
+              "temperatureMaxC": 23,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 2.13,
+              "max": 12.768,
+              "spread": 10.638000000000002,
+              "median": 7.449
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 61,
+              "max": 91,
+              "spread": 30,
+              "median": 76
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 20.8,
+              "max": 23,
+              "spread": 2.1999999999999993,
+              "median": 21.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 20.2,
+              "spread": 3.1999999999999993,
+              "median": 18.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 4.667,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 20.5,
+              "temperatureMinC": 19.1
+            },
+            "foreca": {
+              "precipitationMm": 0.03,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.03,
+              "max": 4.667,
+              "spread": 4.637,
+              "median": 2.3485
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 84,
+              "max": 92,
+              "spread": 8,
+              "median": 88
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 20.5,
+              "max": 22,
+              "spread": 1.5,
+              "median": 21.25
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 19.1,
+              "spread": 2.1000000000000014,
+              "median": 18.05
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.035,
+              "precipitationProbabilityPct": 48,
+              "temperatureMaxC": 20.3,
+              "temperatureMinC": 18.8
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 2.035,
+              "spread": 2.035,
+              "median": 1.0175
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 48,
+              "max": 87,
+              "spread": 39,
+              "median": 67.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 20.3,
+              "max": 22,
+              "spread": 1.6999999999999993,
+              "median": 21.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 18.8,
+              "spread": 1.8000000000000007,
+              "median": 17.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.967,
+              "precipitationProbabilityPct": 42,
+              "temperatureMaxC": 19.2,
+              "temperatureMinC": 18.2
+            },
+            "foreca": {
+              "precipitationMm": 0.06,
+              "precipitationProbabilityPct": 82,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.06,
+              "max": 1.967,
+              "spread": 1.907,
+              "median": 1.0135
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 42,
+              "max": 82,
+              "spread": 40,
+              "median": 62
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 19.2,
+              "max": 22,
+              "spread": 2.8000000000000007,
+              "median": 20.6
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 18.2,
+              "spread": 1.1999999999999993,
+              "median": 17.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.1,
+              "precipitationProbabilityPct": 4.3,
+              "temperatureMaxC": 21.9,
+              "temperatureMinC": 16.3
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 1.1,
+              "max": 1.1,
+              "spread": 0,
+              "median": 1.1
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 4.3,
+              "max": 4.3,
+              "spread": 0,
+              "median": 4.3
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 21.9,
+              "max": 21.9,
+              "spread": 0,
+              "median": 21.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 16.3,
+              "max": 16.3,
+              "spread": 0,
+              "median": 16.3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "VN",
+      "subregionId": "VN-NORTH-01",
+      "representativeCourseId": "vn-vn-north-01",
+      "probeRetrievedAt": "2026-12-12T06:52:27.441Z",
+      "comparisonSnapshotAt": "2026-12-12T06:07:09.061Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 14
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0.31,
+              "precipitationProbabilityPct": 45,
+              "temperatureMaxC": 21.8,
+              "temperatureMinC": 17.8
+            },
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 20.13,
+              "temperatureMinC": 18.77
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.7,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 21.3,
+              "temperatureMinC": 16
+            },
+            "foreca": {
+              "precipitationMm": 0.12,
+              "precipitationProbabilityPct": 27,
+              "temperatureMaxC": 25,
+              "temperatureMinC": 18
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 0.7,
+              "spread": 0.7,
+              "median": 0.215
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 45,
+              "spread": 45,
+              "median": 23
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 20.13,
+              "max": 25,
+              "spread": 4.870000000000001,
+              "median": 21.55
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 16,
+              "max": 18.77,
+              "spread": 2.7699999999999996,
+              "median": 17.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0.21,
+              "precipitationProbabilityPct": 34,
+              "temperatureMaxC": 25.8,
+              "temperatureMinC": 19.8
+            },
+            "openWeather": {
+              "precipitationMm": 0.12,
+              "precipitationProbabilityPct": 20,
+              "temperatureMaxC": 25.95,
+              "temperatureMinC": 18.65
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.2,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 25.3,
+              "temperatureMinC": 19
+            },
+            "foreca": {
+              "precipitationMm": 0.2,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 27,
+              "temperatureMinC": 20
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0.12,
+              "max": 0.21,
+              "spread": 0.09,
+              "median": 0.2
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 19,
+              "max": 34,
+              "spread": 15,
+              "median": 19.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 25.3,
+              "max": 27,
+              "spread": 1.6999999999999993,
+              "median": 25.875
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 18.65,
+              "max": 20,
+              "spread": 1.3500000000000014,
+              "median": 19.4
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 2.34,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 23.7,
+              "temperatureMinC": 20.6
+            },
+            "openWeather": {
+              "precipitationMm": 1.84,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 27.08,
+              "temperatureMinC": 22.27
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.1,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 26.5,
+              "temperatureMinC": 21.1
+            },
+            "foreca": {
+              "precipitationMm": 4.54,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 24,
+              "temperatureMinC": 20
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 1.84,
+              "max": 4.54,
+              "spread": 2.7,
+              "median": 2.2199999999999998
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 77,
+              "max": 100,
+              "spread": 23,
+              "median": 85.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 23.7,
+              "max": 27.08,
+              "spread": 3.379999999999999,
+              "median": 25.25
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 20,
+              "max": 22.27,
+              "spread": 2.2699999999999996,
+              "median": 20.85
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 2.67,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 20.63,
+              "temperatureMinC": 18.45
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.8,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 22.4,
+              "temperatureMinC": 20.1
+            },
+            "foreca": {
+              "precipitationMm": 4.65,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 18
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 2.67,
+              "max": 4.65,
+              "spread": 1.9800000000000004,
+              "median": 2.8
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 92,
+              "max": 100,
+              "spread": 8,
+              "median": 100
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 20.63,
+              "max": 22.4,
+              "spread": 1.7699999999999996,
+              "median": 22
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 18,
+              "max": 20.1,
+              "spread": 2.1000000000000014,
+              "median": 18.45
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 3.17,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 18.57,
+              "temperatureMinC": 17.43
+            },
+            "visualCrossing": {
+              "precipitationMm": 3.8,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 21.7,
+              "temperatureMinC": 18.1
+            },
+            "foreca": {
+              "precipitationMm": 2.1,
+              "precipitationProbabilityPct": 59,
+              "temperatureMaxC": 22,
+              "temperatureMinC": 17
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 2.1,
+              "max": 3.8,
+              "spread": 1.6999999999999997,
+              "median": 3.17
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 59,
+              "max": 100,
+              "spread": 41,
+              "median": 97
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 18.57,
+              "max": 22,
+              "spread": 3.4299999999999997,
+              "median": 21.7
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 17,
+              "max": 18.1,
+              "spread": 1.1000000000000014,
+              "median": 17.43
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0.26,
+              "precipitationProbabilityPct": 78,
+              "temperatureMaxC": 16.71,
+              "temperatureMinC": 16.19
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.299,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 18.3,
+              "temperatureMinC": 16.7
+            },
+            "foreca": {
+              "precipitationMm": 1.71,
+              "precipitationProbabilityPct": 58,
+              "temperatureMaxC": 21,
+              "temperatureMinC": 15
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.26,
+              "max": 1.71,
+              "spread": 1.45,
+              "median": 0.299
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 58,
+              "max": 87,
+              "spread": 29,
+              "median": 78
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 16.71,
+              "max": 21,
+              "spread": 4.289999999999999,
+              "median": 18.3
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 15,
+              "max": 16.7,
+              "spread": 1.6999999999999993,
+              "median": 16.19
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.399,
+              "precipitationProbabilityPct": 71,
+              "temperatureMaxC": 18.9,
+              "temperatureMinC": 17.1
+            },
+            "foreca": {
+              "precipitationMm": 4.26,
+              "precipitationProbabilityPct": 75,
+              "temperatureMaxC": 18,
+              "temperatureMinC": 14
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.399,
+              "max": 4.26,
+              "spread": 3.8609999999999998,
+              "median": 2.3295
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 71,
+              "max": 75,
+              "spread": 4,
+              "median": 73
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 18,
+              "max": 18.9,
+              "spread": 0.8999999999999986,
+              "median": 18.45
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 14,
+              "max": 17.1,
+              "spread": 3.1000000000000014,
+              "median": 15.55
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.435,
+              "precipitationProbabilityPct": 68,
+              "temperatureMaxC": 17.9,
+              "temperatureMinC": 15.3
+            },
+            "foreca": {
+              "precipitationMm": 3.13,
+              "precipitationProbabilityPct": 79,
+              "temperatureMaxC": 17,
+              "temperatureMinC": 13
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 1.435,
+              "max": 3.13,
+              "spread": 1.6949999999999998,
+              "median": 2.2824999999999998
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 68,
+              "max": 79,
+              "spread": 11,
+              "median": 73.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 17.9,
+              "spread": 0.8999999999999986,
+              "median": 17.45
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 13,
+              "max": 15.3,
+              "spread": 2.3000000000000007,
+              "median": 14.15
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.064,
+              "precipitationProbabilityPct": 74,
+              "temperatureMaxC": 15.4,
+              "temperatureMinC": 13.2
+            },
+            "foreca": {
+              "precipitationMm": 0.01,
+              "precipitationProbabilityPct": 55,
+              "temperatureMaxC": 17,
+              "temperatureMinC": 12
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.01,
+              "max": 1.064,
+              "spread": 1.054,
+              "median": 0.537
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 55,
+              "max": 74,
+              "spread": 19,
+              "median": 64.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 15.4,
+              "max": 17,
+              "spread": 1.5999999999999996,
+              "median": 16.2
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 12,
+              "max": 13.2,
+              "spread": 1.1999999999999993,
+              "median": 12.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 32,
+              "temperatureMaxC": 16.9,
+              "temperatureMinC": 13.3
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 21,
+              "temperatureMaxC": 17,
+              "temperatureMinC": 12
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 21,
+              "max": 32,
+              "spread": 11,
+              "median": 26.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 16.9,
+              "max": 17,
+              "spread": 0.10000000000000142,
+              "median": 16.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 12,
+              "max": 13.3,
+              "spread": 1.3000000000000007,
+              "median": 12.65
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.365,
+              "precipitationProbabilityPct": 26,
+              "temperatureMaxC": 17.6,
+              "temperatureMinC": 13.4
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 57,
+              "temperatureMaxC": 18,
+              "temperatureMinC": 12
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.365,
+              "spread": 0.365,
+              "median": 0.1825
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 26,
+              "max": 57,
+              "spread": 31,
+              "median": 41.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 17.6,
+              "max": 18,
+              "spread": 0.3999999999999986,
+              "median": 17.8
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 12,
+              "max": 13.4,
+              "spread": 1.4000000000000004,
+              "median": 12.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.066,
+              "precipitationProbabilityPct": 26,
+              "temperatureMaxC": 16.7,
+              "temperatureMinC": 13.9
+            },
+            "foreca": {
+              "precipitationMm": 0.57,
+              "precipitationProbabilityPct": 57,
+              "temperatureMaxC": 19,
+              "temperatureMinC": 13
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0.57,
+              "max": 3.066,
+              "spread": 2.496,
+              "median": 1.8179999999999998
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 26,
+              "max": 57,
+              "spread": 31,
+              "median": 41.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 16.7,
+              "max": 19,
+              "spread": 2.3000000000000007,
+              "median": 17.85
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 13,
+              "max": 13.9,
+              "spread": 0.9000000000000004,
+              "median": 13.45
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.166,
+              "precipitationProbabilityPct": 39,
+              "temperatureMaxC": 17,
+              "temperatureMinC": 13.4
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 49,
+              "temperatureMaxC": 20,
+              "temperatureMinC": 14
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.166,
+              "spread": 0.166,
+              "median": 0.083
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 39,
+              "max": 49,
+              "spread": 10,
+              "median": 44
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 17,
+              "max": 20,
+              "spread": 3,
+              "median": 18.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 13.4,
+              "max": 14,
+              "spread": 0.5999999999999996,
+              "median": 13.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.198,
+              "precipitationProbabilityPct": 32,
+              "temperatureMaxC": 17.1,
+              "temperatureMinC": 12.5
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 51,
+              "temperatureMaxC": 20,
+              "temperatureMinC": 14
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.198,
+              "spread": 0.198,
+              "median": 0.099
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 32,
+              "max": 51,
+              "spread": 19,
+              "median": 41.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 17.1,
+              "max": 20,
+              "spread": 2.8999999999999986,
+              "median": 18.55
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 12.5,
+              "max": 14,
+              "spread": 1.5,
+              "median": 13.25
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 26,
+              "temperatureMaxC": 15.1,
+              "temperatureMinC": 13.1
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 26,
+              "max": 26,
+              "spread": 0,
+              "median": 26
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 15.1,
+              "max": 15.1,
+              "spread": 0,
+              "median": 15.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 13.1,
+              "max": 13.1,
+              "spread": 0,
+              "median": 13.1
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 1.6,
+              "precipitationProbabilityPct": 7.9,
+              "temperatureMaxC": 20.9,
+              "temperatureMinC": 13.7
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 1.6,
+              "max": 1.6,
+              "spread": 0,
+              "median": 1.6
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 7.9,
+              "max": 7.9,
+              "spread": 0,
+              "median": 7.9
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 20.9,
+              "max": 20.9,
+              "spread": 0,
+              "median": 20.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 13.7,
+              "max": 13.7,
+              "spread": 0,
+              "median": 13.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "TH",
+      "subregionId": "TH-BKK-01",
+      "representativeCourseId": "th-th-bkk-01",
+      "probeRetrievedAt": "2026-12-12T06:52:29.996Z",
+      "comparisonSnapshotAt": "2026-12-12T06:07:45.649Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 14
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 4.23,
+              "precipitationProbabilityPct": 70,
+              "temperatureMaxC": 32.9,
+              "temperatureMinC": 27.3
+            },
+            "openWeather": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 34.28,
+              "temperatureMinC": 32.11
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.6,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 27
+            },
+            "foreca": {
+              "precipitationMm": 0.66,
+              "precipitationProbabilityPct": 18,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 27
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 4.23,
+              "spread": 4.23,
+              "median": 1.6300000000000001
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 100,
+              "spread": 100,
+              "median": 44
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 32.9,
+              "max": 34.28,
+              "spread": 1.3800000000000026,
+              "median": 34
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 27,
+              "max": 32.11,
+              "spread": 5.109999999999999,
+              "median": 27.15
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0.12,
+              "precipitationProbabilityPct": 17,
+              "temperatureMaxC": 33.3,
+              "temperatureMinC": 26.5
+            },
+            "openWeather": {
+              "precipitationMm": 0.12,
+              "precipitationProbabilityPct": 25,
+              "temperatureMaxC": 35.57,
+              "temperatureMinC": 29.66
+            },
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 23,
+              "temperatureMaxC": 33.9,
+              "temperatureMinC": 26.3
+            },
+            "foreca": {
+              "precipitationMm": 0.22,
+              "precipitationProbabilityPct": 6,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 27
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0,
+              "max": 0.22,
+              "spread": 0.22,
+              "median": 0.12
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 6,
+              "max": 25,
+              "spread": 19,
+              "median": 20
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 33.3,
+              "max": 35.57,
+              "spread": 2.270000000000003,
+              "median": 33.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 26.3,
+              "max": 29.66,
+              "spread": 3.3599999999999994,
+              "median": 26.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 0.19,
+              "precipitationProbabilityPct": 18,
+              "temperatureMaxC": 33.8,
+              "temperatureMinC": 27.1
+            },
+            "openWeather": {
+              "precipitationMm": 0.2,
+              "precipitationProbabilityPct": 20,
+              "temperatureMaxC": 34.13,
+              "temperatureMinC": 28.68
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.1,
+              "precipitationProbabilityPct": 26,
+              "temperatureMaxC": 34.8,
+              "temperatureMinC": 26.4
+            },
+            "foreca": {
+              "precipitationMm": 0.09,
+              "precipitationProbabilityPct": 12,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 26
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 0.09,
+              "max": 0.2,
+              "spread": 0.11000000000000001,
+              "median": 0.14500000000000002
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 12,
+              "max": 26,
+              "spread": 14,
+              "median": 19
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 33.8,
+              "max": 34.8,
+              "spread": 1,
+              "median": 34.065
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 26,
+              "max": 28.68,
+              "spread": 2.6799999999999997,
+              "median": 26.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0.95,
+              "precipitationProbabilityPct": 73,
+              "temperatureMaxC": 33.1,
+              "temperatureMinC": 27.41
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.8,
+              "precipitationProbabilityPct": 58,
+              "temperatureMaxC": 33.9,
+              "temperatureMinC": 26.7
+            },
+            "foreca": {
+              "precipitationMm": 2.71,
+              "precipitationProbabilityPct": 32,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 27
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.8,
+              "max": 2.71,
+              "spread": 1.91,
+              "median": 0.95
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 32,
+              "max": 73,
+              "spread": 41,
+              "median": 58
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 33.1,
+              "max": 34,
+              "spread": 0.8999999999999986,
+              "median": 33.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 26.7,
+              "max": 27.41,
+              "spread": 0.7100000000000009,
+              "median": 27
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 3.53,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 32.89,
+              "temperatureMinC": 27.32
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.6,
+              "precipitationProbabilityPct": 55,
+              "temperatureMaxC": 33.7,
+              "temperatureMinC": 26.6
+            },
+            "foreca": {
+              "precipitationMm": 0.35,
+              "precipitationProbabilityPct": 12,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 27
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.35,
+              "max": 3.53,
+              "spread": 3.1799999999999997,
+              "median": 2.6
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 12,
+              "max": 100,
+              "spread": 88,
+              "median": 55
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 32.89,
+              "max": 34,
+              "spread": 1.1099999999999994,
+              "median": 33.7
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 26.6,
+              "max": 27.32,
+              "spread": 0.7199999999999989,
+              "median": 27
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0.59,
+              "precipitationProbabilityPct": 64,
+              "temperatureMaxC": 33.44,
+              "temperatureMinC": 27.1
+            },
+            "visualCrossing": {
+              "precipitationMm": 0.798,
+              "precipitationProbabilityPct": 61,
+              "temperatureMaxC": 34.1,
+              "temperatureMinC": 26.5
+            },
+            "foreca": {
+              "precipitationMm": 0.38,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 26
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.38,
+              "max": 0.798,
+              "spread": 0.41800000000000004,
+              "median": 0.59
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 0,
+              "max": 64,
+              "spread": 64,
+              "median": 61
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 33.44,
+              "max": 34.1,
+              "spread": 0.6600000000000037,
+              "median": 34
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 26,
+              "max": 27.1,
+              "spread": 1.1000000000000014,
+              "median": 26.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 45,
+              "temperatureMaxC": 34.2,
+              "temperatureMinC": 26.2
+            },
+            "foreca": {
+              "precipitationMm": 0.87,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.87,
+              "spread": 0.87,
+              "median": 0.435
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 45,
+              "spread": 45,
+              "median": 22.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 34,
+              "max": 34.2,
+              "spread": 0.20000000000000284,
+              "median": 34.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.2,
+              "spread": 1.1999999999999993,
+              "median": 25.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 32,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 26.7
+            },
+            "foreca": {
+              "precipitationMm": 0.4,
+              "precipitationProbabilityPct": 1,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.4,
+              "spread": 0.4,
+              "median": 0.2
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 1,
+              "max": 32,
+              "spread": 31,
+              "median": 16.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 34,
+              "max": 34,
+              "spread": 0,
+              "median": 34
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.7,
+              "spread": 1.6999999999999993,
+              "median": 25.85
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 32,
+              "temperatureMaxC": 34.3,
+              "temperatureMinC": 26.8
+            },
+            "foreca": {
+              "precipitationMm": 1.62,
+              "precipitationProbabilityPct": 0,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 1.62,
+              "spread": 1.62,
+              "median": 0.81
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 32,
+              "spread": 32,
+              "median": 16
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 34,
+              "max": 34.3,
+              "spread": 0.29999999999999716,
+              "median": 34.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.8,
+              "spread": 1.8000000000000007,
+              "median": 25.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 7,
+              "temperatureMaxC": 32.9,
+              "temperatureMinC": 26.5
+            },
+            "foreca": {
+              "precipitationMm": 0.1,
+              "precipitationProbabilityPct": 6,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0.1,
+              "spread": 0.1,
+              "median": 0.05
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 6,
+              "max": 7,
+              "spread": 1,
+              "median": 6.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 32.9,
+              "max": 33,
+              "spread": 0.10000000000000142,
+              "median": 32.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 24,
+              "max": 26.5,
+              "spread": 2.5,
+              "median": 25.25
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 19,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 24.9
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 16,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 23
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 16,
+              "max": 19,
+              "spread": 3,
+              "median": 17.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 33,
+              "max": 33,
+              "spread": 0,
+              "median": 33
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23,
+              "max": 24.9,
+              "spread": 1.8999999999999986,
+              "median": 23.95
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 7,
+              "temperatureMaxC": 33.2,
+              "temperatureMinC": 25
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 7,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 23
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 7,
+              "max": 7,
+              "spread": 0,
+              "median": 7
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 33,
+              "max": 33.2,
+              "spread": 0.20000000000000284,
+              "median": 33.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23,
+              "max": 25,
+              "spread": 2,
+              "median": 24
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 13,
+              "temperatureMaxC": 33.4,
+              "temperatureMinC": 25.3
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 14,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 23
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 13,
+              "max": 14,
+              "spread": 1,
+              "median": 13.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 33,
+              "max": 33.4,
+              "spread": 0.3999999999999986,
+              "median": 33.2
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23,
+              "max": 25.3,
+              "spread": 2.3000000000000007,
+              "median": 24.15
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 3,
+              "temperatureMaxC": 33.1,
+              "temperatureMinC": 25
+            },
+            "foreca": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 5,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 23
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 3,
+              "max": 5,
+              "spread": 2,
+              "median": 4
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 33,
+              "max": 33.1,
+              "spread": 0.10000000000000142,
+              "median": 33.05
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23,
+              "max": 25,
+              "spread": 2,
+              "median": 24
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0,
+              "precipitationProbabilityPct": 3,
+              "temperatureMaxC": 32.5,
+              "temperatureMinC": 24.7
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 0,
+              "max": 0,
+              "spread": 0,
+              "median": 0
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 3,
+              "max": 3,
+              "spread": 0,
+              "median": 3
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 32.5,
+              "max": 32.5,
+              "spread": 0,
+              "median": 32.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 24.7,
+              "max": 24.7,
+              "spread": 0,
+              "median": 24.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 0.5,
+              "precipitationProbabilityPct": 2.1,
+              "temperatureMaxC": 31.7,
+              "temperatureMinC": 20.9
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 0.5,
+              "max": 0.5,
+              "spread": 0,
+              "median": 0.5
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 2.1,
+              "max": 2.1,
+              "spread": 0,
+              "median": 2.1
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 31.7,
+              "max": 31.7,
+              "spread": 0,
+              "median": 31.7
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 20.9,
+              "max": 20.9,
+              "spread": 0,
+              "median": 20.9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "MY",
+      "subregionId": "MY-CENTRAL-01",
+      "representativeCourseId": "my-my-central-01",
+      "probeRetrievedAt": "2026-12-12T06:52:32.558Z",
+      "comparisonSnapshotAt": "2026-12-12T06:08:27.869Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 15
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 22.42,
+              "precipitationProbabilityPct": 91,
+              "temperatureMaxC": 30.1,
+              "temperatureMinC": 24.8
+            },
+            "openWeather": {
+              "precipitationMm": 14.34,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.89,
+              "temperatureMinC": 26.59
+            },
+            "visualCrossing": {
+              "precipitationMm": 15.7,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 25
+            },
+            "foreca": {
+              "precipitationMm": 9.86,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 9.86,
+              "max": 22.42,
+              "spread": 12.560000000000002,
+              "median": 15.02
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 91,
+              "max": 100,
+              "spread": 9,
+              "median": 96
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 30.1,
+              "max": 33,
+              "spread": 2.8999999999999986,
+              "median": 32.445
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 24,
+              "max": 26.59,
+              "spread": 2.59,
+              "median": 24.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 6.97,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 24
+            },
+            "openWeather": {
+              "precipitationMm": 18.9,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33.46,
+              "temperatureMinC": 24.31
+            },
+            "visualCrossing": {
+              "precipitationMm": 11.8,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.8,
+              "temperatureMinC": 24.9
+            },
+            "foreca": {
+              "precipitationMm": 5.77,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 5.77,
+              "max": 18.9,
+              "spread": 13.129999999999999,
+              "median": 9.385
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 88,
+              "max": 100,
+              "spread": 12,
+              "median": 94
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 31,
+              "max": 33.46,
+              "spread": 2.460000000000001,
+              "median": 31.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 24,
+              "max": 24.9,
+              "spread": 0.8999999999999986,
+              "median": 24.155
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 10.27,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 29.5,
+              "temperatureMinC": 24.5
+            },
+            "openWeather": {
+              "precipitationMm": 16.5,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.26,
+              "temperatureMinC": 24
+            },
+            "visualCrossing": {
+              "precipitationMm": 13.9,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 31.1,
+              "temperatureMinC": 25
+            },
+            "foreca": {
+              "precipitationMm": 6.24,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 6.24,
+              "max": 16.5,
+              "spread": 10.26,
+              "median": 12.085
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 90,
+              "max": 100,
+              "spread": 10,
+              "median": 95.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 29.5,
+              "max": 32,
+              "spread": 2.5,
+              "median": 31.18
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 24,
+              "max": 25,
+              "spread": 1,
+              "median": 24.25
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 2.71,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33.4,
+              "temperatureMinC": 24.37
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.4,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 31.7,
+              "temperatureMinC": 24.5
+            },
+            "foreca": {
+              "precipitationMm": 6.36,
+              "precipitationProbabilityPct": 98,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 2.4,
+              "max": 6.36,
+              "spread": 3.9600000000000004,
+              "median": 2.71
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 97,
+              "max": 100,
+              "spread": 3,
+              "median": 98
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 31.7,
+              "max": 34,
+              "spread": 2.3000000000000007,
+              "median": 33.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 24,
+              "max": 24.5,
+              "spread": 0.5,
+              "median": 24.37
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 4.38,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33.43,
+              "temperatureMinC": 24.5
+            },
+            "visualCrossing": {
+              "precipitationMm": 3.2,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 30.7,
+              "temperatureMinC": 24.7
+            },
+            "foreca": {
+              "precipitationMm": 11.4,
+              "precipitationProbabilityPct": 98,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 3.2,
+              "max": 11.4,
+              "spread": 8.2,
+              "median": 4.38
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 98,
+              "max": 100,
+              "spread": 2,
+              "median": 100
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 30.7,
+              "max": 33.43,
+              "spread": 2.7300000000000004,
+              "median": 32
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 24,
+              "max": 24.7,
+              "spread": 0.6999999999999993,
+              "median": 24.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0.63,
+              "precipitationProbabilityPct": 60,
+              "temperatureMaxC": 32.5,
+              "temperatureMinC": 24.4
+            },
+            "visualCrossing": {
+              "precipitationMm": 6.532,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 24.5
+            },
+            "foreca": {
+              "precipitationMm": 10.17,
+              "precipitationProbabilityPct": 98,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.63,
+              "max": 10.17,
+              "spread": 9.54,
+              "median": 6.532
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 60,
+              "max": 98,
+              "spread": 38,
+              "median": 97
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 32,
+              "max": 33,
+              "spread": 1,
+              "median": 32.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 24,
+              "max": 24.5,
+              "spread": 0.5,
+              "median": 24.4
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 6.631,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 32.9,
+              "temperatureMinC": 25.1
+            },
+            "foreca": {
+              "precipitationMm": 9.98,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 6.631,
+              "max": 9.98,
+              "spread": 3.349,
+              "median": 8.3055
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 87,
+              "max": 96,
+              "spread": 9,
+              "median": 91.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 32.9,
+              "max": 33,
+              "spread": 0.10000000000000142,
+              "median": 32.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 25.1,
+              "spread": 0.10000000000000142,
+              "median": 25.05
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 6.333,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 30.3,
+              "temperatureMinC": 24.5
+            },
+            "foreca": {
+              "precipitationMm": 19.01,
+              "precipitationProbabilityPct": 98,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 6.333,
+              "max": 19.01,
+              "spread": 12.677000000000001,
+              "median": 12.671500000000002
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 98,
+              "max": 100,
+              "spread": 2,
+              "median": 99
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 30.3,
+              "max": 32,
+              "spread": 1.6999999999999993,
+              "median": 31.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 24.5,
+              "max": 25,
+              "spread": 0.5,
+              "median": 24.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 6.831,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.2,
+              "temperatureMinC": 23.9
+            },
+            "foreca": {
+              "precipitationMm": 15.53,
+              "precipitationProbabilityPct": 93,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 6.831,
+              "max": 15.53,
+              "spread": 8.698999999999998,
+              "median": 11.1805
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 93,
+              "max": 100,
+              "spread": 7,
+              "median": 96.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 31,
+              "max": 31.2,
+              "spread": 0.1999999999999993,
+              "median": 31.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.9,
+              "max": 25,
+              "spread": 1.1000000000000014,
+              "median": 24.45
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 9.864,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 29.1,
+              "temperatureMinC": 23.6
+            },
+            "foreca": {
+              "precipitationMm": 9.45,
+              "precipitationProbabilityPct": 93,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 9.45,
+              "max": 9.864,
+              "spread": 0.4140000000000015,
+              "median": 9.657
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 84,
+              "max": 93,
+              "spread": 9,
+              "median": 88.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 29.1,
+              "max": 32,
+              "spread": 2.8999999999999986,
+              "median": 30.55
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.6,
+              "max": 25,
+              "spread": 1.3999999999999986,
+              "median": 24.3
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.763,
+              "precipitationProbabilityPct": 74,
+              "temperatureMaxC": 30.2,
+              "temperatureMinC": 23.6
+            },
+            "foreca": {
+              "precipitationMm": 9.19,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 2.763,
+              "max": 9.19,
+              "spread": 6.427,
+              "median": 5.9765
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 74,
+              "max": 92,
+              "spread": 18,
+              "median": 83
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 30.2,
+              "max": 32,
+              "spread": 1.8000000000000007,
+              "median": 31.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.6,
+              "max": 25,
+              "spread": 1.3999999999999986,
+              "median": 24.3
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.668,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 29.7,
+              "temperatureMinC": 23.4
+            },
+            "foreca": {
+              "precipitationMm": 11.03,
+              "precipitationProbabilityPct": 89,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 3.668,
+              "max": 11.03,
+              "spread": 7.361999999999999,
+              "median": 7.349
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 77,
+              "max": 89,
+              "spread": 12,
+              "median": 83
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 29.7,
+              "max": 33,
+              "spread": 3.3000000000000007,
+              "median": 31.35
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.4,
+              "max": 24,
+              "spread": 0.6000000000000014,
+              "median": 23.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.197,
+              "precipitationProbabilityPct": 68,
+              "temperatureMaxC": 30.2,
+              "temperatureMinC": 23.1
+            },
+            "foreca": {
+              "precipitationMm": 4.92,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 3.197,
+              "max": 4.92,
+              "spread": 1.7229999999999999,
+              "median": 4.0585
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 68,
+              "max": 88,
+              "spread": 20,
+              "median": 78
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 30.2,
+              "max": 32,
+              "spread": 1.8000000000000007,
+              "median": 31.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.1,
+              "max": 24,
+              "spread": 0.8999999999999986,
+              "median": 23.55
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 6.433,
+              "precipitationProbabilityPct": 65,
+              "temperatureMaxC": 29.8,
+              "temperatureMinC": 23.6
+            },
+            "foreca": {
+              "precipitationMm": 14.64,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 6.433,
+              "max": 14.64,
+              "spread": 8.207,
+              "median": 10.5365
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 65,
+              "max": 84,
+              "spread": 19,
+              "median": 74.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 29.8,
+              "max": 32,
+              "spread": 2.1999999999999993,
+              "median": 30.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.6,
+              "max": 25,
+              "spread": 1.3999999999999986,
+              "median": 24.3
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 3.267,
+              "precipitationProbabilityPct": 68,
+              "temperatureMaxC": 29.5,
+              "temperatureMinC": 23.9
+            },
+            "foreca": {
+              "precipitationMm": 14.12,
+              "precipitationProbabilityPct": 82,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 3.267,
+              "max": 14.12,
+              "spread": 10.853,
+              "median": 8.6935
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 68,
+              "max": 82,
+              "spread": 14,
+              "median": 75
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 29.5,
+              "max": 32,
+              "spread": 2.5,
+              "median": 30.75
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 23.9,
+              "max": 25,
+              "spread": 1.1000000000000014,
+              "median": 24.45
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 8.9,
+              "precipitationProbabilityPct": 24.6,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 22.9
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 8.9,
+              "max": 8.9,
+              "spread": 0,
+              "median": 8.9
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 24.6,
+              "max": 24.6,
+              "spread": 0,
+              "median": 24.6
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 31,
+              "max": 31,
+              "spread": 0,
+              "median": 31
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 22.9,
+              "max": 22.9,
+              "spread": 0,
+              "median": 22.9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "SG",
+      "subregionId": "SG-ISLAND-01",
+      "representativeCourseId": "sg-sg-island-01",
+      "probeRetrievedAt": "2026-12-12T06:52:35.130Z",
+      "comparisonSnapshotAt": "2026-12-12T06:09:16.114Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 15
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 3.38,
+              "precipitationProbabilityPct": 80,
+              "temperatureMaxC": 31.6,
+              "temperatureMinC": 25.2
+            },
+            "openWeather": {
+              "precipitationMm": 4.22,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 32.97,
+              "temperatureMinC": 28.06
+            },
+            "visualCrossing": {
+              "precipitationMm": 9,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 32.2,
+              "temperatureMinC": 26.7
+            },
+            "foreca": {
+              "precipitationMm": 8.54,
+              "precipitationProbabilityPct": 80,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 3.38,
+              "max": 9,
+              "spread": 5.62,
+              "median": 6.379999999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 80,
+              "max": 100,
+              "spread": 20,
+              "median": 90
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 31.6,
+              "max": 32.97,
+              "spread": 1.3699999999999974,
+              "median": 32.1
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 25,
+              "max": 28.06,
+              "spread": 3.0599999999999987,
+              "median": 25.95
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 15,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 24.5
+            },
+            "openWeather": {
+              "precipitationMm": 3.04,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 29.75,
+              "temperatureMinC": 26.99
+            },
+            "visualCrossing": {
+              "precipitationMm": 3.1,
+              "precipitationProbabilityPct": 48,
+              "temperatureMaxC": 29.8,
+              "temperatureMinC": 27.3
+            },
+            "foreca": {
+              "precipitationMm": 7.1,
+              "precipitationProbabilityPct": 83,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 3.04,
+              "max": 15,
+              "spread": 11.96,
+              "median": 5.1
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 48,
+              "max": 100,
+              "spread": 52,
+              "median": 85
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 29.75,
+              "max": 32,
+              "spread": 2.25,
+              "median": 29.9
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 24.5,
+              "max": 27.3,
+              "spread": 2.8000000000000007,
+              "median": 25.994999999999997
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 4.59,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 24.9
+            },
+            "openWeather": {
+              "precipitationMm": 5.61,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 30.4,
+              "temperatureMinC": 27.05
+            },
+            "visualCrossing": {
+              "precipitationMm": 6.4,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 29.9,
+              "temperatureMinC": 27.5
+            },
+            "foreca": {
+              "precipitationMm": 10.48,
+              "precipitationProbabilityPct": 93,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 4.59,
+              "max": 10.48,
+              "spread": 5.890000000000001,
+              "median": 6.005000000000001
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 84,
+              "max": 100,
+              "spread": 16,
+              "median": 88.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 29.9,
+              "max": 32,
+              "spread": 2.1000000000000014,
+              "median": 30.7
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 24.9,
+              "max": 27.5,
+              "spread": 2.6000000000000014,
+              "median": 26.025
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 6.29,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 30.72,
+              "temperatureMinC": 26.9
+            },
+            "visualCrossing": {
+              "precipitationMm": 6,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 29.4,
+              "temperatureMinC": 27
+            },
+            "foreca": {
+              "precipitationMm": 8.47,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 6,
+              "max": 8.47,
+              "spread": 2.4700000000000006,
+              "median": 6.29
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 90,
+              "max": 100,
+              "spread": 10,
+              "median": 97
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 29.4,
+              "max": 32,
+              "spread": 2.6000000000000014,
+              "median": 30.72
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 25,
+              "max": 27,
+              "spread": 2,
+              "median": 26.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 10.79,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 29.62,
+              "temperatureMinC": 26.48
+            },
+            "visualCrossing": {
+              "precipitationMm": 10.7,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 28.6,
+              "temperatureMinC": 26.7
+            },
+            "foreca": {
+              "precipitationMm": 18.29,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 10.7,
+              "max": 18.29,
+              "spread": 7.59,
+              "median": 10.79
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 94,
+              "max": 100,
+              "spread": 6,
+              "median": 97
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 28.6,
+              "max": 31,
+              "spread": 2.3999999999999986,
+              "median": 29.62
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 25,
+              "max": 26.7,
+              "spread": 1.6999999999999993,
+              "median": 26.48
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 9.54,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 30.17,
+              "temperatureMinC": 26.66
+            },
+            "visualCrossing": {
+              "precipitationMm": 16.3,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 29.4,
+              "temperatureMinC": 26.6
+            },
+            "foreca": {
+              "precipitationMm": 11.65,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 9.54,
+              "max": 16.3,
+              "spread": 6.760000000000002,
+              "median": 11.65
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 94,
+              "max": 100,
+              "spread": 6,
+              "median": 97
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 29.4,
+              "max": 31,
+              "spread": 1.6000000000000014,
+              "median": 30.17
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 25,
+              "max": 26.66,
+              "spread": 1.6600000000000001,
+              "median": 26.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 12.201,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 30.2,
+              "temperatureMinC": 27.2
+            },
+            "foreca": {
+              "precipitationMm": 7.07,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 7.07,
+              "max": 12.201,
+              "spread": 5.131,
+              "median": 9.6355
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 94,
+              "max": 97,
+              "spread": 3,
+              "median": 95.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 30.2,
+              "max": 31,
+              "spread": 0.8000000000000007,
+              "median": 30.6
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 27.2,
+              "spread": 2.1999999999999993,
+              "median": 26.1
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 16.8,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 28.9,
+              "temperatureMinC": 27
+            },
+            "foreca": {
+              "precipitationMm": 15.49,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 15.49,
+              "max": 16.8,
+              "spread": 1.3100000000000005,
+              "median": 16.145
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 90,
+              "max": 97,
+              "spread": 7,
+              "median": 93.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.9,
+              "max": 31,
+              "spread": 2.1000000000000014,
+              "median": 29.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 27,
+              "spread": 2,
+              "median": 26
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 13.401,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 28.3,
+              "temperatureMinC": 26.4
+            },
+            "foreca": {
+              "precipitationMm": 16.87,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 13.401,
+              "max": 16.87,
+              "spread": 3.469000000000001,
+              "median": 15.1355
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 96,
+              "max": 97,
+              "spread": 1,
+              "median": 96.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.3,
+              "max": 30,
+              "spread": 1.6999999999999993,
+              "median": 29.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.4,
+              "spread": 1.3999999999999986,
+              "median": 25.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 16.067,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 28.8,
+              "temperatureMinC": 26.3
+            },
+            "foreca": {
+              "precipitationMm": 12.65,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 12.65,
+              "max": 16.067,
+              "spread": 3.417,
+              "median": 14.3585
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 90,
+              "max": 96,
+              "spread": 6,
+              "median": 93
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.8,
+              "max": 30,
+              "spread": 1.1999999999999993,
+              "median": 29.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.3,
+              "spread": 1.3000000000000007,
+              "median": 25.65
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 24.433,
+              "precipitationProbabilityPct": 81,
+              "temperatureMaxC": 29.2,
+              "temperatureMinC": 26.3
+            },
+            "foreca": {
+              "precipitationMm": 9.82,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 9.82,
+              "max": 24.433,
+              "spread": 14.613,
+              "median": 17.1265
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 81,
+              "max": 94,
+              "spread": 13,
+              "median": 87.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 29.2,
+              "max": 30,
+              "spread": 0.8000000000000007,
+              "median": 29.6
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.3,
+              "spread": 1.3000000000000007,
+              "median": 25.65
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 13.936,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 28.9,
+              "temperatureMinC": 26.2
+            },
+            "foreca": {
+              "precipitationMm": 9.37,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 9.37,
+              "max": 13.936,
+              "spread": 4.566000000000001,
+              "median": 11.652999999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 77,
+              "max": 94,
+              "spread": 17,
+              "median": 85.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.9,
+              "max": 30,
+              "spread": 1.1000000000000014,
+              "median": 29.45
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.2,
+              "spread": 1.1999999999999993,
+              "median": 25.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 9.897,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 28.7,
+              "temperatureMinC": 26.2
+            },
+            "foreca": {
+              "precipitationMm": 13.59,
+              "precipitationProbabilityPct": 93,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 9.897,
+              "max": 13.59,
+              "spread": 3.6929999999999996,
+              "median": 11.743500000000001
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 77,
+              "max": 93,
+              "spread": 16,
+              "median": 85
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.7,
+              "max": 31,
+              "spread": 2.3000000000000007,
+              "median": 29.85
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.2,
+              "spread": 1.1999999999999993,
+              "median": 25.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 5.636,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 27.3,
+              "temperatureMinC": 25.7
+            },
+            "foreca": {
+              "precipitationMm": 16.99,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 5.636,
+              "max": 16.99,
+              "spread": 11.354,
+              "median": 11.312999999999999
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 87,
+              "max": 94,
+              "spread": 7,
+              "median": 90.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 27.3,
+              "max": 30,
+              "spread": 2.6999999999999993,
+              "median": 28.65
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 25.7,
+              "spread": 0.6999999999999993,
+              "median": 25.35
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 10.569,
+              "precipitationProbabilityPct": 77,
+              "temperatureMaxC": 28.5,
+              "temperatureMinC": 25.4
+            },
+            "foreca": {
+              "precipitationMm": 17.96,
+              "precipitationProbabilityPct": 90,
+              "temperatureMaxC": 30,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 10.569,
+              "max": 17.96,
+              "spread": 7.391,
+              "median": 14.264500000000002
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 77,
+              "max": 90,
+              "spread": 13,
+              "median": 83.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.5,
+              "max": 30,
+              "spread": 1.5,
+              "median": 29.25
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 25.4,
+              "spread": 0.3999999999999986,
+              "median": 25.2
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 9.3,
+              "precipitationProbabilityPct": 30.9,
+              "temperatureMaxC": 27.4,
+              "temperatureMinC": 25
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 9.3,
+              "max": 9.3,
+              "spread": 0,
+              "median": 9.3
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 30.9,
+              "max": 30.9,
+              "spread": 0,
+              "median": 30.9
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 27.4,
+              "max": 27.4,
+              "spread": 0,
+              "median": 27.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 25,
+              "max": 25,
+              "spread": 0,
+              "median": 25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "countryCode": "ID",
+      "subregionId": "ID-JKT-01",
+      "representativeCourseId": "id-id-jkt-01",
+      "probeRetrievedAt": "2026-12-12T06:52:37.686Z",
+      "comparisonSnapshotAt": "2026-12-12T06:09:22.139Z",
+      "sourceCoverage": {
+        "weatherApi": 3,
+        "openWeather": 6,
+        "visualCrossing": 16,
+        "foreca": 14
+      },
+      "days": [
+        {
+          "date": "2026-12-12",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 5.53,
+              "precipitationProbabilityPct": 80,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25.7
+            },
+            "openWeather": {
+              "precipitationMm": 4.56,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33.48,
+              "temperatureMinC": 31.52
+            },
+            "visualCrossing": {
+              "precipitationMm": 4.6,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33.8,
+              "temperatureMinC": 26.1
+            },
+            "foreca": {
+              "precipitationMm": 10.64,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 35,
+              "temperatureMinC": 26
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 4.56,
+              "max": 10.64,
+              "spread": 6.080000000000001,
+              "median": 5.0649999999999995
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 80,
+              "max": 100,
+              "spread": 20,
+              "median": 98
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 32,
+              "max": 35,
+              "spread": 3,
+              "median": 33.64
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 25.7,
+              "max": 31.52,
+              "spread": 5.82,
+              "median": 26.05
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 18.03,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 30.6,
+              "temperatureMinC": 26.2
+            },
+            "openWeather": {
+              "precipitationMm": 13.02,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 34.36,
+              "temperatureMinC": 29.25
+            },
+            "visualCrossing": {
+              "precipitationMm": 11.4,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.5,
+              "temperatureMinC": 26.5
+            },
+            "foreca": {
+              "precipitationMm": 11.34,
+              "precipitationProbabilityPct": 98,
+              "temperatureMaxC": 35,
+              "temperatureMinC": 26
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 11.34,
+              "max": 18.03,
+              "spread": 6.690000000000001,
+              "median": 12.21
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 84,
+              "max": 100,
+              "spread": 16,
+              "median": 99
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 30.6,
+              "max": 35,
+              "spread": 4.399999999999999,
+              "median": 32.93
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 26,
+              "max": 29.25,
+              "spread": 3.25,
+              "median": 26.35
+            }
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "sources": {
+            "weatherApi": {
+              "precipitationMm": 7.65,
+              "precipitationProbabilityPct": 81,
+              "temperatureMaxC": 31.7,
+              "temperatureMinC": 26.1
+            },
+            "openWeather": {
+              "precipitationMm": 8.15,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 33.51,
+              "temperatureMinC": 28.4
+            },
+            "visualCrossing": {
+              "precipitationMm": 6.6,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 32.1,
+              "temperatureMinC": 26.3
+            },
+            "foreca": {
+              "precipitationMm": 12.79,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 34,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 4,
+              "min": 6.6,
+              "max": 12.79,
+              "spread": 6.1899999999999995,
+              "median": 7.9
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 4,
+              "min": 81,
+              "max": 100,
+              "spread": 19,
+              "median": 98.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 4,
+              "min": 31.7,
+              "max": 34,
+              "spread": 2.3000000000000007,
+              "median": 32.805
+            },
+            "temperatureMinC": {
+              "sourceCount": 4,
+              "min": 25,
+              "max": 28.4,
+              "spread": 3.3999999999999986,
+              "median": 26.200000000000003
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 6.92,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.97,
+              "temperatureMinC": 28.09
+            },
+            "visualCrossing": {
+              "precipitationMm": 6.6,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.1,
+              "temperatureMinC": 26.6
+            },
+            "foreca": {
+              "precipitationMm": 9.29,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 6.6,
+              "max": 9.29,
+              "spread": 2.6899999999999995,
+              "median": 6.92
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 96,
+              "max": 100,
+              "spread": 4,
+              "median": 100
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 31.1,
+              "max": 33,
+              "spread": 1.8999999999999986,
+              "median": 31.97
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 25,
+              "max": 28.09,
+              "spread": 3.09,
+              "median": 26.6
+            }
+          }
+        },
+        {
+          "date": "2026-12-16",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 8.17,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 32.64,
+              "temperatureMinC": 27.18
+            },
+            "visualCrossing": {
+              "precipitationMm": 5.9,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.5,
+              "temperatureMinC": 26.4
+            },
+            "foreca": {
+              "precipitationMm": 11.03,
+              "precipitationProbabilityPct": 96,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 5.9,
+              "max": 11.03,
+              "spread": 5.129999999999999,
+              "median": 8.17
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 96,
+              "max": 100,
+              "spread": 4,
+              "median": 96
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 31.5,
+              "max": 32.64,
+              "spread": 1.1400000000000006,
+              "median": 32
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 25,
+              "max": 27.18,
+              "spread": 2.1799999999999997,
+              "median": 26.4
+            }
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": {
+              "precipitationMm": 0.21,
+              "precipitationProbabilityPct": 66,
+              "temperatureMaxC": 33.03,
+              "temperatureMinC": 27.97
+            },
+            "visualCrossing": {
+              "precipitationMm": 2.834,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.7,
+              "temperatureMinC": 26.5
+            },
+            "foreca": {
+              "precipitationMm": 15.43,
+              "precipitationProbabilityPct": 92,
+              "temperatureMaxC": 35,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 3,
+              "min": 0.21,
+              "max": 15.43,
+              "spread": 15.219999999999999,
+              "median": 2.834
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 3,
+              "min": 66,
+              "max": 100,
+              "spread": 34,
+              "median": 92
+            },
+            "temperatureMaxC": {
+              "sourceCount": 3,
+              "min": 31.7,
+              "max": 35,
+              "spread": 3.3000000000000007,
+              "median": 33.03
+            },
+            "temperatureMinC": {
+              "sourceCount": 3,
+              "min": 25,
+              "max": 27.97,
+              "spread": 2.969999999999999,
+              "median": 26.5
+            }
+          }
+        },
+        {
+          "date": "2026-12-18",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 4.569,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 32.6,
+              "temperatureMinC": 26.4
+            },
+            "foreca": {
+              "precipitationMm": 11.89,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 4.569,
+              "max": 11.89,
+              "spread": 7.321000000000001,
+              "median": 8.2295
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 88,
+              "max": 97,
+              "spread": 9,
+              "median": 92.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 32,
+              "max": 32.6,
+              "spread": 0.6000000000000014,
+              "median": 32.3
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.4,
+              "spread": 1.3999999999999986,
+              "median": 25.7
+            }
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.698,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 33,
+              "temperatureMinC": 26.6
+            },
+            "foreca": {
+              "precipitationMm": 13.63,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 2.698,
+              "max": 13.63,
+              "spread": 10.932,
+              "median": 8.164
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 88,
+              "max": 97,
+              "spread": 9,
+              "median": 92.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 32,
+              "max": 33,
+              "spread": 1,
+              "median": 32.5
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.6,
+              "spread": 1.6000000000000014,
+              "median": 25.8
+            }
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.832,
+              "precipitationProbabilityPct": 97,
+              "temperatureMaxC": 31.9,
+              "temperatureMinC": 26.8
+            },
+            "foreca": {
+              "precipitationMm": 16.42,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 2.832,
+              "max": 16.42,
+              "spread": 13.588000000000001,
+              "median": 9.626000000000001
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 87,
+              "max": 97,
+              "spread": 10,
+              "median": 92
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 31.9,
+              "max": 32,
+              "spread": 0.10000000000000142,
+              "median": 31.95
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.8,
+              "spread": 1.8000000000000007,
+              "median": 25.9
+            }
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 16.666,
+              "precipitationProbabilityPct": 100,
+              "temperatureMaxC": 31.3,
+              "temperatureMinC": 26.5
+            },
+            "foreca": {
+              "precipitationMm": 17.87,
+              "precipitationProbabilityPct": 83,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 16.666,
+              "max": 17.87,
+              "spread": 1.2040000000000006,
+              "median": 17.268
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 83,
+              "max": 100,
+              "spread": 17,
+              "median": 91.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 31,
+              "max": 31.3,
+              "spread": 0.3000000000000007,
+              "median": 31.15
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 26.5,
+              "spread": 1.5,
+              "median": 25.75
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 16.034,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 31.7,
+              "temperatureMinC": 26.5
+            },
+            "foreca": {
+              "precipitationMm": 14.73,
+              "precipitationProbabilityPct": 91,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 14.73,
+              "max": 16.034,
+              "spread": 1.3039999999999985,
+              "median": 15.382
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 91,
+              "max": 94,
+              "spread": 3,
+              "median": 92.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 31,
+              "max": 31.7,
+              "spread": 0.6999999999999993,
+              "median": 31.35
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 24,
+              "max": 26.5,
+              "spread": 2.5,
+              "median": 25.25
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 26.032,
+              "precipitationProbabilityPct": 94,
+              "temperatureMaxC": 31.7,
+              "temperatureMinC": 25.9
+            },
+            "foreca": {
+              "precipitationMm": 10.78,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 31,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 10.78,
+              "max": 26.032,
+              "spread": 15.252,
+              "median": 18.406
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 88,
+              "max": 94,
+              "spread": 6,
+              "median": 91
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 31,
+              "max": 31.7,
+              "spread": 0.6999999999999993,
+              "median": 31.35
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 25.9,
+              "spread": 0.8999999999999986,
+              "median": 25.45
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 13.831,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 30.7,
+              "temperatureMinC": 25.4
+            },
+            "foreca": {
+              "precipitationMm": 15.86,
+              "precipitationProbabilityPct": 89,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 25
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 13.831,
+              "max": 15.86,
+              "spread": 2.029,
+              "median": 14.8455
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 87,
+              "max": 89,
+              "spread": 2,
+              "median": 88
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 30.7,
+              "max": 32,
+              "spread": 1.3000000000000007,
+              "median": 31.35
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 25,
+              "max": 25.4,
+              "spread": 0.3999999999999986,
+              "median": 25.2
+            }
+          }
+        },
+        {
+          "date": "2026-12-25",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 13.835,
+              "precipitationProbabilityPct": 87,
+              "temperatureMaxC": 28.1,
+              "temperatureMinC": 25.7
+            },
+            "foreca": {
+              "precipitationMm": 17.9,
+              "precipitationProbabilityPct": 88,
+              "temperatureMaxC": 32,
+              "temperatureMinC": 24
+            }
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 2,
+              "min": 13.835,
+              "max": 17.9,
+              "spread": 4.064999999999998,
+              "median": 15.8675
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 2,
+              "min": 87,
+              "max": 88,
+              "spread": 1,
+              "median": 87.5
+            },
+            "temperatureMaxC": {
+              "sourceCount": 2,
+              "min": 28.1,
+              "max": 32,
+              "spread": 3.8999999999999986,
+              "median": 30.05
+            },
+            "temperatureMinC": {
+              "sourceCount": 2,
+              "min": 24,
+              "max": 25.7,
+              "spread": 1.6999999999999993,
+              "median": 24.85
+            }
+          }
+        },
+        {
+          "date": "2026-12-26",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 2.796,
+              "precipitationProbabilityPct": 84,
+              "temperatureMaxC": 30.4,
+              "temperatureMinC": 25.3
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 2.796,
+              "max": 2.796,
+              "spread": 0,
+              "median": 2.796
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 84,
+              "max": 84,
+              "spread": 0,
+              "median": 84
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 30.4,
+              "max": 30.4,
+              "spread": 0,
+              "median": 30.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 25.3,
+              "max": 25.3,
+              "spread": 0,
+              "median": 25.3
+            }
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "sources": {
+            "weatherApi": null,
+            "openWeather": null,
+            "visualCrossing": {
+              "precipitationMm": 10.2,
+              "precipitationProbabilityPct": 31.2,
+              "temperatureMaxC": 29.4,
+              "temperatureMinC": 21.6
+            },
+            "foreca": null
+          },
+          "metrics": {
+            "precipitationMm": {
+              "sourceCount": 1,
+              "min": 10.2,
+              "max": 10.2,
+              "spread": 0,
+              "median": 10.2
+            },
+            "precipitationProbabilityPct": {
+              "sourceCount": 1,
+              "min": 31.2,
+              "max": 31.2,
+              "spread": 0,
+              "median": 31.2
+            },
+            "temperatureMaxC": {
+              "sourceCount": 1,
+              "min": 29.4,
+              "max": 29.4,
+              "spread": 0,
+              "median": 29.4
+            },
+            "temperatureMinC": {
+              "sourceCount": 1,
+              "min": 21.6,
+              "max": 21.6,
+              "spread": 0,
+              "median": 21.6
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "regions": 8,
+    "regionsWithAllFourSources": 8,
+    "days": 128,
+    "daysWithAllFourSources": 24
+  },
+  "interpretation": "Forecast disagreement and coverage only. This report is not an accuracy score because no verifying observations are included. Missing values remain null; no provider is promoted or fused."
+}
