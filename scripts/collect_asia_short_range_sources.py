@@ -148,8 +148,9 @@ def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> di
             })
         normalized.append({"date_local": date, "hours": hours})
     count = sum(len(day["hours"]) for day in normalized)
-    if len(normalized) < 7 or count < 100:
-        raise ValueError(f"VC coverage insufficient: {len(normalized)} dates / {count} hourly rows")
+    if count == 0:
+        raise ValueError("VC returned no usable hourly rows")
+    # Partial dates/hours are retained. Other providers may fill the gaps.
     provider_timezone = payload.get("timezone") or point["timezone"]
     timezone, timezone_alias_normalized = normalize_provider_timezone(
         provider_timezone, point["timezone"], [day.get("datetime") for day in days]
@@ -159,7 +160,9 @@ def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> di
         "timezone": timezone, "provider_timezone": provider_timezone,
         "timezone_alias_normalized": timezone_alias_normalized,
         "resolved_address": payload.get("resolvedAddress"),
-        "date_count": len(normalized), "hour_count": count, "days": normalized,
+        "date_count": len(normalized), "hour_count": count,
+        "coverage_status": "complete" if len(normalized) >= 7 and count >= 100 else "partial",
+        "days": normalized,
     }
 
 
@@ -175,17 +178,27 @@ def fetch_foreca(point: dict, api_key: str, request=request_json) -> dict:
         })
         return request(f"{FORECA_BASE}/{endpoint}/{location}?{query}", headers=headers)
 
-    hourly_doc = get("hourly", 169)
-    daily_doc = get("daily", 15)
-    hourly = hourly_doc.get("forecast") or []
-    daily = daily_doc.get("forecast") or []
-    if len(hourly) < 48 or len(daily) < 7:
-        raise ValueError(f"Foreca coverage insufficient: {len(hourly)} hourly / {len(daily)} daily rows")
+    hourly, daily = [], []
+    endpoint_errors = {}
+    try:
+        hourly_doc = get("hourly", 169)
+        hourly = hourly_doc.get("forecast") or []
+    except Exception as exc:
+        endpoint_errors["hourly"] = str(exc)
+    try:
+        daily_doc = get("daily", 15)
+        daily = daily_doc.get("forecast") or []
+    except Exception as exc:
+        endpoint_errors["daily"] = str(exc)
+    if not hourly and not daily:
+        raise ValueError("Foreca returned no usable hourly or daily rows: " + json.dumps(endpoint_errors, ensure_ascii=False))
     return {
         "source_id": "FORECA", "subregion_id": point["subregion_id"],
         "timezone": point["timezone"], "provider_timezone": point["timezone"],
         "timezone_alias_normalized": False, "hourly_count": len(hourly),
-        "daily_count": len(daily), "hourly": hourly, "daily": daily,
+        "daily_count": len(daily),
+        "coverage_status": "complete" if len(hourly) >= 48 and len(daily) >= 7 else "partial",
+        "endpoint_errors": endpoint_errors, "hourly": hourly, "daily": daily,
     }
 
 
@@ -205,8 +218,9 @@ def fetch_open_meteo(point: dict, api_key: str = "", request=request_json) -> di
     payload = request("https://api.open-meteo.com/v1/forecast?" + params)
     hourly = payload.get("hourly") or {}
     times = hourly.get("time") or []
-    if len(times) < 100:
-        raise ValueError(f"Open-Meteo coverage insufficient: {len(times)} hourly rows")
+    if not times:
+        raise ValueError("Open-Meteo returned no hourly rows")
+    # Retain short responses and field-level nulls; do not discard a region.
     rows = []
     for i, stamp in enumerate(times):
         def val(key):
@@ -233,7 +247,9 @@ def fetch_open_meteo(point: dict, api_key: str = "", request=request_json) -> di
         "timezone": timezone, "provider_timezone": provider_timezone,
         "timezone_alias_normalized": timezone_alias_normalized,
         "latitude": payload.get("latitude"), "longitude": payload.get("longitude"),
-        "hour_count": len(rows), "hourly": rows
+        "hour_count": len(rows),
+        "coverage_status": "complete" if len(rows) >= 100 else "partial",
+        "hourly": rows
     }
 
 
