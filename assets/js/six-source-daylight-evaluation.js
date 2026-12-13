@@ -1,7 +1,11 @@
 const COUNTRY_COUNTS = { JP: 37, KR: 6, CN: 7, VN: 6, TH: 7, MY: 8, SG: 1, ID: 8 };
 const PROVIDERS = [
-  { id: "xweather", label: "Xweather" },
-  { id: "worldWeatherOnline", label: "World Weather Online" }
+  { id: "visualCrossing", label: "Visual Crossing", type: "course" },
+  { id: "foreca", label: "Foreca", type: "course" },
+  { id: "weatherApi", label: "WeatherAPI", type: "batch" },
+  { id: "openWeather", label: "OpenWeather", type: "batch" },
+  { id: "xweather", label: "Xweather", type: "new" },
+  { id: "worldWeatherOnline", label: "World Weather Online", type: "new" }
 ];
 const LEAD_BUCKETS = [
   { id: "0-24h", min: 0, max: 24 },
@@ -35,16 +39,24 @@ const leadHours = (retrievedAt, validLocal, timezone) => {
   return (dateOrdinal(validLocal.date) - dateOrdinal(retrieved.date)) * 24 + validLocal.hour - retrieved.hour;
 };
 const bucketFor = hours => LEAD_BUCKETS.find(bucket => hours >= bucket.min && hours < bucket.max)?.id || null;
+const normalizeRow = (providerId, row) => ({
+  time: row.time || row.dateTimeISO || null,
+  precipitationMm: row.precipitationMm ?? row.precipitation ?? null,
+  precipitationProbabilityPct: row.precipitationProbabilityPct ?? row.precipitationProbability ?? null,
+  temperatureC: row.temperatureC ?? row.temperature ?? null,
+  feelsLikeC: row.feelsLikeC ?? row.feelsLike ?? null,
+  snowCm: providerId === "xweather" ? (row.snowCm ?? null) : null
+});
 
-export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new Date().toISOString()) {
-  if (!Array.isArray(batchFiles) || batchFiles.length !== 8) throw new Error("Expected exactly eight batch files.");
+export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new Date().toISOString(), supportingData = {}) {
+  if (!Array.isArray(batchFiles) || batchFiles.length !== 8) throw new Error("Expected exactly eight Xweather/WWO batch files.");
   const all = [];
   const batchMetadata = [];
   for (let index = 0; index < batchFiles.length; index++) {
     const data = batchFiles[index];
     const expectedBatch = index + 1;
     if (data?.batch !== expectedBatch || !Array.isArray(data.results) || data.results.length !== 10) {
-      throw new Error(`Batch ${expectedBatch} must contain exactly 10 regions.`);
+      throw new Error(`New-provider batch ${expectedBatch} must contain exactly 10 regions.`);
     }
     batchMetadata.push({ batch: expectedBatch, generatedAt: data.generatedAt, totals: data.totals || {} });
     all.push(...data.results);
@@ -56,35 +68,68 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
     if (countryCounts[code] !== expected) throw new Error(`Country coverage mismatch for ${code}: expected ${expected}, found ${countryCounts[code]}.`);
   }
 
+  const legacyBatches = supportingData.legacyBatches || [];
+  if (legacyBatches.length !== 8) throw new Error("Expected eight existing WeatherAPI/OpenWeather batches.");
+  const legacyByRegion = new Map();
+  for (let index = 0; index < legacyBatches.length; index++) {
+    const batch = legacyBatches[index];
+    if (batch?.batch !== index + 1 || !Array.isArray(batch.results) || batch.results.length !== 10) {
+      throw new Error(`Existing-provider batch ${index + 1} must contain exactly 10 regions.`);
+    }
+    for (const item of batch.results) {
+      if (legacyByRegion.has(item.regionId)) throw new Error(`Duplicate existing-provider region ${item.regionId}.`);
+      legacyByRegion.set(item.regionId, item);
+    }
+  }
+  if (legacyByRegion.size !== 80 || ids.some(id => !legacyByRegion.has(id))) {
+    throw new Error("Existing-provider batches do not match the same 80 regional representatives.");
+  }
+  const courseSnapshots = supportingData.courseSnapshots || {};
   const providerSummary = Object.fromEntries(PROVIDERS.map(provider => [provider.id, {
-    label: provider.label, regions: 0, successfulRegions: 0, totalHourlyRows: 0,
+    label: provider.label, regions: 0, successfulRegions: 0, totalNativeRows: 0,
     daylightRows: 0, daylightRowsByLead: Object.fromEntries(LEAD_BUCKETS.map(bucket => [bucket.id, 0])),
     missingPrecipitationMm: 0, missingPrecipitationProbabilityPct: 0,
     missingTemperatureC: 0, missingFeelsLikeC: 0, missingHourlySnowCm: 0,
     dailySnowSummaryDays: 0, dailySnowKnownDays: 0, dailySnowPositiveDays: 0,
+    nativeResolutionHours: provider.id === "openWeather" ? 3 : provider.id === "foreca" ? "mixed" : 1,
     regionCoverage: []
   }]));
   const regionRows = [];
 
   for (const item of all) {
+    const legacy = legacyByRegion.get(item.regionId);
+    const course = courseSnapshots[item.regionId];
+    const sourceData = {
+      visualCrossing: course?.sources?.visualCrossing,
+      foreca: course?.sources?.foreca,
+      weatherApi: legacy?.providers?.weatherApi?.data,
+      openWeather: legacy?.providers?.openWeather?.data,
+      xweather: item.providers?.xweather?.data,
+      worldWeatherOnline: item.providers?.worldWeatherOnline?.data
+    };
     const row = { countryCode: item.countryCode, regionId: item.regionId, timezone: item.timezone, providers: {} };
     for (const provider of PROVIDERS) {
       const summary = providerSummary[provider.id];
       summary.regions++;
-      const result = item.providers?.[provider.id];
-      if (result?.status !== "success" || !result.data) {
-        row.providers[provider.id] = { status: result?.status || "missing", daylightRows: 0 };
+      const data = sourceData[provider.id];
+      const sourceStatus = provider.type === "new"
+        ? item.providers?.[provider.id]?.status
+        : provider.type === "batch"
+          ? legacy?.providers?.[provider.id]?.status
+          : data ? "success" : "missing";
+      if (sourceStatus !== "success" || !data) {
+        row.providers[provider.id] = { status: sourceStatus || "missing", daylightRows: 0 };
         continue;
       }
       summary.successfulRegions++;
-      const data = result.data;
       const hourly = Array.isArray(data.hourly) ? data.hourly : [];
-      summary.totalHourlyRows += hourly.length;
+      summary.totalNativeRows += hourly.length;
       const retrieval = data.retrievedAt;
       const timezone = data.timezone || item.timezone || "UTC";
       let daylightRows = 0;
       const seen = new Set();
-      for (const hour of hourly) {
+      for (const raw of hourly) {
+        const hour = normalizeRow(provider.id, raw);
         if (!hour.time) continue;
         const valid = localClock(hour.time, timezone);
         if (valid.hour < 9 || valid.hour > 15) continue;
@@ -101,9 +146,9 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
           ["precipitationMm", "missingPrecipitationMm"],
           ["precipitationProbabilityPct", "missingPrecipitationProbabilityPct"],
           ["temperatureC", "missingTemperatureC"],
-          ["feelsLikeC", "missingFeelsLikeC"],
-          ["snowCm", "missingHourlySnowCm"]
+          ["feelsLikeC", "missingFeelsLikeC"]
         ]) if (!finite(hour[field])) summary[counter]++;
+        if (provider.id === "xweather" && !finite(hour.snowCm)) summary.missingHourlySnowCm++;
       }
       summary.daylightRows += daylightRows;
       const dailySnow = Array.isArray(data.dailySummary) ? data.dailySummary : [];
@@ -114,21 +159,23 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
           if (day.totalSnowCm > 0) summary.dailySnowPositiveDays++;
         }
       }
-      summary.regionCoverage.push({ regionId: item.regionId, daylightRows, totalHourlyRows: hourly.length });
-      row.providers[provider.id] = { status: "success", daylightRows, totalHourlyRows: hourly.length, dailySnowSummaryDays: dailySnow.length };
+      summary.regionCoverage.push({ regionId: item.regionId, daylightRows, totalNativeRows: hourly.length });
+      row.providers[provider.id] = {
+        status: "success", daylightRows, totalNativeRows: hourly.length,
+        retrievedAt: retrieval || null, nativeResolutionHours: summary.nativeResolutionHours
+      };
     }
     regionRows.push(row);
   }
 
   for (const summary of Object.values(providerSummary)) {
-    summary.daylightRowsByLead = Object.fromEntries(Object.entries(summary.daylightRowsByLead).map(([key, count]) => [key, count]));
     summary.regionCoverage.sort((a, b) => a.regionId.localeCompare(b.regionId));
   }
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedAt,
-    scope: "asia-eight-country-six-source-daylight-coverage-audit",
-    evaluationWindowLocal: "09:00-15:00 inclusive",
+    scope: "asia-eight-country-six-provider-daylight-coverage-audit",
+    evaluationWindowLocal: "09:00-15:00 inclusive; native source timestamps only; no interpolation",
     regionCount: all.length,
     countryCounts,
     batchMetadata,
@@ -136,7 +183,7 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
     regions: regionRows,
     accuracy: {
       status: "not_evaluated",
-      reason: "Matched observed weather is required. Forecast-to-forecast spread and successful API retrieval are not accuracy measurements.",
+      reason: "Matched observed weather is required. Different retrieval cycles and native time resolutions must be aligned before forecast skill is scored.",
       metrics: ["precipitation MAE", "rain-event hit rate", "false-alarm rate", "missed-rain rate", "temperature MAE", "feels-like MAE"]
     }
   };
