@@ -102,7 +102,8 @@ def build(root):
             hours.append({"valid_time_local":t,"lead_day":lead,"sources":sources,"agreement_diagnostics":metric_spread})
         provider_coverage={}
         for s,m in maps.items():
-            provider_coverage[s]={"hour_count":len(m),"first_hour":min(m) if m else None,"last_hour":max(m) if m else None,"timezone":source_docs[s].get("timezone"),"provider_timezone":source_docs[s].get("provider_timezone"),"timezone_alias_normalized":source_docs[s].get("timezone_alias_normalized",False),"usable":bool(m)}
+            source_doc=source_docs[s] or {}
+            provider_coverage[s]={"hour_count":len(m),"first_hour":min(m) if m else None,"last_hour":max(m) if m else None,"timezone":source_doc.get("timezone"),"provider_timezone":source_doc.get("provider_timezone"),"timezone_alias_normalized":source_doc.get("timezone_alias_normalized",False),"usable":bool(m)}
         available_provider_count=sum(bool(m) for m in maps.values())
         status="ready" if hours and available_provider_count==len(SOURCE_FILES) else "partial" if hours else "no-common-horizon-data"
         output_regions.append({"subregion_id":region_id,"timezone":tz,"status":status,"available_provider_count":available_provider_count,"provider_coverage":provider_coverage,"hours":hours})
