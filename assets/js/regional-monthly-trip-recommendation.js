@@ -68,6 +68,7 @@ function assessRecord(record, countryCode) {
   const patternAdjustment = sequenceState === "persistent-wetter-background" ? horizonPatternWeight
     : sequenceState === "persistent-drier-background" ? -horizonPatternWeight : 0;
   return {
+    recordAvailable: true,
     date: record.dateLocal, leadDay: lead, horizonBand: record.horizonBand,
     riskScore: risk === null ? null : Number(risk.toFixed(2)),
     coverage, riskBasis, confidence, confidenceRank: confidenceRank(confidence),
@@ -90,7 +91,7 @@ function summarizeWindow(days, countryCode, regionId) {
   const core = days.slice(1, 4);
   // A 5D4N trip is rejected if any of its five calendar days has a hard
   // winter restriction, including either travel day—not only the three rounds.
-  if (days.some(day => !day || day.coldRestricted || day.snowRestricted)) return null;
+  if (days.some(day => !day || day.recordAvailable !== true || day.coldRestricted || day.snowRestricted)) return null;
   if (core.some(day => !day || day.riskScore === null || !day.eligible)) return null;
   const meanRisk = core.reduce((sum, day) => sum + day.riskScore, 0) / 3;
   const meanCoverage = core.reduce((sum, day) => sum + day.coverage, 0) / 3;
@@ -145,7 +146,7 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
   const timeline = [];
   for (let offset = 1; offset <= 90; offset++) {
     const date = addDays(asOf, offset);
-    const day = byDate.get(date) ?? { date, riskScore: null, coverage: 0, eligible: false, confidence: "unavailable", confidenceRank: 0, reason: "缺少該日資料" };
+    const day = byDate.get(date) ?? { recordAvailable: false, date, riskScore: null, coverage: 0, eligible: false, confidence: "unavailable", confidenceRank: 0, reason: "缺少該日資料" };
     timeline.push(day);
   }
 
