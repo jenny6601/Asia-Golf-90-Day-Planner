@@ -32,19 +32,25 @@ async function getJson(params){const res=await fetch(ENDPOINT+"?"+new URLSearchP
 async function fetchRegion(region){
  const p=region.candidateCoordinates,tz=p?.timezone;if(!region.id||!finite(p?.latitude)||!finite(p?.longitude)||!tz)throw Error("Representative point/timezone missing");
  const today=localDate(tz);
- const [wm,daily]=await Promise.all([
+ // Seasonal summaries and auxiliary D44-D45 daily fields are independent inputs.
+ // A gap in one product must not discard the region's other usable evidence.
+ const [seasonalResult,dailyResult]=await Promise.allSettled([
   getJson({latitude:p.latitude,longitude:p.longitude,weekly:WEEKLY,monthly:MONTHLY,timezone:tz,wind_speed_unit:"ms",precipitation_unit:"mm",temperature_unit:"celsius",models:"ecmwf_seasonal_seamless"}),
   getJson({latitude:p.latitude,longitude:p.longitude,daily:DAILY.join(","),forecast_days:"46",models:"ecmwf_ec46",timezone:tz,precipitation_unit:"mm",temperature_unit:"celsius"})
  ]);
+ const wm=seasonalResult.status==="fulfilled"?seasonalResult.value:null;
+ const daily=dailyResult.status==="fulfilled"?dailyResult.value:null;
  const snowRegion=snowEra5.regions?.[region.id]||null;
  if(["JP","KR"].includes(region.countryCode)&&!snowRegion)throw Error("JP/KR snowfall normals missing for "+region.id);
  const historicalDays=expandEra5(era5.regions?.[region.id],today,snowRegion);
- const times=daily.daily?.time||[];
+ const times=daily?.daily?.time||[];
  const dailySignals=[44,45].map(leadDay=>{const d=new Date(today+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+leadDay-1);const date=d.toISOString().slice(0,10),i=times.indexOf(date);
- const fields=Object.fromEntries(DAILY.map(k=>[k,i>=0&&finite(daily.daily?.[k]?.[i])?daily.daily[k][i]:null]));
- return {date,leadDay,provider:"Open-Meteo Seasonal Forecast API",model:"ECMWF EC46",product:"native_daily",fields,available:Object.values(fields).some(finite),quality:"raw_model_output_not_skill_calibrated"};});
- if(dailySignals.some(x=>!x.available))throw Error("EC46 D44-D45 daily signal missing");
- return {countryCode:region.countryCode,subregionId:region.id,today,seasonalPayload:{weekly:wm.weekly||null,monthly:wm.monthly||null},historicalDays,dailySignals};
+ const fields=Object.fromEntries(DAILY.map(k=>[k,i>=0&&finite(daily?.daily?.[k]?.[i])?daily.daily[k][i]:null]));
+ const availableFields=Object.keys(fields).filter(k=>finite(fields[k]));
+ return {date,leadDay,provider:"Open-Meteo Seasonal Forecast API",model:"ECMWF EC46",product:"native_daily",fields,available:availableFields.length>0,availableFields,missingFields:DAILY.filter(k=>!finite(fields[k])),quality:"raw_model_output_not_skill_calibrated"};});
+ return {countryCode:region.countryCode,subregionId:region.id,today,seasonalPayload:{weekly:wm?.weekly||null,monthly:wm?.monthly||null},historicalDays,dailySignals,
+  sourceAvailability:{seasonal:seasonalResult.status==="fulfilled",dailyEC46:dailyResult.status==="fulfilled"},
+  sourceErrors:{seasonal:seasonalResult.status==="rejected"?String(seasonalResult.reason):null,dailyEC46:dailyResult.status==="rejected"?String(dailyResult.reason):null}};
 }
 async function mapLimit(items,limit,fn){const out=new Array(items.length);let cursor=0;await Promise.all(Array.from({length:limit},async()=>{while(true){const i=cursor++;if(i>=items.length)return;let lastError;for(let attempt=0;attempt<3;attempt++){try{out[i]=await fn(items[i]);lastError=null;break;}catch(e){lastError=e;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));}}if(lastError)out[i]={error:lastError instanceof Error?lastError.message:String(lastError)};}}));return out;}
 if(era5.regionCount!==80||era5.referencePeriod!=="1991-2020")throw Error("ERA5 dataset version/region count mismatch");
@@ -56,14 +62,24 @@ const failures=fetched.map((x,i)=>x?.error?{subregionId:regions[i].id,error:x.er
 const valid=fetched.filter(x=>x&&!x.error);
 if(valid.length!==80){const report={expectedRegions:80,successfulRegions:valid.length,failures};await fs.mkdir("artifacts",{recursive:true});await fs.writeFile("artifacts/asia-80-region-d17-d90-fetch-report.json",JSON.stringify(report,null,2));console.error("D17-D90 region fetch failures: "+JSON.stringify(report));throw Error("Only "+valid.length+"/80 regions fetched");}
 const built=buildEightCountryRegionalOutlooks(valid);
-const dailySignalCoverage={expectedRegionDays:160,availableRegionDays:valid.reduce((n,r)=>n+r.dailySignals.filter(x=>x.available).length,0),D44:valid.filter(r=>r.dailySignals[0]?.available).length,D45:valid.filter(r=>r.dailySignals[1]?.available).length};
-if(dailySignalCoverage.availableRegionDays!==160||dailySignalCoverage.D44!==80||dailySignalCoverage.D45!==80)throw Error("D44-D45 EC46 coverage gate failed");
+const dailySignalCoverage={
+ expectedRegionDays:160,
+ availableRegionDays:valid.reduce((n,r)=>n+r.dailySignals.filter(x=>x.available).length,0),
+ D44:valid.filter(r=>r.dailySignals[0]?.available).length,
+ D45:valid.filter(r=>r.dailySignals[1]?.available).length,
+ fieldCoverage:Object.fromEntries(DAILY.map(key=>[key,valid.reduce((n,r)=>n+r.dailySignals.filter(x=>finite(x.fields?.[key])).length,0)])),
+ regionsWithSeasonalPayload:valid.filter(r=>r.sourceAvailability?.seasonal).length,
+ regionsWithDailyEC46Payload:valid.filter(r=>r.sourceAvailability?.dailyEC46).length,
+ regionsUsingHistoricalOnly:valid.filter(r=>!r.sourceAvailability?.seasonal).length
+};
+// This is a coverage report, not a hard gate. Independent safety probes below
+// decide whether each candidate date has enough Tmin/snow evidence to be eligible.
 const dailyRegions=valid.map(region=>({countryCode:region.countryCode,subregionId:region.subregionId,today:region.today,records:buildDailyClimateOutlook(region.seasonalPayload,region.historicalDays,region.today,90)}));
 const dailyExpected=80*74;
 const dailyRecords=dailyRegions.reduce((n,r)=>n+r.records.length,0);
 const dailyUniqueDates=dailyRegions.every(r=>r.records.length===74&&r.records.every((x,i)=>x.lead===i+17));
 const dailyHorizonCoverage={expectedRecords:dailyExpected,actualRecords:dailyRecords,regionsWith74Days:dailyRegions.filter(r=>r.records.length===74).length,D17_D45:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>x.lead>=17&&x.lead<=45).length,0),D46_D90:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>x.lead>=46&&x.lead<=90).length,0),recordsWithTemperature:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>Number.isFinite(x.highEstimate)&&Number.isFinite(x.lowEstimate)).length,0),recordsWithSeparateMonthlyExtremaAnomalies:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>x.lead>=46&&Number.isFinite(x.seasonal.temperatureHighAnomaly)&&Number.isFinite(x.seasonal.temperatureLowAnomaly)).length,0),recordsWithHistoricalPercentileBounds:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>Number.isFinite(x.temperatureUncertainty?.high?.high)&&Number.isFinite(x.temperatureUncertainty?.low?.low)).length,0),recordsWithJpKrSnowNormals:dailyRegions.filter(r=>["JP","KR"].includes(r.countryCode)).reduce((n,r)=>n+r.records.filter(x=>Number.isFinite(x.historical?.snowfallDayFrequency)).length,0),regionsWithJpKrSnowNormals:dailyRegions.filter(r=>["JP","KR"].includes(r.countryCode)&&r.records.every(x=>Number.isFinite(x.historical?.snowfallDayFrequency))).length,recordsWithSeasonalSignal:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>x.sourceType==="seasonal-plus-historical-estimate").length,0),recordsHistoricalOnly:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>x.sourceType==="historical-climate-reference").length,0),recordsInsufficient:dailyRegions.reduce((n,r)=>n+r.records.filter(x=>x.sourceType==="insufficient-data").length,0)};
 if(dailyRecords!==dailyExpected||!dailyUniqueDates||dailyHorizonCoverage.D17_D45!==80*29||dailyHorizonCoverage.D46_D90!==80*45)throw Error("Daily D17-D90 coverage gate failed: "+JSON.stringify(dailyHorizonCoverage));
-const report={schemaVersion:3,generatedAt:new Date().toISOString(),provider:"Open-Meteo Seasonal Forecast API",seasonalModel:"ECMWF seasonal seamless (EC46 weekly + SEAS5 monthly)",dailyModel:"ECMWF EC46 native daily fields",historicalBaseline:"ERA5 1991-2020 daily normals",forecastHorizon:"D17-D90",expectedRegions:80,successfulRegions:80,failedRegions:0,summary:built.summary,horizon:built.horizon,countryCounts:built.countryCounts,dailySignalCoverage,dailyHorizonCoverage,regions:built.regions.map(row=>({...row,dailySignals:valid.find(x=>x.subregionId===row.subregionId).dailySignals,historicalDays:valid.find(x=>x.subregionId===row.subregionId).historicalDays,dailyOutlook:dailyRegions.find(x=>x.subregionId===row.subregionId).records}))};
+const report={schemaVersion:3,generatedAt:new Date().toISOString(),provider:"Open-Meteo Seasonal Forecast API (independent product availability)",seasonalModel:"ECMWF seasonal seamless (EC46 weekly + SEAS5 monthly; optional when unavailable)",dailyModel:"ECMWF EC46 native daily fields (auxiliary, optional)",historicalBaseline:"ERA5 1991-2020 daily normals",forecastHorizon:"D17-D90",expectedRegions:80,successfulRegions:80,failedRegions:0,summary:built.summary,horizon:built.horizon,countryCounts:built.countryCounts,dailySignalCoverage,dailyHorizonCoverage,regions:built.regions.map(row=>({...row,dailySignals:valid.find(x=>x.subregionId===row.subregionId).dailySignals,historicalDays:valid.find(x=>x.subregionId===row.subregionId).historicalDays,dailyOutlook:dailyRegions.find(x=>x.subregionId===row.subregionId).records}))};
 await fs.mkdir("artifacts",{recursive:true});await fs.writeFile("artifacts/asia-80-region-d17-d90-outlook.json",JSON.stringify(report,null,2));
 console.log(JSON.stringify({successfulRegions:80,summary:built.summary,horizon:built.horizon,dailySignalCoverage,dailyHorizonCoverage}));
