@@ -9,7 +9,7 @@
     "longitude": 105.472269,
     "timezone": "Asia/Ho_Chi_Minh"
   },
-  "generatedAt": "2026-12-13T13:09:26.117Z",
+  "generatedAt": "2026-12-13T13:21:10.720Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:09:22.674Z",
+      "retrievedAt": "2026-12-13T13:21:07.371Z",
       "timezone": "Asia/Bangkok",
       "latitude": 21.060953,
       "longitude": 105.472269,
@@ -26,7 +26,7 @@
           "date": "2026-12-13",
           "high": 25,
           "low": 19,
-          "conditions": "Partially cloudy",
+          "conditions": "Overcast",
           "precipitation": 0,
           "precipitationProbability": 3
         },
@@ -325,12 +325,12 @@
         },
         {
           "time": "2026-12-13T19:00:00",
-          "temperature": 23.2,
-          "feelsLike": 23.2,
+          "temperature": 23,
+          "feelsLike": 23,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Partially cloudy",
-          "icon": "partly-cloudy-night"
+          "conditions": "Overcast",
+          "icon": "cloudy"
         },
         {
           "time": "2026-12-13T20:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:09:26.117Z",
+      "retrievedAt": "2026-12-13T13:21:10.720Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 21.060953,
       "longitude": 105.472269,
@@ -6557,15 +6557,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T19:00:00",
-          "temperature": 23.2,
-          "feelsLike": 23.2,
+          "temperature": 23,
+          "feelsLike": 23,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Partially cloudy",
-          "icon": "partly-cloudy-night"
+          "conditions": "Overcast",
+          "icon": "cloudy"
         }
       },
-      "temperatureMean": 23.2,
+      "temperatureMean": 23,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1

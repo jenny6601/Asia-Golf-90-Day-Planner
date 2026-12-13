@@ -9,7 +9,7 @@
     "longitude": 98.328,
     "timezone": "Asia/Bangkok"
   },
-  "generatedAt": "2026-12-13T13:10:21.759Z",
+  "generatedAt": "2026-12-13T13:22:04.623Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:10:18.288Z",
+      "retrievedAt": "2026-12-13T13:22:01.282Z",
       "timezone": "Asia/Bangkok",
       "latitude": 8.103,
       "longitude": 98.328,
@@ -334,10 +334,10 @@
         },
         {
           "time": "2026-12-13T20:00:00",
-          "temperature": 29.3,
-          "feelsLike": 35.2,
+          "temperature": 27.9,
+          "feelsLike": 35.4,
           "precipitation": 0.3,
-          "precipitationProbability": 36,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:10:21.759Z",
+      "retrievedAt": "2026-12-13T13:22:04.623Z",
       "timezone": "Asia/Bangkok",
       "latitude": 8.103,
       "longitude": 98.328,
@@ -6575,10 +6575,10 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T20:00:00",
-          "temperature": 29.3,
-          "feelsLike": 35.2,
+          "temperature": 27.9,
+          "feelsLike": 35.4,
           "precipitation": 0.3,
-          "precipitationProbability": 36,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -6592,9 +6592,9 @@
           "symbol": "n220"
         }
       },
-      "temperatureMean": 28.15,
-      "temperatureSpread": 2.3000000000000007,
-      "rainProbabilityMean": 49.5,
+      "temperatureMean": 27.45,
+      "temperatureSpread": 0.8999999999999986,
+      "rainProbabilityMean": 31.5,
       "availableSources": 2
     },
     {

@@ -9,7 +9,7 @@
     "longitude": 136.42721,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-12-13T13:07:10.316Z",
+  "generatedAt": "2026-12-13T13:18:58.752Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:07:06.929Z",
+      "retrievedAt": "2026-12-13T13:18:55.443Z",
       "timezone": "Asia/Tokyo",
       "latitude": 34.72587,
       "longitude": 136.42721,
@@ -343,12 +343,12 @@
         },
         {
           "time": "2026-12-13T21:00:00",
-          "temperature": 11.9,
-          "feelsLike": 11.9,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0.2,
           "precipitationProbability": 0,
-          "conditions": "Overcast",
-          "icon": "cloudy"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T22:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:07:10.316Z",
+      "retrievedAt": "2026-12-13T13:18:58.752Z",
       "timezone": "Asia/Tokyo",
       "latitude": 34.72587,
       "longitude": 136.42721,
@@ -6593,15 +6593,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T21:00:00",
-          "temperature": 11.9,
-          "feelsLike": 11.9,
+          "temperature": 12,
+          "feelsLike": 12,
           "precipitation": 0.2,
           "precipitationProbability": 0,
-          "conditions": "Overcast",
-          "icon": "cloudy"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 11.9,
+      "temperatureMean": 12,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1

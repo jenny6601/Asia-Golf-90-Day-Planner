@@ -9,7 +9,7 @@
     "longitude": 106.7883,
     "timezone": "Asia/Jakarta"
   },
-  "generatedAt": "2026-12-13T13:11:42.130Z",
+  "generatedAt": "2026-12-13T13:23:22.851Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:11:38.661Z",
+      "retrievedAt": "2026-12-13T13:23:19.512Z",
       "timezone": "Asia/Jakarta",
       "latitude": -6.2734,
       "longitude": 106.7883,
@@ -325,8 +325,8 @@
         },
         {
           "time": "2026-12-13T19:00:00",
-          "temperature": 29.7,
-          "feelsLike": 33.9,
+          "temperature": 27,
+          "feelsLike": 30,
           "precipitation": 0.7,
           "precipitationProbability": 100,
           "conditions": "Rain, Partially cloudy",
@@ -334,12 +334,12 @@
         },
         {
           "time": "2026-12-13T20:00:00",
-          "temperature": 28,
-          "feelsLike": 32.3,
+          "temperature": 26.1,
+          "feelsLike": 26.1,
           "precipitation": 0.8,
-          "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T21:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:11:42.130Z",
+      "retrievedAt": "2026-12-13T13:23:22.851Z",
       "timezone": "Asia/Jakarta",
       "latitude": -6.2734,
       "longitude": 106.7883,
@@ -6557,15 +6557,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T19:00:00",
-          "temperature": 29.7,
-          "feelsLike": 33.9,
+          "temperature": 27,
+          "feelsLike": 30,
           "precipitation": 0.7,
           "precipitationProbability": 100,
           "conditions": "Rain, Partially cloudy",
           "icon": "rain"
         }
       },
-      "temperatureMean": 29.7,
+      "temperatureMean": 27,
       "temperatureSpread": null,
       "rainProbabilityMean": 100,
       "availableSources": 1
@@ -6575,12 +6575,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T20:00:00",
-          "temperature": 28,
-          "feelsLike": 32.3,
+          "temperature": 26.1,
+          "feelsLike": 26.1,
           "precipitation": 0.8,
-          "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-12-13T20:00+07:00",
@@ -6592,9 +6592,9 @@
           "symbol": "n300"
         }
       },
-      "temperatureMean": 28.5,
-      "temperatureSpread": 1,
-      "rainProbabilityMean": 91.5,
+      "temperatureMean": 27.55,
+      "temperatureSpread": 2.8999999999999986,
+      "rainProbabilityMean": 41.5,
       "availableSources": 2
     },
     {

@@ -9,7 +9,7 @@
     "longitude": 130.1815,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-12-13T13:13:51.986Z",
+  "generatedAt": "2026-12-13T13:25:29.512Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,14 +17,14 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:13:48.581Z",
+      "retrievedAt": "2026-12-13T13:25:26.216Z",
       "timezone": "Asia/Tokyo",
       "latitude": 32.8008,
       "longitude": 130.1815,
       "daily": [
         {
           "date": "2026-12-13",
-          "high": 13.7,
+          "high": 13.8,
           "low": 8,
           "conditions": "Rain, Overcast",
           "precipitation": 29.8,
@@ -352,12 +352,12 @@
         },
         {
           "time": "2026-12-13T22:00:00",
-          "temperature": 13.4,
-          "feelsLike": 13.4,
+          "temperature": 13.8,
+          "feelsLike": 13.8,
           "precipitation": 6.5,
-          "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T23:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:13:51.986Z",
+      "retrievedAt": "2026-12-13T13:25:29.512Z",
       "timezone": "Asia/Tokyo",
       "latitude": 32.8008,
       "longitude": 130.1815,
@@ -6611,12 +6611,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T22:00:00",
-          "temperature": 13.4,
-          "feelsLike": 13.4,
+          "temperature": 13.8,
+          "feelsLike": 13.8,
           "precipitation": 6.5,
-          "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-12-13T22:00+09:00",
@@ -6628,9 +6628,9 @@
           "symbol": "n220"
         }
       },
-      "temperatureMean": 13.2,
-      "temperatureSpread": 0.40000000000000036,
-      "rainProbabilityMean": 99,
+      "temperatureMean": 13.4,
+      "temperatureSpread": 0.8000000000000007,
+      "rainProbabilityMean": 49,
       "availableSources": 2
     },
     {

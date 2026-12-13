@@ -9,7 +9,7 @@
     "longitude": 127.6784,
     "timezone": "Asia/Seoul"
   },
-  "generatedAt": "2026-12-13T13:08:11.649Z",
+  "generatedAt": "2026-12-13T13:19:58.791Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:08:08.248Z",
+      "retrievedAt": "2026-12-13T13:19:55.502Z",
       "timezone": "Asia/Seoul",
       "latitude": 37.7701,
       "longitude": 127.6784,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:08:11.649Z",
+      "retrievedAt": "2026-12-13T13:19:58.791Z",
       "timezone": "Asia/Seoul",
       "latitude": 37.7701,
       "longitude": 127.6784,

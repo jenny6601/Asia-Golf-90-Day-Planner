@@ -9,7 +9,7 @@
     "longitude": 121.217694,
     "timezone": "Asia/Shanghai"
   },
-  "generatedAt": "2026-12-13T13:09:01.385Z",
+  "generatedAt": "2026-12-13T13:20:46.751Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:08:57.933Z",
+      "retrievedAt": "2026-12-13T13:20:43.435Z",
       "timezone": "Asia/Shanghai",
       "latitude": 31.105843,
       "longitude": 121.217694,
@@ -343,12 +343,12 @@
         },
         {
           "time": "2026-12-13T21:00:00",
-          "temperature": 10.6,
-          "feelsLike": 10.6,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0.9,
-          "precipitationProbability": 97,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T22:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:09:01.385Z",
+      "retrievedAt": "2026-12-13T13:20:46.751Z",
       "timezone": "Asia/Shanghai",
       "latitude": 31.105843,
       "longitude": 121.217694,
@@ -6593,12 +6593,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T21:00:00",
-          "temperature": 10.6,
-          "feelsLike": 10.6,
+          "temperature": 10.1,
+          "feelsLike": 10.1,
           "precipitation": 0.9,
-          "precipitationProbability": 97,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-12-13T21:00+08:00",
@@ -6610,9 +6610,9 @@
           "symbol": "n420"
         }
       },
-      "temperatureMean": 10.3,
-      "temperatureSpread": 0.5999999999999996,
-      "rainProbabilityMean": 97.5,
+      "temperatureMean": 10.05,
+      "temperatureSpread": 0.09999999999999964,
+      "rainProbabilityMean": 49,
       "availableSources": 2
     },
     {

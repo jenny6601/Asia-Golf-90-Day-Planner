@@ -9,7 +9,7 @@
     "longitude": 99.17359,
     "timezone": "Asia/Bangkok"
   },
-  "generatedAt": "2026-12-13T13:10:27.932Z",
+  "generatedAt": "2026-12-13T13:22:10.615Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:10:24.479Z",
+      "retrievedAt": "2026-12-13T13:22:07.293Z",
       "timezone": "Asia/Bangkok",
       "latitude": 18.69188,
       "longitude": 99.17359,
@@ -334,12 +334,12 @@
         },
         {
           "time": "2026-12-13T20:00:00",
-          "temperature": 22.2,
-          "feelsLike": 22.2,
+          "temperature": 24.2,
+          "feelsLike": 24.2,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T21:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:10:27.932Z",
+      "retrievedAt": "2026-12-13T13:22:10.615Z",
       "timezone": "Asia/Bangkok",
       "latitude": 18.69188,
       "longitude": 99.17359,
@@ -6575,12 +6575,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T20:00:00",
-          "temperature": 22.2,
-          "feelsLike": 22.2,
+          "temperature": 24.2,
+          "feelsLike": 24.2,
           "precipitation": 0,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-12-13T20:00+07:00",
@@ -6592,8 +6592,8 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 23.1,
-      "temperatureSpread": 1.8000000000000007,
+      "temperatureMean": 24.1,
+      "temperatureSpread": 0.1999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },

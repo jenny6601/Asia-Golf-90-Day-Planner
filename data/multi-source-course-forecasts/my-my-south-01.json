@@ -9,7 +9,7 @@
     "longitude": 104.267824,
     "timezone": "Asia/Kuala_Lumpur"
   },
-  "generatedAt": "2026-12-13T13:10:58.843Z",
+  "generatedAt": "2026-12-13T13:22:40.912Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:10:55.384Z",
+      "retrievedAt": "2026-12-13T13:22:37.233Z",
       "timezone": "Asia/Kuala_Lumpur",
       "latitude": 1.526621,
       "longitude": 104.267824,
@@ -343,10 +343,10 @@
         },
         {
           "time": "2026-12-13T21:00:00",
-          "temperature": 28,
-          "feelsLike": 32.9,
+          "temperature": 29,
+          "feelsLike": 35,
           "precipitation": 0,
-          "precipitationProbability": 16,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:10:58.843Z",
+      "retrievedAt": "2026-12-13T13:22:40.912Z",
       "timezone": "Asia/Kuala_Lumpur",
       "latitude": 1.526621,
       "longitude": 104.267824,
@@ -6593,10 +6593,10 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T21:00:00",
-          "temperature": 28,
-          "feelsLike": 32.9,
+          "temperature": 29,
+          "feelsLike": 35,
           "precipitation": 0,
-          "precipitationProbability": 16,
+          "precipitationProbability": 0,
           "conditions": "Partially cloudy",
           "icon": "partly-cloudy-night"
         },
@@ -6610,9 +6610,9 @@
           "symbol": "n200"
         }
       },
-      "temperatureMean": 28.5,
-      "temperatureSpread": 1,
-      "rainProbabilityMean": 26,
+      "temperatureMean": 29,
+      "temperatureSpread": 0,
+      "rainProbabilityMean": 18,
       "availableSources": 2
     },
     {

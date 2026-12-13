@@ -9,7 +9,7 @@
     "longitude": 107.959213,
     "timezone": "Asia/Ho_Chi_Minh"
   },
-  "generatedAt": "2026-12-13T13:09:38.476Z",
+  "generatedAt": "2026-12-13T13:21:22.696Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:09:35.044Z",
+      "retrievedAt": "2026-12-13T13:21:19.361Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 16.324958,
       "longitude": 107.959213,
@@ -334,12 +334,12 @@
         },
         {
           "time": "2026-12-13T20:00:00",
-          "temperature": 25.5,
-          "feelsLike": 25.5,
+          "temperature": 28,
+          "feelsLike": 32.6,
           "precipitation": 0,
-          "precipitationProbability": 10,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T21:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:09:38.476Z",
+      "retrievedAt": "2026-12-13T13:21:22.696Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 16.324958,
       "longitude": 107.959213,
@@ -6575,12 +6575,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T20:00:00",
-          "temperature": 25.5,
-          "feelsLike": 25.5,
+          "temperature": 28,
+          "feelsLike": 32.6,
           "precipitation": 0,
-          "precipitationProbability": 10,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-12-13T20:00+07:00",
@@ -6592,9 +6592,9 @@
           "symbol": "n000"
         }
       },
-      "temperatureMean": 25.75,
-      "temperatureSpread": 0.5,
-      "rainProbabilityMean": 10.5,
+      "temperatureMean": 27,
+      "temperatureSpread": 2,
+      "rainProbabilityMean": 5.5,
       "availableSources": 2
     },
     {

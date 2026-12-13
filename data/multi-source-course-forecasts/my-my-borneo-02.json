@@ -9,7 +9,7 @@
     "longitude": 110.33254,
     "timezone": "Asia/Kuala_Lumpur"
   },
-  "generatedAt": "2026-12-13T13:11:17.397Z",
+  "generatedAt": "2026-12-13T13:22:58.882Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:11:13.944Z",
+      "retrievedAt": "2026-12-13T13:22:55.550Z",
       "timezone": "Asia/Kuching",
       "latitude": 1.583633,
       "longitude": 110.33254,
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:11:17.397Z",
+      "retrievedAt": "2026-12-13T13:22:58.882Z",
       "timezone": "Asia/Kuala_Lumpur",
       "latitude": 1.583633,
       "longitude": 110.33254,

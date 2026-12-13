@@ -9,7 +9,7 @@
     "longitude": 126.62439,
     "timezone": "Asia/Seoul"
   },
-  "generatedAt": "2026-12-13T13:08:05.515Z",
+  "generatedAt": "2026-12-13T13:19:52.798Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:08:02.106Z",
+      "retrievedAt": "2026-12-13T13:19:49.500Z",
       "timezone": "Asia/Seoul",
       "latitude": 37.37985,
       "longitude": 126.62439,
@@ -352,12 +352,12 @@
         },
         {
           "time": "2026-12-13T22:00:00",
-          "temperature": 6.6,
+          "temperature": 6,
           "feelsLike": 2.3,
           "precipitation": 0,
-          "precipitationProbability": 7,
-          "conditions": "Overcast",
-          "icon": "cloudy"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T23:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:08:05.515Z",
+      "retrievedAt": "2026-12-13T13:19:52.798Z",
       "timezone": "Asia/Seoul",
       "latitude": 37.37985,
       "longitude": 126.62439,
@@ -6611,12 +6611,12 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T22:00:00",
-          "temperature": 6.6,
+          "temperature": 6,
           "feelsLike": 2.3,
           "precipitation": 0,
-          "precipitationProbability": 7,
-          "conditions": "Overcast",
-          "icon": "cloudy"
+          "precipitationProbability": 0,
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         "foreca": {
           "time": "2026-12-13T22:00+09:00",
@@ -6628,9 +6628,9 @@
           "symbol": "n410"
         }
       },
-      "temperatureMean": 6.3,
-      "temperatureSpread": 0.5999999999999996,
-      "rainProbabilityMean": 34.5,
+      "temperatureMean": 6,
+      "temperatureSpread": 0,
+      "rainProbabilityMean": 31,
       "availableSources": 2
     },
     {

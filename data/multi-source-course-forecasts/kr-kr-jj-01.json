@@ -9,7 +9,7 @@
     "longitude": 126.387643,
     "timezone": "Asia/Seoul"
   },
-  "generatedAt": "2026-12-13T13:08:36.187Z",
+  "generatedAt": "2026-12-13T13:20:22.785Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:08:32.773Z",
+      "retrievedAt": "2026-12-13T13:20:19.484Z",
       "timezone": "Asia/Seoul",
       "latitude": 33.3159979,
       "longitude": 126.387643,
@@ -343,8 +343,8 @@
         },
         {
           "time": "2026-12-13T21:00:00",
-          "temperature": 13.4,
-          "feelsLike": 13.4,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0.9,
           "precipitationProbability": 100,
           "conditions": "Rain, Overcast",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:08:36.187Z",
+      "retrievedAt": "2026-12-13T13:20:22.785Z",
       "timezone": "Asia/Seoul",
       "latitude": 33.3159979,
       "longitude": 126.387643,
@@ -6593,15 +6593,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T21:00:00",
-          "temperature": 13.4,
-          "feelsLike": 13.4,
+          "temperature": 13,
+          "feelsLike": 13,
           "precipitation": 0.9,
           "precipitationProbability": 100,
           "conditions": "Rain, Overcast",
           "icon": "rain"
         }
       },
-      "temperatureMean": 13.4,
+      "temperatureMean": 13,
       "temperatureSpread": null,
       "rainProbabilityMean": 100,
       "availableSources": 1

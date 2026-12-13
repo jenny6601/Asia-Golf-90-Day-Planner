@@ -9,7 +9,7 @@
     "longitude": 108.404053,
     "timezone": "Asia/Ho_Chi_Minh"
   },
-  "generatedAt": "2026-12-13T13:09:32.299Z",
+  "generatedAt": "2026-12-13T13:21:16.706Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:09:28.860Z",
+      "retrievedAt": "2026-12-13T13:21:13.407Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 15.821549,
       "longitude": 108.404053,
@@ -325,12 +325,12 @@
         },
         {
           "time": "2026-12-13T19:00:00",
-          "temperature": 26.6,
-          "feelsLike": 26.6,
+          "temperature": 27,
+          "feelsLike": 30,
           "precipitation": 0.1,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         },
         {
           "time": "2026-12-13T20:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:09:32.299Z",
+      "retrievedAt": "2026-12-13T13:21:16.706Z",
       "timezone": "Asia/Ho_Chi_Minh",
       "latitude": 15.821549,
       "longitude": 108.404053,
@@ -6557,15 +6557,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T19:00:00",
-          "temperature": 26.6,
-          "feelsLike": 26.6,
+          "temperature": 27,
+          "feelsLike": 30,
           "precipitation": 0.1,
           "precipitationProbability": 0,
-          "conditions": "Clear",
-          "icon": "clear-night"
+          "conditions": "Partially cloudy",
+          "icon": "partly-cloudy-night"
         }
       },
-      "temperatureMean": 26.6,
+      "temperatureMean": 27,
       "temperatureSpread": null,
       "rainProbabilityMean": 0,
       "availableSources": 1

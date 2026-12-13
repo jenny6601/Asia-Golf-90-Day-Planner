@@ -9,7 +9,7 @@
     "longitude": 139.82562255859375,
     "timezone": "Asia/Tokyo"
   },
-  "generatedAt": "2026-12-13T13:12:50.468Z",
+  "generatedAt": "2026-12-13T13:24:29.119Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:12:47.053Z",
+      "retrievedAt": "2026-12-13T13:24:25.812Z",
       "timezone": "Asia/Tokyo",
       "latitude": 36.07964324951172,
       "longitude": 139.82562255859375,
@@ -353,11 +353,11 @@
         {
           "time": "2026-12-13T22:00:00",
           "temperature": 8.6,
-          "feelsLike": 6.7,
+          "feelsLike": 6.5,
           "precipitation": 0.3,
-          "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Overcast",
+          "icon": "cloudy"
         },
         {
           "time": "2026-12-13T23:00:00",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:12:50.468Z",
+      "retrievedAt": "2026-12-13T13:24:29.119Z",
       "timezone": "Asia/Tokyo",
       "latitude": 36.07964324951172,
       "longitude": 139.82562255859375,
@@ -6612,11 +6612,11 @@
         "visualCrossing": {
           "time": "2026-12-13T22:00:00",
           "temperature": 8.6,
-          "feelsLike": 6.7,
+          "feelsLike": 6.5,
           "precipitation": 0.3,
-          "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
-          "icon": "rain"
+          "precipitationProbability": 0,
+          "conditions": "Overcast",
+          "icon": "cloudy"
         },
         "foreca": {
           "time": "2026-12-13T22:00+09:00",
@@ -6630,7 +6630,7 @@
       },
       "temperatureMean": 8.3,
       "temperatureSpread": 0.5999999999999996,
-      "rainProbabilityMean": 92.5,
+      "rainProbabilityMean": 42.5,
       "availableSources": 2
     },
     {

@@ -9,7 +9,7 @@
     "longitude": 113.26627,
     "timezone": "Asia/Shanghai"
   },
-  "generatedAt": "2026-12-13T13:09:13.756Z",
+  "generatedAt": "2026-12-13T13:20:58.736Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:09:10.321Z",
+      "retrievedAt": "2026-12-13T13:20:55.395Z",
       "timezone": "Asia/Shanghai",
       "latitude": 23.13171,
       "longitude": 113.26627,
@@ -343,8 +343,8 @@
         },
         {
           "time": "2026-12-13T21:00:00",
-          "temperature": 19.5,
-          "feelsLike": 19.5,
+          "temperature": 19.2,
+          "feelsLike": 19.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:09:13.756Z",
+      "retrievedAt": "2026-12-13T13:20:58.736Z",
       "timezone": "Asia/Shanghai",
       "latitude": 23.13171,
       "longitude": 113.26627,
@@ -6593,8 +6593,8 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T21:00:00",
-          "temperature": 19.5,
-          "feelsLike": 19.5,
+          "temperature": 19.2,
+          "feelsLike": 19.2,
           "precipitation": 0,
           "precipitationProbability": 0,
           "conditions": "Partially cloudy",
@@ -6610,8 +6610,8 @@
           "symbol": "n400"
         }
       },
-      "temperatureMean": 19.25,
-      "temperatureSpread": 0.5,
+      "temperatureMean": 19.1,
+      "temperatureSpread": 0.1999999999999993,
       "rainProbabilityMean": 1,
       "availableSources": 2
     },

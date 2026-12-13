@@ -9,7 +9,7 @@
     "longitude": 112.674623,
     "timezone": "Asia/Jakarta"
   },
-  "generatedAt": "2026-12-13T13:12:00.676Z",
+  "generatedAt": "2026-12-13T13:23:40.800Z",
   "range": {
     "startDate": "2026-12-13",
     "endDate": "2026-12-28"
@@ -17,7 +17,7 @@
   "sources": {
     "visualCrossing": {
       "provider": "Visual Crossing",
-      "retrievedAt": "2026-12-13T13:11:57.236Z",
+      "retrievedAt": "2026-12-13T13:23:37.465Z",
       "timezone": "Asia/Jakarta",
       "latitude": -7.703039,
       "longitude": 112.674623,
@@ -325,11 +325,11 @@
         },
         {
           "time": "2026-12-13T19:00:00",
-          "temperature": 24.9,
-          "feelsLike": 24.9,
+          "temperature": 27,
+          "feelsLike": 30.5,
           "precipitation": 0.9,
           "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
+          "conditions": "Rain, Partially cloudy",
           "icon": "rain"
         },
         {
@@ -3396,7 +3396,7 @@
     },
     "foreca": {
       "provider": "Foreca",
-      "retrievedAt": "2026-12-13T13:12:00.676Z",
+      "retrievedAt": "2026-12-13T13:23:40.800Z",
       "timezone": "Asia/Jakarta",
       "latitude": -7.703039,
       "longitude": 112.674623,
@@ -6557,15 +6557,15 @@
       "sources": {
         "visualCrossing": {
           "time": "2026-12-13T19:00:00",
-          "temperature": 24.9,
-          "feelsLike": 24.9,
+          "temperature": 27,
+          "feelsLike": 30.5,
           "precipitation": 0.9,
           "precipitationProbability": 100,
-          "conditions": "Rain, Overcast",
+          "conditions": "Rain, Partially cloudy",
           "icon": "rain"
         }
       },
-      "temperatureMean": 24.9,
+      "temperatureMean": 27,
       "temperatureSpread": null,
       "rainProbabilityMean": 100,
       "availableSources": 1
