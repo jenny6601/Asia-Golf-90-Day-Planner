@@ -87,6 +87,7 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
   const courseSnapshots = supportingData.courseSnapshots || {};
   const providerSummary = Object.fromEntries(PROVIDERS.map(provider => [provider.id, {
     label: provider.label, regions: 0, successfulRegions: 0, totalNativeRows: 0,
+    snowApplicableRegions: 0,
     daylightRows: 0, daylightRowsByLead: Object.fromEntries(LEAD_BUCKETS.map(bucket => [bucket.id, 0])),
     missingPrecipitationMm: 0, missingPrecipitationProbabilityPct: 0,
     missingTemperatureC: 0, missingFeelsLikeC: 0, missingHourlySnowCm: 0,
@@ -122,6 +123,8 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
         continue;
       }
       summary.successfulRegions++;
+      const snowApplicable = item.countryCode === "JP" || item.countryCode === "KR";
+      if (snowApplicable) summary.snowApplicableRegions++;
       const hourly = Array.isArray(data.hourly) ? data.hourly : [];
       summary.totalNativeRows += hourly.length;
       const retrieval = data.retrievedAt;
@@ -148,10 +151,12 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
           ["temperatureC", "missingTemperatureC"],
           ["feelsLikeC", "missingFeelsLikeC"]
         ]) if (!finite(hour[field])) summary[counter]++;
-        if (provider.id === "xweather" && !finite(hour.snowCm)) summary.missingHourlySnowCm++;
+        if (snowApplicable && provider.id === "xweather" && !finite(hour.snowCm)) summary.missingHourlySnowCm++;
       }
       summary.daylightRows += daylightRows;
-      const dailySnow = Array.isArray(data.dailySummary) ? data.dailySummary : [];
+      // Snow is a trip-exclusion signal only for Japan and Korea.
+      // Daily totals remain daily totals; they are never treated as hourly values.
+      const dailySnow = snowApplicable && Array.isArray(data.dailySummary) ? data.dailySummary : [];
       summary.dailySnowSummaryDays += dailySnow.length;
       for (const day of dailySnow) {
         if (finite(day.totalSnowCm)) {
@@ -176,6 +181,7 @@ export function buildSixSourceDaylightEvaluation(batchFiles, generatedAt = new D
     generatedAt,
     scope: "asia-eight-country-six-provider-daylight-coverage-audit",
     evaluationWindowLocal: "09:00-15:00 inclusive; native source timestamps only; no interpolation",
+    snowPolicy: "Snow is evaluated only for JP/KR; any forecast snow signal makes the date unsuitable for trip planning. Daily snow totals are not hourly values.",
     regionCount: all.length,
     countryCounts,
     batchMetadata,
