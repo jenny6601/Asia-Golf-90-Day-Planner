@@ -131,6 +131,30 @@
       "status": "asia-private-collector-implemented-live-credentials-and-run-pending",
       "role": "independent short-range comparison; hourly up to 7 days and daily up to 14 days",
       "credentialPolicy": "FORECA_API_KEY must remain server-side. Existing pilot keeps raw output as a private workflow artifact until licence permits broader distribution; do not publish raw Foreca data to a public cache or browser before licence clearance."
+    },
+    {
+      "sourceId": "WEATHERAPI",
+      "status": "next-adapter-planned",
+      "role": "independent D01-D14 hourly/daily comparison",
+      "credentialPolicy": "WEATHERAPI_KEY remains server-side; use native response horizon only."
+    },
+    {
+      "sourceId": "OPENWEATHER",
+      "status": "next-adapter-planned",
+      "role": "independent D01-D16 comparison where native plan supports it",
+      "credentialPolicy": "OPENWEATHER_API_KEY remains server-side; no paid plan upgrade assumed."
+    },
+    {
+      "sourceId": "XWEATHER",
+      "status": "next-adapter-planned",
+      "role": "independent short-range hourly/daily comparison",
+      "credentialPolicy": "XWEATHER client ID and secret remain server-side; use documented native forecast limits."
+    },
+    {
+      "sourceId": "WORLD_WEATHER_ONLINE",
+      "status": "next-adapter-planned",
+      "role": "independent short-range hourly/daily comparison",
+      "credentialPolicy": "WORLD_WEATHER_ONLINE_API_KEY remains server-side; use documented native forecast limits."
     }
   ],
   "fusionPolicy": {
@@ -150,7 +174,16 @@
     "timeAlignment": "Normalize to each representative point's IANA local time and reconcile provider-specific precipitation accumulation windows before comparison.",
     "missingData": "Never replace missing values with zero or carry a provider beyond its native horizon.",
     "weighting": "Only activate source weights after paired forecast-versus-observation verification with adequate samples; until then retain existing app logic and report source spread separately.",
-    "confidence": "Keep data coverage, inter-provider agreement, and forecast skill as separate dimensions."
+    "confidence": "Keep data coverage, inter-provider agreement, and forecast skill as separate dimensions.",
+    "sourceCompletenessPolicy": {
+      "mode": "per-region-per-valid-time-per-field-complement",
+      "principle": "No individual provider is required to return all 80 regions, all 16 days, all hours, or all fields. Accept valid partial records and complement them with other providers.",
+      "matching": "Use only records matching the same subregion, IANA local valid time, field semantics, and compatible units.",
+      "missingValues": "Keep null when no provider supplies a valid value; never zero-fill, carry forward, or infer safety from absence.",
+      "provenance": "Retain provider ID, provider issue time, valid time, native horizon, field-level availability, and quality flags for every adopted value.",
+      "sourceFailure": "A provider failure reduces evidence coverage but does not discard valid records from other providers or fail the complete regional build.",
+      "safety": "Snowfall for Japan/Korea and minimum temperature <=0C for all eight countries remain hard safety exclusions. If all eligible sources lack required safety evidence for a candidate date, mark safety unknown and do not recommend it."
+    }
   },
   "activationGates": [
     "80-region ERA5 normals file passes schema, completeness, and sample-count checks.",
