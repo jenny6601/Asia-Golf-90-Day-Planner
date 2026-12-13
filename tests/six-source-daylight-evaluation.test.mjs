@@ -39,7 +39,10 @@ test("audits all six providers across the same 80 regions without claiming forec
     assert.equal(report.providers[id].successfulRegions, 80);
     assert.equal(report.providers[id].daylightRows, 80);
   }
-  assert.equal(report.providers.worldWeatherOnline.dailySnowKnownDays, 80);
+  assert.equal(report.providers.worldWeatherOnline.snowApplicableRegions, 43);
+  assert.equal(report.providers.worldWeatherOnline.dailySnowSummaryDays, 43);
+  assert.equal(report.providers.worldWeatherOnline.dailySnowKnownDays, 43);
+  assert.equal(report.providers.xweather.snowApplicableRegions, 43);
   assert.equal(report.accuracy.status, "not_evaluated");
 });
 
@@ -54,4 +57,22 @@ test("rejects duplicate local daylight timestamps", () => {
   const f = fixtures();
   f.newBatches[0].results[0].providers.xweather.data.hourly.push({ time: "2026-12-13T09:00:00+09:00", precipitationMm: 0, precipitationProbabilityPct: 0, temperatureC: 20, feelsLikeC: 19, snowCm: 0 });
   assert.throws(() => buildSixSourceDaylightEvaluation(f.newBatches, "x", f), /Duplicate local forecast hour/);
+});
+
+
+test("snow coverage is evaluated only in Japan and Korea", () => {
+  const f = fixtures();
+  const jp = f.newBatches[0].results.find(x => x.countryCode === "JP");
+  const cn = f.newBatches[4].results.find(x => x.countryCode === "CN");
+  jp.providers.xweather.data.hourly[0].snowCm = null;
+  cn.providers.xweather.data.hourly[0].snowCm = null;
+  jp.providers.worldWeatherOnline.data.dailySummary[0].totalSnowCm = null;
+  cn.providers.worldWeatherOnline.data.dailySummary[0].totalSnowCm = null;
+  const report = buildSixSourceDaylightEvaluation(f.newBatches, "2026-12-13T00:00:00Z", {
+    legacyBatches: f.legacyBatches, courseSnapshots: f.courseSnapshots
+  });
+  assert.equal(report.providers.xweather.missingHourlySnowCm, 1);
+  assert.equal(report.providers.worldWeatherOnline.dailySnowSummaryDays, 43);
+  assert.equal(report.providers.worldWeatherOnline.dailySnowKnownDays, 42);
+  assert.equal(report.providers.worldWeatherOnline.dailySnowPositiveDays, 0);
 });
