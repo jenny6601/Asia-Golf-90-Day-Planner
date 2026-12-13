@@ -277,3 +277,25 @@ test("daily pattern ranking weight decreases with forecast horizon and requires 
     "D46-D90": { persistentDry: -2, persistentWet: 2, wetLeadInThenDryGolf: -1 }
   });
 });
+
+test("rejects five-day windows when either travel day has no forecast record", () => {
+  for (const missingDate of [addDays(asOf, 1), addDays(asOf, 90)]) {
+    const records = makeRecords().filter(row => row.dateLocal !== missingDate);
+    const result = recommendRegionalMonthlyTrips({
+      asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+    });
+    const windows = Object.values(result.monthlyTop3).flat();
+    assert.equal(windows.some(window => window.startDate <= missingDate && missingDate <= window.endDate), false, missingDate);
+  }
+});
+
+test("does not recommend a five-day trip extending beyond the available D90 forecast horizon", () => {
+  const records = makeRecords({ count: 89 });
+  const result = recommendRegionalMonthlyTrips({
+    asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+  });
+  const windows = Object.values(result.monthlyTop3).flat();
+  assert.ok(windows.length > 0);
+  assert.ok(windows.every(window => window.endDate <= addDays(asOf, 89)));
+});
+
