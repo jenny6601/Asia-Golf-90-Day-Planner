@@ -265,7 +265,7 @@ def collect(points: list[dict], provider: str, api_key: str, fetcher, max_worker
         "schema_version": 1, "provider": provider,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "scope": "eight-countries-80-regional-representative-points",
-        "expected_regions": 80, "successful_regions": len(results),
+        "expected_regions": 80, "expected_region_ids": [p["subregion_id"] for p in points], "successful_regions": len(results),
         "failed_regions": len(error_rows), "regions": results,
         "errors": sorted(error_rows, key=lambda x:x["subregion_id"]),
     }
