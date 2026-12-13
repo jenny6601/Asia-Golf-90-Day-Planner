@@ -98,7 +98,7 @@ class AsiaShortRangeComparisonTests(unittest.TestCase):
         result = MODULE.compare_pair("VISUAL_CROSSING", "FORECA", docs)
         self.assertEqual(result["regions_matched"], 80)
         missing = next(x for x in result["regions"] if x["subregion_id"] == "REG-79")
-        self.assertEqual(missing["status"], "missing_region")
+        self.assertEqual(missing["status"], "missing_left_region")
 
 
 if __name__ == "__main__":
