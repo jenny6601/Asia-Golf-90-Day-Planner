@@ -38,6 +38,7 @@ test("distinguishes regions with no safe windows from regions with insufficient 
  first.excludedForSafetyVeto=70;
  first.skippedForMissingSafetyEvidence=3;
  first.monthlyRecommendations=[];
+ raw.regions[1].monthlyRecommendations=["2026-12","2027-01","2027-02"].map(month=>({month,status:"ranked",candidatesEvaluated:0,eligibleWindows:0,recommendations:[]}));
  raw.summary.totalMonthlyRecommendations=0;
  const out=buildAppDisplayDataset(raw,registry);
  const region=out.regions.find(x=>x.subregionId===first.subregionId);
