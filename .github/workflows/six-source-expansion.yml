@@ -33,9 +33,14 @@ jobs:
         env:
           PROVIDER_BATCH: ${{ inputs.batch }}
           XWEATHER_ID: ${{ secrets.XWEATHER_ID }}
+          XWEATHER_CLIENT_ID: ${{ secrets.XWEATHER_CLIENT_ID }}
           XWEATHER_SECRET: ${{ secrets.XWEATHER_SECRET }}
+          XWEATHER_CLIENT_SECRET: ${{ secrets.XWEATHER_CLIENT_SECRET }}
           WORLD_WEATHER_ONLINE_SECRET_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_SECRET_KEY }}
-        run: node scripts/collect-xweather-wwo-batch.mjs
+          WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
+        run: |
+          node --check scripts/collect-xweather-wwo-batch.mjs
+          node scripts/collect-xweather-wwo-batch.mjs
       - name: Commit timestamped raw snapshots to feature branch
         run: |
           git config user.name "github-actions[bot]"
