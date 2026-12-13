@@ -76,14 +76,29 @@ class AsiaShortRangeComparisonTests(unittest.TestCase):
         result = MODULE.compare_pair("VISUAL_CROSSING", "FORECA", docs)
         self.assertEqual(result["metrics"]["temperature_c"]["matched_hour_count"], 159)
 
-    def test_source_artifact_requires_all_80_regions(self):
+    def test_source_artifact_accepts_partial_regions_with_explicit_registry(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "source.json"
             doc = source_doc("OPEN_METEO", "temperature_c")
+            doc["expected_region_ids"] = sorted(doc["regions"])
+            doc["regions"].pop("REG-79")
             doc["successful_regions"] = 79
+            doc["failed_regions"] = 1
             path.write_text(json.dumps(doc), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "complete 80-region"):
-                MODULE.load_source(path)
+            loaded = MODULE.load_source(path)
+            self.assertEqual(len(loaded["regions"]), 79)
+            self.assertEqual(loaded["failed_regions"], 1)
+
+    def test_pair_comparison_keeps_regions_returned_by_only_one_source(self):
+        docs = {
+            "VISUAL_CROSSING": source_doc("VISUAL_CROSSING", "temperature_c"),
+            "FORECA": source_doc("FORECA", "temperature"),
+        }
+        docs["VISUAL_CROSSING"]["regions"].pop("REG-79")
+        result = MODULE.compare_pair("VISUAL_CROSSING", "FORECA", docs)
+        self.assertEqual(result["regions_matched"], 80)
+        missing = next(x for x in result["regions"] if x["subregion_id"] == "REG-79")
+        self.assertEqual(missing["status"], "missing_region")
 
 
 if __name__ == "__main__":
