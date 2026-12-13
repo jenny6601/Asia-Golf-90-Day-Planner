@@ -72,6 +72,24 @@ test("Japan/Korea snowfall and zero-degree-or-colder temperatures in all eight c
   }
 });
 
+test("hard winter restrictions on either travel day disqualify the entire five-day trip window", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-TRAVEL-SNOW" });
+    records.find(x => x.leadDay === 1).weather.snowfallEstimateMm = 0.1;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-TRAVEL-SNOW", records });
+    assert.equal(Object.values(result.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false);
+    assert.equal(result.dailyAssessment.find(x => x.date === addDays(asOf, 1)).snowRestricted, true);
+  }
+  for (const countryCode of ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]) {
+    const regionId = countryCode + "-TRAVEL-COLD";
+    const records = makeRecords({ countryCode, regionId });
+    records.find(x => x.leadDay === 5).weather.temperatureMinEstimateC = 0;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records });
+    assert.equal(Object.values(result.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false, countryCode);
+    assert.equal(result.dailyAssessment.find(x => x.date === addDays(asOf, 5)).coldRestricted, true, countryCode);
+  }
+});
+
 test("snow forecasts disqualify Japan and Korea only", () => {
   for (const countryCode of ["JP", "KR"]) {
     const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-TEST" });
