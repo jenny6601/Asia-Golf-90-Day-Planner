@@ -8,15 +8,23 @@
       "sha256": "2ba216dfa3f59944adbb17e060aba3bbece21e162992f970814aeea98360fd82",
       "regionCount": 80,
       "recordCount": 5920
+    },
+    {
+      "issueDateUTC": "2026-12-13",
+      "fileName": "2026-12-13.json.gz",
+      "generatedAt": "2026-12-13T14:57:52.445Z",
+      "sha256": "5fc6b8f0f5dbd43cd427139b521dffd36172c10e7c42d3f8c9674fce6ce6fd96",
+      "regionCount": 80,
+      "recordCount": 5920
     }
   ],
   "latest": {
-    "issueDateUTC": "2026-12-01",
-    "fileName": "2026-12-01.json.gz",
-    "generatedAt": "2026-12-01T01:29:55.683Z",
-    "sha256": "2ba216dfa3f59944adbb17e060aba3bbece21e162992f970814aeea98360fd82",
+    "issueDateUTC": "2026-12-13",
+    "fileName": "2026-12-13.json.gz",
+    "generatedAt": "2026-12-13T14:57:52.445Z",
+    "sha256": "5fc6b8f0f5dbd43cd427139b521dffd36172c10e7c42d3f8c9674fce6ce6fd96",
     "regionCount": 80,
     "recordCount": 5920
   },
-  "updatedAt": "2026-12-01T01:29:56.985Z"
+  "updatedAt": "2026-12-13T14:57:53.872Z"
 }
