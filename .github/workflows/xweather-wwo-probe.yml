@@ -1,5 +1,6 @@
 name: Eight-country Xweather and WWO probe
 # Re-runs the isolated schema probe when its collector or workflow changes.
+# Timezone validation uses the canonical IANA zone stored with each golf course.
 
 on:
   workflow_dispatch:
