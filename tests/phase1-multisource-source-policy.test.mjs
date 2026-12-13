@@ -76,7 +76,7 @@ test("gap filling is fallback-only and preserves rainfall accumulation semantics
   const rule = policy.fusionPolicy.gapFillPolicy;
   assert.equal(rule.mode, "fallback-only-not-weighted-average");
   assert.equal(rule.primary, "OPEN_METEO");
-  assert.deepEqual(rule.fallbackOrder, ["VISUAL_CROSSING", "FORECA"]);
+  assert.deepEqual(rule.fallbackOrder, ["VISUAL_CROSSING", "FORECA", "WEATHERAPI", "OPENWEATHER", "XWEATHER", "WORLD_WEATHER_ONLINE"]);
   assert.match(rule.rainfallAmount, /accumulation periods/);
   assert.match(rule.noSkillClaim, /does not prove/);
 });
