@@ -2,5 +2,5 @@
   "batch": 2,
   "requestedAt": "2026-12-13T13:06:03.339Z",
   "purpose": "one-time all-region Visual Crossing and Foreca refresh on the development branch",
-  "refreshMultiSource": true
+  "refreshMultiSource": false
 }
