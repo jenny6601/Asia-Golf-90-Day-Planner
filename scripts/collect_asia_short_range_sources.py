@@ -415,6 +415,7 @@ def collect(points: list[dict], provider: str, api_key: str, fetcher, max_worker
     results, errors = {}, {}
 
     def fetch_batch(batch: list[dict], workers: int) -> None:
+        completed = 0
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             futures = {pool.submit(fetcher, point, api_key): point for point in batch}
             for future in concurrent.futures.as_completed(futures):
@@ -425,6 +426,16 @@ def collect(points: list[dict], provider: str, api_key: str, fetcher, max_worker
                     errors.pop(region_id, None)
                 except Exception as exc:
                     errors[region_id] = str(exc)
+                completed += 1
+                if completed % 10 == 0 or completed == len(batch):
+                    print(json.dumps({
+                        "provider": provider,
+                        "batch_completed_regions": completed,
+                        "batch_total_regions": len(batch),
+                        "successful_regions_so_far": len(results),
+                        "failed_regions_so_far": len(errors),
+                        "event": "regional_collection_progress",
+                    }, ensure_ascii=False), flush=True)
 
     fetch_batch(points, max_workers)
     for retry_round in range(retry_rounds):
