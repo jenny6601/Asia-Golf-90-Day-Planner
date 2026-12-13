@@ -18,11 +18,10 @@ export function buildFiveDayWindows(assessment, dates) {
 // Qualifying windows come first; closest alternatives fill any remaining slots.
 export function pickRecommendedFiveDayWindows(windows, limit = 3) {
   const compare = (a, b) => b.coreEligible - a.coreEligible || a.coreGrade - b.coreGrade || b.eligibleDays - a.eligibleDays || a.grade - b.grade || a.chance - b.chance || a.amount - b.amount || a.start.localeCompare(b.start);
-  const qualified = windows.filter(x => x.qualifies).sort(compare);
-  const fallback = windows.filter(x => !x.qualifies &&
-    // Snowfall and freezing are hard exclusions, even for user-review alternatives.
-    !x.coreDays.some(day => day.snowRisk === true || day.freezingRisk === true)
-  ).sort(compare);
+  // Environmental hard stops apply equally to qualified and near-match candidates.
+  const environmentallySafe = x => !x.coreDays.some(day => day.snowRisk === true || day.freezingRisk === true);
+  const qualified = windows.filter(x => x.qualifies && environmentallySafe(x)).sort(compare);
+  const fallback = windows.filter(x => !x.qualifies && environmentallySafe(x)).sort(compare);
   const picked = [];
   const addSeparated = list => {
     for (const item of list) {
