@@ -114,12 +114,12 @@ function normalizeWeatherValues(row, kind) {
   };
   const short = kind === "short";
   return {
-    precipitationAmountEstimateMm: firstFinite(
+    precipitationAmountEstimateMm: short ? firstFinite(
       row.precipitationAmountEstimateMm, row.rainfallAmountEstimateMm,
       row.rainEstimate, row.precipitation_sum, row.rainfallAmountMm
-    ),
-    precipitationRangeMm: row.precipitationRangeMm ?? row.rainRangeMm ?? null,
-    precipitationRiskCategory: row.precipitationRiskCategory ?? row.rainRiskCategory ?? null,
+    ) : null,
+    precipitationRangeMm: short ? (row.precipitationRangeMm ?? row.rainRangeMm ?? null) : null,
+    precipitationRiskCategory: short ? (row.precipitationRiskCategory ?? row.rainRiskCategory ?? null) : null,
     // Long-range wet-day frequency is never represented as a date-specific rain probability.
     rainProbabilityPct: short ? firstFinite(
       row.rainProbabilityPct, row.precipitationProbabilityMax, row.precipitationProbability
