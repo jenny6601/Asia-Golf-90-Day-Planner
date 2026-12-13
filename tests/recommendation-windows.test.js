@@ -53,14 +53,18 @@ test("the three core days may mix suitable and playable statuses",()=>{
  assert.deepEqual(match.coreDays.map(x=>x.status),["適打","可打","適打"]);
 });
 
-test("never uses snowfall or freezing core dates even in near-match alternatives",()=>{
- const assessment=makeAssessment(["2026-12-02","2026-12-03","2026-12-04"]);
- const freezing=assessment.find(x=>x.date==="2026-12-10");
- freezing.freezingRisk=true;
- const snow=assessment.find(x=>x.date==="2026-12-11");
- snow.snowRisk=true;
+test("snowfall and freezing are hard exclusions for both qualified and near-match candidates",()=>{
+ const assessment=makeAssessment([
+  "2026-12-02","2026-12-03","2026-12-04",
+  "2026-12-09","2026-12-10","2026-12-11"
+ ]);
+ // Put hard-stop flags on otherwise-qualified core days to verify the final
+ // recommendation gate independently of the upstream daily classification.
+ assessment.find(x=>x.date==="2026-12-03").snowRisk=true;
+ assessment.find(x=>x.date==="2026-12-10").freezingRisk=true;
  const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(assessment,dates),3);
  assert.ok(top.every(x=>!x.coreDays.some(day=>day.snowRisk===true||day.freezingRisk===true)));
+ assert.ok(top.every(x=>!["2026-12-03","2026-12-10"].some(date=>x.coreDays.some(day=>day.date===date))));
 });
 
 test("a complete 90-day planning horizon produces exactly 86 rolling five-day trips",()=>{
