@@ -134,25 +134,25 @@
     },
     {
       "sourceId": "WEATHERAPI",
-      "status": "next-adapter-planned",
+      "status": "private-collector-implemented-live-run-pending",
       "role": "independent D01-D14 hourly/daily comparison",
       "credentialPolicy": "WEATHERAPI_KEY remains server-side; use native response horizon only."
     },
     {
       "sourceId": "OPENWEATHER",
-      "status": "next-adapter-planned",
+      "status": "private-collector-implemented-live-run-pending",
       "role": "independent D01-D16 comparison where native plan supports it",
       "credentialPolicy": "OPENWEATHER_API_KEY remains server-side; no paid plan upgrade assumed."
     },
     {
       "sourceId": "XWEATHER",
-      "status": "next-adapter-planned",
+      "status": "private-collector-implemented-live-run-pending",
       "role": "independent short-range hourly/daily comparison",
       "credentialPolicy": "XWEATHER client ID and secret remain server-side; use documented native forecast limits."
     },
     {
       "sourceId": "WORLD_WEATHER_ONLINE",
-      "status": "next-adapter-planned",
+      "status": "private-collector-implemented-live-run-pending",
       "role": "independent short-range hourly/daily comparison",
       "credentialPolicy": "WORLD_WEATHER_ONLINE_API_KEY remains server-side; use documented native forecast limits."
     }
@@ -177,7 +177,7 @@
     "confidence": "Keep data coverage, inter-provider agreement, and forecast skill as separate dimensions.",
     "sourceCompletenessPolicy": {
       "mode": "per-region-per-valid-time-per-field-complement",
-      "principle": "No individual provider is required to return all 80 regions, all 16 days, all hours, or all fields. Accept valid partial records and complement them with other providers.",
+      "principle": "No individual provider is required to return all 80 regions, all 16 days, all hours, or all fields. Accept valid partial records and complement them with the other six independent providers plus Open-Meteo.",
       "matching": "Use only records matching the same subregion, IANA local valid time, field semantics, and compatible units.",
       "missingValues": "Keep null when no provider supplies a valid value; never zero-fill, carry forward, or infer safety from absence.",
       "provenance": "Retain provider ID, provider issue time, valid time, native horizon, field-level availability, and quality flags for every adopted value.",
@@ -189,7 +189,11 @@
       "primary": "OPEN_METEO",
       "fallbackOrder": [
         "VISUAL_CROSSING",
-        "FORECA"
+        "FORECA",
+        "WEATHERAPI",
+        "OPENWEATHER",
+        "XWEATHER",
+        "WORLD_WEATHER_ONLINE"
       ],
       "trigger": "Use the next source only when the primary source has no valid value for the same region, local valid time, and field.",
       "provenance": "Store chosen source ID, fallback flag, all available source IDs, and unmodified provider values.",
@@ -200,12 +204,13 @@
   "activationGates": [
     "80-region ERA5 normals file passes schema, completeness, and sample-count checks.",
     "ECMWF seasonal weekly/monthly coverage is checked per region and missing periods are handled explicitly.",
-    "VC and Foreca short-range adapters are implemented for the 80 representative points without exposing credentials.",
+    "All six independent short-range provider adapters (VC, Foreca, WeatherAPI, OpenWeather, Xweather, WWO) are implemented and tested with server-side credentials.",
     "Foreca redistribution/licence conditions are cleared before any public cache or browser delivery.",
     "All source timestamps and precipitation accumulation periods are aligned before comparison.",
     "No numeric D17-D90 daily rain probability or confidence upgrade without date-level hindcast calibration.",
     "Existing App UI, interaction flow, and D01-D16 display remain unchanged.",
-    "Full automated tests pass; no production branch push or deployment without separate approval."
+    "Full automated tests pass; no production branch push or deployment without separate approval.",
+    "Provider completeness is evaluated per region, valid time, and field; no single provider must achieve 100% coverage."
   ],
   "futureOptionalWork": [
     "Independent station observations and national station archives may be reintroduced later for external validation; they are not a Phase 1 activation dependency."
