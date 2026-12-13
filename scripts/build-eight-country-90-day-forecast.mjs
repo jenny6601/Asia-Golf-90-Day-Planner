@@ -402,6 +402,7 @@ async function main() {
     new Map(region.records.map(row => [row.dateLocal, row]))
   ]));
   const winterSafetyAudit = {
+    auditVersion: 1,
     checkedWindows: 0,
     checkedTripDays: 0,
     checkedCoreGolfDays: 0,
