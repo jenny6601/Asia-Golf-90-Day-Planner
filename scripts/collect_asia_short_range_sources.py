@@ -253,6 +253,154 @@ def fetch_open_meteo(point: dict, api_key: str = "", request=request_json) -> di
     }
 
 
+
+def fetch_weatherapi(point: dict, api_key: str, request=request_json) -> dict:
+    params = urllib.parse.urlencode({
+        "key": api_key, "q": f'{point["latitude"]:.5f},{point["longitude"]:.5f}',
+        "days": 14, "aqi": "no", "alerts": "no",
+    })
+    payload = request("https://api.weatherapi.com/v1/forecast.json?" + params)
+    location = payload.get("location") or {}
+    forecast_days = (payload.get("forecast") or {}).get("forecastday") or []
+    rows = []
+    for day in forecast_days:
+        for hour in day.get("hour") or []:
+            stamp = str(hour.get("time") or "")[:16]
+            if not stamp:
+                continue
+            condition = hour.get("condition") or {}
+            rows.append({
+                "time_local": stamp, "temperature_c": hour.get("temp_c"),
+                "feels_like_c": hour.get("feelslike_c"),
+                "precipitation_mm": hour.get("precip_mm"),
+                "precipitation_probability_pct": hour.get("chance_of_rain"),
+                "humidity_pct": hour.get("humidity"), "cloud_cover_pct": hour.get("cloud"),
+                "snowfall_cm": hour.get("snow_cm"), "weather_code": condition.get("code"),
+                "condition": condition.get("text"),
+            })
+    if not rows:
+        raise ValueError("WeatherAPI returned no hourly forecast rows")
+    provider_timezone = location.get("tz_id") or point["timezone"]
+    timezone_name, alias = normalize_provider_timezone(
+        provider_timezone, point["timezone"], [x["time_local"] for x in rows]
+    )
+    return {
+        "source_id": "WEATHERAPI", "subregion_id": point["subregion_id"],
+        "timezone": timezone_name, "provider_timezone": provider_timezone,
+        "timezone_alias_normalized": alias, "hour_count": len(rows),
+        "coverage_status": "complete" if len(rows) >= 100 else "partial", "hourly": rows,
+    }
+
+
+def fetch_openweather(point: dict, api_key: str, request=request_json) -> dict:
+    params = urllib.parse.urlencode({
+        "lat": point["latitude"], "lon": point["longitude"],
+        "appid": api_key, "units": "metric",
+    })
+    payload = request("https://api.openweathermap.org/data/2.5/forecast?" + params)
+    rows = []
+    for item in payload.get("list") or []:
+        stamp_epoch = item.get("dt")
+        if not isinstance(stamp_epoch, (int, float)):
+            continue
+        local = datetime.fromtimestamp(stamp_epoch, timezone.utc).astimezone(ZoneInfo(point["timezone"]))
+        main = item.get("main") or {}
+        rain = item.get("rain") or {}
+        snow = item.get("snow") or {}
+        weather = (item.get("weather") or [{}])[0]
+        rows.append({
+            "time_local": local.strftime("%Y-%m-%dT%H:%M"),
+            "temperature_c": main.get("temp"), "feels_like_c": main.get("feels_like"),
+            "precipitation_mm": rain.get("3h"), "precipitation_probability_pct":
+                round(float(item["pop"]) * 100, 1) if isinstance(item.get("pop"), (int, float)) else None,
+            "humidity_pct": main.get("humidity"), "cloud_cover_pct": (item.get("clouds") or {}).get("all"),
+            "snowfall_mm_3h": snow.get("3h"), "weather_code": weather.get("id"),
+            "condition": weather.get("description"),
+        })
+    if not rows:
+        raise ValueError("OpenWeather returned no forecast rows")
+    return {
+        "source_id": "OPENWEATHER", "subregion_id": point["subregion_id"],
+        "timezone": point["timezone"], "provider_timezone": point["timezone"],
+        "timezone_alias_normalized": False, "hour_count": len(rows),
+        "native_interval_hours": 3, "coverage_status": "complete" if len(rows) >= 32 else "partial",
+        "hourly": rows,
+    }
+
+
+def fetch_xweather(point: dict, credentials: dict, request=request_json) -> dict:
+    location = f'{point["latitude"]:.5f},{point["longitude"]:.5f}'
+    params = urllib.parse.urlencode({
+        "client_id": credentials["client_id"], "client_secret": credentials["client_secret"],
+        "filter": "1hr",
+    })
+    payload = request("https://data.api.xweather.com/forecasts/" + urllib.parse.quote(location, safe=",") + "?" + params)
+    response = (payload.get("response") or [{}])[0]
+    rows = []
+    for period in response.get("periods") or []:
+        stamp = str(period.get("dateTimeISO") or period.get("validTime") or "")
+        if len(stamp) < 16:
+            continue
+        rows.append({
+            "time_local": stamp[:16], "temperature_c": period.get("tempC"),
+            "feels_like_c": period.get("feelslikeC"),
+            "precipitation_mm": period.get("precipMM"),
+            "precipitation_probability_pct": period.get("pop"),
+            "humidity_pct": period.get("humidity"), "cloud_cover_pct": period.get("cloudsPct"),
+            "snowfall_cm": period.get("snowCM"), "condition": period.get("weatherPrimary"),
+            "weather_code": period.get("weatherPrimaryCoded"),
+        })
+    if not rows:
+        raise ValueError("Xweather returned no forecast periods")
+    provider_timezone = (response.get("profile") or {}).get("tz") or point["timezone"]
+    timezone_name, alias = normalize_provider_timezone(
+        provider_timezone, point["timezone"], [x["time_local"] for x in rows]
+    )
+    return {
+        "source_id": "XWEATHER", "subregion_id": point["subregion_id"],
+        "timezone": timezone_name, "provider_timezone": provider_timezone,
+        "timezone_alias_normalized": alias, "hour_count": len(rows),
+        "coverage_status": "complete" if len(rows) >= 100 else "partial", "hourly": rows,
+    }
+
+
+def fetch_world_weather_online(point: dict, api_key: str, request=request_json) -> dict:
+    params = urllib.parse.urlencode({
+        "key": api_key, "q": f'{point["latitude"]:.5f},{point["longitude"]:.5f}',
+        "format": "json", "num_of_days": 14, "tp": 1,
+        "aqi": "no", "alerts": "no", "includelocation": "yes",
+    })
+    payload = request("https://api.worldweatheronline.com/premium/v1/weather.ashx?" + params)
+    data = payload.get("data") or {}
+    rows = []
+    for day in data.get("weather") or []:
+        date = str(day.get("date") or "")
+        for hour in day.get("hourly") or []:
+            raw_time = str(hour.get("time") or "0").zfill(4)
+            try:
+                clock = f"{int(raw_time[:-2] or '0'):02d}:{int(raw_time[-2:]):02d}"
+            except ValueError:
+                continue
+            condition = hour.get("weatherDesc") or [{}]
+            rows.append({
+                "time_local": f"{date}T{clock}", "temperature_c": hour.get("tempC"),
+                "feels_like_c": hour.get("FeelsLikeC"),
+                "precipitation_mm": hour.get("precipMM"),
+                "precipitation_probability_pct": hour.get("chanceofrain"),
+                "humidity_pct": hour.get("humidity"), "cloud_cover_pct": hour.get("cloudcover"),
+                "snowfall_cm": hour.get("snow"),
+                "weather_code": hour.get("weatherCode"),
+                "condition": condition[0].get("value") if condition else None,
+            })
+    if not rows:
+        raise ValueError("World Weather Online returned no hourly forecast rows")
+    return {
+        "source_id": "WORLD_WEATHER_ONLINE", "subregion_id": point["subregion_id"],
+        "timezone": point["timezone"], "provider_timezone": point["timezone"],
+        "timezone_alias_normalized": False, "hour_count": len(rows),
+        "coverage_status": "complete" if len(rows) >= 100 else "partial", "hourly": rows,
+    }
+
 def collect(points: list[dict], provider: str, api_key: str, fetcher, max_workers: int = 3, retry_rounds: int = 1) -> dict:
     results, errors = {}, {}
 
