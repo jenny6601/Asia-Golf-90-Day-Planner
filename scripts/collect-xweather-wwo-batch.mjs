@@ -79,6 +79,14 @@ async function fetchWwo(region) {
   const data = await requestJson(url, "World Weather Online " + region.id);
   if (data.data?.error?.length) throw new Error("WWO API: " + data.data.error.map(x => x.msg).join("; "));
   const weather = data.data?.weather || [];
+  const dailySummary = weather.map(day => ({
+    date: day.date || null,
+    totalSnowCm: day.totalSnow_cm !== undefined && day.totalSnow_cm !== null
+      ? Number(day.totalSnow_cm)
+      : null,
+    maxTemperatureC: day.maxtempC !== undefined && day.maxtempC !== null ? Number(day.maxtempC) : null,
+    minTemperatureC: day.mintempC !== undefined && day.mintempC !== null ? Number(day.mintempC) : null
+  }));
   const hourly = weather.flatMap(day => (day.hourly || []).map(row => ({
     time: day.date && row.time !== undefined
       ? day.date + "T" + String(row.time).padStart(4, "0").slice(0, 2) + ":00"
@@ -98,6 +106,7 @@ async function fetchWwo(region) {
     requestedDays: 14,
     returnedDays: weather.length,
     returnedPeriods: hourly.length,
+    dailySummary,
     hourly
   };
 }
