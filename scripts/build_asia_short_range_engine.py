@@ -110,6 +110,11 @@ def build(root):
                 available=[(source,sources[source][metric]) for source in COMPLEMENT_PRIORITY
                            if source in sources and finite(sources[source].get(metric))]
                 values=[value for _,value in available]
+                if metric=="precipitation_mm":
+                    metric_spread[metric]={"source_count":len(values),"available_sources":[source for source,_ in available],
+                        "min":None,"max":None,"spread":None,
+                        "comparison_status":"excluded_pending_accumulation_window_semantics"}
+                    continue
                 metric_spread[metric]={"source_count":len(values),"available_sources":[source for source,_ in available],
                     "min":min(values) if values else None,"max":max(values) if values else None,
                     "spread":round(max(values)-min(values),3) if len(values)>=2 else None}
