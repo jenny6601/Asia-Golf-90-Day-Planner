@@ -90,12 +90,12 @@ def compare_pair(left, right, docs):
     source_index = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
 
     for region_id in sorted(set(docs[left]["regions"]) | set(docs[right]["regions"])):
-        left_region = docs[left]["regions"][region_id]
+        left_region = docs[left]["regions"].get(region_id)
         right_region = docs[right]["regions"].get(region_id)
-        if right_region is None:
+        if left_region is None or right_region is None:
             region_details.append({
                 "subregion_id": region_id, "matched_hours": 0,
-                "status": "missing_region",
+                "status": "missing_left_region" if left_region is None else "missing_right_region",
             })
             continue
 
