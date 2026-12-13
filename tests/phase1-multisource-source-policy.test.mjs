@@ -68,7 +68,7 @@ test("partial provider records are complementary and never zero-filled", () => {
   assert.match(rule.missingValues, /never zero-fill/);
   assert.match(rule.safety, /hard safety exclusions/);
   for (const sourceId of ["WEATHERAPI", "OPENWEATHER", "XWEATHER", "WORLD_WEATHER_ONLINE"]) {
-    assert.equal(policy.providers.find(x => x.sourceId === sourceId).status, "next-adapter-planned");
+    assert.equal(policy.providers.find(x => x.sourceId === sourceId).status, "private-collector-implemented-live-run-pending");
   }
 });
 
