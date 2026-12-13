@@ -23,7 +23,7 @@ class EngineTests(unittest.TestCase):
     def test_build_preserves_sources_and_reports_spread_without_fusion(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
-            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json"}
+            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json","WEATHERAPI":"weatherapi-80-regions-private.json","OPENWEATHER":"openweather-80-regions-private.json","XWEATHER":"xweather-80-regions-private.json","WORLD_WEATHER_ONLINE":"world-weather-online-80-regions-private.json"}
             for s,n in names.items():
                 (p/n).write_text(json.dumps(doc(s,"",{"VISUAL_CROSSING":0,"FORECA":1,"OPEN_METEO":2}[s])))
             result=M.build(p)
@@ -41,7 +41,7 @@ class EngineTests(unittest.TestCase):
     def test_timezone_mismatch_is_not_merged(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
-            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json"}
+            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json","WEATHERAPI":"weatherapi-80-regions-private.json","OPENWEATHER":"openweather-80-regions-private.json","XWEATHER":"xweather-80-regions-private.json","WORLD_WEATHER_ONLINE":"world-weather-online-80-regions-private.json"}
             for s,n in names.items():
                 (p/n).write_text(json.dumps(doc(s,"",tz="Asia/Seoul" if s=="FORECA" else "Asia/Tokyo")))
             result=M.build(p)
@@ -49,7 +49,7 @@ class EngineTests(unittest.TestCase):
     def test_engine_uses_complementary_partial_provider_coverage(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
-            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json"}
+            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json","WEATHERAPI":"weatherapi-80-regions-private.json","OPENWEATHER":"openweather-80-regions-private.json","XWEATHER":"xweather-80-regions-private.json","WORLD_WEATHER_ONLINE":"world-weather-online-80-regions-private.json"}
             for s,n in names.items():
                 data=doc(s,"",{"VISUAL_CROSSING":0,"FORECA":1,"OPEN_METEO":2}[s])
                 data["expected_region_ids"]=[f"R{i:02}" for i in range(80)]
@@ -77,7 +77,7 @@ class EngineTests(unittest.TestCase):
     def test_all_provider_gaps_preserve_region_as_no_source_data(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
-            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json"}
+            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json","WEATHERAPI":"weatherapi-80-regions-private.json","OPENWEATHER":"openweather-80-regions-private.json","XWEATHER":"xweather-80-regions-private.json","WORLD_WEATHER_ONLINE":"world-weather-online-80-regions-private.json"}
             for s,n in names.items():
                 data=doc(s,"")
                 data["expected_region_ids"]=[f"R{i:02}" for i in range(80)]
