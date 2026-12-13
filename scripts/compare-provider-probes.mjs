@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { buildProviderProbeComparison } from "../assets/js/provider-probe-comparison.js";
 
-const root = new URL("../", import.meta.url);
+// Six-source diagnostic path: joins the four-source probe with the isolated Xweather/WWO snapshot.\nconst root = new URL("../", import.meta.url);
 const probePath = new URL("data/multi-source-course-forecasts/provider-probes/latest.json", root);
 const probe = JSON.parse(await fs.readFile(probePath, "utf8"));
 const xweatherWwoPath = new URL("data/multi-source-course-forecasts/provider-probes/xweather-wwo/latest.json", root);
