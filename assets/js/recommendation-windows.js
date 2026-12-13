@@ -19,12 +19,32 @@ export function buildFiveDayWindows(assessment, dates) {
 export function pickRecommendedFiveDayWindows(windows, limit = 3) {
   const compare = (a, b) => b.coreEligible - a.coreEligible || a.coreGrade - b.coreGrade || b.eligibleDays - a.eligibleDays || a.grade - b.grade || a.chance - b.chance || a.amount - b.amount || a.start.localeCompare(b.start);
   const qualified = windows.filter(x => x.qualifies).sort(compare);
+  const fallback = windows.filter(x => !x.qualifies &&
+    // Snowfall and freezing are hard exclusions, even for user-review alternatives.
+    !x.coreDays.some(day => day.snowRisk === true || day.freezingRisk === true)
+  ).sort(compare);
   const picked = [];
-  for (const item of qualified) {
-    if (picked.length >= limit) break;
-    if (!picked.some(x => dateGap(item.start, x.start) < 5)) picked.push(item);
+  const addSeparated = list => {
+    for (const item of list) {
+      if (picked.length >= limit) break;
+      if (!picked.some(x => dateGap(item.start, x.start) < 5)) picked.push(item);
+    }
+  };
+  addSeparated(qualified);
+  // Fill remaining slots with transparent near-match candidates, but never
+  // include core days flagged for snowfall or <=0 C environmental risk.
+  addSeparated(fallback);
+  if (picked.length < limit) {
+    for (const item of fallback) {
+      if (picked.length >= limit) break;
+      if (!picked.includes(item)) picked.push(item);
+    }
   }
-  // Safety policy: never fill Top 3 with a window whose three core golf dates
-  // are not all eligible. Return fewer than the requested limit when necessary.
-  return picked.map(item => ({ ...item, recommendationType: "符合核心條件", explanation: "中間連續3天均達到適打或可打，符合主要打球日條件。" }));
+  return picked.map(item => ({
+    ...item,
+    recommendationType: item.qualifies ? "符合核心條件" : "接近條件（替代推薦）",
+    explanation: item.qualifies
+      ? "中間連續3天均達到適打或可打，符合主要打球日條件。"
+      : "中間連續3天有" + item.coreEligible + "天達到適打或可打；其餘日期可能有降雨或其他一般天氣限制，請查看每日原因後自行判斷。降雪及≤0°C日期不列入替代推薦。"
+  }));
 }
