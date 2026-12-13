@@ -1,4 +1,5 @@
 import importlib.util
+from datetime import datetime, timezone
 import json
 import tempfile
 import unittest
@@ -203,6 +204,57 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         self.assertEqual(result["hour_count"], 2)
         self.assertEqual(result["coverage_status"], "partial")
         self.assertIsNone(result["hourly"][0]["precipitation_mm"])
+
+
+    def test_weatherapi_normalizes_hourly_forecast(self):
+        point = fixture_points()[0]
+        payload = {"location": {"tz_id": point["timezone"]}, "forecast": {"forecastday": [
+            {"hour": [{"time": "2026-12-14 08:00", "temp_c": 21, "feelslike_c": 20,
+                       "precip_mm": 0.4, "chance_of_rain": 35, "humidity": 70,
+                       "cloud": 50, "snow_cm": 0, "condition": {"code": 1003, "text": "Cloudy"}}]}
+        ]}}
+        result = MODULE.fetch_weatherapi(point, "secret", request=lambda url: payload)
+        self.assertEqual(result["hour_count"], 1)
+        self.assertEqual(result["hourly"][0]["precipitation_probability_pct"], 35)
+        self.assertEqual(result["hourly"][0]["time_local"], "2026-12-14 08:00")
+
+    def test_openweather_normalizes_three_hour_forecast_to_local_time(self):
+        point = fixture_points()[0]
+        epoch = datetime(2026, 12, 14, 0, 0, tzinfo=timezone.utc).timestamp()
+        payload = {"list": [{"dt": epoch, "main": {"temp": 18, "feels_like": 17, "humidity": 65},
+                             "pop": 0.4, "rain": {"3h": 0.8}, "clouds": {"all": 70},
+                             "weather": [{"id": 500, "description": "light rain"}]}]}
+        result = MODULE.fetch_openweather(point, "secret", request=lambda url: payload)
+        self.assertEqual(result["native_interval_hours"], 3)
+        self.assertEqual(result["hourly"][0]["precipitation_probability_pct"], 40)
+        self.assertEqual(result["hourly"][0]["precipitation_mm"], 0.8)
+        self.assertEqual(result["hourly"][0]["time_local"], "2026-12-14T09:00")
+
+    def test_xweather_normalizes_iso_periods_and_snowfall(self):
+        point = fixture_points()[0]
+        payload = {"response": [{"profile": {"tz": point["timezone"]}, "periods": [
+            {"dateTimeISO": "2026-12-14T08:00:00+09:00", "tempC": 10, "feelslikeC": 8,
+             "pop": 60, "precipMM": 1.2, "humidity": 80, "sky": 90,
+             "snowCM": 0.3, "weatherPrimary": "Snow"}
+        ]}]}
+        result = MODULE.fetch_xweather(point, {"client_id": "id", "client_secret": "secret"},
+                                       request=lambda url: payload)
+        self.assertEqual(result["hour_count"], 1)
+        self.assertEqual(result["hourly"][0]["cloud_cover_pct"], 90)
+        self.assertEqual(result["hourly"][0]["snowfall_cm"], 0.3)
+
+    def test_world_weather_online_normalizes_hour_and_numeric_strings(self):
+        point = fixture_points()[0]
+        payload = {"data": {"weather": [{"date": "2026-12-14", "hourly": [
+            {"time": "900", "tempC": "22", "FeelsLikeC": "21", "precipMM": "0.6",
+             "chanceofrain": "45", "humidity": "75", "cloudcover": "80",
+             "weatherCode": "116", "weatherDesc": [{"value": "Partly cloudy"}]}
+        ]}]}}
+        result = MODULE.fetch_world_weather_online(point, "secret", request=lambda url: payload)
+        row = result["hourly"][0]
+        self.assertEqual(row["time_local"], "2026-12-14T09:00")
+        self.assertEqual(row["temperature_c"], 22.0)
+        self.assertEqual(row["precipitation_probability_pct"], 45.0)
 
 
 if __name__ == "__main__":
