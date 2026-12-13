@@ -130,6 +130,8 @@ test("long-range wet-day frequency is never exposed as daily rain probability", 
     weeklySignals: weekly, climateNormals: [climate("2026-12-17")]
   }).records[0];
   assert.equal(row.weather.wetDayFrequencyEstimatePct, 52);
+  assert.equal(row.weather.precipitationAmountEstimateMm, null);
+  assert.equal(row.weather.precipitationRangeMm, null);
   assert.equal(row.policy.dailyRainProbabilityPct, null);
   assert.equal(row.policy.wetDayFrequencyIsNotDailyRainProbability, true);
 });
