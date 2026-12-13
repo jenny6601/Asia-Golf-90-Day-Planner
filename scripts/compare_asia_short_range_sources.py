@@ -43,11 +43,20 @@ def numeric(value):
 
 def load_source(path: Path):
     doc = json.loads(path.read_text(encoding="utf-8"))
-    if (doc.get("expected_regions") != 80
-            or doc.get("successful_regions") != 80
-            or doc.get("failed_regions") != 0
-            or len(doc.get("regions", {})) != 80):
-        raise ValueError(f"{path}: expected complete 80-region source artifact")
+    expected_ids = doc.get("expected_region_ids") or []
+    regions = doc.get("regions") or {}
+    if doc.get("expected_regions") != 80:
+        raise ValueError(f"{path}: expected 80-region registry")
+    if expected_ids and (len(expected_ids) != 80 or len(set(expected_ids)) != 80):
+        raise ValueError(f"{path}: invalid expected_region_ids registry")
+    if doc.get("successful_regions") != len(regions):
+        raise ValueError(f"{path}: successful_regions does not match returned region records")
+    if doc.get("failed_regions") != 80 - len(regions):
+        raise ValueError(f"{path}: failed_regions does not match missing region records")
+    if expected_ids and not set(regions).issubset(set(expected_ids)):
+        raise ValueError(f"{path}: unexpected region IDs in partial source artifact")
+    # Partial provider coverage is valid. The report retains missing regions;
+    # comparisons use only exact matching region/hour/field values.
     return doc
 
 
@@ -80,7 +89,7 @@ def compare_pair(left, right, docs):
     timezone_mismatches = []
     source_index = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
 
-    for region_id in sorted(docs[left]["regions"]):
+    for region_id in sorted(set(docs[left]["regions"]) | set(docs[right]["regions"])):
         left_region = docs[left]["regions"][region_id]
         right_region = docs[right]["regions"].get(region_id)
         if right_region is None:
@@ -166,7 +175,9 @@ def build_report(root: str | Path):
             source: {
                 "generated_at": doc.get("generated_at"),
                 "successful_regions": doc.get("successful_regions"),
+                "failed_regions": doc.get("failed_regions"),
                 "expected_regions": doc.get("expected_regions"),
+                "coverage_pct": round(100 * doc.get("successful_regions", 0) / 80, 1),
             }
             for source, doc in docs.items()
         },
