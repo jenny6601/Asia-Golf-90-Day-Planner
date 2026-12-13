@@ -172,6 +172,7 @@ async function loadStaticEra5Region(course,fetchImpl){
      if(candidate?.id===regionId&&candidate.status==="complete"&&candidate.daily?.length===365&&candidate.daily.every((row,i)=>row.dayOfYear===i+1))snowRegion=candidate;
     }
    }
+   if(/^(JP|KR)-/.test(regionId)&&!snowRegion)throw new Error("日本／韓國分區缺少完整 ERA5 降雪日常態資料："+regionId);
    return {dataset,region,snowRegion};
   })();
   cache.set(regionId,request);
@@ -216,9 +217,14 @@ async function staticEra5Monthly(course,fetchImpl){
  }))};
 }
 async function staticEra5WeekNormals(course,dates,fetchImpl){
- const {dataset,region}=await loadStaticEra5Region(course,fetchImpl);
+ const {dataset,region,snowRegion}=await loadStaticEra5Region(course,fetchImpl);
  return {course,startYear:1991,endYear:2020,referencePeriod:"1991-2020",windowDays:31,source:"stored-80-region-era5-normals",provider:dataset.provider,model:dataset.model,days:dates.map(date=>{
   const rows=staticEra5DaysForDate(region,date);
+  const target=historicalDayNumber(date);
+  const lowerSnow=snowRegion?.daily?.[Math.floor(target)-1]||null;
+  const upperSnow=target%1?snowRegion?.daily?.[Math.ceil(target)-1]||null:null;
+  const exactSnowMean=Number.isFinite(lowerSnow?.snowfallMeanCm)&&Number.isFinite(upperSnow?.snowfallMeanCm)?(lowerSnow.snowfallMeanCm+upperSnow.snowfallMeanCm)/2:Number.isFinite(lowerSnow?.snowfallMeanCm)?lowerSnow.snowfallMeanCm:null;
+  const exactSnowFrequency=Number.isFinite(lowerSnow?.snowfallDayFrequency)&&Number.isFinite(upperSnow?.snowfallDayFrequency)?(lowerSnow.snowfallDayFrequency+upperSnow.snowfallDayFrequency)/2:Number.isFinite(lowerSnow?.snowfallDayFrequency)?lowerSnow.snowfallDayFrequency:null;
   const rain=staticMean(rows,"rainMean","sampleDays.rain"),high=staticMean(rows,"highMean","sampleDays.high"),low=staticMean(rows,"lowMean","sampleDays.low");
   const rainFrequency=staticMean(rows,"rainFrequency","sampleDays.rain");
   const p10=staticMean(rows,"rainP10","sampleDays.rain"),p50=staticMean(rows,"rainP50","sampleDays.rain"),p90=staticMean(rows,"rainP90","sampleDays.rain");
@@ -232,8 +238,9 @@ async function staticEra5WeekNormals(course,dates,fetchImpl){
    highMean:high,lowMean:low,highStd:null,lowStd:null,highMax:staticMean(rows,"highP90","sampleDays.high"),lowMin:staticMean(rows,"lowP10","sampleDays.low"),
    humidityMean:null,windMean:null,windMax:null,feelsLikeMinMeanC:null,feelsLikeMaxMeanC:null,
    feelsLikeMinP10C:null,feelsLikeMinP90C:null,feelsLikeMaxP10C:null,feelsLikeMaxP90C:null,
+   snowfallMeanCm:exactSnowMean,snowfallDayFrequency:exactSnowFrequency,
    feelsLikeMethod:"未包含於已發布 80 區常態檔；不以缺值推算體感溫度",
-   qualityFlags:["stored 80-region ERA5 1991-2020 daily normals","31-day window aggregates daily climatological quantiles; not pooled raw daily samples","dewpoint and wind fields unavailable in published normals"]
+   qualityFlags:["stored 80-region ERA5 1991-2020 daily normals","snowfall frequency uses exact calendar-day ERA5 1991-2020 climatology, not a deterministic forecast","31-day window aggregates temperature/rainfall climatological quantiles","dewpoint and wind fields unavailable in published normals"]
   };
  })};
 }
