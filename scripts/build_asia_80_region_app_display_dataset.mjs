@@ -7,6 +7,7 @@ const add=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n
 function labels(status){
  if(status==="ranked")return ["compare_options","可比較候選時段","僅代表同一分區、同一月份內的相對排序；出發前仍須確認短期預報。"];
  if(status==="limited_evidence")return ["caution","資料有限，請審慎比較","保留實際符合安全條件的候選日期；中長期訊號不是逐日天氣預報。"];
+ if(status==="no_safe_window")return ["safety_veto","沒有符合安全條件的時段","可評估的五天行程均觸發降雪或最低溫≤0°C排除；不以替代推薦補位。"];
  if(status==="insufficient_evidence")return ["insufficient_evidence","資料不足，暫無推薦","目前沒有足夠安全資料支持推薦，不補造日期。"];
  return ["no_clear_window","本月份沒有符合條件的推薦","本月份沒有合格時段，不以其他月份或其他分區資料補位。"];
 }
@@ -23,7 +24,7 @@ export function buildAppDisplayDataset(raw,registry){
   assert(s&&!seen.has(key),"分區不存在或重複："+key);seen.add(key);
   const source=new Map((r.monthlyRecommendations||[]).map(m=>[m.month,m]));
   const monthlyRecommendations=months.map(month=>{
-   const m=source.get(month),status=m?.status||(r.status==="insufficient_evidence"?"insufficient_evidence":"no_clear_window");
+   const m=source.get(month),status=m?.status||(r.status==="insufficient_evidence"?(r.excludedForSafetyVeto>0?"no_safe_window":"insufficient_evidence"):"no_clear_window");
    const [qualityStatus,qualityLabelZh,guidanceZh]=labels(status);
    const recommendations=(m?.recommendations||[]).map(item=>{
     assert(item.travelDays===5&&item.nights===4&&item.golfDays===3,"行程天數錯誤："+key+" "+month);
@@ -41,7 +42,8 @@ export function buildAppDisplayDataset(raw,registry){
     displayPolicy:{status:status==="ranked"?"comparison_only":status==="limited_evidence"?"show_with_caution":"do_not_promote_month",labelZh:qualityLabelZh,guidanceZh,retainAllTop3:true,rankingMeaning:"僅代表同一分區、同一月份內的相對排序，不代表適打機率或保證"},
     candidatesEvaluated:m?.candidatesEvaluated||0,eligibleWindows:m?.eligibleWindows||0,recommendations};
   });
-  return {countryCode:r.countryCode,countryNameZh:NAMES[r.countryCode],subregionId:r.subregionId,subregionLabel:s.label||s.subregion||s.id,regionStatus:r.status,excludedForSafetyVeto:r.excludedForSafetyVeto,skippedForMissingSafetyEvidence:r.skippedForMissingSafetyEvidence,monthlyRecommendations};
+  const regionStatus=r.status==="insufficient_evidence"&&r.excludedForSafetyVeto>0?"no_safe_window":r.status;
+  return {countryCode:r.countryCode,countryNameZh:NAMES[r.countryCode],subregionId:r.subregionId,subregionLabel:s.label||s.subregion||s.id,regionStatus,excludedForSafetyVeto:r.excludedForSafetyVeto,skippedForMissingSafetyEvidence:r.skippedForMissingSafetyEvidence,monthlyRecommendations};
  });
  for(const [code,count] of Object.entries(COUNTS))assert(regions.filter(r=>r.countryCode===code).length===count,"國家分區數錯誤："+code);
  assert(seen.size===80&&[...dir.keys()].every(k=>seen.has(k)),"來源與App分區不完全相符");
