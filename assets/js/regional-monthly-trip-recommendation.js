@@ -51,9 +51,13 @@ function assessRecord(record, countryCode) {
     if (weather.precipitationTendency === "偏乾") risk = clamp(risk - 5);
   }
   const minTemp = weather.temperatureMinEstimateC;
-  const coldRestricted = ["JP", "KR"].includes(countryCode) && isFiniteNumber(minTemp) && minTemp < 0;
+  // All eight countries: a minimum temperature at or below 0°C is not playable.
+  // Missing temperature evidence is not treated as proof of safe conditions.
+  const coldRestricted = isFiniteNumber(minTemp) && minTemp <= 0;
+  const coldEvidenceMissing = !isFiniteNumber(minTemp);
+  // Snowfall is a separate exclusion rule for Japan and Korea only.
   const snowRestricted = ["JP", "KR"].includes(countryCode) && isSnow(weather);
-  const eligible = risk !== null && !coldRestricted && !snowRestricted;
+  const eligible = risk !== null && !coldRestricted && !coldEvidenceMissing && !snowRestricted;
   const variableConfidence = record?.confidenceByVariable ?? {};
   const confidence = variableConfidence.wetDayFrequency ?? variableConfidence.precipitationTendency
     ?? variableConfidence.temperature ?? (short ? "medium" : "very-low");
@@ -78,7 +82,8 @@ function assessRecord(record, countryCode) {
     } : null,
     patternAdjustment,
     eligible, reason: snowRestricted ? "日本／韓國預報有降雪，列為不適打"
-      : coldRestricted ? "日本／韓國最低溫低於 0°C，列為不適打"
+      : coldRestricted ? "最低溫 ≤0°C，列為不適打（八國共同規則）"
+      : coldEvidenceMissing ? "缺少最低氣溫資料，無法確認是否 ≤0°C"
       : risk === null ? "缺少可用降雨風險資料" : "有可用降雨風險資料"
   };
 }
