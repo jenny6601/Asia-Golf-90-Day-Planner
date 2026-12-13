@@ -59,7 +59,10 @@ async function fetchXweather(course) {
     condition: p.weather || null
   }));
   return { provider: "Xweather Forecasts API", retrievedAt: new Date().toISOString(),
-    timezone: record.profile?.tz || course.timezone || null, requestedResolution: "hourly",
+    timezone: course.timezone || record.profile?.tz || null,
+    providerTimezone: record.profile?.tz || null,
+    timezoneMismatch: Boolean(course.timezone && record.profile?.tz && course.timezone !== record.profile.tz),
+    requestedResolution: "hourly",
     requestedPeriods: 168, returnedPeriods: hourly.length, hourly };
 }
 async function fetchWwo(course) {
@@ -94,7 +97,7 @@ async function fetchWwo(course) {
   if (!days.length || !hourly.length) throw new Error("WWO " + course.countryCode + " returned no forecast rows");
   return { provider: "World Weather Online Local Weather API", retrievedAt: new Date().toISOString(),
     requestedDays: 5, returnedDays: days.length, requestedResolution: "hourly",
-    returnedPeriods: hourly.length, timezone: null, daily, hourly };
+    returnedPeriods: hourly.length, timezone: course.timezone || null, daily, hourly };
 }
 
 const results = [];
@@ -106,8 +109,9 @@ for (const course of selected) {
   await pause(900);
   try {
     const wwo = await fetchWwo(course);
-    const verifiedZone = item.providers.xweather.status === "success" ? item.providers.xweather.data.timezone : null;
+    const verifiedZone = course.timezone || null;
     wwo.timezone = verifiedZone;
+    wwo.timezoneSource = "global-course-registry";
     if (verifiedZone) {
       wwo.hourly = wwo.hourly.map(row => ({ ...row, time: row.localTime + " [" + verifiedZone + "]" }));
     }
