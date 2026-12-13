@@ -183,6 +183,18 @@
       "provenance": "Retain provider ID, provider issue time, valid time, native horizon, field-level availability, and quality flags for every adopted value.",
       "sourceFailure": "A provider failure reduces evidence coverage but does not discard valid records from other providers or fail the complete regional build.",
       "safety": "Snowfall for Japan/Korea and minimum temperature <=0C for all eight countries remain hard safety exclusions. If all eligible sources lack required safety evidence for a candidate date, mark safety unknown and do not recommend it."
+    },
+    "gapFillPolicy": {
+      "mode": "fallback-only-not-weighted-average",
+      "primary": "OPEN_METEO",
+      "fallbackOrder": [
+        "VISUAL_CROSSING",
+        "FORECA"
+      ],
+      "trigger": "Use the next source only when the primary source has no valid value for the same region, local valid time, and field.",
+      "provenance": "Store chosen source ID, fallback flag, all available source IDs, and unmodified provider values.",
+      "rainfallAmount": "Keep provider rainfall amount candidates separate until accumulation periods and units are verified equivalent.",
+      "noSkillClaim": "Fallback completion improves data availability only; it does not prove that the selected source is more accurate."
     }
   },
   "activationGates": [
