@@ -47,7 +47,7 @@ export function buildAppDisplayDataset(raw,registry){
  assert(seen.size===80&&[...dir.keys()].every(k=>seen.has(k)),"來源與App分區不完全相符");
  const buckets=regions.reduce((n,r)=>n+r.monthlyRecommendations.length,0);
  const total=regions.reduce((n,r)=>n+r.monthlyRecommendations.reduce((x,m)=>x+m.recommendations.length,0),0);
- assert(buckets===240,"應有240個分區月份欄位");
+ assert(buckets===80*months.length,"分區月份欄位數量錯誤");
  assert(total===raw.summary.totalMonthlyRecommendations,"轉換前後推薦筆數不同");
  return {schemaVersion:1,product:"ASIA_80_REGION_MONTHLY_TOP3_WITH_DISPLAY_POLICY",generatedAt:raw.generatedAt,
   source:{engine:raw.engine,sourceArtifact:raw.sourceArtifact,safetyPolicy:"Tmin <= 0°C veto；日本／韓國降雪 veto；缺少每日安全證據則略過該行程。"},
