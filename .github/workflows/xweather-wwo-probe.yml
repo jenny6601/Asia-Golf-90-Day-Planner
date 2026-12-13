@@ -2,6 +2,11 @@ name: Eight-country Xweather and WWO probe
 
 on:
   workflow_dispatch:
+  push:
+    branches: [asia-eight-country-shared-engine]
+    paths:
+      - "scripts/probe-xweather-wwo.mjs"
+      - ".github/workflows/xweather-wwo-probe.yml"
 
 permissions:
   contents: write
