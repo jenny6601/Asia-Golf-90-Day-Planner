@@ -1,6 +1,9 @@
 name: Six-source daylight coverage evaluation
 
 on:
+  push:
+    branches:
+      - feature/six-provider-daylight-evaluation
   workflow_dispatch:
     inputs:
       run_mode:
