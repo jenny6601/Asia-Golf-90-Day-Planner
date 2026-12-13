@@ -21,7 +21,7 @@ const snowCode = code => [71, 73, 75, 77, 85, 86].includes(code);
 const isSnow = weather => {
   const hourly = Array.isArray(weather?.playWindow?.hourly) ? weather.playWindow.hourly : [];
   const hourlySnow = hourly.some(item =>
-    /\\b(?:snow|flurries)\\b|降雪|下雪|飄雪/i.test(
+    /\b(?:snow|flurries)\b|降雪|下雪|飄雪/i.test(
       String(item?.conditions ?? "") + " " + String(item?.icon ?? "")
     )
   );
