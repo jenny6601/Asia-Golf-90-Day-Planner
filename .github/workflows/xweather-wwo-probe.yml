@@ -1,4 +1,5 @@
 name: Eight-country Xweather and WWO probe
+# Re-runs the isolated schema probe when its collector or workflow changes.
 
 on:
   workflow_dispatch:
