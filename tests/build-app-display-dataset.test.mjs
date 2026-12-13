@@ -29,3 +29,19 @@ test("supports a rolling 90-day horizon that crosses four calendar months",()=>{
  assert.equal(out.monthlyRegionBuckets,320);
  assert.equal(out.totalRecommendations,1);
 });
+
+
+test("distinguishes regions with no safe windows from regions with insufficient safety evidence",()=>{
+ const {raw,registry}=fixture();
+ const first=raw.regions[0];
+ first.status="insufficient_evidence";
+ first.excludedForSafetyVeto=70;
+ first.skippedForMissingSafetyEvidence=3;
+ first.monthlyRecommendations=[];
+ raw.summary.totalMonthlyRecommendations=0;
+ const out=buildAppDisplayDataset(raw,registry);
+ const region=out.regions.find(x=>x.subregionId===first.subregionId);
+ assert.equal(region.regionStatus,"no_safe_window");
+ assert.ok(region.monthlyRecommendations.every(x=>x.status==="no_safe_window"));
+ assert.ok(region.monthlyRecommendations.every(x=>x.qualityLabelZh==="沒有符合安全條件的時段"));
+});
