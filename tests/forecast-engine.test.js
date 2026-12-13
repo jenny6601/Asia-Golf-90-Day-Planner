@@ -59,7 +59,7 @@ test("D17 and D18 are included in the weekly extended-range band", () => {
   assert.deepEqual(result.records.map(x => x.leadDay), [17, 18]);
   assert.ok(result.records.every(x => x.horizonBand === "D17-D41"));
   assert.ok(result.records.every(x => x.status === "available"));
-  assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === 2.4));
+  assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === null));
 });
 
 test("D41 to D46 uses a weighted EC46-to-SEAS5 transition without a four-day gap", () => {
