@@ -50,7 +50,10 @@ jobs:
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
           XWEATHER_CLIENT_ID: ${{ secrets.XWEATHER_CLIENT_ID }}
           XWEATHER_CLIENT_SECRET: ${{ secrets.XWEATHER_CLIENT_SECRET }}
+          XWEATHER_ID: ${{ secrets.XWEATHER_ID }}
+          XWEATHER_SECRET: ${{ secrets.XWEATHER_SECRET }}
           WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
+          WORLD_WEATHER_ONLINE_SECRET_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_SECRET_KEY }}
           ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca,open_meteo,weatherapi,openweather,xweather,world_weather_online
         run: python scripts/collect_asia_short_range_sources.py config/global/courses.json /tmp/asia-short-range-sources
       - name: Compare every provider pair on matched local hours
