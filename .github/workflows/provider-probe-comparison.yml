@@ -10,6 +10,7 @@ on:
       - "tests/provider-probe-comparison.test.js"
       - ".github/workflows/provider-probe-comparison.yml"
       - "data/multi-source-course-forecasts/provider-probes/latest.json"
+      - "data/multi-source-course-forecasts/provider-probes/xweather-wwo/latest.json"
       - "data/multi-source-course-forecasts/provider-probes/batches/**/latest.json"
       - "data/multi-source-course-forecasts/*.json"
 permissions:
@@ -27,8 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build 80-region diagnostic comparison report
-        run: node scripts/compare-provider-batches.mjs
+      - name: Build six-source eight-country representative-region comparison report
+        run: node scripts/compare-provider-probes.mjs
       - name: Commit comparison report
         run: |
           git config user.name "github-actions[bot]"
