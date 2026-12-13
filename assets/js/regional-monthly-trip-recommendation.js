@@ -18,10 +18,19 @@ const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * DAY_
 const dayDiff = (a, b) => Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / DAY_MS);
 const confidenceRank = value => value === "high" ? 3 : value === "medium" ? 2 : value === "low" ? 1 : 0;
 const snowCode = code => [71, 73, 75, 77, 85, 86].includes(code);
-const isSnow = weather => snowCode(weather?.weatherCode)
-  || [weather?.snowfallEstimateMm, weather?.snowfallMm, weather?.snowAmountMm, weather?.snowCm]
-    .some(value => isFiniteNumber(value) && value > 0)
-  || /snow|降雪|下雪|雪/i.test(String(weather?.weatherTendency ?? ""));
+const isSnow = weather => {
+  const hourly = Array.isArray(weather?.playWindow?.hourly) ? weather.playWindow.hourly : [];
+  const hourlySnow = hourly.some(item =>
+    /\\b(?:snow|flurries)\\b|降雪|下雪|飄雪/i.test(
+      String(item?.conditions ?? "") + " " + String(item?.icon ?? "")
+    )
+  );
+  return snowCode(weather?.weatherCode)
+    || [weather?.snowfallEstimateMm, weather?.snowfallMm, weather?.snowAmountMm, weather?.snowCm]
+      .some(value => isFiniteNumber(value) && value > 0)
+    || /snow|降雪|下雪|雪/i.test(String(weather?.weatherTendency ?? ""))
+    || hourlySnow;
+};
 
 function assessRecord(record, countryCode) {
   const weather = record?.weather ?? {};
