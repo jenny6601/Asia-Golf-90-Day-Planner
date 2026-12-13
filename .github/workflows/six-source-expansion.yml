@@ -1,0 +1,49 @@
+name: Six-source expansion - Xweather and WWO hourly probes
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Regional batch (10 of 80 regions)"
+        required: true
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6", "7", "8"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: six-source-expansion-${{ inputs.batch }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout development feature branch only
+        uses: actions/checkout@v4
+        with:
+          ref: feature/six-provider-daylight-evaluation
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect Xweather and WWO hourly forecasts
+        env:
+          PROVIDER_BATCH: ${{ inputs.batch }}
+          XWEATHER_ID: ${{ secrets.XWEATHER_ID }}
+          XWEATHER_SECRET: ${{ secrets.XWEATHER_SECRET }}
+          WORLD_WEATHER_ONLINE_SECRET_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_SECRET_KEY }}
+        run: node scripts/collect-xweather-wwo-batch.mjs
+      - name: Commit timestamped raw snapshots to feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/provider-probes/six-source-expansion/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Xweather and WWO hourly forecasts for batch ${{ inputs.batch }}"
+            git push origin HEAD:feature/six-provider-daylight-evaluation
+          else
+            echo "No snapshot changes to commit."
+          fi
