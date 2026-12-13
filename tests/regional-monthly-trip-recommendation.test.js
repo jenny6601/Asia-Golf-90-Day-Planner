@@ -105,6 +105,17 @@ test("snow forecasts disqualify Japan and Korea only", () => {
   }
 });
 
+test("case-insensitive English snowfall tendency disqualifies Japan and Korea for the whole trip", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const regionId = countryCode + "-ENGLISH-SNOW";
+    const records = makeRecords({ countryCode, regionId });
+    records.find(x => x.leadDay === 1).weather.weatherTendency = "Snow, Partially cloudy";
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 1).snowRestricted, true, countryCode);
+    assert.equal(Object.values(result.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false, countryCode);
+  }
+});
+
 test("positive snowfall amount disqualifies Japan and Korea even without a snow weather code", () => {
   for (const countryCode of ["JP", "KR"]) {
     const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-AMOUNT" });
