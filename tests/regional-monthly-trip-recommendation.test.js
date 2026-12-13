@@ -87,6 +87,17 @@ test("snow forecasts disqualify Japan and Korea only", () => {
   }
 });
 
+test("positive snowfall amount disqualifies Japan and Korea even without a snow weather code", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-AMOUNT" });
+    const snowDay = records.find(x => x.leadDay === 5);
+    snowDay.weather.snowfallEstimateMm = 0.1;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-SNOW-AMOUNT", records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false, countryCode);
+    assert.match(result.dailyAssessment.find(x => x.leadDay === 5).reason, /降雪/);
+  }
+});
+
 test("missing core-day evidence is not imputed or recommended", () => {
   const records = makeRecords();
   records.splice(records.findIndex(x => x.leadDay === 3), 1);
