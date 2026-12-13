@@ -10,9 +10,9 @@ def doc(source, key, offset=0, tz="Asia/Tokyo"):
     regions={}
     valid_date=(datetime.now(ZoneInfo(tz)).date()+timedelta(days=1)).isoformat()
     for i in range(80):
-        row={"time_local":valid_date+"T10:00","temperature_c":20+offset,"feels_like_c":21+offset,"precipitation_probability_pct":30,"humidity_pct":60,"wind_speed_kmh":8,"wind_gust_kmh":12,"cloud_cover_pct":40}
+        row={"time_local":valid_date+"T10:00","temperature_c":20+offset,"feels_like_c":21+offset,"precipitation_probability_pct":30,"precipitation_mm":0.4,"humidity_pct":60,"wind_speed_kmh":8,"wind_gust_kmh":12,"cloud_cover_pct":40}
         if source=="FORECA":
-            row={"time":valid_date+" 10:00","temperature":20+offset,"feelsLikeTemp":21+offset,"precipProb":30,"relHumidity":60,"windSpeed":8,"windGust":12,"cloudCover":40}
+            row={"time":valid_date+" 10:00","temperature":20+offset,"feelsLikeTemp":21+offset,"precipProb":30,"precipAccum":0.5,"relHumidity":60,"windSpeed":8,"windGust":12,"cloudCover":40}
         if source=="VISUAL_CROSSING":
             regions[f"R{i:02}"]={"timezone":tz,"days":[{"date_local":valid_date,"hours":[row]}]}
         else:
@@ -33,6 +33,9 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(set(hour["sources"]),set(names))
             self.assertEqual(hour["agreement_diagnostics"]["temperature_c"]["spread"],2)
             self.assertEqual(hour["sources"]["FORECA"]["temperature_c"],21)
+            self.assertEqual(hour["complemented"]["temperature_c"]["source_id"],"OPEN_METEO")
+            self.assertFalse(hour["complemented"]["temperature_c"]["fallback_used"])
+            self.assertIn("OPEN_METEO",hour["precipitation_amount_candidates_mm"])
     def test_timezone_mismatch_is_not_merged(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
@@ -53,6 +56,8 @@ class EngineTests(unittest.TestCase):
                     data["successful_regions"]=79; data["failed_regions"]=1
                 if s=="FORECA":
                     data["regions"].pop("R01")
+                if s=="OPEN_METEO":
+                    data["regions"]["R00"]["hourly"][0]["temperature_c"]=None
                     data["successful_regions"]=79; data["failed_regions"]=1
                 (p/n).write_text(json.dumps(data))
             result=M.build(p)
@@ -64,6 +69,8 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(r1["status"],"partial")
             self.assertNotIn("VISUAL_CROSSING",r0["hours"][0]["sources"])
             self.assertNotIn("FORECA",r1["hours"][0]["sources"])
+            self.assertEqual(r0["hours"][0]["complemented"]["temperature_c"]["source_id"],"VISUAL_CROSSING")
+            self.assertTrue(r0["hours"][0]["complemented"]["temperature_c"]["fallback_used"])
 
     def test_all_provider_gaps_preserve_region_as_no_source_data(self):
         with tempfile.TemporaryDirectory() as d:
