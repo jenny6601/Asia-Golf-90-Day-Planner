@@ -1,6 +1,6 @@
 {
   "batch": 2,
-  "requestedAt": "2026-12-12T22:29:00Z",
-  "purpose": "continue synchronized WeatherAPI and OpenWeather collection for remaining seven 10-region batches; VC and Foreca refresh already running once",
-  "refreshMultiSource": false
+  "requestedAt": "2026-12-13T13:06:03.339Z",
+  "purpose": "one-time all-region Visual Crossing and Foreca refresh on the development branch",
+  "refreshMultiSource": true
 }
