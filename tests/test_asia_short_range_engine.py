@@ -51,7 +51,7 @@ class EngineTests(unittest.TestCase):
             p=Path(d)
             names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json","WEATHERAPI":"weatherapi-80-regions-private.json","OPENWEATHER":"openweather-80-regions-private.json","XWEATHER":"xweather-80-regions-private.json","WORLD_WEATHER_ONLINE":"world-weather-online-80-regions-private.json"}
             for s,n in names.items():
-                data=doc(s,"",{"VISUAL_CROSSING":0,"FORECA":1,"OPEN_METEO":2}[s])
+                data=doc(s,"",{"VISUAL_CROSSING":0,"FORECA":1,"OPEN_METEO":2}.get(s,2))
                 data["expected_region_ids"]=[f"R{i:02}" for i in range(80)]
                 if s=="VISUAL_CROSSING":
                     data["regions"].pop("R00")
