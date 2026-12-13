@@ -101,5 +101,17 @@ class AsiaShortRangeComparisonTests(unittest.TestCase):
         self.assertEqual(missing["status"], "missing_left_region")
 
 
+    def test_comparison_supports_all_six_independent_providers(self):
+        self.assertEqual(len(MODULE.SOURCE_FILES), 7)
+        self.assertEqual(len(MODULE.PAIRS), 21)
+        docs = {
+            "VISUAL_CROSSING": source_doc("VISUAL_CROSSING", "temperature_c"),
+            "WEATHERAPI": source_doc("WEATHERAPI", "temperature_c", offset=3),
+        }
+        result = MODULE.compare_pair("VISUAL_CROSSING", "WEATHERAPI", docs)
+        self.assertEqual(result["regions_with_overlap"], 80)
+        self.assertEqual(result["metrics"]["temperature_c"]["mae"], 3.0)
+
+
 if __name__ == "__main__":
     unittest.main()
