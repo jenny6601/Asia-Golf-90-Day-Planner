@@ -43,12 +43,16 @@ jobs:
           FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
           COURSE_ID: ${{ inputs.course_id || 'all' }}
         run: node scripts/refresh-multisource-course-forecast.mjs
+      - name: Reset one-time coordinated refresh request
+        if: steps.request.outputs.refresh == 'true'
+        run: |
+          node -e "const fs=require('fs'); const p=require('./provider-batch-trigger.json'); p.refreshMultiSource=false; fs.writeFileSync('provider-batch-trigger.json', JSON.stringify(p, null, 2) + '\\n')"
       - name: Commit forecast snapshot
         if: steps.request.outputs.refresh == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/multi-source-course-forecasts/
+          git add data/multi-source-course-forecasts/ provider-batch-trigger.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh multi-source course weather forecast"
             git fetch origin asia-eight-country-shared-engine
