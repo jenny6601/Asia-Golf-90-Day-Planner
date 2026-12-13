@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: six-source-daylight-evaluation
+  group: asia-golf-development-branch-writes
   cancel-in-progress: false
 
 jobs:
