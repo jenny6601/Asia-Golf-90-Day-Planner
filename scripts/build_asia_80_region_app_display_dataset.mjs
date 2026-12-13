@@ -16,7 +16,7 @@ export function buildAppDisplayDataset(raw,registry){
  assert(subs.length===80,"App分區目錄必須有80區");
  const dir=new Map(subs.map(s=>[s.countryCode+"|"+s.id,s]));
  const months=[...new Set(raw.regions.flatMap(r=>(r.monthlyRecommendations||[]).map(m=>m.month)))].sort();
- assert(months.length===3,"90天資料應涵蓋三個月份");
+ assert(months.length>=3&&months.length<=4,"90天資料應涵蓋3至4個月份");
  const seen=new Set();
  const regions=raw.regions.map(r=>{
   const key=r.countryCode+"|"+r.subregionId,s=dir.get(key);
