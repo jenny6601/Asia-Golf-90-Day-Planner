@@ -8,7 +8,7 @@ test("compares six providers on overlapping dates without imputing missing data"
     providers: {
       weatherApi: { data: { retrievedAt: "2026-12-12T06:00:00Z", daily: [{ date: "2026-12-12", precipitationMm: 4, precipitationProbabilityPct: 70, temperatureMaxC: 20, temperatureMinC: 12 }] } },
       openWeather: { data: { retrievedAt: "2026-12-12T06:30:00Z", daily: [{ date: "2026-12-12", precipitationMm: 2, precipitationProbabilityPct: 60, temperatureMaxC: 21, temperatureMinC: 11 }] } },
-      xweather: { data: { retrievedAt: "2026-12-12T06:40:00Z", daily: [{ date: "2026-12-12", precipitationMm: 4, precipitationProbabilityPct: 75, temperatureMaxC: 20, temperatureMinC: 12 }] } },
+      xweather: { data: { retrievedAt: "2026-12-12T06:40:00Z", hourly: Array.from({ length: 24 }, (_, hour) => ({ time: `2026-12-12T${String(hour).padStart(2, "0")}:00:00`, precipitationMm: 4 / 24, temperatureC: hour < 6 ? 12 : hour > 18 ? 20 : 17 })) } },
       wwo: { data: { retrievedAt: "2026-12-12T06:50:00Z", daily: [{ date: "2026-12-12", precipitationMm: 3, precipitationProbabilityPct: 70, temperatureMaxC: 21, temperatureMinC: 11 }] } }
     }
   }] };
@@ -60,7 +60,7 @@ test("keeps missing provider data null and reports incomplete coverage", () => {
   }] };
   const report = buildProviderProbeComparison(probe, {});
   const day = report.regions[0].days[0];
-  assert.equal(report.totals.regionsWithAllFourSources, 0);
+  assert.equal(report.totals.regionsWithAllSixSources, 0);
   assert.equal(day.sources.openWeather, null);
   assert.equal(day.metrics.precipitationMm.sourceCount, 1);
   assert.equal(day.metrics.precipitationMm.spread, 0);
