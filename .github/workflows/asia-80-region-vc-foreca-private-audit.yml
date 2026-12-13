@@ -13,6 +13,8 @@ on:
       - "tests/test_asia_short_range_collector.py"
       - "tests/test_asia_short_range_comparison.py"
       - "tests/test_asia_short_range_engine.py"
+      - "config/global/phase1-multisource-source-policy.json"
+      - "tests/phase1-multisource-source-policy.test.mjs"
 
 permissions:
   contents: read
