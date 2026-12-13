@@ -51,7 +51,7 @@ function assessRecord(record, countryCode) {
     if (weather.precipitationTendency === "偏乾") risk = clamp(risk - 5);
   }
   const minTemp = weather.temperatureMinEstimateC;
-  const coldRestricted = ["JP", "KR"].includes(countryCode) && isFiniteNumber(minTemp) && minTemp < 0;
+  const coldRestricted = isFiniteNumber(minTemp) && minTemp <= 0;
   const snowRestricted = ["JP", "KR"].includes(countryCode) && isSnow(weather);
   const eligible = risk !== null && !coldRestricted && !snowRestricted;
   const variableConfidence = record?.confidenceByVariable ?? {};
@@ -78,7 +78,7 @@ function assessRecord(record, countryCode) {
     } : null,
     patternAdjustment,
     eligible, reason: snowRestricted ? "日本／韓國預報有降雪，列為不適打"
-      : coldRestricted ? "日本／韓國最低溫低於 0°C，列為不適打"
+      : coldRestricted ? "最低溫達 0°C 或以下，列為不適打"
       : risk === null ? "缺少可用降雨風險資料" : "有可用降雨風險資料"
   };
 }
