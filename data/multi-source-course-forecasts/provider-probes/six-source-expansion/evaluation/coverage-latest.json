@@ -1,8 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:40:23.961Z",
+  "generatedAt": "2026-12-13T10:43:51.412Z",
   "scope": "asia-eight-country-six-provider-daylight-coverage-audit",
   "evaluationWindowLocal": "09:00-15:00 inclusive; native source timestamps only; no interpolation",
+  "snowPolicy": "Snow is evaluated only for JP/KR; any forecast snow signal makes the date unsuitable for trip planning. Daily snow totals are not hourly values.",
   "regionCount": 80,
   "countryCounts": {
     "JP": 37,
@@ -118,6 +119,7 @@
       "regions": 80,
       "successfulRegions": 80,
       "totalNativeRows": 28800,
+      "snowApplicableRegions": 43,
       "daylightRows": 8400,
       "daylightRowsByLead": {
         "0-24h": 560,
@@ -542,6 +544,7 @@
       "regions": 80,
       "successfulRegions": 80,
       "totalNativeRows": 13520,
+      "snowApplicableRegions": 43,
       "daylightRows": 4000,
       "daylightRowsByLead": {
         "0-24h": 560,
@@ -966,6 +969,7 @@
       "regions": 80,
       "successfulRegions": 80,
       "totalNativeRows": 5760,
+      "snowApplicableRegions": 43,
       "daylightRows": 1680,
       "daylightRowsByLead": {
         "0-24h": 560,
@@ -1390,6 +1394,7 @@
       "regions": 80,
       "successfulRegions": 80,
       "totalNativeRows": 3200,
+      "snowApplicableRegions": 43,
       "daylightRows": 1015,
       "daylightRowsByLead": {
         "0-24h": 203,
@@ -1814,6 +1819,7 @@
       "regions": 80,
       "successfulRegions": 80,
       "totalNativeRows": 29996,
+      "snowApplicableRegions": 43,
       "daylightRows": 8443,
       "daylightRowsByLead": {
         "0-24h": 560,
@@ -2238,6 +2244,7 @@
       "regions": 80,
       "successfulRegions": 80,
       "totalNativeRows": 26880,
+      "snowApplicableRegions": 43,
       "daylightRows": 7840,
       "daylightRowsByLead": {
         "0-24h": 560,
