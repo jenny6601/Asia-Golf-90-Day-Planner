@@ -1,5 +1,48 @@
 const finite = value => typeof value === "number" && Number.isFinite(value);
 
+function dateKey(value) {
+  if (typeof value !== "string") return null;
+  const match = value.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+  return match ? match[1] : null;
+}
+function aggregateHourlyDays(rows) {
+  const grouped = new Map();
+  for (const row of rows) {
+    const date = dateKey(row.time);
+    if (!date) continue;
+    if (!grouped.has(date)) grouped.set(date, []);
+    grouped.get(date).push(row);
+  }
+  return [...grouped].map(([date, dayRows]) => {
+    const rain = dayRows.map(row => row.precipitationMm);
+    const complete = dayRows.length === 24 && rain.every(finite);
+    const temps = dayRows.map(row => row.temperatureC).filter(finite);
+    return { date, precipitationMm: complete ? rain.reduce((a,b)=>a+b,0) : null,
+      precipitationProbabilityPct: null,
+      temperatureMaxC: temps.length ? Math.max(...temps) : null,
+      temperatureMinC: temps.length ? Math.min(...temps) : null };
+  });
+}
+function aggregateWwoDays(data) {
+  if (!data) return [];
+  const grouped = new Map();
+  for (const row of data.hourly || []) {
+    const date = dateKey(row.localTime || row.time);
+    if (!date) continue;
+    if (!grouped.has(date)) grouped.set(date, []);
+    grouped.get(date).push(row);
+  }
+  return (data.daily || []).map(day => {
+    const rows = grouped.get(day.date) || [];
+    const rain = rows.map(row => row.precipitationMm);
+    const complete = rows.length === 24 && rain.every(finite);
+    return { date: day.date, precipitationMm: complete ? rain.reduce((a,b)=>a+b,0) : null,
+      precipitationProbabilityPct: null,
+      temperatureMaxC: finite(day.temperatureMaxC) ? day.temperatureMaxC : null,
+      temperatureMinC: finite(day.temperatureMinC) ? day.temperatureMinC : null };
+  });
+}
+
 function normalizeDay(provider, row) {
   if (!row || typeof row.date !== "string") return null;
   const common = {
@@ -36,6 +79,13 @@ function normalizeDay(provider, row) {
     temperatureMaxC: finite(row.high) ? row.high : null,
     temperatureMinC: finite(row.low) ? row.low : null
   };
+  if (provider === "xweather" || provider === "wwo") return {
+    ...common,
+    precipitationMm: finite(row.precipitationMm) ? row.precipitationMm : null,
+    precipitationProbabilityPct: finite(row.precipitationProbabilityPct) ? row.precipitationProbabilityPct : null,
+    temperatureMaxC: finite(row.temperatureMaxC) ? row.temperatureMaxC : null,
+    temperatureMinC: finite(row.temperatureMinC) ? row.temperatureMinC : null
+  };
   return null;
 }
 
@@ -54,7 +104,9 @@ function buildThreeHourIntervals(item, snapshot) {
     weatherApi: { rows: item.providers?.weatherApi?.data?.hourly || [], resolution: "hourly" },
     openWeather: { rows: item.providers?.openWeather?.data?.hourly || [], resolution: "three-hourly" },
     visualCrossing: { rows: snapshot?.sources?.visualCrossing?.hourly || [], resolution: "hourly" },
-    foreca: { rows: snapshot?.sources?.foreca?.threeHourly || [], resolution: "three-hourly" }
+    foreca: { rows: snapshot?.sources?.foreca?.threeHourly || [], resolution: "three-hourly" },
+    xweather: { rows: item.providers?.xweather?.data?.hourly || [], resolution: "hourly" },
+    wwo: { rows: item.providers?.wwo?.data?.hourly || [], resolution: "hourly" }
   };
   const grouped = {};
   for (const [provider, config] of Object.entries(sourceRows)) {
@@ -134,7 +186,9 @@ export function buildProviderProbeComparison(probe, snapshotsByCourseId = {}) {
       weatherApi: item.providers?.weatherApi?.data?.daily || [],
       openWeather: item.providers?.openWeather?.data?.daily || [],
       visualCrossing: snapshot?.sources?.visualCrossing?.daily || [],
-      foreca: snapshot?.sources?.foreca?.daily || []
+      foreca: snapshot?.sources?.foreca?.daily || [],
+      xweather: aggregateHourlyDays(item.providers?.xweather?.data?.hourly || []),
+      wwo: aggregateWwoDays(item.providers?.wwo?.data || null)
     };
     const normalized = Object.fromEntries(Object.entries(sourceDays).map(([provider, rows]) => [
       provider,
@@ -158,7 +212,9 @@ export function buildProviderProbeComparison(probe, snapshotsByCourseId = {}) {
       weatherApi: item.providers?.weatherApi?.data?.retrievedAt || null,
       openWeather: item.providers?.openWeather?.data?.retrievedAt || null,
       visualCrossing: snapshot?.sources?.visualCrossing?.retrievedAt || null,
-      foreca: snapshot?.sources?.foreca?.retrievedAt || null
+      foreca: snapshot?.sources?.foreca?.retrievedAt || null,
+      xweather: item.providers?.xweather?.data?.retrievedAt || null,
+      wwo: item.providers?.wwo?.data?.retrievedAt || null
     };
     const retrievalEpochs = Object.values(sourceRetrievedAt).map(value => Date.parse(value)).filter(Number.isFinite);
     const retrievalTimeSpreadHours = retrievalEpochs.length > 1
@@ -185,7 +241,7 @@ export function buildProviderProbeComparison(probe, snapshotsByCourseId = {}) {
     regions,
     totals: {
       regions: regions.length,
-      regionsWithAllFourSources: regions.filter(region => Object.values(region.sourceCoverage).every(count => count > 0)).length,
+      regionsWithAllSixSources: regions.filter(region => Object.values(region.sourceCoverage).every(count => count > 0)).length,
       days: regions.reduce((sum, region) => sum + region.days.length, 0),
       daysWithAllFourSources: regions.reduce((sum, region) => sum + region.days.filter(day => Object.values(day.sources).every(Boolean)).length, 0)
     },
