@@ -1,0 +1,70 @@
+name: VC Foreca single-point API probe
+
+on:
+  push:
+    branches:
+      - probe/vc-foreca-single-call-20261214
+    paths:
+      - ".github/workflows/vc-foreca-single-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe one Okinawa point once per provider
+        env:
+          VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
+          FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.error, urllib.parse, urllib.request
+
+          lat, lon = 26.455335, 127.820344
+          results = {}
+
+          def probe(name, url, headers=None):
+              req = urllib.request.Request(url, headers={"Accept": "application/json", **(headers or {})})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      payload = json.loads(response.read().decode("utf-8"))
+                      if name == "Visual Crossing":
+                          rows = sum(len(day.get("hours") or []) for day in payload.get("days") or [])
+                          details = {"days": len(payload.get("days") or []), "hourly_rows": rows, "timezone": payload.get("timezone")}
+                      else:
+                          rows = payload.get("forecast") or []
+                          details = {"hourly_periods": len(rows), "location": payload.get("location")}
+                      results[name] = {"http_status": response.status, "call_ok": True, **details}
+              except urllib.error.HTTPError as exc:
+                  body = exc.read().decode("utf-8", errors="replace")[:240]
+                  results[name] = {"http_status": exc.code, "call_ok": False, "error": body}
+              except Exception as exc:
+                  results[name] = {"call_ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+          vc_key = os.environ.get("VISUAL_CROSSING_API_KEY", "")
+          if vc_key:
+              params = urllib.parse.urlencode({
+                  "unitGroup": "metric", "include": "hours",
+                  "elements": "datetime,temp,precip,precipprob",
+                  "contentType": "json", "key": vc_key
+              })
+              url = f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{lat},{lon}/today?{params}"
+              probe("Visual Crossing", url)
+          else:
+              results["Visual Crossing"] = {"call_ok": False, "error": "VISUAL_CROSSING_API_KEY secret missing"}
+
+          foreca_key = os.environ.get("FORECA_API_KEY", "")
+          if foreca_key:
+              params = urllib.parse.urlencode({"periods": 2, "tz": "Asia/Tokyo", "tempunit": "C", "windunit": "KMH"})
+              url = f"https://weatherapi.foreca.net/api/v1/forecast/hourly/{lon},{lat}?{params}"
+              probe("Foreca", url, {"Authorization": f"Bearer {foreca_key}"})
+          else:
+              results["Foreca"] = {"call_ok": False, "error": "FORECA_API_KEY secret missing"}
+
+          print(json.dumps(results, ensure_ascii=False, indent=2))
+          if not all(item.get("call_ok") for item in results.values()):
+              raise SystemExit(1)
+          PY
