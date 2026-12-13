@@ -12,8 +12,8 @@
     {
       "issueDateUTC": "2026-12-13",
       "fileName": "2026-12-13.json.gz",
-      "generatedAt": "2026-12-13T15:07:20.727Z",
-      "sha256": "8ca5adc4280b7a90e3dd398573f2c4fd7ec63ba8fada8a43eb65ee23caf0c872",
+      "generatedAt": "2026-12-13T15:07:30.776Z",
+      "sha256": "9e87ab22de30ad72e1a7440480c1079a2c69e29506cb101ba20a1266da311ddc",
       "regionCount": 80,
       "recordCount": 5920
     }
@@ -21,10 +21,10 @@
   "latest": {
     "issueDateUTC": "2026-12-13",
     "fileName": "2026-12-13.json.gz",
-    "generatedAt": "2026-12-13T15:07:20.727Z",
-    "sha256": "8ca5adc4280b7a90e3dd398573f2c4fd7ec63ba8fada8a43eb65ee23caf0c872",
+    "generatedAt": "2026-12-13T15:07:30.776Z",
+    "sha256": "9e87ab22de30ad72e1a7440480c1079a2c69e29506cb101ba20a1266da311ddc",
     "regionCount": 80,
     "recordCount": 5920
   },
-  "updatedAt": "2026-12-13T15:07:22.219Z"
+  "updatedAt": "2026-12-13T15:07:32.579Z"
 }
