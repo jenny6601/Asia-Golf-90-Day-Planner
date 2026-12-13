@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:44:35.304Z",
+  "generatedAt": "2026-12-13T10:45:53.973Z",
   "scope": "asia-eight-country-six-provider-daylight-coverage-audit",
   "evaluationWindowLocal": "09:00-15:00 inclusive; native source timestamps only; no interpolation",
   "snowPolicy": "Snow is evaluated only for JP/KR; any forecast snow signal makes the date unsuitable for trip planning. Daily snow totals are not hourly values.",
