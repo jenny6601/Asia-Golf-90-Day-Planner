@@ -2,12 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildProviderProbeComparison } from "../assets/js/provider-probe-comparison.js";
 
-test("compares four providers on overlapping dates without imputing missing data", () => {
+test("compares six providers on overlapping dates without imputing missing data", () => {
   const probe = { scope: "unit", results: [{
     countryCode: "JP", subregionId: "JP-1", representativeCourseId: "course-1",
     providers: {
       weatherApi: { data: { retrievedAt: "2026-12-12T06:00:00Z", daily: [{ date: "2026-12-12", precipitationMm: 4, precipitationProbabilityPct: 70, temperatureMaxC: 20, temperatureMinC: 12 }] } },
-      openWeather: { data: { retrievedAt: "2026-12-12T06:30:00Z", daily: [{ date: "2026-12-12", precipitationMm: 2, precipitationProbabilityPct: 60, temperatureMaxC: 21, temperatureMinC: 11 }] } }
+      openWeather: { data: { retrievedAt: "2026-12-12T06:30:00Z", daily: [{ date: "2026-12-12", precipitationMm: 2, precipitationProbabilityPct: 60, temperatureMaxC: 21, temperatureMinC: 11 }] } },
+      xweather: { data: { retrievedAt: "2026-12-12T06:40:00Z", daily: [{ date: "2026-12-12", precipitationMm: 4, precipitationProbabilityPct: 75, temperatureMaxC: 20, temperatureMinC: 12 }] } },
+      wwo: { data: { retrievedAt: "2026-12-12T06:50:00Z", daily: [{ date: "2026-12-12", precipitationMm: 3, precipitationProbabilityPct: 70, temperatureMaxC: 21, temperatureMinC: 11 }] } }
     }
   }] };
   const snapshots = { "course-1": { generatedAt: "2026-12-12T06:00:00Z", sources: {
@@ -15,8 +17,8 @@ test("compares four providers on overlapping dates without imputing missing data
     foreca: { retrievedAt: "2026-12-12T07:00:00Z", daily: [{ date: "2026-12-12", precipitation: 5, precipitationProbability: 80, high: 19, low: 13 }] }
   } } };
   const report = buildProviderProbeComparison(probe, snapshots);
-  assert.equal(report.totals.regionsWithAllFourSources, 1);
-  assert.equal(report.totals.daysWithAllFourSources, 1);
+  assert.equal(report.totals.regionsWithAllSixSources, 1);
+  assert.equal(report.totals.daysWithAllSixSources, 1);
   assert.equal(report.regions[0].days[0].metrics.precipitationMm.spread, 3);
   assert.equal(report.regions[0].days[0].metrics.temperatureMaxC.spread, 3);
   assert.equal(report.regions[0].retrievalTimeSpreadHours, 2);
