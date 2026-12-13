@@ -38,10 +38,43 @@ class EngineTests(unittest.TestCase):
                 (p/n).write_text(json.dumps(doc(s,"",tz="Asia/Seoul" if s=="FORECA" else "Asia/Tokyo")))
             result=M.build(p)
             self.assertEqual(result["regions"][0]["status"],"timezone-mismatch")
-    def test_incomplete_provider_is_rejected(self):
+    def test_engine_uses_complementary_partial_provider_coverage(self):
         with tempfile.TemporaryDirectory() as d:
-            p=Path(d); f=p/"visual-crossing-80-regions.json"
-            f.write_text(json.dumps({"expected_regions":80,"successful_regions":79,"failed_regions":1,"regions":{}}))
-            with self.assertRaisesRegex(ValueError,"incomplete 80-region"):
-                M.load_doc(p,"VISUAL_CROSSING",f.name)
+            p=Path(d)
+            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json"}
+            for s,n in names.items():
+                data=doc(s,"",{"VISUAL_CROSSING":0,"FORECA":1,"OPEN_METEO":2}[s])
+                data["expected_region_ids"]=[f"R{i:02}" for i in range(80)]
+                if s=="VISUAL_CROSSING":
+                    data["regions"].pop("R00")
+                    data["successful_regions"]=79; data["failed_regions"]=1
+                if s=="FORECA":
+                    data["regions"].pop("R01")
+                    data["successful_regions"]=79; data["failed_regions"]=1
+                (p/n).write_text(json.dumps(data))
+            result=M.build(p)
+            self.assertEqual(result["scope"]["subregions"],80)
+            self.assertEqual(len(result["regions"]),80)
+            r0=next(x for x in result["regions"] if x["subregion_id"]=="R00")
+            r1=next(x for x in result["regions"] if x["subregion_id"]=="R01")
+            self.assertEqual(r0["status"],"partial")
+            self.assertEqual(r1["status"],"partial")
+            self.assertNotIn("VISUAL_CROSSING",r0["hours"][0]["sources"])
+            self.assertNotIn("FORECA",r1["hours"][0]["sources"])
+
+    def test_all_provider_gaps_preserve_region_as_no_source_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            names={"VISUAL_CROSSING":"visual-crossing-80-regions.json","FORECA":"foreca-80-regions-private.json","OPEN_METEO":"open-meteo-80-regions.json"}
+            for s,n in names.items():
+                data=doc(s,"")
+                data["expected_region_ids"]=[f"R{i:02}" for i in range(80)]
+                data["regions"].pop("R00")
+                data["successful_regions"]=79; data["failed_regions"]=1
+                (p/n).write_text(json.dumps(data))
+            result=M.build(p)
+            self.assertEqual(len(result["regions"]),80)
+            r0=next(x for x in result["regions"] if x["subregion_id"]=="R00")
+            self.assertEqual(r0["status"],"no-source-data")
+            self.assertEqual(r0["hours"],[])
 if __name__=="__main__": unittest.main()
