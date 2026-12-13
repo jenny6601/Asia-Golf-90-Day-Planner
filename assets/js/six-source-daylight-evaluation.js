@@ -19,7 +19,7 @@ const dateOrdinal = value => {
   return Date.UTC(year, month - 1, day) / 86400000;
 };
 const localClock = (iso, timezone) => {
-  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):/.exec(iso || "");
+  const match = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):/.exec(iso || "");
   if (match) return { date: match[1], hour: Number(match[2]) };
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23"
