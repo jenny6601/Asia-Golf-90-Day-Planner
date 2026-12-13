@@ -990,7 +990,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   ["🎯 日期評估","依降雨頻率及估計雨量排序，並非保證晴天。寒冷月份另顯示降雪條件推估；尚未納入逐日實測降雪量。"],
   ["📊 資料來源","優先使用前16天逐日預報；其他日期採 ERA5 歷史同期統計與可取得的週／月季節模式訊號。"],
   ["⛳ 適打天數","僅列入資料完整且可評估的日期；出發前仍須確認最新降雨、風勢及雷雨警示。"],
-  ["ⓘ 說明","月分析的優先五天行程依整段5天的降雨條件排序；週分析 Top 1–3 僅列出中間連續3天均為適打或可打的合格行程。若合格組數不足3組，僅顯示實際合格組數，不以不合格日期補榜。資料不足的日期不列入評估。"]
+  ["ⓘ 說明","月分析的優先五天行程依整段5天的降雨條件排序；週分析 Top 1–3 優先列出中間連續3天均為適打或可打的合格行程；若不足3組，可用「接近條件（替代推薦）」補足，並標示未達適打條件的日期與原因，供使用者自行判斷。日本／韓國降雪及八國最低溫≤0°C仍為硬性排除條件，不得補榜。資料不足的日期不列入評估。"]
  ];
  noteRows.forEach(([label,detail])=>{const row=node("div",undefined,"monthly-playability-note-row");row.append(node("strong",label),node("span",detail));notes.append(row)});
  summary.append(notes);
