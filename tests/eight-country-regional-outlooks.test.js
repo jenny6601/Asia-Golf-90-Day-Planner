@@ -61,3 +61,15 @@ test("rejects incomplete or duplicated region registries",()=>{
   const duplicate=registry(); duplicate[1].subregionId=duplicate[0].subregionId;
   assert.throws(()=>buildEightCountryRegionalOutlooks(duplicate),/Duplicate/);
 });
+
+test("keeps all 80 regions when a seasonal source is unavailable and marks them partial",()=>{
+  const rows=registry();
+  rows.forEach(row=>{row.seasonalPayload=null;});
+  const result=buildEightCountryRegionalOutlooks(rows);
+  assert.equal(result.totalRegions,80);
+  assert.equal(result.summary.errors,0);
+  assert.equal(result.summary.partial,80);
+  assert.equal(result.regions[0].status,"partial");
+  assert.equal(result.horizon.D17_D45.coveragePct,0);
+  assert.equal(result.horizon.D46_D90.coveragePct,0);
+});
