@@ -11,7 +11,8 @@ from __future__ import annotations
 import json
 import math
 import sys
-from collections import defaultdict\nfrom itertools import combinations
+from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 SOURCE_FILES = {
