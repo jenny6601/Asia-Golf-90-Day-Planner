@@ -1,0 +1,2497 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-13T10:37:58.719Z",
+  "scope": "asia-eight-country-six-source-daylight-coverage-audit",
+  "evaluationWindowLocal": "09:00-15:00 inclusive",
+  "regionCount": 80,
+  "countryCounts": {
+    "JP": 37,
+    "KR": 6,
+    "CN": 7,
+    "VN": 6,
+    "TH": 7,
+    "MY": 8,
+    "SG": 1,
+    "ID": 8
+  },
+  "batchMetadata": [
+    {
+      "batch": 1,
+      "generatedAt": "2026-12-13T09:45:40.014Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 2,
+      "generatedAt": "2026-12-13T09:48:22.120Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 3,
+      "generatedAt": "2026-12-13T09:50:08.970Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 4,
+      "generatedAt": "2026-12-13T09:56:22.980Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 5,
+      "generatedAt": "2026-12-13T09:59:01.486Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 6,
+      "generatedAt": "2026-12-13T10:01:05.742Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 7,
+      "generatedAt": "2026-12-13T10:02:21.391Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 8,
+      "generatedAt": "2026-12-13T09:59:49.796Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    }
+  ],
+  "providers": {
+    "xweather": {
+      "label": "Xweather",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalHourlyRows": 29996,
+      "daylightRows": 8443,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 2240,
+        "7-14d": 3920
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 374
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 374
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 106,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 374
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 105,
+          "totalHourlyRows": 375
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 105,
+          "totalHourlyRows": 374
+        }
+      ]
+    },
+    "worldWeatherOnline": {
+      "label": "World Weather Online",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalHourlyRows": 26880,
+      "daylightRows": 7840,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 2240,
+        "7-14d": 3360
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 7840,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 98,
+          "totalHourlyRows": 336
+        }
+      ]
+    }
+  },
+  "regions": [
+    {
+      "countryCode": "JP",
+      "regionId": "jp-kawaguchiko",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-tokinodai",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-tsu",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-eau-sol-vert-karuizawa",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-adonis",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-dai-atami-kokusai",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-green-park-daisen",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-setouchi",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-nidom-classic",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-hokkaido-country",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-niseko-village-golf",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-sapporo-teine",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-kyoto-golf-club",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-arima-royal",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-leograd",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-narita-hills",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-iruma-country",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-31-country",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-izu-oshima",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-seven-hundred",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-hachioji-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-the-classic",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-phoenix",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-aino-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-amagase-onsen",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "pgm-okinawa",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "kise",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "southern-links",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-ocean-links-miyako",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-risonare-kohamajima",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-tosa",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-anan-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-akita-kita-kuko",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-aomori-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-adatara",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-appi-kogen",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-rifu",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-cap-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-cc-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-gw-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-hn-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-jj-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-yn-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-bj-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-gd-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-hn-east",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-hn-north",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-hn-south",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-sh-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-yn-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-central-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-central-02",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-island-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 374,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-north-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-south-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-south-02",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 374,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-bkk-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-east-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-island-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-ne-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-north-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-south-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-west-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-borneo-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 374,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-borneo-02",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-central-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 374,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-east-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-highland-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-island-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-north-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-south-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "SG",
+      "regionId": "sg-sg-island-01",
+      "timezone": "Asia/Singapore",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-bali-01",
+      "timezone": "Asia/Makassar",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-cjava-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-ejava-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-jkt-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-kal-01",
+      "timezone": "Asia/Makassar",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-riau-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-sumatra-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-wjava-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalHourlyRows": 375,
+          "dailySnowSummaryDays": 0
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalHourlyRows": 336,
+          "dailySnowSummaryDays": 0
+        }
+      }
+    }
+  ],
+  "accuracy": {
+    "status": "not_evaluated",
+    "reason": "Matched observed weather is required. Forecast-to-forecast spread and successful API retrieval are not accuracy measurements.",
+    "metrics": [
+      "precipitation MAE",
+      "rain-event hit rate",
+      "false-alarm rate",
+      "missed-rain rate",
+      "temperature MAE",
+      "feels-like MAE"
+    ]
+  }
+}
