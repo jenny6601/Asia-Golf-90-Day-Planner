@@ -11,30 +11,28 @@ from __future__ import annotations
 import json
 import math
 import sys
-from collections import defaultdict
+from collections import defaultdict\nfrom itertools import combinations
 from pathlib import Path
 
 SOURCE_FILES = {
     "VISUAL_CROSSING": "visual-crossing-80-regions.json",
     "FORECA": "foreca-80-regions-private.json",
     "OPEN_METEO": "open-meteo-80-regions.json",
+    "WEATHERAPI": "weatherapi-80-regions-private.json",
+    "OPENWEATHER": "openweather-80-regions-private.json",
+    "XWEATHER": "xweather-80-regions-private.json",
+    "WORLD_WEATHER_ONLINE": "world-weather-online-80-regions-private.json",
 }
+SOURCE_ORDER = tuple(SOURCE_FILES)
 FIELDS = {
-    "temperature_c": ("temperature_c", "temperature", "temperature_c"),
-    "feels_like_c": ("feels_like_c", "feelsLikeTemp", "feels_like_c"),
-    "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct"),
-    "wind_speed_kmh": ("wind_speed_kmh", "windSpeed", "wind_speed_kmh"),
-    "wind_gust_kmh": ("wind_gust_kmh", "windGust", "wind_gust_kmh"),
-    "precipitation_probability_pct": (
-        "precipitation_probability_pct", "precipProb",
-        "precipitation_probability_pct",
-    ),
+    "temperature_c": ("temperature_c", "temperature", "temperature_c", "temperature_c", "temperature_c", "temperature_c", "temperature_c"),
+    "feels_like_c": ("feels_like_c", "feelsLikeTemp", "feels_like_c", "feels_like_c", "feels_like_c", "feels_like_c", "feels_like_c"),
+    "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct", "humidity_pct", "humidity_pct", "humidity_pct", "humidity_pct"),
+    "wind_speed_kmh": ("wind_speed_kmh", "windSpeed", "wind_speed_kmh", "wind_speed_kmh", "wind_speed_kmh", "wind_speed_kmh", "wind_speed_kmh"),
+    "wind_gust_kmh": ("wind_gust_kmh", "windGust", "wind_gust_kmh", "wind_gust_kmh", "wind_gust_kmh", "wind_gust_kmh", "wind_gust_kmh"),
+    "precipitation_probability_pct": ("precipitation_probability_pct", "precipProb", "precipitation_probability_pct", "precipitation_probability_pct", "precipitation_probability_pct", "precipitation_probability_pct", "precipitation_probability_pct"),
 }
-PAIRS = [
-    ("VISUAL_CROSSING", "FORECA"),
-    ("VISUAL_CROSSING", "OPEN_METEO"),
-    ("FORECA", "OPEN_METEO"),
-]
+PAIRS = list(combinations(SOURCE_ORDER, 2))
 
 
 def numeric(value):
@@ -87,7 +85,7 @@ def compare_pair(left, right, docs):
     metric_values = defaultdict(list)
     region_details = []
     timezone_mismatches = []
-    source_index = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
+    source_index = {source: index for index, source in enumerate(SOURCE_ORDER)}
 
     for region_id in sorted(set(docs[left]["regions"]) | set(docs[right]["regions"])):
         left_region = docs[left]["regions"].get(region_id)
@@ -166,8 +164,8 @@ def build_report(root: str | Path):
         for source, filename in SOURCE_FILES.items()
     }
     report = {
-        "schema_version": 2,
-        "scope": "80 regions; exact same local wall-clock-hour inter-provider agreement",
+        "schema_version": 3,
+        "scope": "80 regions; up to seven providers; exact same local wall-clock-hour inter-provider agreement",
         "interpretation": "Provider agreement only; not verification against observations or forecast skill.",
         "timestamp_policy": "Normalize timestamp formatting and canonicalize provider IANA timezone aliases only when UTC offsets match across the forecast horizon; never shift wall-clock timestamps or merge different UTC offsets.",
         "precipitation_amount_comparison": "excluded_pending_accumulation_window_semantics",
