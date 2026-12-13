@@ -56,6 +56,7 @@ class EngineTests(unittest.TestCase):
                     data["successful_regions"]=79; data["failed_regions"]=1
                 if s=="FORECA":
                     data["regions"].pop("R01")
+                    data["successful_regions"]=79; data["failed_regions"]=1
                 if s=="OPEN_METEO":
                     data["regions"]["R00"]["hourly"][0]["temperature_c"]=None
                     data["successful_regions"]=79; data["failed_regions"]=1
@@ -69,7 +70,7 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(r1["status"],"partial")
             self.assertNotIn("VISUAL_CROSSING",r0["hours"][0]["sources"])
             self.assertNotIn("FORECA",r1["hours"][0]["sources"])
-            self.assertEqual(r0["hours"][0]["complemented"]["temperature_c"]["source_id"],"VISUAL_CROSSING")
+            self.assertEqual(r0["hours"][0]["complemented"]["temperature_c"]["source_id"],"FORECA")
             self.assertTrue(r0["hours"][0]["complemented"]["temperature_c"]["fallback_used"])
 
     def test_all_provider_gaps_preserve_region_as_no_source_data(self):
