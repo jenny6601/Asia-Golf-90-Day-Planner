@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T09:42:22.558Z",
+  "generatedAt": "2026-12-13T09:45:40.014Z",
   "scope": "eight-country-80-region-xweather-wwo-hourly-probe",
   "batch": 1,
   "batchSize": 10,
@@ -29,7 +29,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:41:56.801Z",
+            "retrievedAt": "2026-12-13T09:45:19.169Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -3792,7 +3792,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:41:58.159Z",
+            "retrievedAt": "2026-12-13T09:45:20.375Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -6843,7 +6843,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:41:59.483Z",
+            "retrievedAt": "2026-12-13T09:45:21.568Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -10606,7 +10606,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:00.724Z",
+            "retrievedAt": "2026-12-13T09:45:22.665Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -13657,7 +13657,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:02.075Z",
+            "retrievedAt": "2026-12-13T09:45:23.814Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -17420,7 +17420,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:03.312Z",
+            "retrievedAt": "2026-12-13T09:45:24.914Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -20471,7 +20471,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:05.211Z",
+            "retrievedAt": "2026-12-13T09:45:25.716Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -24234,7 +24234,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:06.296Z",
+            "retrievedAt": "2026-12-13T09:45:26.819Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -27285,7 +27285,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:07.734Z",
+            "retrievedAt": "2026-12-13T09:45:27.614Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -31048,7 +31048,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:08.962Z",
+            "retrievedAt": "2026-12-13T09:45:28.714Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -34099,7 +34099,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:10.307Z",
+            "retrievedAt": "2026-12-13T09:45:29.968Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -37862,7 +37862,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:11.260Z",
+            "retrievedAt": "2026-12-13T09:45:31.103Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -40913,7 +40913,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:12.662Z",
+            "retrievedAt": "2026-12-13T09:45:31.906Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -44676,7 +44676,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:13.929Z",
+            "retrievedAt": "2026-12-13T09:45:33.008Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -47727,7 +47727,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:15.414Z",
+            "retrievedAt": "2026-12-13T09:45:34.202Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -51490,7 +51490,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:16.518Z",
+            "retrievedAt": "2026-12-13T09:45:35.302Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -54541,7 +54541,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:18.087Z",
+            "retrievedAt": "2026-12-13T09:45:36.110Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -58304,7 +58304,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:19.200Z",
+            "retrievedAt": "2026-12-13T09:45:37.369Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
@@ -61355,7 +61355,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather",
-            "retrievedAt": "2026-12-13T09:42:20.586Z",
+            "retrievedAt": "2026-12-13T09:45:38.167Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 15,
@@ -65118,7 +65118,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online",
-            "retrievedAt": "2026-12-13T09:42:21.808Z",
+            "retrievedAt": "2026-12-13T09:45:39.264Z",
             "timezone": "Asia/Tokyo",
             "interval": "1hr",
             "requestedDays": 14,
