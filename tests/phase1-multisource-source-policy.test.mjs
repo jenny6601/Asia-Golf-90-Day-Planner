@@ -60,3 +60,14 @@ test("UI, existing short-range behaviour and production deployment remain protec
   assert.equal(policy.scope.productionDeploymentAllowed, false);
   assert.ok(policy.activationGates.some(x => /D01-D16 display remain unchanged/.test(x)));
 });
+
+test("partial provider records are complementary and never zero-filled", () => {
+  const rule = policy.fusionPolicy.sourceCompletenessPolicy;
+  assert.equal(rule.mode, "per-region-per-valid-time-per-field-complement");
+  assert.match(rule.principle, /No individual provider is required/);
+  assert.match(rule.missingValues, /never zero-fill/);
+  assert.match(rule.safety, /hard safety exclusions/);
+  for (const sourceId of ["WEATHERAPI", "OPENWEATHER", "XWEATHER", "WORLD_WEATHER_ONLINE"]) {
+    assert.equal(policy.providers.find(x => x.sourceId === sourceId).status, "next-adapter-planned");
+  }
+});
