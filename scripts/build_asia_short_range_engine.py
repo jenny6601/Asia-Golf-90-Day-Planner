@@ -27,6 +27,14 @@ FIELDS = {
     "cloud_cover_pct": ("cloud_cover_pct", "cloudCover", "cloud_cover_pct"),
 }
 INDEX = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
+# Gap-fill only: preserve every raw provider value and use the existing app
+# baseline first; another provider is selected only when that field is absent.
+# This is not a weighted average or a forecast-skill claim.
+COMPLEMENT_PRIORITY = ("OPEN_METEO", "VISUAL_CROSSING", "FORECA")
+COMPLEMENT_FIELDS = (
+    "temperature_c", "feels_like_c", "precipitation_probability_pct",
+    "humidity_pct", "cloud_cover_pct",
+)
 EXPECTED = {"JP","KR","CN","VN","TH","MY","SG","ID"}
 
 def finite(x):
@@ -96,10 +104,34 @@ def build(root):
                 if row is None: continue
                 sources[s]={metric:field_value(row,s,metric) for metric in FIELDS}
             metric_spread={}
+            complemented={}
             for metric in FIELDS:
-                values=[v[metric] for v in sources.values() if finite(v.get(metric))]
-                metric_spread[metric]={"source_count":len(values),"min":min(values) if values else None,"max":max(values) if values else None,"spread":round(max(values)-min(values),3) if len(values)>=2 else None}
-            hours.append({"valid_time_local":t,"lead_day":lead,"sources":sources,"agreement_diagnostics":metric_spread})
+                available=[(source,sources[source][metric]) for source in COMPLEMENT_PRIORITY
+                           if source in sources and finite(sources[source].get(metric))]
+                values=[value for _,value in available]
+                metric_spread[metric]={"source_count":len(values),"available_sources":[source for source,_ in available],
+                    "min":min(values) if values else None,"max":max(values) if values else None,
+                    "spread":round(max(values)-min(values),3) if len(values)>=2 else None}
+                if metric in COMPLEMENT_FIELDS:
+                    chosen=available[0] if available else (None,None)
+                    complemented[metric]={
+                        "value":chosen[1],
+                        "source_id":chosen[0],
+                        "fallback_used":bool(chosen[0] and chosen[0]!="OPEN_METEO"),
+                        "available_source_count":len(available),
+                        "available_sources":[source for source,_ in available],
+                        "status":"available" if chosen[0] else "missing"
+                    }
+            # Rainfall amounts remain source-specific until each provider's
+            # accumulation interval is proven equivalent; do not silently fuse.
+            precipitation_amount_candidates={
+                source:sources[source].get("precipitation_mm")
+                for source in sources if finite(sources[source].get("precipitation_mm"))
+            }
+            hours.append({"valid_time_local":t,"lead_day":lead,"sources":sources,
+                "complemented":complemented,
+                "precipitation_amount_candidates_mm":precipitation_amount_candidates,
+                "agreement_diagnostics":metric_spread})
         provider_coverage={}
         for s,m in maps.items():
             source_doc=source_docs[s] or {}
@@ -112,7 +144,7 @@ def build(root):
       "engine":"asia-short-range-source-preserving-v1",
       "generated_at_utc":datetime.now(timezone.utc).isoformat(),
       "scope":{"countries":sorted(EXPECTED),"subregions":len(output_regions),"lead_days":[1,16]},
-      "policy":{"mode":"parallel-source-preservation","weighted_fusion":False,"missing_values":"null; never zero-filled","timezone":"exact local wall-clock alignment","agreement":"min/max/spread only; not forecast skill"},
+      "policy":{"mode":"parallel-source-preservation","weighted_fusion":False,"missing_values":"null; never zero-filled","timezone":"exact local wall-clock alignment","agreement":"min/max/spread only; not forecast skill","gap_fill":"field-level Open-Meteo baseline with Visual Crossing then Foreca fallback only when missing; all raw values retained","precipitation_amount":"provider candidates preserved separately until accumulation windows are normalized"},
       "sources":{s:{"generated_at":d.get("generated_at"),"successful_regions":d.get("successful_regions")} for s,d in docs.items()},
       "regions":output_regions
     }
