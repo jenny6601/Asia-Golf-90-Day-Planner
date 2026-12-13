@@ -16,22 +16,27 @@ SOURCE_FILES = {
     "VISUAL_CROSSING": "visual-crossing-80-regions.json",
     "FORECA": "foreca-80-regions-private.json",
     "OPEN_METEO": "open-meteo-80-regions.json",
+    "WEATHERAPI": "weatherapi-80-regions-private.json",
+    "OPENWEATHER": "openweather-80-regions-private.json",
+    "XWEATHER": "xweather-80-regions-private.json",
+    "WORLD_WEATHER_ONLINE": "world-weather-online-80-regions-private.json",
 }
+SOURCE_ORDER = tuple(SOURCE_FILES)
 FIELDS = {
-    "temperature_c": ("temperature_c", "temperature", "temperature_c"),
-    "precipitation_mm": ("precipitation_mm", "precipAccum", "precipitation_mm"),
-    "feels_like_c": ("feels_like_c", "feelsLikeTemp", "feels_like_c"),
-    "precipitation_probability_pct": ("precipitation_probability_pct", "precipProb", "precipitation_probability_pct"),
-    "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct"),
-    "wind_speed_kmh": ("wind_speed_kmh", "windSpeed", "wind_speed_kmh"),
-    "wind_gust_kmh": ("wind_gust_kmh", "windGust", "wind_gust_kmh"),
-    "cloud_cover_pct": ("cloud_cover_pct", "cloudCover", "cloud_cover_pct"),
+    "temperature_c": ("temperature_c", "temperature", "temperature_c", "temperature_c", "temperature_c", "temperature_c", "temperature_c"),
+    "precipitation_mm": ("precipitation_mm", "precipAccum", "precipitation_mm", "precipitation_mm", "precipitation_mm", "precipitation_mm", "precipitation_mm"),
+    "feels_like_c": ("feels_like_c", "feelsLikeTemp", "feels_like_c", "feels_like_c", "feels_like_c", "feels_like_c", "feels_like_c"),
+    "precipitation_probability_pct": ("precipitation_probability_pct", "precipProb", "precipitation_probability_pct", "precipitation_probability_pct", "precipitation_probability_pct", "precipitation_probability_pct", "precipitation_probability_pct"),
+    "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct", "humidity_pct", "humidity_pct", "humidity_pct", "humidity_pct"),
+    "wind_speed_kmh": ("wind_speed_kmh", "windSpeed", "wind_speed_kmh", "wind_speed_kmh", "wind_speed_kmh", "wind_speed_kmh", "wind_speed_kmh"),
+    "wind_gust_kmh": ("wind_gust_kmh", "windGust", "wind_gust_kmh", "wind_gust_kmh", "wind_gust_kmh", "wind_gust_kmh", "wind_gust_kmh"),
+    "cloud_cover_pct": ("cloud_cover_pct", "cloudiness", "cloud_cover_pct", "cloud_cover_pct", "cloud_cover_pct", "cloud_cover_pct", "cloud_cover_pct"),
 }
-INDEX = {"VISUAL_CROSSING": 0, "FORECA": 1, "OPEN_METEO": 2}
+INDEX = {source: index for index, source in enumerate(SOURCE_ORDER)}
 # Gap-fill only: preserve every raw provider value and use the existing app
 # baseline first; another provider is selected only when that field is absent.
 # This is not a weighted average or a forecast-skill claim.
-COMPLEMENT_PRIORITY = ("OPEN_METEO", "VISUAL_CROSSING", "FORECA")
+COMPLEMENT_PRIORITY = ("OPEN_METEO", "VISUAL_CROSSING", "FORECA", "WEATHERAPI", "OPENWEATHER", "XWEATHER", "WORLD_WEATHER_ONLINE")
 COMPLEMENT_FIELDS = (
     "temperature_c", "feels_like_c", "precipitation_probability_pct",
     "humidity_pct", "cloud_cover_pct",
