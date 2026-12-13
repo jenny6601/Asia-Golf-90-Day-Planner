@@ -71,3 +71,12 @@ test("partial provider records are complementary and never zero-filled", () => {
     assert.equal(policy.providers.find(x => x.sourceId === sourceId).status, "next-adapter-planned");
   }
 });
+
+test("gap filling is fallback-only and preserves rainfall accumulation semantics", () => {
+  const rule = policy.fusionPolicy.gapFillPolicy;
+  assert.equal(rule.mode, "fallback-only-not-weighted-average");
+  assert.equal(rule.primary, "OPEN_METEO");
+  assert.deepEqual(rule.fallbackOrder, ["VISUAL_CROSSING", "FORECA"]);
+  assert.match(rule.rainfallAmount, /accumulation periods/);
+  assert.match(rule.noSkillClaim, /does not prove/);
+});
