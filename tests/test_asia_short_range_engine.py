@@ -36,6 +36,8 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(hour["complemented"]["temperature_c"]["source_id"],"OPEN_METEO")
             self.assertFalse(hour["complemented"]["temperature_c"]["fallback_used"])
             self.assertIn("OPEN_METEO",hour["precipitation_amount_candidates_mm"])
+            self.assertEqual(hour["agreement_diagnostics"]["precipitation_mm"]["spread"],None)
+            self.assertEqual(hour["agreement_diagnostics"]["precipitation_mm"]["comparison_status"],"excluded_pending_accumulation_window_semantics")
     def test_timezone_mismatch_is_not_merged(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
