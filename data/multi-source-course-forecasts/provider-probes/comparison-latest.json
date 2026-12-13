@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reportType": "diagnostic-provider-spread-not-accuracy",
-  "generatedAt": "2026-12-13T13:42:40.720Z",
+  "generatedAt": "2026-12-13T13:45:37.043Z",
   "sourceScope": "8-country-one-region-per-country-provider-access-probe",
   "regions": [
     {
@@ -14,10 +14,10 @@
         "openWeather": "2026-12-13T12:40:41.659Z",
         "visualCrossing": "2026-12-13T13:18:01.357Z",
         "foreca": "2026-12-13T13:18:04.733Z",
-        "xweather": "2026-12-13T13:41:29.735Z",
-        "wwo": "2026-12-13T13:41:30.973Z"
+        "xweather": "2026-12-13T13:43:55.271Z",
+        "wwo": "2026-12-13T13:43:56.623Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:18:04.733Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -6682,10 +6682,10 @@
         "openWeather": "2026-12-13T12:40:44.373Z",
         "visualCrossing": "2026-12-13T13:19:49.500Z",
         "foreca": "2026-12-13T13:19:52.798Z",
-        "xweather": "2026-12-13T13:41:31.963Z",
-        "wwo": "2026-12-13T13:41:33.167Z"
+        "xweather": "2026-12-13T13:43:57.537Z",
+        "wwo": "2026-12-13T13:43:58.555Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:19:52.798Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -13350,10 +13350,10 @@
         "openWeather": "2026-12-13T12:40:47.099Z",
         "visualCrossing": "2026-12-13T13:20:25.447Z",
         "foreca": "2026-12-13T13:20:28.769Z",
-        "xweather": "2026-12-13T13:41:34.200Z",
-        "wwo": "2026-12-13T13:41:35.256Z"
+        "xweather": "2026-12-13T13:43:59.466Z",
+        "wwo": "2026-12-13T13:44:00.573Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:20:28.769Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -20023,10 +20023,10 @@
         "openWeather": "2026-12-13T12:40:49.981Z",
         "visualCrossing": "2026-12-13T13:21:07.371Z",
         "foreca": "2026-12-13T13:21:10.720Z",
-        "xweather": "2026-12-13T13:41:36.247Z",
-        "wwo": "2026-12-13T13:41:37.307Z"
+        "xweather": "2026-12-13T13:44:01.487Z",
+        "wwo": "2026-12-13T13:44:02.599Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:21:10.720Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -26690,10 +26690,10 @@
         "openWeather": "2026-12-13T12:40:52.685Z",
         "visualCrossing": "2026-12-13T13:21:43.322Z",
         "foreca": "2026-12-13T13:21:46.642Z",
-        "xweather": "2026-12-13T13:41:38.330Z",
-        "wwo": "2026-12-13T13:41:39.542Z"
+        "xweather": "2026-12-13T13:44:03.511Z",
+        "wwo": "2026-12-13T13:44:04.619Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:21:46.642Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -33357,10 +33357,10 @@
         "openWeather": "2026-12-13T12:40:55.382Z",
         "visualCrossing": "2026-12-13T13:22:25.241Z",
         "foreca": "2026-12-13T13:22:28.580Z",
-        "xweather": "2026-12-13T13:41:40.668Z",
-        "wwo": "2026-12-13T13:41:41.879Z"
+        "xweather": "2026-12-13T13:44:05.530Z",
+        "wwo": "2026-12-13T13:44:06.548Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:22:28.580Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -40030,10 +40030,10 @@
         "openWeather": "2026-12-13T12:40:58.061Z",
         "visualCrossing": "2026-12-13T13:23:13.535Z",
         "foreca": "2026-12-13T13:23:16.865Z",
-        "xweather": "2026-12-13T13:41:42.862Z",
-        "wwo": "2026-12-13T13:41:44.058Z"
+        "xweather": "2026-12-13T13:44:07.458Z",
+        "wwo": "2026-12-13T13:44:08.579Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:23:16.865Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -46703,10 +46703,10 @@
         "openWeather": "2026-12-13T12:41:00.784Z",
         "visualCrossing": "2026-12-13T13:23:19.512Z",
         "foreca": "2026-12-13T13:23:22.851Z",
-        "xweather": "2026-12-13T13:41:45.055Z",
-        "wwo": "2026-12-13T13:41:46.130Z"
+        "xweather": "2026-12-13T13:44:09.491Z",
+        "wwo": "2026-12-13T13:44:10.606Z"
       },
-      "retrievalTimeSpreadHours": 1.01,
+      "retrievalTimeSpreadHours": 1.05,
       "comparisonSnapshotAt": "2026-12-13T13:23:22.851Z",
       "sourceCoverage": {
         "weatherApi": 3,
@@ -53365,7 +53365,7 @@
     "regions": 8,
     "regionsWithAllSixSources": 8,
     "days": 128,
-    "daysWithAllFourSources": 22
+    "daysWithAllSixSources": 22
   },
   "interpretation": "Forecast disagreement and coverage only. This report is not an accuracy score because no verifying observations are included. Missing values remain null; no provider is promoted or fused."
 }
