@@ -80,6 +80,18 @@ test("snowfall disqualifies Japan and Korea only", () => {
   }
 });
 
+test("case-insensitive English snowfall descriptions disqualify Japan and Korea", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const regionId = countryCode + "-SNOW-TEXT";
+    const records = makeRecords({ countryCode, regionId });
+    records.find(x => x.leadDay === 5).weather.weatherTendency = "Snow, Freezing Drizzle/Freezing Rain, Partially cloudy";
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records });
+    const day = result.dailyAssessment.find(x => x.leadDay === 5);
+    assert.equal(day.eligible, false);
+    assert.match(day.reason, /降雪/);
+  }
+});
+
 test("missing minimum-temperature evidence is not treated as safe", () => {
   const records = makeRecords({ countryCode: "TH", regionId: "TH-TEST-REGION" });
   records.find(x => x.leadDay === 5).weather.temperatureMinEstimateC = null;
