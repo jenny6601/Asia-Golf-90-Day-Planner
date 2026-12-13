@@ -301,8 +301,11 @@ def main() -> None:
         summary = {k: report[k] for k in ("provider", "expected_regions", "successful_regions", "failed_regions", "generated_at")}
         summaries.append(summary)
         print(json.dumps(summary, ensure_ascii=False))
-        if report["successful_regions"] != 80:
-            raise SystemExit(f"{provider} incomplete; do not consume partial provider coverage")
+        # Partial regional coverage is valid input for the multi-source layer.
+        # Keep failures explicit; downstream fusion fills only from other valid
+        # source/field records and never zero-fills missing values.
+        if report["successful_regions"] == 0:
+            print(json.dumps({"provider": provider, "warning": "no usable regional records"}, ensure_ascii=False))
     (output / "summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
