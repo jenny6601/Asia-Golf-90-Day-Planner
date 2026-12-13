@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T12:30:43.564Z",
+  "generatedAt": "2026-12-13T12:41:01.985Z",
   "scope": "8-country-one-region-per-country-provider-access-probe",
   "requestedWeatherApiDays": 14,
   "results": [
@@ -13,7 +13,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:22.071Z",
+            "retrievedAt": "2026-12-13T12:40:40.244Z",
             "timezone": "Asia/Tokyo",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -627,7 +627,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:23.507Z",
+            "retrievedAt": "2026-12-13T12:40:41.659Z",
             "timezone": 32400,
             "returnedDays": 5,
             "returnedPeriods": 40,
@@ -644,25 +644,25 @@
                 "date": "2026-12-15",
                 "precipitationMm": 0.13,
                 "precipitationProbabilityPct": 20,
-                "temperatureMinC": 19.99,
+                "temperatureMinC": 20.3,
                 "temperatureMaxC": 21.87,
                 "condition": "broken clouds"
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 0.39,
-                "precipitationProbabilityPct": 20,
-                "temperatureMinC": 20.75,
-                "temperatureMaxC": 22.34,
+                "precipitationMm": 0.98,
+                "precipitationProbabilityPct": 71,
+                "temperatureMinC": 20.37,
+                "temperatureMaxC": 22.46,
                 "condition": "light rain"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 0.65,
+                "precipitationMm": 0.98,
                 "precipitationProbabilityPct": 52,
                 "temperatureMinC": 21.04,
                 "temperatureMaxC": 22.65,
-                "condition": "overcast clouds"
+                "condition": "light rain"
               },
               {
                 "date": "2026-12-18",
@@ -790,89 +790,89 @@
                 "time": "2026-12-15 18:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 20.35,
-                "feelsLikeC": 20.29,
+                "temperatureC": 20.34,
+                "feelsLikeC": 20.21,
                 "condition": "broken clouds"
               },
               {
                 "time": "2026-12-15 21:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 19.99,
-                "feelsLikeC": 19.9,
-                "condition": "scattered clouds"
+                "temperatureC": 20.3,
+                "feelsLikeC": 20.37,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-16 00:00",
-                "precipitationMm": 0.24,
+                "precipitationMm": 0.18,
                 "precipitationProbabilityPct": 20,
-                "temperatureC": 21,
-                "feelsLikeC": 21.14,
+                "temperatureC": 20.89,
+                "feelsLikeC": 20.86,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 03:00",
-                "precipitationMm": 0.15,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 20.86,
-                "feelsLikeC": 20.86,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 20.37,
+                "feelsLikeC": 20.32,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-16 06:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 20.75,
-                "feelsLikeC": 20.84,
-                "condition": "clear sky"
+                "temperatureC": 20.55,
+                "feelsLikeC": 20.72,
+                "condition": "scattered clouds"
               },
               {
                 "time": "2026-12-16 09:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 21.6,
-                "feelsLikeC": 21.67,
-                "condition": "clear sky"
+                "precipitationMm": 0.17,
+                "precipitationProbabilityPct": 20,
+                "temperatureC": 21.48,
+                "feelsLikeC": 21.59,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 12:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 22.34,
-                "feelsLikeC": 22.35,
+                "temperatureC": 22.46,
+                "feelsLikeC": 22.56,
                 "condition": "broken clouds"
               },
               {
                 "time": "2026-12-16 15:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 22.12,
-                "feelsLikeC": 22.14,
+                "temperatureC": 22.24,
+                "feelsLikeC": 22.37,
                 "condition": "broken clouds"
               },
               {
                 "time": "2026-12-16 18:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 21.51,
-                "feelsLikeC": 21.54,
-                "condition": "overcast clouds"
+                "precipitationMm": 0.27,
+                "precipitationProbabilityPct": 22,
+                "temperatureC": 21.55,
+                "feelsLikeC": 21.82,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 21:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 21.45,
-                "feelsLikeC": 21.53,
-                "condition": "overcast clouds"
+                "precipitationMm": 0.36,
+                "precipitationProbabilityPct": 71,
+                "temperatureC": 21.51,
+                "feelsLikeC": 21.78,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-17 00:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 21.47,
-                "feelsLikeC": 21.53,
-                "condition": "overcast clouds"
+                "precipitationMm": 0.33,
+                "precipitationProbabilityPct": 35,
+                "temperatureC": 21.42,
+                "feelsLikeC": 21.68,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-17 03:00",
@@ -1008,7 +1008,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:24.859Z",
+            "retrievedAt": "2026-12-13T12:40:43.085Z",
             "timezone": "Asia/Seoul",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -1622,7 +1622,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:26.169Z",
+            "retrievedAt": "2026-12-13T12:40:44.373Z",
             "timezone": 32400,
             "returnedDays": 5,
             "returnedPeriods": 40,
@@ -1640,20 +1640,20 @@
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
                 "temperatureMinC": 4.78,
-                "temperatureMaxC": 7.6,
+                "temperatureMaxC": 7.65,
                 "condition": "overcast clouds"
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 5.99,
+                "precipitationMm": 5.12,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 4.54,
-                "temperatureMaxC": 6.7,
+                "temperatureMinC": 5.23,
+                "temperatureMaxC": 6.87,
                 "condition": "overcast clouds"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 4.56,
+                "precipitationMm": 5,
                 "precipitationProbabilityPct": 100,
                 "temperatureMinC": 5.56,
                 "temperatureMaxC": 7,
@@ -1785,93 +1785,93 @@
                 "time": "2026-12-15 18:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 7.6,
-                "feelsLikeC": 4.45,
+                "temperatureC": 7.54,
+                "feelsLikeC": 4.64,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-15 21:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 7.47,
-                "feelsLikeC": 4.01,
+                "temperatureC": 7.65,
+                "feelsLikeC": 4.39,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 00:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 6.7,
-                "feelsLikeC": 2.97,
+                "temperatureC": 6.87,
+                "feelsLikeC": 3.32,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 03:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 6.22,
-                "feelsLikeC": 2.67,
+                "temperatureC": 6.3,
+                "feelsLikeC": 2.65,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 06:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 5.49,
-                "feelsLikeC": 1.59,
+                "temperatureC": 6.12,
+                "feelsLikeC": 2.58,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 09:00",
-                "precipitationMm": 0.22,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 5.1,
-                "feelsLikeC": 1.03,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 6.06,
+                "feelsLikeC": 2.41,
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 12:00",
-                "precipitationMm": 0.48,
-                "precipitationProbabilityPct": 97,
-                "temperatureC": 4.54,
-                "feelsLikeC": 0.37,
+                "precipitationMm": 0.1,
+                "precipitationProbabilityPct": 26,
+                "temperatureC": 6.06,
+                "feelsLikeC": 2.23,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 15:00",
-                "precipitationMm": 0.76,
-                "precipitationProbabilityPct": 99,
-                "temperatureC": 4.97,
-                "feelsLikeC": 0.99,
+                "precipitationMm": 0.86,
+                "precipitationProbabilityPct": 88,
+                "temperatureC": 5.23,
+                "feelsLikeC": 1.14,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 18:00",
-                "precipitationMm": 1.95,
+                "precipitationMm": 1.85,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 5.53,
-                "feelsLikeC": 2.07,
+                "temperatureC": 6.05,
+                "feelsLikeC": 2.2,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 21:00",
-                "precipitationMm": 2.58,
+                "precipitationMm": 2.31,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 5.7,
-                "feelsLikeC": 2.69,
+                "temperatureC": 6.25,
+                "feelsLikeC": 3.12,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 00:00",
-                "precipitationMm": 2.59,
+                "precipitationMm": 2.68,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 5.8,
-                "feelsLikeC": 3.91,
+                "temperatureC": 5.92,
+                "feelsLikeC": 4.07,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 03:00",
-                "precipitationMm": 1.55,
+                "precipitationMm": 1.9,
                 "precipitationProbabilityPct": 100,
                 "temperatureC": 5.56,
                 "feelsLikeC": 3.01,
@@ -2003,7 +2003,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:27.529Z",
+            "retrievedAt": "2026-12-13T12:40:45.753Z",
             "timezone": "Asia/Shanghai",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -2617,7 +2617,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:28.841Z",
+            "retrievedAt": "2026-12-13T12:40:47.099Z",
             "timezone": 28800,
             "returnedDays": 6,
             "returnedPeriods": 40,
@@ -2640,23 +2640,23 @@
               },
               {
                 "date": "2026-12-15",
-                "precipitationMm": 6.44,
+                "precipitationMm": 6.03,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 22.9,
+                "temperatureMinC": 22.63,
                 "temperatureMaxC": 24.81,
                 "condition": "light rain"
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 14.38,
+                "precipitationMm": 15.59,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 22.44,
-                "temperatureMaxC": 25.34,
+                "temperatureMinC": 22.42,
+                "temperatureMaxC": 25.41,
                 "condition": "light rain"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 7.65,
+                "precipitationMm": 8.71,
                 "precipitationProbabilityPct": 100,
                 "temperatureMinC": 21.97,
                 "temperatureMaxC": 25.89,
@@ -2786,98 +2786,98 @@
               },
               {
                 "time": "2026-12-15 17:00",
-                "precipitationMm": 1.69,
+                "precipitationMm": 1.59,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 23.85,
-                "feelsLikeC": 24.54,
+                "temperatureC": 23.68,
+                "feelsLikeC": 24.35,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-15 20:00",
-                "precipitationMm": 0.7,
+                "precipitationMm": 0.46,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 23.18,
-                "feelsLikeC": 23.88,
+                "temperatureC": 22.87,
+                "feelsLikeC": 23.56,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-15 23:00",
-                "precipitationMm": 0.24,
-                "precipitationProbabilityPct": 52,
-                "temperatureC": 22.91,
-                "feelsLikeC": 23.63,
-                "condition": "light rain"
-              },
-              {
-                "time": "2026-12-16 02:00",
                 "precipitationMm": 0.17,
-                "precipitationProbabilityPct": 43,
-                "temperatureC": 22.6,
+                "precipitationProbabilityPct": 42,
+                "temperatureC": 22.63,
                 "feelsLikeC": 23.32,
                 "condition": "light rain"
               },
               {
+                "time": "2026-12-16 02:00",
+                "precipitationMm": 0.63,
+                "precipitationProbabilityPct": 71,
+                "temperatureC": 22.42,
+                "feelsLikeC": 23.15,
+                "condition": "light rain"
+              },
+              {
                 "time": "2026-12-16 05:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 15,
-                "temperatureC": 22.44,
-                "feelsLikeC": 23.14,
-                "condition": "broken clouds"
+                "precipitationMm": 0.44,
+                "precipitationProbabilityPct": 72,
+                "temperatureC": 22.48,
+                "feelsLikeC": 23.19,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 08:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 19,
-                "temperatureC": 22.73,
-                "feelsLikeC": 23.46,
-                "condition": "scattered clouds"
+                "precipitationMm": 0.27,
+                "precipitationProbabilityPct": 62,
+                "temperatureC": 22.75,
+                "feelsLikeC": 23.48,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 11:00",
-                "precipitationMm": 2.08,
+                "precipitationMm": 1.84,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 25.14,
-                "feelsLikeC": 25.82,
+                "temperatureC": 25.41,
+                "feelsLikeC": 26.07,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 14:00",
-                "precipitationMm": 3.66,
+                "precipitationMm": 3.39,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 25.34,
-                "feelsLikeC": 26.04,
+                "temperatureC": 25.16,
+                "feelsLikeC": 25.82,
                 "condition": "moderate rain"
               },
               {
                 "time": "2026-12-16 17:00",
-                "precipitationMm": 5.32,
+                "precipitationMm": 3.38,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 24.21,
-                "feelsLikeC": 24.96,
+                "temperatureC": 24.2,
+                "feelsLikeC": 24.95,
                 "condition": "moderate rain"
               },
               {
                 "time": "2026-12-16 20:00",
-                "precipitationMm": 2.66,
+                "precipitationMm": 3.64,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 22.65,
-                "feelsLikeC": 23.43,
-                "condition": "light rain"
+                "temperatureC": 22.74,
+                "feelsLikeC": 23.5,
+                "condition": "moderate rain"
               },
               {
                 "time": "2026-12-16 23:00",
-                "precipitationMm": 0.49,
-                "precipitationProbabilityPct": 71,
-                "temperatureC": 22.49,
-                "feelsLikeC": 23.25,
+                "precipitationMm": 2,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 22.85,
+                "feelsLikeC": 23.62,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 02:00",
-                "precipitationMm": 0.43,
-                "precipitationProbabilityPct": 73,
-                "temperatureC": 22.21,
-                "feelsLikeC": 22.97,
+                "precipitationMm": 1.49,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 22.52,
+                "feelsLikeC": 23.28,
                 "condition": "light rain"
               },
               {
@@ -3006,7 +3006,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:30.211Z",
+            "retrievedAt": "2026-12-13T12:40:48.627Z",
             "timezone": "Asia/Bangkok",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -3620,7 +3620,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:31.593Z",
+            "retrievedAt": "2026-12-13T12:40:49.981Z",
             "timezone": 25200,
             "returnedDays": 6,
             "returnedPeriods": 40,
@@ -3643,7 +3643,7 @@
               },
               {
                 "date": "2026-12-15",
-                "precipitationMm": 1.79,
+                "precipitationMm": 1.32,
                 "precipitationProbabilityPct": 100,
                 "temperatureMinC": 17.64,
                 "temperatureMaxC": 19.04,
@@ -3651,19 +3651,19 @@
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 0.76,
-                "precipitationProbabilityPct": 47,
-                "temperatureMinC": 17.88,
-                "temperatureMaxC": 18.94,
-                "condition": "light rain"
+                "precipitationMm": 0.81,
+                "precipitationProbabilityPct": 76,
+                "temperatureMinC": 17.59,
+                "temperatureMaxC": 18.98,
+                "condition": "overcast clouds"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 1.04,
+                "precipitationMm": 0.72,
                 "precipitationProbabilityPct": 74,
-                "temperatureMinC": 17.13,
+                "temperatureMinC": 17.12,
                 "temperatureMaxC": 17.92,
-                "condition": "light rain"
+                "condition": "overcast clouds"
               },
               {
                 "date": "2026-12-18",
@@ -3789,107 +3789,107 @@
               },
               {
                 "time": "2026-12-15 16:00",
-                "precipitationMm": 0.12,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 18.44,
-                "feelsLikeC": 18.64,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 18.4,
+                "feelsLikeC": 18.54,
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-15 19:00",
-                "precipitationMm": 0.36,
-                "precipitationProbabilityPct": 33,
-                "temperatureC": 18.41,
-                "feelsLikeC": 18.66,
+                "precipitationMm": 0.1,
+                "precipitationProbabilityPct": 20,
+                "temperatureC": 18.17,
+                "feelsLikeC": 18.37,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-15 22:00",
-                "precipitationMm": 0.19,
-                "precipitationProbabilityPct": 25,
-                "temperatureC": 18.38,
-                "feelsLikeC": 18.65,
+                "precipitationMm": 0.1,
+                "precipitationProbabilityPct": 20,
+                "temperatureC": 18.2,
+                "feelsLikeC": 18.4,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 01:00",
-                "precipitationMm": 0.15,
-                "precipitationProbabilityPct": 23,
-                "temperatureC": 18.35,
-                "feelsLikeC": 18.64,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 18.01,
+                "feelsLikeC": 18.27,
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 04:00",
-                "precipitationMm": 0.14,
-                "precipitationProbabilityPct": 31,
-                "temperatureC": 18.14,
-                "feelsLikeC": 18.46,
+                "precipitationMm": 0.38,
+                "precipitationProbabilityPct": 76,
+                "temperatureC": 17.69,
+                "feelsLikeC": 17.97,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 07:00",
                 "precipitationMm": 0.3,
-                "precipitationProbabilityPct": 47,
-                "temperatureC": 18.09,
-                "feelsLikeC": 18.44,
+                "precipitationProbabilityPct": 67,
+                "temperatureC": 17.81,
+                "feelsLikeC": 18.1,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 10:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 18.68,
-                "feelsLikeC": 19.01,
+                "temperatureC": 18.45,
+                "feelsLikeC": 18.7,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 13:00",
-                "precipitationMm": 0.17,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 18.93,
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 18.98,
                 "feelsLikeC": 19.23,
-                "condition": "light rain"
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 16:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 18.94,
-                "feelsLikeC": 19.24,
-                "condition": "overcast clouds"
+                "precipitationMm": 0.13,
+                "precipitationProbabilityPct": 20,
+                "temperatureC": 18.59,
+                "feelsLikeC": 18.83,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 19:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 18.27,
-                "feelsLikeC": 18.55,
+                "temperatureC": 18,
+                "feelsLikeC": 18.21,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 22:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 17.88,
-                "feelsLikeC": 18.15,
+                "temperatureC": 17.59,
+                "feelsLikeC": 17.81,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-17 01:00",
-                "precipitationMm": 0.13,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 17.43,
-                "feelsLikeC": 17.66,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 17.12,
+                "feelsLikeC": 17.29,
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-17 04:00",
-                "precipitationMm": 0.19,
-                "precipitationProbabilityPct": 36,
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 16,
                 "temperatureC": 17.14,
                 "feelsLikeC": 17.34,
-                "condition": "light rain"
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-17 07:00",
@@ -4009,7 +4009,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:32.948Z",
+            "retrievedAt": "2026-12-13T12:40:51.378Z",
             "timezone": "Asia/Bangkok",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -4623,7 +4623,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:34.246Z",
+            "retrievedAt": "2026-12-13T12:40:52.685Z",
             "timezone": 25200,
             "returnedDays": 6,
             "returnedPeriods": 40,
@@ -4632,8 +4632,8 @@
                 "date": "2026-12-13",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureMinC": 32.86,
-                "temperatureMaxC": 32.86,
+                "temperatureMinC": 32.37,
+                "temperatureMaxC": 32.37,
                 "condition": "few clouds"
               },
               {
@@ -4646,27 +4646,27 @@
               },
               {
                 "date": "2026-12-15",
-                "precipitationMm": 3.3,
+                "precipitationMm": 3.62,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 28.94,
+                "temperatureMinC": 28.82,
                 "temperatureMaxC": 36.82,
                 "condition": "broken clouds"
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 5.15,
+                "precipitationMm": 4.36,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 27.37,
-                "temperatureMaxC": 33.12,
+                "temperatureMinC": 27.32,
+                "temperatureMaxC": 33.62,
                 "condition": "light rain"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 0.29,
+                "precipitationMm": 0.52,
                 "precipitationProbabilityPct": 34,
                 "temperatureMinC": 26.92,
                 "temperatureMaxC": 33.36,
-                "condition": "overcast clouds"
+                "condition": "light rain"
               },
               {
                 "date": "2026-12-18",
@@ -4682,16 +4682,16 @@
                 "time": "2026-12-13 22:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 32.86,
-                "feelsLikeC": 39.16,
+                "temperatureC": 32.37,
+                "feelsLikeC": 37.95,
                 "condition": "few clouds"
               },
               {
                 "time": "2026-12-14 01:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 32.09,
-                "feelsLikeC": 38.9,
+                "temperatureC": 31.85,
+                "feelsLikeC": 38.27,
                 "condition": "few clouds"
               },
               {
@@ -4794,105 +4794,105 @@
                 "time": "2026-12-15 16:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 32.68,
-                "feelsLikeC": 36.21,
-                "condition": "overcast clouds"
+                "temperatureC": 33.35,
+                "feelsLikeC": 36.7,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-15 19:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 29.37,
-                "feelsLikeC": 33.15,
-                "condition": "overcast clouds"
+                "temperatureC": 30.11,
+                "feelsLikeC": 33.68,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-15 22:00",
-                "precipitationMm": 0.2,
-                "precipitationProbabilityPct": 31,
-                "temperatureC": 28.94,
-                "feelsLikeC": 32.78,
+                "precipitationMm": 0.52,
+                "precipitationProbabilityPct": 74,
+                "temperatureC": 28.82,
+                "feelsLikeC": 32.52,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 01:00",
-                "precipitationMm": 0.27,
-                "precipitationProbabilityPct": 48,
-                "temperatureC": 27.93,
-                "feelsLikeC": 31.34,
+                "precipitationMm": 0.31,
+                "precipitationProbabilityPct": 63,
+                "temperatureC": 28.12,
+                "feelsLikeC": 31.62,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 04:00",
-                "precipitationMm": 0.11,
-                "precipitationProbabilityPct": 23,
-                "temperatureC": 27.52,
-                "feelsLikeC": 30.81,
+                "precipitationMm": 0.67,
+                "precipitationProbabilityPct": 94,
+                "temperatureC": 27.46,
+                "feelsLikeC": 30.55,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 07:00",
-                "precipitationMm": 2.72,
+                "precipitationMm": 1.01,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 27.37,
+                "temperatureC": 27.32,
                 "feelsLikeC": 30.46,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 10:00",
-                "precipitationMm": 0.16,
-                "precipitationProbabilityPct": 28.000000000000004,
-                "temperatureC": 31.07,
-                "feelsLikeC": 35.51,
+                "precipitationMm": 1.84,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 31.11,
+                "feelsLikeC": 35.34,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 13:00",
-                "precipitationMm": 1.89,
+                "precipitationMm": 0.53,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 33.12,
-                "feelsLikeC": 36.53,
+                "temperatureC": 33.62,
+                "feelsLikeC": 36.65,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 16:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 32.38,
-                "feelsLikeC": 35.6,
+                "temperatureC": 32.97,
+                "feelsLikeC": 36.52,
                 "condition": "scattered clouds"
               },
               {
                 "time": "2026-12-16 19:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 29.94,
-                "feelsLikeC": 33.33,
-                "condition": "broken clouds"
+                "temperatureC": 30.36,
+                "feelsLikeC": 33.75,
+                "condition": "scattered clouds"
               },
               {
                 "time": "2026-12-16 22:00",
                 "precipitationMm": 0,
-                "precipitationProbabilityPct": 3,
-                "temperatureC": 29.12,
-                "feelsLikeC": 32.8,
-                "condition": "overcast clouds"
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 28.78,
+                "feelsLikeC": 32.08,
+                "condition": "scattered clouds"
               },
               {
                 "time": "2026-12-17 01:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 5,
-                "temperatureC": 28.01,
-                "feelsLikeC": 31.24,
-                "condition": "overcast clouds"
+                "precipitationMm": 0.35,
+                "precipitationProbabilityPct": 30,
+                "temperatureC": 28.12,
+                "feelsLikeC": 31.18,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-17 04:00",
-                "precipitationMm": 0.12,
-                "precipitationProbabilityPct": 21,
-                "temperatureC": 27.18,
-                "feelsLikeC": 29.94,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 27.4,
+                "feelsLikeC": 30.08,
+                "condition": "clear sky"
               },
               {
                 "time": "2026-12-17 07:00",
@@ -5012,7 +5012,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:35.609Z",
+            "retrievedAt": "2026-12-13T12:40:54.087Z",
             "timezone": "Asia/Kuala_Lumpur",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -5626,7 +5626,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:36.988Z",
+            "retrievedAt": "2026-12-13T12:40:55.382Z",
             "timezone": 28800,
             "returnedDays": 6,
             "returnedPeriods": 40,
@@ -5635,8 +5635,8 @@
                 "date": "2026-12-13",
                 "precipitationMm": 0.26,
                 "precipitationProbabilityPct": 20,
-                "temperatureMinC": 27.75,
-                "temperatureMaxC": 27.75,
+                "temperatureMinC": 27.39,
+                "temperatureMaxC": 27.39,
                 "condition": "light rain"
               },
               {
@@ -5649,7 +5649,7 @@
               },
               {
                 "date": "2026-12-15",
-                "precipitationMm": 4.94,
+                "precipitationMm": 6.95,
                 "precipitationProbabilityPct": 100,
                 "temperatureMinC": 24.7,
                 "temperatureMaxC": 36.5,
@@ -5657,19 +5657,19 @@
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 7.07,
+                "precipitationMm": 6.25,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 24.84,
-                "temperatureMaxC": 31.69,
-                "condition": "overcast clouds"
+                "temperatureMinC": 24.69,
+                "temperatureMaxC": 32.22,
+                "condition": "light rain"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 12.61,
+                "precipitationMm": 12.5,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 24.83,
+                "temperatureMinC": 24.62,
                 "temperatureMaxC": 30.71,
-                "condition": "light rain"
+                "condition": "overcast clouds"
               },
               {
                 "date": "2026-12-18",
@@ -5685,16 +5685,16 @@
                 "time": "2026-12-13 23:00",
                 "precipitationMm": 0.26,
                 "precipitationProbabilityPct": 20,
-                "temperatureC": 27.75,
-                "feelsLikeC": 33.28,
+                "temperatureC": 27.39,
+                "feelsLikeC": 31.36,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-14 02:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 26.64,
-                "feelsLikeC": 26.64,
+                "temperatureC": 26.46,
+                "feelsLikeC": 26.46,
                 "condition": "broken clouds"
               },
               {
@@ -5795,107 +5795,107 @@
               },
               {
                 "time": "2026-12-15 17:00",
-                "precipitationMm": 1.86,
+                "precipitationMm": 3.42,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 30.12,
-                "feelsLikeC": 36.1,
-                "condition": "light rain"
+                "temperatureC": 29.33,
+                "feelsLikeC": 34.97,
+                "condition": "moderate rain"
               },
               {
                 "time": "2026-12-15 20:00",
-                "precipitationMm": 2.88,
+                "precipitationMm": 3.24,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 26.23,
-                "feelsLikeC": 26.23,
-                "condition": "light rain"
+                "temperatureC": 26.24,
+                "feelsLikeC": 26.24,
+                "condition": "moderate rain"
               },
               {
                 "time": "2026-12-15 23:00",
-                "precipitationMm": 0.2,
-                "precipitationProbabilityPct": 28.000000000000004,
-                "temperatureC": 25.63,
-                "feelsLikeC": 26.6,
+                "precipitationMm": 0.29,
+                "precipitationProbabilityPct": 51,
+                "temperatureC": 25.53,
+                "feelsLikeC": 26.51,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 02:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 25.18,
-                "feelsLikeC": 26.1,
-                "condition": "overcast clouds"
+                "precipitationMm": 0.13,
+                "precipitationProbabilityPct": 23,
+                "temperatureC": 25.01,
+                "feelsLikeC": 25.94,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 05:00",
                 "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 24.84,
-                "feelsLikeC": 25.73,
+                "precipitationProbabilityPct": 5,
+                "temperatureC": 24.69,
+                "feelsLikeC": 25.59,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 08:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 25.2,
-                "feelsLikeC": 26.1,
-                "condition": "overcast clouds"
+                "temperatureC": 25.21,
+                "feelsLikeC": 26.11,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-16 11:00",
                 "precipitationMm": 0,
-                "precipitationProbabilityPct": 8,
-                "temperatureC": 29.44,
-                "feelsLikeC": 33.51,
-                "condition": "overcast clouds"
+                "precipitationProbabilityPct": 1,
+                "temperatureC": 31,
+                "feelsLikeC": 35.62,
+                "condition": "scattered clouds"
               },
               {
                 "time": "2026-12-16 14:00",
-                "precipitationMm": 0.81,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 31.69,
-                "feelsLikeC": 36.65,
+                "precipitationMm": 0.96,
+                "precipitationProbabilityPct": 92,
+                "temperatureC": 32.22,
+                "feelsLikeC": 37.28,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 17:00",
-                "precipitationMm": 3.08,
+                "precipitationMm": 2.74,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 30.46,
-                "feelsLikeC": 35.92,
-                "condition": "moderate rain"
+                "temperatureC": 29.66,
+                "feelsLikeC": 35.14,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 20:00",
-                "precipitationMm": 2.94,
+                "precipitationMm": 1.82,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 26.11,
-                "feelsLikeC": 26.11,
+                "temperatureC": 25.9,
+                "feelsLikeC": 26.92,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 23:00",
-                "precipitationMm": 0.24,
-                "precipitationProbabilityPct": 36,
-                "temperatureC": 25.56,
-                "feelsLikeC": 26.55,
+                "precipitationMm": 0.6,
+                "precipitationProbabilityPct": 73,
+                "temperatureC": 25.41,
+                "feelsLikeC": 26.41,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 02:00",
-                "precipitationMm": 0.11,
-                "precipitationProbabilityPct": 27,
-                "temperatureC": 25.28,
-                "feelsLikeC": 26.21,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 28.000000000000004,
+                "temperatureC": 25.18,
+                "feelsLikeC": 26.13,
+                "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-17 05:00",
                 "precipitationMm": 0,
-                "precipitationProbabilityPct": 12,
-                "temperatureC": 24.83,
-                "feelsLikeC": 25.72,
-                "condition": "overcast clouds"
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 24.62,
+                "feelsLikeC": 25.54,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-17 08:00",
@@ -6015,7 +6015,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:38.340Z",
+            "retrievedAt": "2026-12-13T12:40:56.764Z",
             "timezone": "Asia/Singapore",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -6629,7 +6629,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:39.633Z",
+            "retrievedAt": "2026-12-13T12:40:58.061Z",
             "timezone": 28800,
             "returnedDays": 6,
             "returnedPeriods": 40,
@@ -6652,7 +6652,7 @@
               },
               {
                 "date": "2026-12-15",
-                "precipitationMm": 12.67,
+                "precipitationMm": 16.08,
                 "precipitationProbabilityPct": 100,
                 "temperatureMinC": 27.35,
                 "temperatureMaxC": 30.2,
@@ -6660,19 +6660,19 @@
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 11.3,
+                "precipitationMm": 12.3,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 26.44,
-                "temperatureMaxC": 29.12,
+                "temperatureMinC": 26.33,
+                "temperatureMaxC": 30.11,
                 "condition": "light rain"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 15.01,
+                "precipitationMm": 14.44,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 26.58,
+                "temperatureMinC": 27.11,
                 "temperatureMaxC": 29.42,
-                "condition": "light rain"
+                "condition": "scattered clouds"
               },
               {
                 "date": "2026-12-18",
@@ -6798,119 +6798,119 @@
               },
               {
                 "time": "2026-12-15 17:00",
-                "precipitationMm": 1.7,
+                "precipitationMm": 5.27,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 29.65,
-                "feelsLikeC": 34.42,
-                "condition": "light rain"
+                "temperatureC": 29.55,
+                "feelsLikeC": 34.19,
+                "condition": "moderate rain"
               },
               {
                 "time": "2026-12-15 20:00",
-                "precipitationMm": 2.68,
+                "precipitationMm": 2.15,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 28.56,
-                "feelsLikeC": 32.99,
+                "temperatureC": 28.74,
+                "feelsLikeC": 33.44,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-15 23:00",
-                "precipitationMm": 0.12,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 27.49,
-                "feelsLikeC": 31.24,
+                "precipitationMm": 0.49,
+                "precipitationProbabilityPct": 78,
+                "temperatureC": 27.98,
+                "feelsLikeC": 32.2,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 02:00",
-                "precipitationMm": 0.22,
-                "precipitationProbabilityPct": 23,
-                "temperatureC": 26.89,
-                "feelsLikeC": 30.04,
+                "precipitationMm": 0.65,
+                "precipitationProbabilityPct": 89,
+                "temperatureC": 27.15,
+                "feelsLikeC": 30.61,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 05:00",
-                "precipitationMm": 1.83,
+                "precipitationMm": 1.94,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 26.44,
-                "feelsLikeC": 26.44,
+                "temperatureC": 26.64,
+                "feelsLikeC": 26.64,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 08:00",
-                "precipitationMm": 3.04,
+                "precipitationMm": 0.72,
                 "precipitationProbabilityPct": 100,
-                "temperatureC": 26.81,
-                "feelsLikeC": 29.75,
-                "condition": "moderate rain"
-              },
-              {
-                "time": "2026-12-16 11:00",
-                "precipitationMm": 3.61,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 26.53,
-                "feelsLikeC": 26.53,
-                "condition": "moderate rain"
-              },
-              {
-                "time": "2026-12-16 14:00",
-                "precipitationMm": 1.53,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 27.64,
-                "feelsLikeC": 31.35,
+                "temperatureC": 26.33,
+                "feelsLikeC": 26.33,
                 "condition": "light rain"
               },
               {
+                "time": "2026-12-16 11:00",
+                "precipitationMm": 0.49,
+                "precipitationProbabilityPct": 75,
+                "temperatureC": 28.19,
+                "feelsLikeC": 32.41,
+                "condition": "light rain"
+              },
+              {
+                "time": "2026-12-16 14:00",
+                "precipitationMm": 4.17,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 29.36,
+                "feelsLikeC": 34.16,
+                "condition": "moderate rain"
+              },
+              {
                 "time": "2026-12-16 17:00",
-                "precipitationMm": 1.07,
-                "precipitationProbabilityPct": 99,
-                "temperatureC": 29.12,
-                "feelsLikeC": 33.58,
+                "precipitationMm": 2.91,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 30.11,
+                "feelsLikeC": 35.06,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 20:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 81,
-                "temperatureC": 28.09,
-                "feelsLikeC": 32.17,
-                "condition": "overcast clouds"
-              },
-              {
-                "time": "2026-12-16 23:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 27.27,
-                "feelsLikeC": 30.8,
-                "condition": "broken clouds"
-              },
-              {
-                "time": "2026-12-17 02:00",
-                "precipitationMm": 0.1,
-                "precipitationProbabilityPct": 28.000000000000004,
-                "temperatureC": 26.85,
-                "feelsLikeC": 29.85,
+                "precipitationMm": 1.28,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 28.63,
+                "feelsLikeC": 33.35,
                 "condition": "light rain"
               },
               {
+                "time": "2026-12-16 23:00",
+                "precipitationMm": 0.14,
+                "precipitationProbabilityPct": 22,
+                "temperatureC": 27.48,
+                "feelsLikeC": 31.34,
+                "condition": "light rain"
+              },
+              {
+                "time": "2026-12-17 02:00",
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 5,
+                "temperatureC": 27.27,
+                "feelsLikeC": 30.69,
+                "condition": "scattered clouds"
+              },
+              {
                 "time": "2026-12-17 05:00",
-                "precipitationMm": 1.96,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 26.58,
-                "feelsLikeC": 26.58,
+                "precipitationMm": 0.63,
+                "precipitationProbabilityPct": 69,
+                "temperatureC": 27.11,
+                "feelsLikeC": 30.4,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 08:00",
-                "precipitationMm": 2.21,
+                "precipitationMm": 3.24,
                 "precipitationProbabilityPct": 98,
-                "temperatureC": 26.69,
-                "feelsLikeC": 29.54,
-                "condition": "light rain"
+                "temperatureC": 27.13,
+                "feelsLikeC": 30.45,
+                "condition": "moderate rain"
               },
               {
                 "time": "2026-12-17 11:00",
-                "precipitationMm": 3.38,
+                "precipitationMm": 3.21,
                 "precipitationProbabilityPct": 100,
                 "temperatureC": 28.59,
                 "feelsLikeC": 32.53,
@@ -7018,7 +7018,7 @@
           "status": "success",
           "data": {
             "provider": "WeatherAPI",
-            "retrievedAt": "2026-12-13T12:30:41.074Z",
+            "retrievedAt": "2026-12-13T12:40:59.447Z",
             "timezone": "Asia/Jakarta",
             "requestedDays": 14,
             "returnedDays": 3,
@@ -7632,7 +7632,7 @@
           "status": "success",
           "data": {
             "provider": "OpenWeather 5-day/3-hour Forecast API",
-            "retrievedAt": "2026-12-13T12:30:42.363Z",
+            "retrievedAt": "2026-12-13T12:41:00.784Z",
             "timezone": 25200,
             "returnedDays": 6,
             "returnedPeriods": 40,
@@ -7655,25 +7655,25 @@
               },
               {
                 "date": "2026-12-15",
-                "precipitationMm": 4.73,
+                "precipitationMm": 7.19,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 28.7,
+                "temperatureMinC": 29.27,
                 "temperatureMaxC": 37.88,
                 "condition": "light rain"
               },
               {
                 "date": "2026-12-16",
-                "precipitationMm": 9.9,
-                "precipitationProbabilityPct": 100,
-                "temperatureMinC": 27.76,
-                "temperatureMaxC": 33.13,
-                "condition": "moderate rain"
+                "precipitationMm": 3.28,
+                "precipitationProbabilityPct": 81,
+                "temperatureMinC": 28.65,
+                "temperatureMaxC": 33.9,
+                "condition": "light rain"
               },
               {
                 "date": "2026-12-17",
-                "precipitationMm": 7.56,
+                "precipitationMm": 7.26,
                 "precipitationProbabilityPct": 100,
-                "temperatureMinC": 28.23,
+                "temperatureMinC": 28.28,
                 "temperatureMaxC": 34.37,
                 "condition": "light rain"
               },
@@ -7801,115 +7801,115 @@
               },
               {
                 "time": "2026-12-15 16:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 0,
-                "temperatureC": 33.27,
-                "feelsLikeC": 36.54,
-                "condition": "overcast clouds"
+                "precipitationMm": 1.12,
+                "precipitationProbabilityPct": 72,
+                "temperatureC": 32.73,
+                "feelsLikeC": 36.9,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-15 19:00",
-                "precipitationMm": 0.37,
-                "precipitationProbabilityPct": 20,
-                "temperatureC": 30.94,
-                "feelsLikeC": 35.22,
+                "precipitationMm": 2.5,
+                "precipitationProbabilityPct": 100,
+                "temperatureC": 30.34,
+                "feelsLikeC": 34.63,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-15 22:00",
-                "precipitationMm": 2.52,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 28.7,
-                "feelsLikeC": 32.96,
+                "precipitationMm": 1.73,
+                "precipitationProbabilityPct": 92,
+                "temperatureC": 29.66,
+                "feelsLikeC": 33.79,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 01:00",
-                "precipitationMm": 4.22,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 28.25,
-                "feelsLikeC": 32.24,
-                "condition": "moderate rain"
+                "precipitationMm": 1.64,
+                "precipitationProbabilityPct": 81,
+                "temperatureC": 29.22,
+                "feelsLikeC": 33.21,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-16 04:00",
-                "precipitationMm": 2.37,
-                "precipitationProbabilityPct": 100,
-                "temperatureC": 27.76,
-                "feelsLikeC": 31.37,
+                "precipitationMm": 0.29,
+                "precipitationProbabilityPct": 41,
+                "temperatureC": 28.65,
+                "feelsLikeC": 32.49,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 07:00",
                 "precipitationMm": 0,
-                "precipitationProbabilityPct": 80,
-                "temperatureC": 28.3,
-                "feelsLikeC": 32.03,
+                "precipitationProbabilityPct": 32,
+                "temperatureC": 29.11,
+                "feelsLikeC": 32.97,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 10:00",
                 "precipitationMm": 0,
                 "precipitationProbabilityPct": 0,
-                "temperatureC": 31.18,
-                "feelsLikeC": 35.23,
+                "temperatureC": 32.32,
+                "feelsLikeC": 36.31,
                 "condition": "overcast clouds"
               },
               {
                 "time": "2026-12-16 13:00",
-                "precipitationMm": 0.6,
-                "precipitationProbabilityPct": 56.99999999999999,
-                "temperatureC": 33.13,
-                "feelsLikeC": 37.15,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 33.9,
+                "feelsLikeC": 37.53,
+                "condition": "broken clouds"
               },
               {
                 "time": "2026-12-16 16:00",
-                "precipitationMm": 1.37,
-                "precipitationProbabilityPct": 79,
-                "temperatureC": 31.76,
-                "feelsLikeC": 35.41,
+                "precipitationMm": 0.17,
+                "precipitationProbabilityPct": 38,
+                "temperatureC": 32.49,
+                "feelsLikeC": 36.1,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 19:00",
-                "precipitationMm": 0.57,
-                "precipitationProbabilityPct": 67,
-                "temperatureC": 30.38,
-                "feelsLikeC": 34.25,
+                "precipitationMm": 0.54,
+                "precipitationProbabilityPct": 56.99999999999999,
+                "temperatureC": 31.09,
+                "feelsLikeC": 34.79,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-16 22:00",
-                "precipitationMm": 0.77,
-                "precipitationProbabilityPct": 54,
-                "temperatureC": 29.63,
-                "feelsLikeC": 33.3,
+                "precipitationMm": 0.64,
+                "precipitationProbabilityPct": 75,
+                "temperatureC": 30.03,
+                "feelsLikeC": 33.95,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 01:00",
-                "precipitationMm": 0.28,
-                "precipitationProbabilityPct": 51,
-                "temperatureC": 28.86,
-                "feelsLikeC": 32.6,
+                "precipitationMm": 0.2,
+                "precipitationProbabilityPct": 64,
+                "temperatureC": 29.12,
+                "feelsLikeC": 32.8,
                 "condition": "light rain"
               },
               {
                 "time": "2026-12-17 04:00",
-                "precipitationMm": 0.36,
-                "precipitationProbabilityPct": 45,
-                "temperatureC": 28.23,
-                "feelsLikeC": 31.71,
-                "condition": "light rain"
+                "precipitationMm": 0,
+                "precipitationProbabilityPct": 0,
+                "temperatureC": 28.28,
+                "feelsLikeC": 31.52,
+                "condition": "scattered clouds"
               },
               {
                 "time": "2026-12-17 07:00",
-                "precipitationMm": 0,
-                "precipitationProbabilityPct": 24,
-                "temperatureC": 28.79,
-                "feelsLikeC": 32.45,
-                "condition": "scattered clouds"
+                "precipitationMm": 0.14,
+                "precipitationProbabilityPct": 33,
+                "temperatureC": 28.9,
+                "feelsLikeC": 32.33,
+                "condition": "light rain"
               },
               {
                 "time": "2026-12-17 10:00",
