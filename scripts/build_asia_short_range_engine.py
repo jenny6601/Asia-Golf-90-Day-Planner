@@ -19,6 +19,7 @@ SOURCE_FILES = {
 }
 FIELDS = {
     "temperature_c": ("temperature_c", "temperature", "temperature_c"),
+    "precipitation_mm": ("precipitation_mm", "precipAccum", "precipitation_mm"),
     "feels_like_c": ("feels_like_c", "feelsLikeTemp", "feels_like_c"),
     "precipitation_probability_pct": ("precipitation_probability_pct", "precipProb", "precipitation_probability_pct"),
     "humidity_pct": ("humidity_pct", "relHumidity", "humidity_pct"),
