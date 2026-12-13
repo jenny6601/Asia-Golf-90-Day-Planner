@@ -17,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: asia-80-region-seven-source-private-audit
+  cancel-in-progress: true
+
 jobs:
   collect:
     runs-on: ubuntu-latest
