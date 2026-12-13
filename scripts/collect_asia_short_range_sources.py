@@ -139,10 +139,10 @@ def fetch_visual_crossing(point: dict, api_key: str, request=request_json) -> di
                 "feels_like_c": hour.get("feelslike"),
                 "precipitation_mm": hour.get("precip"),
                 "precipitation_probability_pct": hour.get("precipprob"),
-                "humidity_pct": hour.get("humidity"),
+                "humidity_pct": numeric_or_none(hour.get("humidity")),
                 "wind_speed_kmh": hour.get("windspeed"),
                 "wind_gust_kmh": hour.get("windgust"),
-                "cloud_cover_pct": hour.get("cloudcover"),
+                "cloud_cover_pct": numeric_or_none(hour.get("cloudcover")),
                 "condition": hour.get("conditions"),
                 "icon": hour.get("icon"),
             })
@@ -346,7 +346,7 @@ def fetch_xweather(point: dict, credentials: dict, request=request_json) -> dict
             "feels_like_c": period.get("feelslikeC"),
             "precipitation_mm": period.get("precipMM"),
             "precipitation_probability_pct": period.get("pop"),
-            "humidity_pct": period.get("humidity"), "cloud_cover_pct": period.get("cloudsPct"),
+            "humidity_pct": period.get("humidity"), "cloud_cover_pct": period.get("sky"),
             "snowfall_cm": period.get("snowCM"), "condition": period.get("weatherPrimary"),
             "weather_code": period.get("weatherPrimaryCoded"),
         })
@@ -362,6 +362,16 @@ def fetch_xweather(point: dict, credentials: dict, request=request_json) -> dict
         "timezone_alias_normalized": alias, "hour_count": len(rows),
         "coverage_status": "complete" if len(rows) >= 100 else "partial", "hourly": rows,
     }
+
+
+
+def numeric_or_none(value):
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
 
 
 def fetch_world_weather_online(point: dict, api_key: str, request=request_json) -> dict:
@@ -383,12 +393,12 @@ def fetch_world_weather_online(point: dict, api_key: str, request=request_json) 
                 continue
             condition = hour.get("weatherDesc") or [{}]
             rows.append({
-                "time_local": f"{date}T{clock}", "temperature_c": hour.get("tempC"),
-                "feels_like_c": hour.get("FeelsLikeC"),
-                "precipitation_mm": hour.get("precipMM"),
-                "precipitation_probability_pct": hour.get("chanceofrain"),
+                "time_local": f"{date}T{clock}", "temperature_c": numeric_or_none(hour.get("tempC")),
+                "feels_like_c": numeric_or_none(hour.get("FeelsLikeC")),
+                "precipitation_mm": numeric_or_none(hour.get("precipMM")),
+                "precipitation_probability_pct": numeric_or_none(hour.get("chanceofrain")),
                 "humidity_pct": hour.get("humidity"), "cloud_cover_pct": hour.get("cloudcover"),
-                "snowfall_cm": hour.get("snow"),
+                "snowfall_cm": numeric_or_none(hour.get("snow")),
                 "weather_code": hour.get("weatherCode"),
                 "condition": condition[0].get("value") if condition else None,
             })
@@ -476,15 +486,15 @@ def main() -> None:
             report = collect(points, "OpenWeather 5-day / 3-hour Forecast API", key, fetch_openweather) if key else unavailable_report(points, "OpenWeather 5-day / 3-hour Forecast API", "OPENWEATHER_API_KEY secret is not configured")
             filename = "openweather-80-regions-private.json"
         elif provider == "xweather":
-            client_id = os.getenv("XWEATHER_CLIENT_ID", "").strip()
-            client_secret = os.getenv("XWEATHER_CLIENT_SECRET", "").strip()
+            client_id = (os.getenv("XWEATHER_CLIENT_ID") or os.getenv("XWEATHER_ID") or "").strip()
+            client_secret = (os.getenv("XWEATHER_CLIENT_SECRET") or os.getenv("XWEATHER_SECRET") or "").strip()
             if client_id and client_secret:
                 report = collect(points, "Xweather Forecast API", {"client_id": client_id, "client_secret": client_secret}, fetch_xweather)
             else:
                 report = unavailable_report(points, "Xweather Forecast API", "XWEATHER_CLIENT_ID or XWEATHER_CLIENT_SECRET secret is not configured")
             filename = "xweather-80-regions-private.json"
         elif provider == "world_weather_online":
-            key = os.getenv("WORLD_WEATHER_ONLINE_API_KEY", "").strip()
+            key = (os.getenv("WORLD_WEATHER_ONLINE_API_KEY") or os.getenv("WORLD_WEATHER_ONLINE_SECRET_KEY") or "").strip()
             report = collect(points, "World Weather Online Local Weather API", key, fetch_world_weather_online) if key else unavailable_report(points, "World Weather Online Local Weather API", "WORLD_WEATHER_ONLINE_API_KEY secret is not configured")
             filename = "world-weather-online-80-regions-private.json"
         else:
