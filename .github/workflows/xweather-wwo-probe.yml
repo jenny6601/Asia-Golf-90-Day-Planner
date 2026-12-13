@@ -4,6 +4,8 @@ name: Eight-country Xweather and WWO probe
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 22 * * *"
   push:
     branches: [asia-eight-country-shared-engine]
     paths:
