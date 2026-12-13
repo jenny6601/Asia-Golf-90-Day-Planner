@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:40:06.785Z",
+  "generatedAt": "2026-12-13T10:40:23.961Z",
   "scope": "asia-eight-country-six-provider-daylight-coverage-audit",
   "evaluationWindowLocal": "09:00-15:00 inclusive; native source timestamps only; no interpolation",
   "regionCount": 80,
