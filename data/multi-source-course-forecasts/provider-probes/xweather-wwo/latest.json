@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T13:37:51.539Z",
+  "generatedAt": "2026-12-13T13:38:31.530Z",
   "scope": "eight-country-one-representative-per-country-Xweather-WWO-probe",
   "notes": [
     "Xweather requested hourly periods; actual returned count is recorded without interpolation.",
@@ -17,7 +17,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:36.238Z",
+            "retrievedAt": "2026-12-13T13:38:12.598Z",
             "timezone": "Asia/Tokyo",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -1710,7 +1710,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:37.370Z",
+            "retrievedAt": "2026-12-13T13:38:13.991Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -3078,7 +3078,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:38.316Z",
+            "retrievedAt": "2026-12-13T13:38:14.991Z",
             "timezone": "Asia/Seoul",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -4771,7 +4771,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:39.263Z",
+            "retrievedAt": "2026-12-13T13:38:16.208Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -6139,7 +6139,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:40.212Z",
+            "retrievedAt": "2026-12-13T13:38:17.826Z",
             "timezone": "Asia/Shanghai",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -7832,7 +7832,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:41.160Z",
+            "retrievedAt": "2026-12-13T13:38:19.046Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -9200,7 +9200,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:42.111Z",
+            "retrievedAt": "2026-12-13T13:38:20.434Z",
             "timezone": "Asia/Bangkok",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -10893,7 +10893,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:43.058Z",
+            "retrievedAt": "2026-12-13T13:38:21.706Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -12261,7 +12261,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:44.000Z",
+            "retrievedAt": "2026-12-13T13:38:22.717Z",
             "timezone": "Asia/Bangkok",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -13954,7 +13954,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:44.949Z",
+            "retrievedAt": "2026-12-13T13:38:23.953Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -15322,7 +15322,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:45.892Z",
+            "retrievedAt": "2026-12-13T13:38:24.949Z",
             "timezone": "Asia/Kuala_Lumpur",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -17015,7 +17015,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:46.841Z",
+            "retrievedAt": "2026-12-13T13:38:26.193Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -18383,7 +18383,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:47.784Z",
+            "retrievedAt": "2026-12-13T13:38:27.189Z",
             "timezone": "Asia/Singapore",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -20076,7 +20076,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:48.740Z",
+            "retrievedAt": "2026-12-13T13:38:28.409Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
@@ -21444,7 +21444,7 @@
           "status": "success",
           "data": {
             "provider": "Xweather Forecasts API",
-            "retrievedAt": "2026-12-13T13:37:49.688Z",
+            "retrievedAt": "2026-12-13T13:38:29.415Z",
             "timezone": "Asia/Jakarta",
             "requestedResolution": "hourly",
             "requestedPeriods": 168,
@@ -23137,7 +23137,7 @@
           "status": "success",
           "data": {
             "provider": "World Weather Online Local Weather API",
-            "retrievedAt": "2026-12-13T13:37:50.639Z",
+            "retrievedAt": "2026-12-13T13:38:30.630Z",
             "requestedDays": 5,
             "returnedDays": 5,
             "requestedResolution": "hourly",
