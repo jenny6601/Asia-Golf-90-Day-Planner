@@ -878,8 +878,9 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const lowTemp=firstAvailableMetric(actualLow,seasonalLow,historicalLow);
   const countryCode=group.country||group.countryCode||"";
   const weatherCodes=actual.map(x=>x.code);
-  if(!hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:isForecast?actualLow:lowTemp,weatherCodes,actualForecast:isForecast}))return {date,valid:false};
-  const environmental=assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes:isForecast?weatherCodes:[]});
+  const snowfallDayFrequency=mean(seasonal.map(x=>x.historical||{}),"snowfallDayFrequency");
+  if(!hasRequiredEnvironmentalSafetyData({countryCode,lowTemp:isForecast?actualLow:lowTemp,weatherCodes,actualForecast:isForecast,requireSnowData:!isForecast,snowfallDayFrequency}))return {date,valid:false};
+  const environmental=assessEnvironmentalUnsuitability({countryCode,lowTemp,weatherCodes:isForecast?weatherCodes:[],snowfallDayFrequency:!isForecast?snowfallDayFrequency:null});
   if(!Number.isFinite(rainChance)&&!Number.isFinite(rainAmount)&&!environmental.unsuitable)return {date,valid:false};
   const classification=classifyMonthlyDay({rainFrequency:rainChance,rainAmount:rainAmount,highTemp})||(environmental.unsuitable?{grade:3,status:"不適",playable:false}:null);
   if(!classification)return {date,valid:false};
@@ -887,7 +888,7 @@ async function renderMonthlyClimateAnalysis(group,month,seasonalRecords,historic
   const hasSeasonalEvidence=seasonal.some(x=>Number.isFinite(x.seasonalEvidenceCount)&&x.seasonalEvidenceCount>0);
   const source=Number.isFinite(actualChance)||Number.isFinite(actualAmount)||Number.isFinite(actualHigh)?"逐日預報":
    hasSeasonalEvidence?"季節模式＋歷史估計":"歷史氣候參考";
-  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,lowTemp,snowRisk:environmental.snowRisk,freezingRisk:environmental.freezingRisk,source};
+  return {date,valid:true,...classification,chance:rainChance,amount:rainAmount,highTemp,lowTemp,snowfallDayFrequency,snowRisk:environmental.snowRisk,freezingRisk:environmental.freezingRisk,source};
  }).filter(x=>x.valid);
  const assessmentDays=dailyAssessment.filter(x=>x.date>=today());
  monthlyDailyAssessmentForWeeks=assessmentDays;
