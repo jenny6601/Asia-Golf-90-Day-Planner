@@ -53,7 +53,7 @@ test("D42-D45 low-confidence windows receive a ranking penalty", () => {
   assert.ok(d42.riskScore !== null);
 });
 
-test("Japan and Korea snow or sub-zero minimum temperature disqualifies golf days", () => {
+test("Japan/Korea snowfall and zero-degree-or-colder temperatures in all eight countries disqualify golf days", () => {
   const records = makeRecords();
   const snow = records.find(x => x.leadDay === 5);
   snow.weather.weatherCode = 71;
@@ -63,6 +63,28 @@ test("Japan and Korea snow or sub-zero minimum temperature disqualifies golf day
   assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false);
   assert.match(result.dailyAssessment.find(x => x.leadDay === 5).reason, /降雪/);
   assert.equal(result.dailyAssessment.find(x => x.leadDay === 6).eligible, false);
+  assert.match(result.dailyAssessment.find(x => x.leadDay === 6).reason, /0°C/);
+  for (const countryCode of ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]) {
+    const coldRecords = makeRecords({ countryCode, regionId: countryCode + "-COLD-TEST" });
+    coldRecords.find(x => x.leadDay === 6).weather.temperatureMinEstimateC = 0;
+    const coldResult = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-COLD-TEST", records: coldRecords });
+    assert.equal(coldResult.dailyAssessment.find(x => x.leadDay === 6).eligible, false, countryCode + " 0°C");
+  }
+});
+
+test("snow forecasts disqualify Japan and Korea only", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-TEST" });
+    records.find(x => x.leadDay === 5).weather.weatherCode = 71;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-SNOW-TEST", records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false, countryCode);
+  }
+  for (const countryCode of ["CN", "VN", "TH", "MY", "SG", "ID"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-TEST" });
+    records.find(x => x.leadDay === 5).weather.weatherCode = 71;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-SNOW-TEST", records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, true, countryCode);
+  }
 });
 
 test("missing core-day evidence is not imputed or recommended", () => {
