@@ -19,3 +19,13 @@ test("rejects unsafe golf-day evidence",()=>{
  const {raw,registry}=fixture();raw.regions[0].monthlyRecommendations[0].recommendations[0].days[0].minimumTemperatureC=0;
  assert.throws(()=>buildAppDisplayDataset(raw,registry),/安全證據/);
 });
+
+
+test("supports a rolling 90-day horizon that crosses four calendar months",()=>{
+ const {raw,registry}=fixture();
+ for(const region of raw.regions)region.monthlyRecommendations.push({month:"2027-03",status:"insufficient_evidence",candidatesEvaluated:0,eligibleWindows:0,recommendations:[]});
+ const out=buildAppDisplayDataset(raw,registry);
+ assert.deepEqual(out.months,["2026-12","2027-01","2027-02","2027-03"]);
+ assert.equal(out.monthlyRegionBuckets,320);
+ assert.equal(out.totalRecommendations,1);
+});
