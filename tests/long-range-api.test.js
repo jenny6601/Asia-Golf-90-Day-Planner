@@ -119,3 +119,21 @@ test("seasonal API rejects impossible calendar dates instead of accepting normal
  })});
  await assert.rejects(fetchCourseSeasonalForecast(course,mock),/有效的週／月季節訊號/);
 });
+
+
+test("Japan and Korea long-range historical day rows carry exact-date snowfall climatology",async()=>{
+ const normalsDaily=Array.from({length:365},(_,i)=>({dayOfYear:i+1,sampleDays:{rain:30,high:30,low:30},rainSampleYears:30,temperatureSampleYears:30,rainFrequency:20,rainMean:1,rainP10:0,rainP50:1,rainP90:4,highMean:20,lowMean:12,highP90:25,lowP10:8}));
+ const snowDaily=Array.from({length:365},(_,i)=>({dayOfYear:i+1,sampleDays:930,snowfallMeanCm:i===15?0.4:0,snowfallDayFrequency:i===15?18.5:0}));
+ const mock=async url=>({ok:true,json:async()=>String(url).includes("snow-normals.json")?({regionCount:43,referencePeriod:"1991-2020",regions:{"JP-HKD-SAPPORO":{id:"JP-HKD-SAPPORO",status:"complete",daily:snowDaily}}}):({regionCount:80,referencePeriod:"1991-2020",provider:"ERA5",model:"ERA5",regions:{"JP-HKD-SAPPORO":{id:"JP-HKD-SAPPORO",status:"complete",daily:normalsDaily}}})});
+ const course={id:"jp-course",regionalClimate:{subregionId:"JP-HKD-SAPPORO"}};
+ const result=await fetchCourseHistoricalWeekNormals(course,["2027-01-16"],mock);
+ assert.equal(result.days[0].snowfallDayFrequency,18.5);
+ assert.equal(result.days[0].snowfallMeanCm,0.4);
+});
+
+test("Japan and Korea long-range historical adapter fails closed when snowfall normals are missing",async()=>{
+ const normalsDaily=Array.from({length:365},(_,i)=>({dayOfYear:i+1,sampleDays:{rain:30,high:30,low:30},rainSampleYears:30,temperatureSampleYears:30,rainFrequency:20,rainMean:1,rainP10:0,rainP50:1,rainP90:4,highMean:20,lowMean:12,highP90:25,lowP10:8}));
+ const mock=async url=>String(url).includes("snow-normals.json")?({ok:false,status:404}):({ok:true,json:async()=>({regionCount:80,referencePeriod:"1991-2020",provider:"ERA5",model:"ERA5",regions:{"KR-CAP-01":{id:"KR-CAP-01",status:"complete",daily:normalsDaily}}})});
+ const course={id:"kr-course",regionalClimate:{subregionId:"KR-CAP-01"}};
+ await assert.rejects(fetchCourseHistoricalWeekNormals(course,["2027-01-16"],mock),/缺少完整 ERA5 降雪日常態資料/);
+});
