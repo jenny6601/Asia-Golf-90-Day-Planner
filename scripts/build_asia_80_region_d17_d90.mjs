@@ -54,7 +54,7 @@ if(regions.length!==80||regions.some(r=>!COUNTRIES.has(r.countryCode)))throw Err
 const fetched=await mapLimit(regions,4,fetchRegion);
 const failures=fetched.map((x,i)=>x?.error?{subregionId:regions[i].id,error:x.error}:null).filter(Boolean);
 const valid=fetched.filter(x=>x&&!x.error);
-if(valid.length!==80){await fs.mkdir("artifacts",{recursive:true});await fs.writeFile("artifacts/asia-80-region-d17-d90-fetch-report.json",JSON.stringify({expectedRegions:80,successfulRegions:valid.length,failures},null,2));throw Error("Only "+valid.length+"/80 regions fetched");}
+if(valid.length!==80){const report={expectedRegions:80,successfulRegions:valid.length,failures};await fs.mkdir("artifacts",{recursive:true});await fs.writeFile("artifacts/asia-80-region-d17-d90-fetch-report.json",JSON.stringify(report,null,2));console.error("D17-D90 region fetch failures: "+JSON.stringify(report));throw Error("Only "+valid.length+"/80 regions fetched");}
 const built=buildEightCountryRegionalOutlooks(valid);
 const dailySignalCoverage={expectedRegionDays:160,availableRegionDays:valid.reduce((n,r)=>n+r.dailySignals.filter(x=>x.available).length,0),D44:valid.filter(r=>r.dailySignals[0]?.available).length,D45:valid.filter(r=>r.dailySignals[1]?.available).length};
 if(dailySignalCoverage.availableRegionDays!==160||dailySignalCoverage.D44!==80||dailySignalCoverage.D45!==80)throw Error("D44-D45 EC46 coverage gate failed");
