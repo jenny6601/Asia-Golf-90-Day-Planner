@@ -9,7 +9,7 @@ const registry=JSON.parse(await fs.readFile(registryPath,"utf8"));
 const subregions=registry.countries.flatMap(country=>(country.subregions||[]).map(row=>({...row,countryCode:country.countryCode,countryNameZh:country.countryNameZh})));
 if(dataset.totalRegions!==80||dataset.regions.length!==80)throw new Error("Runtime dataset does not contain 80 regions");
 const sourceRecommendationCount=dataset.regions.reduce((n,r)=>n+(r.monthlyRecommendations||[]).reduce((m,b)=>m+(b.recommendations||[]).length,0),0);
-if(dataset.monthlyRegionBuckets!==240||dataset.totalRecommendations!==sourceRecommendationCount)throw new Error("Monthly bucket or source recommendation count mismatch");
+if(dataset.monthlyRegionBuckets!==80*dataset.months.length||dataset.totalRecommendations!==sourceRecommendationCount)throw new Error("Monthly bucket or source recommendation count mismatch");
 let fetchCalls=0;
 const fetchImpl=async()=>{fetchCalls++;return {ok:true,json:async()=>dataset}};
 resetMonthlyTop3DatasetCache();
@@ -37,6 +37,6 @@ for(const region of dataset.regions){
   buckets++;recommendations+=count;
  }
 }
-if(buckets!==240||recommendations!==dataset.totalRecommendations)throw new Error("App facade count mismatch: "+buckets+" buckets / "+recommendations+" recommendations; source="+dataset.totalRecommendations);
+if(buckets!==80*dataset.months.length||recommendations!==dataset.totalRecommendations)throw new Error("App facade count mismatch: "+buckets+" buckets / "+recommendations+" recommendations; source="+dataset.totalRecommendations);
 if(fetchCalls!==1)throw new Error("Dataset loader cache did not reuse one fetch: "+fetchCalls);
 console.log(JSON.stringify({valid:true,regions:80,months:dataset.months,monthlyBuckets:buckets,recommendations,emptyBuckets:empty,oneRecommendationBuckets:one,twoRecommendationBuckets:two,threeRecommendationBuckets:three,fetchCalls,uiChanged:false,productionDeployment:false},null,2));
