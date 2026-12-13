@@ -1,0 +1,46 @@
+name: Six-source daylight coverage evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: "Run coverage audit only (no production changes)"
+        required: true
+        type: choice
+        options: ["audit"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: six-source-daylight-evaluation
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: feature/six-provider-daylight-evaluation
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run focused evaluation tests
+        run: node --test tests/six-source-daylight-evaluation.test.mjs
+      - name: Build six-source daylight coverage report
+        run: node scripts/evaluate-six-source-daylight.mjs
+      - name: Commit report to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/provider-probes/six-source-expansion/evaluation/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add six-source daylight coverage evaluation report"
+            git push origin HEAD:feature/six-provider-daylight-evaluation
+          else
+            echo "No report changes to commit."
+          fi
