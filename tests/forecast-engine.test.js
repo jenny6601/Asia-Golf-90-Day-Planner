@@ -38,6 +38,16 @@ test("D01-D16 uses only operational daily forecast records", () => {
   assert.equal(row.evidence.dailyEstimate, null);
 });
 
+test("normalizes positive snowfall amounts into canonical daily weather", () => {
+  const row = buildForecastPlan({
+    ...base, dates: ["2026-12-16"],
+    shortRangeDaily: { "2026-12-16": { precipitation_sum: 0, temperature_2m_min: 3, temperature_2m_max: 8, snowfall_sum: 0.4 } },
+    dailyEstimates: { "2026-12-16": estimate("2026-12-16") },
+    weeklySignals: weekly
+  }).records[0];
+  assert.equal(row.weather.snowfallEstimateMm, 0.4);
+});
+
 test("D17 and D18 are included in the weekly extended-range band", () => {
   const result = buildForecastPlan({
     ...base,
