@@ -66,7 +66,7 @@ def load_representative_points(path: str | Path) -> list[dict]:
     return sorted(points, key=lambda p: p["subregion_id"])
 
 
-def request_json(url: str, headers: dict | None = None, timeout: int = 60, retries: int = 4) -> dict:
+def request_json(url: str, headers: dict | None = None, timeout: int = 20, retries: int = 2) -> dict:
     last_error = None
     for attempt in range(retries):
         req = urllib.request.Request(url, headers={
@@ -411,7 +411,7 @@ def fetch_world_weather_online(point: dict, api_key: str, request=request_json) 
         "coverage_status": "complete" if len(rows) >= 100 else "partial", "hourly": rows,
     }
 
-def collect(points: list[dict], provider: str, api_key: str, fetcher, max_workers: int = 3, retry_rounds: int = 1) -> dict:
+def collect(points: list[dict], provider: str, api_key: str, fetcher, max_workers: int = 3, retry_rounds: int = 0) -> dict:
     results, errors = {}, {}
 
     def fetch_batch(batch: list[dict], workers: int) -> None:
