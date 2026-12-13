@@ -43,6 +43,8 @@ jobs:
           git add data/multi-source-course-forecasts/provider-probes/six-source-expansion/evaluation/
           if ! git diff --cached --quiet; then
             git commit -m "Add six-source daylight coverage evaluation report"
+            git fetch origin feature/six-provider-daylight-evaluation
+            git rebase origin/feature/six-provider-daylight-evaluation
             git push origin HEAD:feature/six-provider-daylight-evaluation
           else
             echo "No report changes to commit."
