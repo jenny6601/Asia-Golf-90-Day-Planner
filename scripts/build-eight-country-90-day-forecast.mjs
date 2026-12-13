@@ -395,6 +395,69 @@ async function main() {
       JSON.stringify(tripRecommendationCoverage));
   }
 
+  // Independently audit every generated 5D4N Top 3 window against the raw daily forecast.
+  // This is a hard publication gate: JP/KR snow is prohibited and <=0°C is prohibited in all countries.
+  const regionRecordsById = new Map(compactForecast.regionPlans.map(region => [
+    region.regionId,
+    new Map(region.records.map(row => [row.dateLocal, row]))
+  ]));
+  const winterSafetyAudit = {
+    checkedWindows: 0,
+    checkedTripDays: 0,
+    checkedCoreGolfDays: 0,
+    snowApplicableCountries: ["JP", "KR"],
+    allCountryMinimumTemperatureLimitC: 0,
+    passed: true
+  };
+  const hasSnowSignal = weather => {
+    const hourly = Array.isArray(weather?.playWindow?.hourly) ? weather.playWindow.hourly : [];
+    return [71, 73, 75, 77, 85, 86].includes(weather?.weatherCode)
+      || [weather?.snowfallEstimateMm, weather?.snowfallMm, weather?.snowAmountMm,
+          weather?.snowCm, weather?.snowAmountCm]
+        .some(value => typeof value === "number" && Number.isFinite(value) && value > 0)
+      || /snow|flurries|降雪|下雪|飄雪/i.test(String(weather?.weatherTendency ?? ""))
+      || hourly.some(item => /snow|flurries|降雪|下雪|飄雪/i.test(
+        String(item?.conditions ?? "") + " " + String(item?.icon ?? "")
+      ));
+  };
+  for (const region of tripRecommendations.results) {
+    const recordsByDate = regionRecordsById.get(region.regionId);
+    if (!recordsByDate) throw new Error("Missing raw forecast region for trip safety audit: " + region.regionId);
+    for (const windows of Object.values(region.monthlyTop3)) {
+      for (const window of windows) {
+        winterSafetyAudit.checkedWindows++;
+        const tripDates = Array.from({ length: 5 }, (_, index) =>
+          new Date(Date.parse(window.startDate + "T12:00:00Z") + index * 86400000)
+            .toISOString().slice(0, 10));
+        const tripRows = tripDates.map(date => recordsByDate.get(date));
+        if (tripRows.some(row => !row)) {
+          throw new Error("Top 3 trip window has missing daily forecast evidence: " +
+            region.regionId + " " + window.startDate);
+        }
+        const expectedGolfDates = tripDates.slice(1, 4);
+        if (JSON.stringify(window.golfDates) !== JSON.stringify(expectedGolfDates)) {
+          throw new Error("Top 3 trip window must contain the middle three consecutive golf days: " +
+            region.regionId + " " + window.startDate);
+        }
+        for (let index = 0; index < tripRows.length; index++) {
+          const row = tripRows[index];
+          const weather = row.weather ?? {};
+          winterSafetyAudit.checkedTripDays++;
+          const minTemp = weather.temperatureMinEstimateC;
+          if (typeof minTemp === "number" && Number.isFinite(minTemp) && minTemp <= 0) {
+            throw new Error("Top 3 trip contains a <=0°C day: " +
+              region.regionId + " " + row.dateLocal + " (" + minTemp + "°C)");
+          }
+          if (["JP", "KR"].includes(region.countryCode) && hasSnowSignal(weather)) {
+            throw new Error("Top 3 Japan/Korea trip contains a snowfall day: " +
+              region.regionId + " " + row.dateLocal);
+          }
+          if (index >= 1 && index <= 3) winterSafetyAudit.checkedCoreGolfDays++;
+        }
+      }
+    }
+  }
+
   const dailyPatternCoverage = {
     expectedRegions: 79,
     analogHistoryRegions: analogHistory.completedRegions,
