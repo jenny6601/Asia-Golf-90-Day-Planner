@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reportType": "diagnostic-provider-spread-not-accuracy",
-  "generatedAt": "2026-12-13T13:45:58.655Z",
+  "generatedAt": "2026-12-13T13:46:42.265Z",
   "sourceScope": "8-country-one-region-per-country-provider-access-probe",
   "regions": [
     {
