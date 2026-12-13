@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - asia-eight-country-shared-engine
+      - feature/six-provider-daylight-evaluation
     paths:
       - "scripts/build-eight-country-90-day-forecast.mjs"
       - "tests/regional-monthly-trip-recommendation.test.js"
@@ -34,7 +35,7 @@ jobs:
       - name: Checkout development branch
         uses: actions/checkout@v4
         with:
-          ref: asia-eight-country-shared-engine
+          ref: ${{ github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -139,7 +140,7 @@ jobs:
             echo "Generated forecast data is unchanged; no commit required."
           else
             git commit -m "Build live eight-country 90-day forecast data"
-            git fetch origin asia-eight-country-shared-engine
-            git rebase origin/asia-eight-country-shared-engine
-            git push origin HEAD:asia-eight-country-shared-engine
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
