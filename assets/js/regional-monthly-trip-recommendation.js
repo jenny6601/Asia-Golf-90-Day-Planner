@@ -79,6 +79,7 @@ function assessRecord(record, countryCode) {
       temperatureClass: pattern.temperatureClass ?? "insufficient-evidence"
     } : null,
     patternAdjustment,
+    coldRestricted, snowRestricted,
     eligible, reason: snowRestricted ? "日本／韓國預報有降雪，列為不適打"
       : coldRestricted ? "最低溫達 0°C 或以下，列為不適打"
       : risk === null ? "缺少可用降雨風險資料" : "有可用降雨風險資料"
@@ -87,6 +88,9 @@ function assessRecord(record, countryCode) {
 
 function summarizeWindow(days, countryCode, regionId) {
   const core = days.slice(1, 4);
+  // A 5D4N trip is rejected if any of its five calendar days has a hard
+  // winter restriction, including either travel day—not only the three rounds.
+  if (days.some(day => !day || day.coldRestricted || day.snowRestricted)) return null;
   if (core.some(day => !day || day.riskScore === null || !day.eligible)) return null;
   const meanRisk = core.reduce((sum, day) => sum + day.riskScore, 0) / 3;
   const meanCoverage = core.reduce((sum, day) => sum + day.coverage, 0) / 3;
@@ -232,7 +236,10 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
       missingEvidenceImputed: false,
       era5LandUsed: false,
       seas5HindcastUsed: false,
-      excludedRegionIds: ["JP-OKI-YAEYAMA"]
+      excludedRegionIds: ["JP-OKI-YAEYAMA"],
+      tripWindowWinterSafetyAppliesToAllFiveDays: true,
+      japanKoreaSnowExclusionAppliesToAllFiveDays: true,
+      allCountryZeroDegreeExclusionAppliesToAllFiveDays: true
     }
   };
 }
