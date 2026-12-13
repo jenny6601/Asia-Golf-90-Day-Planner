@@ -310,3 +310,35 @@ test("does not recommend a five-day trip extending beyond the available D90 fore
   assert.ok(windows.every(window => window.endDate <= addDays(asOf, 89)));
 });
 
+test("hourly snowfall in Japan and Korea disqualifies the full five-day trip window", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const regionId = countryCode + "-HOURLY-SNOW";
+    const travelSnowRecords = makeRecords({ countryCode, regionId });
+    travelSnowRecords.find(x => x.leadDay === 1).weather.playWindow = {
+      hourly: [{ provider: "visualCrossing", time: "2026-12-02T09:00:00", conditions: "Snow, Partially cloudy", icon: "snow" }]
+    };
+    const travelSnowResult = recommendRegionalMonthlyTrips({
+      asOf, countryCode, regionId, records: travelSnowRecords
+    });
+    assert.equal(travelSnowResult.dailyAssessment.find(x => x.leadDay === 1).snowRestricted, true, countryCode + " travel day");
+    assert.equal(Object.values(travelSnowResult.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false, countryCode + " travel-day window");
+
+    const golfSnowRecords = makeRecords({ countryCode, regionId });
+    golfSnowRecords.find(x => x.leadDay === 5).weather.playWindow = {
+      hourly: [{ provider: "foreca", time: "2026-12-06T09:00+09:00", conditions: "Light snow", icon: "d300" }]
+    };
+    const golfSnowResult = recommendRegionalMonthlyTrips({
+      asOf, countryCode, regionId, records: golfSnowRecords
+    });
+    assert.equal(golfSnowResult.dailyAssessment.find(x => x.leadDay === 5).snowRestricted, true, countryCode + " golf day");
+    assert.equal(Object.values(golfSnowResult.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 3)), false, countryCode + " golf-day window");
+  }
+
+  const regionId = "CN-HOURLY-SNOW-CONTROL";
+  const records = makeRecords({ countryCode: "CN", regionId });
+  records.find(x => x.leadDay === 5).weather.playWindow = {
+    hourly: [{ provider: "visualCrossing", time: "2026-12-06T09:00:00", conditions: "Snow", icon: "snow" }]
+  };
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "CN", regionId, records });
+  assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).snowRestricted, false);
+});
