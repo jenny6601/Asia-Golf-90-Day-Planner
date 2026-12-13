@@ -19,6 +19,8 @@ const dayDiff = (a, b) => Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(
 const confidenceRank = value => value === "high" ? 3 : value === "medium" ? 2 : value === "low" ? 1 : 0;
 const snowCode = code => [71, 73, 75, 77, 85, 86].includes(code);
 const isSnow = weather => snowCode(weather?.weatherCode)
+  || [weather?.snowfallEstimateMm, weather?.snowfallMm, weather?.snowAmountMm, weather?.snowCm]
+    .some(value => isFiniteNumber(value) && value > 0)
   || /snow|降雪|下雪|雪/.test(String(weather?.weatherTendency ?? ""));
 
 function assessRecord(record, countryCode) {
