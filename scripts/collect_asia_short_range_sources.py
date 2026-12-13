@@ -435,10 +435,22 @@ def collect(points: list[dict], provider: str, api_key: str, fetcher, max_worker
     }
 
 
+def unavailable_report(points: list[dict], provider: str, reason: str) -> dict:
+    return {
+        "schema_version": 1, "provider": provider,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "scope": "eight-countries-80-regional-representative-points",
+        "expected_regions": 80, "expected_region_ids": [p["subregion_id"] for p in points],
+        "successful_regions": 0, "failed_regions": 80, "regions": {},
+        "errors": [{"subregion_id": p["subregion_id"], "error": reason} for p in points],
+        "provider_status": "credential_unavailable",
+    }
+
+
 def main() -> None:
     registry = sys.argv[1] if len(sys.argv) > 1 else "config/global/courses.json"
     output = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/asia-short-range-sources")
-    providers = os.getenv("ASIA_SHORT_RANGE_PROVIDERS", "visual_crossing,foreca,open_meteo").split(",")
+    providers = os.getenv("ASIA_SHORT_RANGE_PROVIDERS", "visual_crossing,foreca,open_meteo,weatherapi,openweather,xweather,world_weather_online").split(",")
     points = load_representative_points(registry)
     output.mkdir(parents=True, exist_ok=True)
     summaries = []
@@ -446,30 +458,44 @@ def main() -> None:
         provider = provider.strip().lower()
         if provider == "visual_crossing":
             key = os.getenv("VISUAL_CROSSING_API_KEY", "").strip()
-            if not key:
-                raise SystemExit("VISUAL_CROSSING_API_KEY secret is required")
-            report = collect(points, "Visual Crossing Timeline API", key, fetch_visual_crossing)
+            report = collect(points, "Visual Crossing Timeline API", key, fetch_visual_crossing) if key else unavailable_report(points, "Visual Crossing Timeline API", "VISUAL_CROSSING_API_KEY secret is not configured")
             filename = "visual-crossing-80-regions.json"
         elif provider == "foreca":
             key = os.getenv("FORECA_API_KEY", "").strip()
-            if not key:
-                raise SystemExit("FORECA_API_KEY secret is required")
-            report = collect(points, "Foreca Point Forecasts API", key, fetch_foreca)
+            report = collect(points, "Foreca Point Forecasts API", key, fetch_foreca) if key else unavailable_report(points, "Foreca Point Forecasts API", "FORECA_API_KEY secret is not configured")
             filename = "foreca-80-regions-private.json"
         elif provider == "open_meteo":
             report = collect(points, "Open-Meteo Forecast API", "", fetch_open_meteo, max_workers=2, retry_rounds=2)
             filename = "open-meteo-80-regions.json"
+        elif provider == "weatherapi":
+            key = os.getenv("WEATHERAPI_KEY", "").strip()
+            report = collect(points, "WeatherAPI Forecast API", key, fetch_weatherapi) if key else unavailable_report(points, "WeatherAPI Forecast API", "WEATHERAPI_KEY secret is not configured")
+            filename = "weatherapi-80-regions-private.json"
+        elif provider == "openweather":
+            key = os.getenv("OPENWEATHER_API_KEY", "").strip()
+            report = collect(points, "OpenWeather 5-day / 3-hour Forecast API", key, fetch_openweather) if key else unavailable_report(points, "OpenWeather 5-day / 3-hour Forecast API", "OPENWEATHER_API_KEY secret is not configured")
+            filename = "openweather-80-regions-private.json"
+        elif provider == "xweather":
+            client_id = os.getenv("XWEATHER_CLIENT_ID", "").strip()
+            client_secret = os.getenv("XWEATHER_CLIENT_SECRET", "").strip()
+            if client_id and client_secret:
+                report = collect(points, "Xweather Forecast API", {"client_id": client_id, "client_secret": client_secret}, fetch_xweather)
+            else:
+                report = unavailable_report(points, "Xweather Forecast API", "XWEATHER_CLIENT_ID or XWEATHER_CLIENT_SECRET secret is not configured")
+            filename = "xweather-80-regions-private.json"
+        elif provider == "world_weather_online":
+            key = os.getenv("WORLD_WEATHER_ONLINE_API_KEY", "").strip()
+            report = collect(points, "World Weather Online Local Weather API", key, fetch_world_weather_online) if key else unavailable_report(points, "World Weather Online Local Weather API", "WORLD_WEATHER_ONLINE_API_KEY secret is not configured")
+            filename = "world-weather-online-80-regions-private.json"
         else:
             raise SystemExit(f"Unsupported provider: {provider}")
         (output / filename).write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        summary = {k: report[k] for k in ("provider", "expected_regions", "successful_regions", "failed_regions", "generated_at")}
+        summary = {k: report.get(k) for k in ("provider", "expected_regions", "successful_regions", "failed_regions", "generated_at", "provider_status")}
+        summary["coverage_pct"] = round(100 * report["successful_regions"] / 80, 1)
         summaries.append(summary)
         print(json.dumps(summary, ensure_ascii=False))
-        # Partial regional coverage is valid input for the multi-source layer.
-        # Keep failures explicit; downstream fusion fills only from other valid
-        # source/field records and never zero-fills missing values.
         if report["successful_regions"] == 0:
-            print(json.dumps({"provider": provider, "warning": "no usable regional records"}, ensure_ascii=False))
+            print(json.dumps({"provider": provider, "warning": "no usable regional records; other sources remain available"}, ensure_ascii=False))
     (output / "summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
