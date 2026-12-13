@@ -18,8 +18,19 @@ const addDays = (date, n) => new Date(Date.parse(date + "T12:00:00Z") + n * DAY_
 const dayDiff = (a, b) => Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / DAY_MS);
 const confidenceRank = value => value === "high" ? 3 : value === "medium" ? 2 : value === "low" ? 1 : 0;
 const snowCode = code => [71, 73, 75, 77, 85, 86].includes(code);
-const isSnow = weather => snowCode(weather?.weatherCode)
-  || /snow|降雪|下雪|雪/.test(String(weather?.weatherTendency ?? ""));
+const isSnow = weather => {
+  const hourly = Array.isArray(weather?.playWindow?.hourly) ? weather.playWindow.hourly : [];
+  const hourlySnow = hourly.some(item =>
+    /snow|flurries|降雪|下雪|飄雪/i.test(
+      String(item?.conditions ?? "") + " " + String(item?.icon ?? "")
+    )
+  );
+  return snowCode(weather?.weatherCode)
+    || [weather?.snowfallEstimateMm, weather?.snowfallMm, weather?.snowAmountMm, weather?.snowCm]
+      .some(value => isFiniteNumber(value) && value > 0)
+    || /snow|降雪|下雪|雪/i.test(String(weather?.weatherTendency ?? ""))
+    || hourlySnow;
+};
 
 function assessRecord(record, countryCode) {
   const weather = record?.weather ?? {};
@@ -51,7 +62,7 @@ function assessRecord(record, countryCode) {
     if (weather.precipitationTendency === "偏乾") risk = clamp(risk - 5);
   }
   const minTemp = weather.temperatureMinEstimateC;
-  const coldRestricted = ["JP", "KR"].includes(countryCode) && isFiniteNumber(minTemp) && minTemp < 0;
+  const coldRestricted = isFiniteNumber(minTemp) && minTemp <= 0;
   const snowRestricted = ["JP", "KR"].includes(countryCode) && isSnow(weather);
   const eligible = risk !== null && !coldRestricted && !snowRestricted;
   const variableConfidence = record?.confidenceByVariable ?? {};
@@ -66,6 +77,7 @@ function assessRecord(record, countryCode) {
   const patternAdjustment = sequenceState === "persistent-wetter-background" ? horizonPatternWeight
     : sequenceState === "persistent-drier-background" ? -horizonPatternWeight : 0;
   return {
+    recordAvailable: true,
     date: record.dateLocal, leadDay: lead, horizonBand: record.horizonBand,
     riskScore: risk === null ? null : Number(risk.toFixed(2)),
     coverage, riskBasis, confidence, confidenceRank: confidenceRank(confidence),
@@ -77,14 +89,18 @@ function assessRecord(record, countryCode) {
       temperatureClass: pattern.temperatureClass ?? "insufficient-evidence"
     } : null,
     patternAdjustment,
+    coldRestricted, snowRestricted,
     eligible, reason: snowRestricted ? "日本／韓國預報有降雪，列為不適打"
-      : coldRestricted ? "日本／韓國最低溫低於 0°C，列為不適打"
+      : coldRestricted ? "最低溫達 0°C 或以下，列為不適打"
       : risk === null ? "缺少可用降雨風險資料" : "有可用降雨風險資料"
   };
 }
 
 function summarizeWindow(days, countryCode, regionId) {
   const core = days.slice(1, 4);
+  // A 5D4N trip is rejected if any of its five calendar days has a hard
+  // winter restriction, including either travel day—not only the three rounds.
+  if (days.some(day => !day || day.recordAvailable !== true || day.coldRestricted || day.snowRestricted)) return null;
   if (core.some(day => !day || day.riskScore === null || !day.eligible)) return null;
   const meanRisk = core.reduce((sum, day) => sum + day.riskScore, 0) / 3;
   const meanCoverage = core.reduce((sum, day) => sum + day.coverage, 0) / 3;
@@ -139,7 +155,7 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
   const timeline = [];
   for (let offset = 1; offset <= 90; offset++) {
     const date = addDays(asOf, offset);
-    const day = byDate.get(date) ?? { date, riskScore: null, coverage: 0, eligible: false, confidence: "unavailable", confidenceRank: 0, reason: "缺少該日資料" };
+    const day = byDate.get(date) ?? { recordAvailable: false, date, riskScore: null, coverage: 0, eligible: false, confidence: "unavailable", confidenceRank: 0, reason: "缺少該日資料" };
     timeline.push(day);
   }
 
@@ -230,7 +246,10 @@ export function recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, rec
       missingEvidenceImputed: false,
       era5LandUsed: false,
       seas5HindcastUsed: false,
-      excludedRegionIds: ["JP-OKI-YAEYAMA"]
+      excludedRegionIds: ["JP-OKI-YAEYAMA"],
+      tripWindowWinterSafetyAppliesToAllFiveDays: true,
+      japanKoreaSnowExclusionAppliesToAllFiveDays: true,
+      allCountryZeroDegreeExclusionAppliesToAllFiveDays: true
     }
   };
 }

@@ -104,6 +104,7 @@ function normalizeWeatherValues(row, kind) {
     feelsLikeMinEstimateC: null,
     feelsLikeMaxEstimateC: null,
     weatherCode: null,
+    snowfallEstimateMm: null,
     weatherTendency: null,
     cloudCoverTendency: null,
     sunshineTendency: null,
@@ -113,12 +114,12 @@ function normalizeWeatherValues(row, kind) {
   };
   const short = kind === "short";
   return {
-    precipitationAmountEstimateMm: firstFinite(
+    precipitationAmountEstimateMm: short ? firstFinite(
       row.precipitationAmountEstimateMm, row.rainfallAmountEstimateMm,
       row.rainEstimate, row.precipitation_sum, row.rainfallAmountMm
-    ),
-    precipitationRangeMm: row.precipitationRangeMm ?? row.rainRangeMm ?? null,
-    precipitationRiskCategory: row.precipitationRiskCategory ?? row.rainRiskCategory ?? null,
+    ) : null,
+    precipitationRangeMm: short ? (row.precipitationRangeMm ?? row.rainRangeMm ?? null) : null,
+    precipitationRiskCategory: short ? (row.precipitationRiskCategory ?? row.rainRiskCategory ?? null) : null,
     // Long-range wet-day frequency is never represented as a date-specific rain probability.
     rainProbabilityPct: short ? firstFinite(
       row.rainProbabilityPct, row.precipitationProbabilityMax, row.precipitationProbability
@@ -137,6 +138,7 @@ function normalizeWeatherValues(row, kind) {
     feelsLikeMinEstimateC: firstFinite(row.feelsLikeMinEstimateC, row.apparent_temperature_min, row.apparentMin),
     feelsLikeMaxEstimateC: firstFinite(row.feelsLikeMaxEstimateC, row.apparent_temperature_max, row.apparentMax),
     weatherCode: firstFinite(row.weatherCode, row.weather_code, row.code),
+    snowfallEstimateMm: firstFinite(row.snowfallEstimateMm, row.snowfallMm, row.snowfall_sum, row.snowfall, row.snowAmountMm, row.snowfallAmountMm, row.snowCm != null ? row.snowCm * 10 : null),
     weatherTendency: row.weatherTendency ?? row.weather ?? null,
     cloudCoverTendency: row.cloudCoverTendency ?? row.cloudTendency ?? null,
     sunshineTendency: row.sunshineTendency ?? null,

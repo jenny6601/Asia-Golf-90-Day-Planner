@@ -5,6 +5,7 @@ on:
     branches:
       - feature/daily-climate-forecast-v2
       - asia-eight-country-shared-engine
+      - feature/six-provider-daylight-evaluation
   pull_request:
     branches:
       - asia-eight-country-shared-engine

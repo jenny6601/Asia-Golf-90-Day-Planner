@@ -53,7 +53,7 @@ test("D42-D45 low-confidence windows receive a ranking penalty", () => {
   assert.ok(d42.riskScore !== null);
 });
 
-test("Japan and Korea snow or sub-zero minimum temperature disqualifies golf days", () => {
+test("Japan/Korea snowfall and zero-degree-or-colder temperatures in all eight countries disqualify golf days", () => {
   const records = makeRecords();
   const snow = records.find(x => x.leadDay === 5);
   snow.weather.weatherCode = 71;
@@ -63,6 +63,68 @@ test("Japan and Korea snow or sub-zero minimum temperature disqualifies golf day
   assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false);
   assert.match(result.dailyAssessment.find(x => x.leadDay === 5).reason, /降雪/);
   assert.equal(result.dailyAssessment.find(x => x.leadDay === 6).eligible, false);
+  assert.match(result.dailyAssessment.find(x => x.leadDay === 6).reason, /0°C/);
+  for (const countryCode of ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]) {
+    const coldRecords = makeRecords({ countryCode, regionId: countryCode + "-COLD-TEST" });
+    coldRecords.find(x => x.leadDay === 6).weather.temperatureMinEstimateC = 0;
+    const coldResult = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-COLD-TEST", records: coldRecords });
+    assert.equal(coldResult.dailyAssessment.find(x => x.leadDay === 6).eligible, false, countryCode + " 0°C");
+  }
+});
+
+test("hard winter restrictions on either travel day disqualify the entire five-day trip window", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-TRAVEL-SNOW" });
+    records.find(x => x.leadDay === 1).weather.snowfallEstimateMm = 0.1;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-TRAVEL-SNOW", records });
+    assert.equal(Object.values(result.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false);
+    assert.equal(result.dailyAssessment.find(x => x.date === addDays(asOf, 1)).snowRestricted, true);
+  }
+  for (const countryCode of ["JP", "KR", "CN", "VN", "TH", "MY", "SG", "ID"]) {
+    const regionId = countryCode + "-TRAVEL-COLD";
+    const records = makeRecords({ countryCode, regionId });
+    records.find(x => x.leadDay === 5).weather.temperatureMinEstimateC = 0;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records });
+    assert.equal(Object.values(result.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false, countryCode);
+    assert.equal(result.dailyAssessment.find(x => x.date === addDays(asOf, 5)).coldRestricted, true, countryCode);
+  }
+});
+
+test("snow forecasts disqualify Japan and Korea only", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-TEST" });
+    records.find(x => x.leadDay === 5).weather.weatherCode = 71;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-SNOW-TEST", records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false, countryCode);
+  }
+  for (const countryCode of ["CN", "VN", "TH", "MY", "SG", "ID"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-TEST" });
+    records.find(x => x.leadDay === 5).weather.weatherCode = 71;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-SNOW-TEST", records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, true, countryCode);
+  }
+});
+
+test("case-insensitive English snowfall tendency disqualifies Japan and Korea for the whole trip", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const regionId = countryCode + "-ENGLISH-SNOW";
+    const records = makeRecords({ countryCode, regionId });
+    records.find(x => x.leadDay === 1).weather.weatherTendency = "Snow, Partially cloudy";
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId, records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 1).snowRestricted, true, countryCode);
+    assert.equal(Object.values(result.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false, countryCode);
+  }
+});
+
+test("positive snowfall amount disqualifies Japan and Korea even without a snow weather code", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const records = makeRecords({ countryCode, regionId: countryCode + "-SNOW-AMOUNT" });
+    const snowDay = records.find(x => x.leadDay === 5);
+    snowDay.weather.snowfallEstimateMm = 0.1;
+    const result = recommendRegionalMonthlyTrips({ asOf, countryCode, regionId: countryCode + "-SNOW-AMOUNT", records });
+    assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).eligible, false, countryCode);
+    assert.match(result.dailyAssessment.find(x => x.leadDay === 5).reason, /降雪/);
+  }
 });
 
 test("missing core-day evidence is not imputed or recommended", () => {
@@ -225,4 +287,58 @@ test("daily pattern ranking weight decreases with forecast horizon and requires 
     "D42-D45-BRIDGE": { persistentDry: -3, persistentWet: 3, wetLeadInThenDryGolf: -1.5 },
     "D46-D90": { persistentDry: -2, persistentWet: 2, wetLeadInThenDryGolf: -1 }
   });
+});
+
+test("rejects five-day windows when either travel day has no forecast record", () => {
+  for (const missingDate of [addDays(asOf, 1), addDays(asOf, 90)]) {
+    const records = makeRecords().filter(row => row.dateLocal !== missingDate);
+    const result = recommendRegionalMonthlyTrips({
+      asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+    });
+    const windows = Object.values(result.monthlyTop3).flat();
+    assert.equal(windows.some(window => window.startDate <= missingDate && missingDate <= window.endDate), false, missingDate);
+  }
+});
+
+test("does not recommend a five-day trip extending beyond the available D90 forecast horizon", () => {
+  const records = makeRecords({ count: 89 });
+  const result = recommendRegionalMonthlyTrips({
+    asOf, countryCode: "JP", regionId: "JP-OKI-MAIN-NORTH", records
+  });
+  const windows = Object.values(result.monthlyTop3).flat();
+  assert.ok(windows.length > 0);
+  assert.ok(windows.every(window => window.endDate <= addDays(asOf, 89)));
+});
+
+test("hourly snowfall in Japan and Korea disqualifies the full five-day trip window", () => {
+  for (const countryCode of ["JP", "KR"]) {
+    const regionId = countryCode + "-HOURLY-SNOW";
+    const travelSnowRecords = makeRecords({ countryCode, regionId });
+    travelSnowRecords.find(x => x.leadDay === 1).weather.playWindow = {
+      hourly: [{ provider: "visualCrossing", time: "2026-12-02T09:00:00", conditions: "Snow, Partially cloudy", icon: "snow" }]
+    };
+    const travelSnowResult = recommendRegionalMonthlyTrips({
+      asOf, countryCode, regionId, records: travelSnowRecords
+    });
+    assert.equal(travelSnowResult.dailyAssessment.find(x => x.leadDay === 1).snowRestricted, true, countryCode + " travel day");
+    assert.equal(Object.values(travelSnowResult.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 1)), false, countryCode + " travel-day window");
+
+    const golfSnowRecords = makeRecords({ countryCode, regionId });
+    golfSnowRecords.find(x => x.leadDay === 5).weather.playWindow = {
+      hourly: [{ provider: "foreca", time: "2026-12-06T09:00+09:00", conditions: "Light snow", icon: "d300" }]
+    };
+    const golfSnowResult = recommendRegionalMonthlyTrips({
+      asOf, countryCode, regionId, records: golfSnowRecords
+    });
+    assert.equal(golfSnowResult.dailyAssessment.find(x => x.leadDay === 5).snowRestricted, true, countryCode + " golf day");
+    assert.equal(Object.values(golfSnowResult.monthlyTop3).flat().some(x => x.startDate === addDays(asOf, 3)), false, countryCode + " golf-day window");
+  }
+
+  const regionId = "CN-HOURLY-SNOW-CONTROL";
+  const records = makeRecords({ countryCode: "CN", regionId });
+  records.find(x => x.leadDay === 5).weather.playWindow = {
+    hourly: [{ provider: "visualCrossing", time: "2026-12-06T09:00:00", conditions: "Snow", icon: "snow" }]
+  };
+  const result = recommendRegionalMonthlyTrips({ asOf, countryCode: "CN", regionId, records });
+  assert.equal(result.dailyAssessment.find(x => x.leadDay === 5).snowRestricted, false);
 });

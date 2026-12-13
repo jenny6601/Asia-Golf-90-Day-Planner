@@ -1,0 +1,6608 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T10:47:51.112Z",
+  "scope": "asia-eight-country-six-provider-daylight-coverage-audit",
+  "evaluationWindowLocal": "09:00-15:00 inclusive; native source timestamps only; no interpolation",
+  "snowPolicy": "Snow is evaluated only for JP/KR; any forecast snow signal makes the date unsuitable for trip planning. Daily snow totals are not hourly values.",
+  "regionCount": 80,
+  "countryCounts": {
+    "JP": 37,
+    "KR": 6,
+    "CN": 7,
+    "VN": 6,
+    "TH": 7,
+    "MY": 8,
+    "SG": 1,
+    "ID": 8
+  },
+  "batchMetadata": [
+    {
+      "batch": 1,
+      "generatedAt": "2026-12-13T09:45:40.014Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 2,
+      "generatedAt": "2026-12-13T09:48:22.120Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 3,
+      "generatedAt": "2026-12-13T09:50:08.970Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 4,
+      "generatedAt": "2026-12-13T09:56:22.980Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 5,
+      "generatedAt": "2026-12-13T09:59:01.486Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 6,
+      "generatedAt": "2026-12-13T10:01:05.742Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 7,
+      "generatedAt": "2026-12-13T10:02:21.391Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    },
+    {
+      "batch": 8,
+      "generatedAt": "2026-12-13T09:59:49.796Z",
+      "totals": {
+        "regions": 10,
+        "xweatherSuccess": 10,
+        "worldWeatherOnlineSuccess": 10,
+        "xweatherBlocked": 0,
+        "worldWeatherOnlineBlocked": 0,
+        "failedRegions": []
+      }
+    }
+  ],
+  "providers": {
+    "visualCrossing": {
+      "label": "Visual Crossing",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalNativeRows": 28800,
+      "snowApplicableRegions": 43,
+      "daylightRows": 8400,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 2240,
+        "7-14d": 3920
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "nativeResolutionHours": 1,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 105,
+          "totalNativeRows": 360
+        }
+      ]
+    },
+    "foreca": {
+      "label": "Foreca",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalNativeRows": 13520,
+      "snowApplicableRegions": 43,
+      "daylightRows": 4000,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 2240,
+        "7-14d": 80
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "nativeResolutionHours": "mixed",
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 50,
+          "totalNativeRows": 169
+        }
+      ]
+    },
+    "weatherApi": {
+      "label": "WeatherAPI",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalNativeRows": 5760,
+      "snowApplicableRegions": 43,
+      "daylightRows": 1680,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 0,
+        "7-14d": 0
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "nativeResolutionHours": 1,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 21,
+          "totalNativeRows": 72
+        }
+      ]
+    },
+    "openWeather": {
+      "label": "OpenWeather",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalNativeRows": 3200,
+      "snowApplicableRegions": 43,
+      "daylightRows": 1015,
+      "daylightRowsByLead": {
+        "0-24h": 203,
+        "24-72h": 406,
+        "3-7d": 406,
+        "7-14d": 0
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "nativeResolutionHours": 3,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 15,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 10,
+          "totalNativeRows": 40
+        }
+      ]
+    },
+    "xweather": {
+      "label": "Xweather",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalNativeRows": 29996,
+      "snowApplicableRegions": 43,
+      "daylightRows": 8443,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 2240,
+        "7-14d": 3920
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "nativeResolutionHours": 1,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 105,
+          "totalNativeRows": 374
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 105,
+          "totalNativeRows": 374
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 106,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 105,
+          "totalNativeRows": 374
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 105,
+          "totalNativeRows": 375
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 105,
+          "totalNativeRows": 374
+        }
+      ]
+    },
+    "worldWeatherOnline": {
+      "label": "World Weather Online",
+      "regions": 80,
+      "successfulRegions": 80,
+      "totalNativeRows": 26880,
+      "snowApplicableRegions": 43,
+      "daylightRows": 7840,
+      "daylightRowsByLead": {
+        "0-24h": 560,
+        "24-72h": 1120,
+        "3-7d": 2240,
+        "7-14d": 3360
+      },
+      "missingPrecipitationMm": 0,
+      "missingPrecipitationProbabilityPct": 0,
+      "missingTemperatureC": 0,
+      "missingFeelsLikeC": 0,
+      "missingHourlySnowCm": 0,
+      "dailySnowSummaryDays": 0,
+      "dailySnowKnownDays": 0,
+      "dailySnowPositiveDays": 0,
+      "nativeResolutionHours": 1,
+      "regionCoverage": [
+        {
+          "regionId": "cn-cn-bj-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "cn-cn-gd-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "cn-cn-hn-east",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "cn-cn-hn-north",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "cn-cn-hn-south",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "cn-cn-sh-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "cn-cn-yn-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-bali-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-cjava-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-ejava-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-jkt-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-kal-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-riau-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-sumatra-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "id-id-wjava-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-31-country",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-adatara",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-adonis",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-aino-cc",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-akita-kita-kuko",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-amagase-onsen",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-anan-cc",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-aomori-cc",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-appi-kogen",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-arima-royal",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-dai-atami-kokusai",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-eau-sol-vert-karuizawa",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-green-park-daisen",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-hachioji-cc",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-hokkaido-country",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-iruma-country",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-izu-oshima",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-kawaguchiko",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-kyoto-golf-club",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-leograd",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-narita-hills",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-nidom-classic",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-niseko-village-golf",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-ocean-links-miyako",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-phoenix",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-rifu",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-risonare-kohamajima",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-sapporo-teine",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-setouchi",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-seven-hundred",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-the-classic",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-tokinodai",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-tosa",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "jp-tsu",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kise",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kr-kr-cap-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kr-kr-cc-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kr-kr-gw-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kr-kr-hn-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kr-kr-jj-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "kr-kr-yn-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-borneo-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-borneo-02",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-central-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-east-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-highland-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-island-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-north-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "my-my-south-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "pgm-okinawa",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "sg-sg-island-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "southern-links",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-bkk-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-east-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-island-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-ne-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-north-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-south-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "th-th-west-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "vn-vn-central-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "vn-vn-central-02",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "vn-vn-island-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "vn-vn-north-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "vn-vn-south-01",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        },
+        {
+          "regionId": "vn-vn-south-02",
+          "daylightRows": 98,
+          "totalNativeRows": 336
+        }
+      ]
+    }
+  },
+  "regions": [
+    {
+      "countryCode": "JP",
+      "regionId": "jp-kawaguchiko",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:46.623Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:49.990Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:34.668Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:35.905Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:19.169Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:20.375Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-tokinodai",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:58.712Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:02.068Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:37.072Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:38.215Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:21.568Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:22.665Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-tsu",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:52.698Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:56.033Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:39.534Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:40.678Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:23.814Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:24.914Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-eau-sol-vert-karuizawa",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:13.049Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:16.445Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:41.831Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:43.043Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:25.716Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:26.819Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-adonis",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:37.240Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:40.606Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:44.251Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:45.402Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:27.614Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:28.714Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-dai-atami-kokusai",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:07.058Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:10.410Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:46.714Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:47.917Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:29.968Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:31.103Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-green-park-daisen",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:16.823Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:20.194Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:49.089Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:50.297Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:31.906Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:33.008Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-setouchi",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:22.877Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:26.227Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:51.587Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:52.746Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:34.202Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:35.302Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-nidom-classic",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:55.703Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:59.069Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:53.929Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:55.085Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:36.110Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:37.369Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-hokkaido-country",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:16.378Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:19.739Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:27:56.241Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:27:57.451Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:45:38.167Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:45:39.264Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-niseko-village-golf",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:37.850Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:40.966Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:43.622Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:44.878Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:47:58.845Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:00.097Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-sapporo-teine",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:49.685Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:53.030Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:46.093Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:47.131Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:01.321Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:02.443Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-kyoto-golf-club",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:43.622Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:46.999Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:48.258Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:49.305Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:03.703Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:04.774Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-arima-royal",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:04.702Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:08.122Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:50.494Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:51.529Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:06.040Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:07.098Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-leograd",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:10.787Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:14.154Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:52.676Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:53.714Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:08.350Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:09.332Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-narita-hills",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:40.558Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:43.949Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:54.849Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:55.913Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:10.638Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:11.757Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-iruma-country",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:19.109Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:22.499Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:57.041Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:28:58.082Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:12.973Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:14.060Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-31-country",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:25.198Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:28.538Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:28:59.213Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:00.252Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:15.560Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:16.624Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-izu-oshima",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:49.298Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:52.673Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:01.383Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:02.417Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:17.974Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:18.953Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-seven-hundred",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:34.479Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:37.911Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:03.546Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:04.583Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:48:20.286Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:48:21.369Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-hachioji-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:43.282Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:46.640Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:05.868Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:06.951Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:49:47.365Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:49:48.473Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-the-classic",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:34.906Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:38.290Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:08.072Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:09.114Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:49:49.768Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:49:50.647Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-phoenix",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:40.962Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:44.320Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:10.238Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:11.279Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:49:51.822Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:49:52.849Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-aino-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:25.522Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:28.892Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:12.494Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:13.532Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:49:54.227Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:49:55.195Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-amagase-onsen",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:31.549Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:34.933Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:14.659Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:15.707Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:49:56.309Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:49:57.184Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "pgm-okinawa",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:04.283Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:07.630Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:16.832Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:17.879Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:49:58.421Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:49:59.381Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "kise",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:10.299Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:13.688Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:19.015Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:20.063Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:50:00.666Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:50:01.714Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "southern-links",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:03:58.225Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:01.564Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:21.192Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:22.250Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:50:02.959Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:50:03.923Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-ocean-links-miyako",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:13.489Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:16.825Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:23.461Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:24.513Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:50:05.171Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:50:06.037Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-risonare-kohamajima",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:19.622Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:22.858Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:25.654Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:26.695Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:50:07.261Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:50:08.220Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-tosa",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:28.901Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:32.256Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:28.205Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:29.278Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:55:57.303Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:55:58.573Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-anan-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:55.376Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:58.716Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:30.450Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:31.510Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:00.068Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:01.275Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-akita-kita-kuko",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:01.415Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:04.756Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:32.679Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:33.725Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:02.746Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:03.944Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-aomori-cc",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:11:07.441Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:11:10.794Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:34.987Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:36.035Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:05.431Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:06.645Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-adatara",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:31.244Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:34.576Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:37.220Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:38.264Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:08.079Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:09.272Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-appi-kogen",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:22.383Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:25.793Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:39.620Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:40.658Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:10.769Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:11.986Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "JP",
+      "regionId": "jp-rifu",
+      "timezone": "Asia/Tokyo",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:04:28.477Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:04:31.852Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:41.828Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:42.874Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:13.304Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:14.494Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-cap-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:46.961Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:50.771Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:44.029Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:45.066Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:15.887Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:17.101Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-cc-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:59.514Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:02.818Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:46.279Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:47.329Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:18.494Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:19.705Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-gw-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:05:53.460Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:05:56.791Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:48.577Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:49.619Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:56:21.046Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:56:22.230Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-hn-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:11.592Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:14.865Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:50.974Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:52.046Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:36.594Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:37.982Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-jj-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:17.569Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:20.884Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:53.211Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:54.255Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:39.249Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:40.523Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "KR",
+      "regionId": "kr-kr-yn-01",
+      "timezone": "Asia/Seoul",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:05.494Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:08.843Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:55.506Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 15,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:56.547Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 106,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:41.886Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:43.183Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-bj-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:47.623Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:50.993Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:29:57.729Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:29:58.766Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:44.466Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:45.702Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-gd-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:53.657Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:57.012Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:00.019Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:01.066Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:47.032Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:48.305Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-hn-east",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:29.615Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:32.939Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:02.323Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:03.373Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:49.584Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:50.651Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-hn-north",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:23.563Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:26.914Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:04.632Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:05.669Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:51.984Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:53.215Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-hn-south",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:35.625Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:38.961Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:06.819Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:07.852Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:54.525Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:55.750Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-sh-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:41.636Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:06:44.978Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:09.008Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:10.048Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:56.952Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:58:58.176Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "CN",
+      "regionId": "cn-cn-yn-01",
+      "timezone": "Asia/Shanghai",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:06:59.706Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:03.039Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:11.440Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:12.479Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:58:59.505Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:00.736Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-central-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:11.730Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:15.080Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:13.943Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:14.999Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:00:46.504Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:47.517Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-central-02",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:17.742Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:21.101Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:16.268Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:17.306Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:00:48.332Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:49.316Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-island-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:36.267Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:39.615Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:18.477Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:19.515Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 374,
+          "retrievedAt": "2026-12-13T10:00:50.550Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:51.590Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-north-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:05.728Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:09.060Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:20.808Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:21.846Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:00:52.387Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:53.332Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-south-01",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:23.767Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:27.117Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:23.015Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:24.054Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:00:54.130Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:55.083Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "VN",
+      "regionId": "vn-vn-south-02",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:29.775Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:33.593Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:25.211Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:26.341Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 374,
+          "retrievedAt": "2026-12-13T10:00:56.660Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:57.809Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-bkk-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:42.297Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:45.649Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:27.503Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:28.591Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:00:58.601Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:00:59.660Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-east-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:48.345Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:51.676Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:29.866Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:30.918Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:01:00.451Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:01:01.410Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-island-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:18.509Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:21.849Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:32.180Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:33.251Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:01:02.213Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:01:03.162Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-ne-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:12.474Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:15.817Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:34.514Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:35.547Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:01:03.953Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:01:04.992Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-north-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:06.443Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:09.791Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:36.907Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:37.977Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:01:59.236Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:00.503Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-south-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:00.396Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:03.759Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:39.169Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:40.216Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:01.435Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:02.627Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "TH",
+      "regionId": "th-th-west-01",
+      "timezone": "Asia/Bangkok",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:07:54.364Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:07:57.716Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:41.480Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:42.520Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:03.620Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:04.798Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-borneo-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:48.607Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:51.978Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:43.797Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:44.834Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 374,
+          "retrievedAt": "2026-12-13T10:02:06.252Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:07.431Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-borneo-02",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:54.644Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:58.011Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:46.107Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:47.155Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:08.537Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:09.749Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-central-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:24.514Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:27.869Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:48.443Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:49.483Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 374,
+          "retrievedAt": "2026-12-13T10:02:11.054Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:12.191Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-east-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:00.707Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:04.050Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:50.753Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:51.789Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:13.114Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:14.321Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-highland-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:06.697Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:10.096Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:53.099Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:54.156Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:15.289Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:16.352Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-island-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:42.574Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:45.955Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:55.319Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:56.389Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:17.330Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:18.514Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-north-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:30.510Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:33.900Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:30:57.585Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:30:58.624Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T10:02:19.448Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T10:02:20.641Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "MY",
+      "regionId": "my-my-south-01",
+      "timezone": "Asia/Kuala_Lumpur",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:08:36.585Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:08:39.924Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:00.007Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:01.076Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:27.517Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:28.624Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "SG",
+      "regionId": "sg-sg-island-01",
+      "timezone": "Asia/Singapore",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:12.737Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:16.114Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:02.424Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:03.463Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:29.792Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:30.845Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-bali-01",
+      "timezone": "Asia/Makassar",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:42.879Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:46.245Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:04.827Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:05.864Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:32.127Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:33.170Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-cjava-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:30.831Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:34.192Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:07.136Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:08.197Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:34.497Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:35.451Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-ejava-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:36.853Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:40.223Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:09.469Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:10.508Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:36.740Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:37.702Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-jkt-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:18.825Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:22.139Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:11.772Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:12.814Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:38.969Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:40.006Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-kal-01",
+      "timezone": "Asia/Makassar",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:10:01.044Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:10:04.368Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:14.088Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:15.130Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:41.331Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:42.372Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-riau-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:48.906Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:52.275Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:16.403Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:17.470Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:43.502Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:44.547Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-sumatra-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:54.904Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:58.323Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:18.742Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:19.782Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:45.791Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:46.744Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    },
+    {
+      "countryCode": "ID",
+      "regionId": "id-id-wjava-01",
+      "timezone": "Asia/Jakarta",
+      "providers": {
+        "visualCrossing": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 360,
+          "retrievedAt": "2026-12-12T06:09:24.817Z",
+          "nativeResolutionHours": 1
+        },
+        "foreca": {
+          "status": "success",
+          "daylightRows": 50,
+          "totalNativeRows": 169,
+          "retrievedAt": "2026-12-12T06:09:28.167Z",
+          "nativeResolutionHours": "mixed"
+        },
+        "weatherApi": {
+          "status": "success",
+          "daylightRows": 21,
+          "totalNativeRows": 72,
+          "retrievedAt": "2026-12-12T22:31:20.997Z",
+          "nativeResolutionHours": 1
+        },
+        "openWeather": {
+          "status": "success",
+          "daylightRows": 10,
+          "totalNativeRows": 40,
+          "retrievedAt": "2026-12-12T22:31:22.055Z",
+          "nativeResolutionHours": 3
+        },
+        "xweather": {
+          "status": "success",
+          "daylightRows": 105,
+          "totalNativeRows": 375,
+          "retrievedAt": "2026-12-13T09:59:48.000Z",
+          "nativeResolutionHours": 1
+        },
+        "worldWeatherOnline": {
+          "status": "success",
+          "daylightRows": 98,
+          "totalNativeRows": 336,
+          "retrievedAt": "2026-12-13T09:59:49.047Z",
+          "nativeResolutionHours": 1
+        }
+      }
+    }
+  ],
+  "accuracy": {
+    "status": "not_evaluated",
+    "reason": "Matched observed weather is required. Different retrieval cycles and native time resolutions must be aligned before forecast skill is scored.",
+    "metrics": [
+      "precipitation MAE",
+      "rain-event hit rate",
+      "false-alarm rate",
+      "missed-rain rate",
+      "temperature MAE",
+      "feels-like MAE"
+    ]
+  },
+  "inputCoverage": {
+    "existingProviderBatches": 8,
+    "existingProviderRegions": 80,
+    "courseSnapshotsFound": 80,
+    "courseSnapshotsMissing": []
+  }
+}

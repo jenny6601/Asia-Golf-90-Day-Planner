@@ -38,6 +38,16 @@ test("D01-D16 uses only operational daily forecast records", () => {
   assert.equal(row.evidence.dailyEstimate, null);
 });
 
+test("normalizes positive snowfall amounts into canonical daily weather", () => {
+  const row = buildForecastPlan({
+    ...base, dates: ["2026-12-16"],
+    shortRangeDaily: { "2026-12-16": { precipitation_sum: 0, temperature_2m_min: 3, temperature_2m_max: 8, snowfall_sum: 0.4 } },
+    dailyEstimates: { "2026-12-16": estimate("2026-12-16") },
+    weeklySignals: weekly
+  }).records[0];
+  assert.equal(row.weather.snowfallEstimateMm, 0.4);
+});
+
 test("D17 and D18 are included in the weekly extended-range band", () => {
   const result = buildForecastPlan({
     ...base,
@@ -49,7 +59,7 @@ test("D17 and D18 are included in the weekly extended-range band", () => {
   assert.deepEqual(result.records.map(x => x.leadDay), [17, 18]);
   assert.ok(result.records.every(x => x.horizonBand === "D17-D41"));
   assert.ok(result.records.every(x => x.status === "available"));
-  assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === 2.4));
+  assert.ok(result.records.every(x => x.weather.precipitationAmountEstimateMm === null));
 });
 
 test("D41 to D46 uses a weighted EC46-to-SEAS5 transition without a four-day gap", () => {
@@ -120,6 +130,8 @@ test("long-range wet-day frequency is never exposed as daily rain probability", 
     weeklySignals: weekly, climateNormals: [climate("2026-12-17")]
   }).records[0];
   assert.equal(row.weather.wetDayFrequencyEstimatePct, 52);
+  assert.equal(row.weather.precipitationAmountEstimateMm, null);
+  assert.equal(row.weather.precipitationRangeMm, null);
   assert.equal(row.policy.dailyRainProbabilityPct, null);
   assert.equal(row.policy.wetDayFrequencyIsNotDailyRainProbability, true);
 });
