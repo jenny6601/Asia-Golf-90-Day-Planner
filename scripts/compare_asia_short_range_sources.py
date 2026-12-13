@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private same-local-hour comparison for Open-Meteo, Visual Crossing and Foreca.
+"""Private same-local-hour comparison for Open-Meteo and six independent forecast providers.
 
 This measures inter-provider agreement, not forecast accuracy. Precipitation
 amounts are excluded until provider accumulation-window semantics are verified.
