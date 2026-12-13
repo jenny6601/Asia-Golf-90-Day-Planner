@@ -2,6 +2,8 @@ name: Eight-country WeatherAPI and OpenWeather snapshot
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "20 22 * * *"
 
 permissions:
   contents: write
