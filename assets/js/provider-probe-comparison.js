@@ -243,7 +243,7 @@ export function buildProviderProbeComparison(probe, snapshotsByCourseId = {}) {
       regions: regions.length,
       regionsWithAllSixSources: regions.filter(region => Object.values(region.sourceCoverage).every(count => count > 0)).length,
       days: regions.reduce((sum, region) => sum + region.days.length, 0),
-      daysWithAllFourSources: regions.reduce((sum, region) => sum + region.days.filter(day => Object.values(day.sources).every(Boolean)).length, 0)
+      daysWithAllSixSources: regions.reduce((sum, region) => sum + region.days.filter(day => Object.values(day.sources).every(Boolean)).length, 0)
     },
     interpretation: "Forecast disagreement and coverage only. This report is not an accuracy score because no verifying observations are included. Missing values remain null; no provider is promoted or fused."
   };
