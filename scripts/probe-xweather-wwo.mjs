@@ -77,7 +77,9 @@ async function fetchWwo(course) {
   if (data?.data?.error?.length) throw new Error("WWO " + course.countryCode + " API error: " + data.data.error.map(e => e.msg).join("; "));
   const days = data?.data?.weather || [];
   const hourly = days.flatMap(day => (day.hourly || []).map(h => ({
-    time: day.date + " " + String(h.time || "0").padStart(4, "0").slice(0,2) + ":00",
+    // Keep WWO's source-local wall-clock time explicit; attach the Xweather-verified IANA zone below.
+    localTime: day.date + " " + String(h.time || "0").padStart(4, "0").slice(0,2) + ":00",
+    time: null,
     temperatureC: h.tempC !== undefined && h.tempC !== null ? Number(h.tempC) : null,
     feelsLikeC: h.FeelsLikeC !== undefined && h.FeelsLikeC !== null ? Number(h.FeelsLikeC) : null,
     precipitationMm: h.precipMM !== undefined && h.precipMM !== null ? Number(h.precipMM) : null,
@@ -92,7 +94,7 @@ async function fetchWwo(course) {
   if (!days.length || !hourly.length) throw new Error("WWO " + course.countryCode + " returned no forecast rows");
   return { provider: "World Weather Online Local Weather API", retrievedAt: new Date().toISOString(),
     requestedDays: 5, returnedDays: days.length, requestedResolution: "hourly",
-    returnedPeriods: hourly.length, daily, hourly };
+    returnedPeriods: hourly.length, timezone: null, daily, hourly };
 }
 
 const results = [];
@@ -102,8 +104,15 @@ for (const course of selected) {
   try { item.providers.xweather = { status: "success", data: await fetchXweather(course) }; }
   catch (e) { item.providers.xweather = { status: "error", error: e.message }; }
   await pause(900);
-  try { item.providers.wwo = { status: "success", data: await fetchWwo(course) }; }
-  catch (e) { item.providers.wwo = { status: "error", error: e.message }; }
+  try {
+    const wwo = await fetchWwo(course);
+    const verifiedZone = item.providers.xweather.status === "success" ? item.providers.xweather.data.timezone : null;
+    wwo.timezone = verifiedZone;
+    if (verifiedZone) {
+      wwo.hourly = wwo.hourly.map(row => ({ ...row, time: row.localTime + " [" + verifiedZone + "]" }));
+    }
+    item.providers.wwo = { status: "success", data: wwo };
+  } catch (e) { item.providers.wwo = { status: "error", error: e.message }; }
   results.push(item);
   const summary = p => p.status === "success"
     ? { status: p.status, hourly: p.data.returnedPeriods, days: p.data.returnedDays ?? null }
