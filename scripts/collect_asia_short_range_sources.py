@@ -397,7 +397,7 @@ def fetch_world_weather_online(point: dict, api_key: str, request=request_json) 
                 "feels_like_c": numeric_or_none(hour.get("FeelsLikeC")),
                 "precipitation_mm": numeric_or_none(hour.get("precipMM")),
                 "precipitation_probability_pct": numeric_or_none(hour.get("chanceofrain")),
-                "humidity_pct": hour.get("humidity"), "cloud_cover_pct": hour.get("cloudcover"),
+                "humidity_pct": numeric_or_none(hour.get("humidity")), "cloud_cover_pct": numeric_or_none(hour.get("cloudcover")),
                 "snowfall_cm": numeric_or_none(hour.get("snow")),
                 "weather_code": hour.get("weatherCode"),
                 "condition": condition[0].get("value") if condition else None,
