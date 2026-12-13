@@ -59,7 +59,6 @@ class EngineTests(unittest.TestCase):
                     data["successful_regions"]=79; data["failed_regions"]=1
                 if s=="OPEN_METEO":
                     data["regions"]["R00"]["hourly"][0]["temperature_c"]=None
-                    data["successful_regions"]=79; data["failed_regions"]=1
                 (p/n).write_text(json.dumps(data))
             result=M.build(p)
             self.assertEqual(result["scope"]["subregions"],80)
