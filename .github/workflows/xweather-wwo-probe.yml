@@ -1,0 +1,53 @@
+name: Eight-country Xweather and WWO probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xweather-wwo-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout development branch only
+        uses: actions/checkout@v4
+        with:
+          ref: asia-eight-country-shared-engine
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate required API secrets
+        env:
+          XWEATHER_CLIENT_ID: ${{ secrets.XWEATHER_CLIENT_ID }}
+          XWEATHER_CLIENT_SECRET: ${{ secrets.XWEATHER_CLIENT_SECRET }}
+          WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
+        run: |
+          test -n "$XWEATHER_CLIENT_ID" || { echo "::error::XWEATHER_CLIENT_ID secret is missing"; exit 1; }
+          test -n "$XWEATHER_CLIENT_SECRET" || { echo "::error::XWEATHER_CLIENT_SECRET secret is missing"; exit 1; }
+          test -n "$WORLD_WEATHER_ONLINE_API_KEY" || { echo "::error::WORLD_WEATHER_ONLINE_API_KEY secret is missing"; exit 1; }
+      - name: Probe Xweather and World Weather Online across eight countries
+        env:
+          XWEATHER_CLIENT_ID: ${{ secrets.XWEATHER_CLIENT_ID }}
+          XWEATHER_CLIENT_SECRET: ${{ secrets.XWEATHER_CLIENT_SECRET }}
+          WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
+        run: node scripts/probe-xweather-wwo.mjs
+      - name: Commit timestamped probe snapshots to development branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/multi-source-course-forecasts/provider-probes/xweather-wwo/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive eight-country Xweather and WWO probe"
+            git fetch origin asia-eight-country-shared-engine
+            git rebase origin/asia-eight-country-shared-engine
+            git push origin HEAD:asia-eight-country-shared-engine
+          else
+            echo "No Xweather/WWO snapshot changes to commit."
+          fi
