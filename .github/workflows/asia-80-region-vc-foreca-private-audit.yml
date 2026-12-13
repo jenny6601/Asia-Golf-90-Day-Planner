@@ -1,4 +1,4 @@
-name: Asia 80-region three-source private audit
+name: Asia 80-region seven-source private audit
 
 on:
   workflow_dispatch:
@@ -42,13 +42,18 @@ jobs:
           points = mod.load_representative_points("config/global/courses.json")
           print({"regions": len(points), "countries": sorted({x["country_code"] for x in points})})
           PY
-      - name: Collect Visual Crossing, Foreca and Open-Meteo forecasts
+      - name: Collect seven-source forecasts with per-provider partial coverage
         env:
           VISUAL_CROSSING_API_KEY: ${{ secrets.VISUAL_CROSSING_API_KEY }}
           FORECA_API_KEY: ${{ secrets.FORECA_API_KEY }}
-          ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca,open_meteo
+          WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          XWEATHER_CLIENT_ID: ${{ secrets.XWEATHER_CLIENT_ID }}
+          XWEATHER_CLIENT_SECRET: ${{ secrets.XWEATHER_CLIENT_SECRET }}
+          WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
+          ASIA_SHORT_RANGE_PROVIDERS: visual_crossing,foreca,open_meteo,weatherapi,openweather,xweather,world_weather_online
         run: python scripts/collect_asia_short_range_sources.py config/global/courses.json /tmp/asia-short-range-sources
-      - name: Compare all three providers on matched local hours
+      - name: Compare every provider pair on matched local hours
         run: python scripts/compare_asia_short_range_sources.py /tmp/asia-short-range-sources
       - name: Build source-preserving D01-D16 forecast model
         run: python scripts/build_asia_short_range_engine.py /tmp/asia-short-range-sources
@@ -56,7 +61,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: asia-80-region-three-source-private-audit
+          name: asia-80-region-seven-source-private-audit
           path: /tmp/asia-short-range-sources/
           retention-days: 3
           if-no-files-found: error
