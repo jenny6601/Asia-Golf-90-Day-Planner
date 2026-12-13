@@ -91,6 +91,7 @@ jobs:
           name: asia-80-region-monthly-top3-safety-veto-audit
           path: |
             artifacts/asia-80-region-d17-d90-outlook.json
+            artifacts/asia-80-region-d17-d90-fetch-report.json
             artifacts/asia-80-region-ec46-d44-d45-daily-probe.json
             artifacts/asia-80-region-seasonal-d47-d90-safety-probe.json
             artifacts/asia-80-region-golf-recommendations.json
