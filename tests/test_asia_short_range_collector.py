@@ -168,5 +168,42 @@ class AsiaShortRangeCollectorTests(unittest.TestCase):
         self.assertEqual(attempts[points[1]["subregion_id"]], 1)
 
 
+    def test_visual_crossing_retains_short_partial_horizon(self):
+        point = fixture_points()[0]
+        payload = {"timezone": point["timezone"], "days": [
+            {"datetime": "2026-12-14", "hours": [
+                {"datetime": "08:00:00", "temp": 19, "precip": 0.4},
+                {"datetime": "09:00:00", "temp": 20, "precip": None},
+            ]}
+        ]}
+        result = MODULE.fetch_visual_crossing(point, "secret", request=lambda url: payload)
+        self.assertEqual(result["hour_count"], 2)
+        self.assertEqual(result["coverage_status"], "partial")
+        self.assertIsNone(result["days"][0]["hours"][1]["precipitation_mm"])
+
+    def test_foreca_hourly_survives_daily_endpoint_failure(self):
+        point = fixture_points()[0]
+        def fake_request(url, headers=None):
+            if "/daily/" in url:
+                raise TimeoutError("daily endpoint timeout")
+            return {"forecast": [{"time": "2026-12-14T08:00:00", "temperature": 20}]}
+        result = MODULE.fetch_foreca(point, "secret", request=fake_request)
+        self.assertEqual(result["hourly_count"], 1)
+        self.assertEqual(result["daily_count"], 0)
+        self.assertEqual(result["coverage_status"], "partial")
+        self.assertIn("daily", result["endpoint_errors"])
+
+    def test_open_meteo_retains_short_partial_hourly_response(self):
+        point = fixture_points()[0]
+        payload = {"timezone": point["timezone"], "hourly": {
+            "time": ["2026-12-14T08:00", "2026-12-14T09:00"],
+            "temperature_2m": [20, 21], "precipitation": [None, 0.2]
+        }}
+        result = MODULE.fetch_open_meteo(point, request=lambda url: payload)
+        self.assertEqual(result["hour_count"], 2)
+        self.assertEqual(result["coverage_status"], "partial")
+        self.assertIsNone(result["hourly"][0]["precipitation_mm"])
+
+
 if __name__ == "__main__":
     unittest.main()
