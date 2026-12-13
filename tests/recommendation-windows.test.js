@@ -19,24 +19,20 @@ test("Top 1-3 prioritize five-day windows with three consecutive eligible core p
  assert.ok(top.every(x=>x.recommendationType==="符合核心條件"));
 });
 
-test("fallback candidates are selected only when fewer than three qualifying windows exist",()=>{
+test("does not fill Top 3 with windows whose core golf dates are not all eligible",()=>{
  const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-09","2026-12-10"];
  const windows=buildFiveDayWindows(makeAssessment(eligible),dates);
  const top=pickRecommendedFiveDayWindows(windows,3);
- assert.equal(top.length,3);
- assert.equal(top[0].qualifies,true);
- assert.ok(top.slice(1).every(x=>!x.qualifies));
- assert.ok(top.slice(1).every(x=>x.recommendationType==="接近條件（替代推薦）"));
- assert.ok(top.slice(1).every(x=>x.explanation.includes("中間連續3天有")));
+ assert.equal(top.length,1);
+ assert.ok(top.every(x=>x.qualifies));
+ assert.ok(top.every(x=>x.coreDays.every(day=>["適打","可打"].includes(day.status))));
 });
 
-test("fallback ranks the candidate with the most eligible core days first",()=>{
- const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-09","2026-12-10","2026-12-17"];
+test("returns no recommendation when no five-day window has three eligible core dates",()=>{
+ const eligible=["2026-12-02","2026-12-03","2026-12-09","2026-12-10","2026-12-17"];
  const windows=buildFiveDayWindows(makeAssessment(eligible),dates);
  const top=pickRecommendedFiveDayWindows(windows,3);
- const fallbacks=top.filter(x=>!x.qualifies);
- assert.ok(fallbacks.length>0);
- assert.equal(fallbacks[0].coreEligible,2);
+ assert.equal(top.length,0);
 });
 
 test("incomplete daily data is excluded instead of being interpolated",()=>{
@@ -54,13 +50,11 @@ test("the three core days may mix suitable and playable statuses",()=>{
  assert.deepEqual(match.coreDays.map(x=>x.status),["適打","可打","適打"]);
 });
 
-test("a distinct near-match fallback is preferred over a second overlapping qualifying window",()=>{
+test("never substitutes a near-match window for a qualifying window",()=>{
  const eligible=["2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-12","2026-12-13"];
  const top=pickRecommendedFiveDayWindows(buildFiveDayWindows(makeAssessment(eligible),dates),3);
- assert.equal(top[0].qualifies,true);
- assert.equal(top[1].qualifies,false);
- assert.equal(top[1].coreEligible,2);
- assert.ok((Date.parse(top[1].start+"T12:00:00Z")-Date.parse(top[0].start+"T12:00:00Z"))/86400000>=5);
+ assert.ok(top.length>=1);
+ assert.ok(top.every(x=>x.qualifies));
 });
 
 test("a complete 90-day planning horizon produces exactly 86 rolling five-day trips",()=>{
