@@ -68,3 +68,5 @@ jobs:
           if not all(item.get("call_ok") for item in results.values()):
               raise SystemExit(1)
           PY
+
+# Trigger-only update: keep this probe isolated to one Okinawa request per provider.
