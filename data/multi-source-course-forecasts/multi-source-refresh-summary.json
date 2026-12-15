@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T07:55:08.759Z",
+  "generatedAt": "2026-12-15T10:08:22.669Z",
   "range": {
-    "startDate": "2026-12-14",
-    "endDate": "2026-12-29"
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-30"
   },
   "requestedCourseId": "all",
   "total": 80,
