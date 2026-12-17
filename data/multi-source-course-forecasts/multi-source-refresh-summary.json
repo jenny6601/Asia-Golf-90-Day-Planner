@@ -1,24 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T17:14:29.002Z",
+  "generatedAt": "2026-12-17T00:26:10.592Z",
   "range": {
     "startDate": "2026-12-16",
     "endDate": "2026-12-31"
   },
   "requestedCourseId": "all",
   "total": 80,
-  "success": 80,
-  "partial": 0,
+  "success": 45,
+  "partial": 35,
   "failed": 0,
   "results": [
     {
       "courseId": "southern-links",
       "countryCode": "JP",
       "subregionId": "JP-OKI-MAIN-SOUTH",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "pgm-okinawa",
@@ -429,307 +431,375 @@
       "courseId": "my-my-south-01",
       "countryCode": "MY",
       "subregionId": "MY-SOUTH-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "my-my-island-01",
       "countryCode": "MY",
       "subregionId": "MY-ISLAND-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "my-my-borneo-01",
       "countryCode": "MY",
       "subregionId": "MY-BORNEO-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "my-my-borneo-02",
       "countryCode": "MY",
       "subregionId": "MY-BORNEO-02",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "my-my-east-01",
       "countryCode": "MY",
       "subregionId": "MY-EAST-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "my-my-highland-01",
       "countryCode": "MY",
       "subregionId": "MY-HIGHLAND-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "sg-sg-island-01",
       "countryCode": "SG",
       "subregionId": "SG-ISLAND-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-jkt-01",
       "countryCode": "ID",
       "subregionId": "ID-JKT-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-wjava-01",
       "countryCode": "ID",
       "subregionId": "ID-WJAVA-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-cjava-01",
       "countryCode": "ID",
       "subregionId": "ID-CJAVA-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-ejava-01",
       "countryCode": "ID",
       "subregionId": "ID-EJAVA-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-bali-01",
       "countryCode": "ID",
       "subregionId": "ID-BALI-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-riau-01",
       "countryCode": "ID",
       "subregionId": "ID-RIAU-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-sumatra-01",
       "countryCode": "ID",
       "subregionId": "ID-SUMATRA-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "id-id-kal-01",
       "countryCode": "ID",
       "subregionId": "ID-KAL-01",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-dai-atami-kokusai",
       "countryCode": "JP",
       "subregionId": "JP-CHB-SHIZUOKA-FUJI-IZU",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-eau-sol-vert-karuizawa",
       "countryCode": "JP",
       "subregionId": "JP-CHB-NAGANO-KARUIZAWA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-iruma-country",
       "countryCode": "JP",
       "subregionId": "JP-KNT-GUNMA-SAITAMA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-31-country",
       "countryCode": "JP",
       "subregionId": "JP-KNT-IBARAKI-TSUKUBA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-adatara",
       "countryCode": "JP",
       "subregionId": "JP-THK-FUKUSHIMA-YAMAGATA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-adonis",
       "countryCode": "JP",
       "subregionId": "JP-CHB-NAGOYA-GIFU",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-hachioji-cc",
       "countryCode": "JP",
       "subregionId": "JP-KNT-TOKYO-KANAGAWA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-izu-oshima",
       "countryCode": "JP",
       "subregionId": "JP-KNT-IZU-OSHIMA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-anan-cc",
       "countryCode": "JP",
       "subregionId": "JP-SHK-KAGAWA-TOKUSHIMA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-akita-kita-kuko",
       "countryCode": "JP",
       "subregionId": "JP-THK-AKITA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-aomori-cc",
       "countryCode": "JP",
       "subregionId": "JP-THK-AOMORI-AKITA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-ocean-links-miyako",
       "countryCode": "JP",
       "subregionId": "JP-OKI-OUTER-ISLANDS",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-risonare-kohamajima",
       "countryCode": "JP",
       "subregionId": "JP-OKI-YAEYAMA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-aino-cc",
       "countryCode": "JP",
       "subregionId": "JP-KYS-NAGASAKI-KUMAMOTO",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-amagase-onsen",
       "countryCode": "JP",
       "subregionId": "JP-KYS-OITA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-niseko-village-golf",
       "countryCode": "JP",
       "subregionId": "JP-HKD-NISEKO",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-kyoto-golf-club",
       "countryCode": "JP",
       "subregionId": "JP-KNS-KYOTO-SHIGA-NARA",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-sapporo-teine",
       "countryCode": "JP",
       "subregionId": "JP-HKD-SAPPORO",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     },
     {
       "courseId": "jp-nidom-classic",
       "countryCode": "JP",
       "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
-      "sourceCount": 2,
-      "vcRows": 384,
+      "sourceCount": 1,
+      "vcRows": 0,
       "foreca3hRows": 113,
-      "errors": {}
+      "errors": {
+        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+      }
     }
   ]
 }
