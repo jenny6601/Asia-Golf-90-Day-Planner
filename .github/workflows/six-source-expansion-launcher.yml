@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       batch:
-        description: "Optional: run one batch only (1-8). Leave empty to collect all 80 regions."
+        description: "Run one batch only (1-8), or all to collect all 80 regions."
         required: false
-        type: choice
-        options: ["", "1", "2", "3", "4", "5", "6", "7", "8"]
+        default: "all"
+        type: string
 
 permissions:
   contents: write
@@ -45,11 +45,11 @@ jobs:
           WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -n "${MANUAL_BATCH:-}" ]; then
+          if [ -n "${MANUAL_BATCH:-}" ] && [ "${MANUAL_BATCH}" != "all" ]; then
             echo "Running requested batch ${MANUAL_BATCH}"
             PROVIDER_BATCH="$MANUAL_BATCH" node scripts/collect-xweather-wwo-batch.mjs
           else
-            echo "Scheduled run: collecting all 8 batches (80 regions)"
+            echo "Scheduled/full run: collecting all 8 batches (80 regions)"
             for batch in 1 2 3 4 5 6 7 8; do
               echo "===== Starting batch $batch / 8 ====="
               PROVIDER_BATCH="$batch" node scripts/collect-xweather-wwo-batch.mjs
