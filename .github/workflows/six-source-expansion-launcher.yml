@@ -1,25 +1,28 @@
-name: Launch six-source Xweather and WWO probe (development branch)
+name: Automated six-source Xweather and WWO daily forecast collection (development branch)
 
 on:
+  schedule:
+    # Daily at 04:30 Taiwan time (20:30 UTC)
+    - cron: "30 20 * * *"
   workflow_dispatch:
     inputs:
       batch:
-        description: "Collect one batch of 10 regional representatives (1-8)"
-        required: true
+        description: "Optional: run one batch only (1-8). Leave empty to collect all 80 regions."
+        required: false
         type: choice
-        options: ["1", "2", "3", "4", "5", "6", "7", "8"]
+        options: ["", "1", "2", "3", "4", "5", "6", "7", "8"]
 
 permissions:
   contents: write
 
 concurrency:
-  group: six-source-dev-probe-${{ inputs.batch }}
+  group: six-source-dev-daily-collection
   cancel-in-progress: false
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - name: Checkout development branch only
         uses: actions/checkout@v4
@@ -29,9 +32,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate collector syntax
+        run: node --check scripts/collect-xweather-wwo-batch.mjs
       - name: Collect Xweather and World Weather Online hourly forecasts
         env:
-          PROVIDER_BATCH: ${{ inputs.batch }}
+          MANUAL_BATCH: ${{ inputs.batch }}
           XWEATHER_ID: ${{ secrets.XWEATHER_ID }}
           XWEATHER_CLIENT_ID: ${{ secrets.XWEATHER_CLIENT_ID }}
           XWEATHER_SECRET: ${{ secrets.XWEATHER_SECRET }}
@@ -39,15 +44,24 @@ jobs:
           WORLD_WEATHER_ONLINE_SECRET_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_SECRET_KEY }}
           WORLD_WEATHER_ONLINE_API_KEY: ${{ secrets.WORLD_WEATHER_ONLINE_API_KEY }}
         run: |
-          node --check scripts/collect-xweather-wwo-batch.mjs
-          node scripts/collect-xweather-wwo-batch.mjs
+          set -euo pipefail
+          if [ -n "${MANUAL_BATCH:-}" ]; then
+            echo "Running requested batch ${MANUAL_BATCH}"
+            PROVIDER_BATCH="$MANUAL_BATCH" node scripts/collect-xweather-wwo-batch.mjs
+          else
+            echo "Scheduled run: collecting all 8 batches (80 regions)"
+            for batch in 1 2 3 4 5 6 7 8; do
+              echo "===== Starting batch $batch / 8 ====="
+              PROVIDER_BATCH="$batch" node scripts/collect-xweather-wwo-batch.mjs
+            done
+          fi
       - name: Commit raw snapshots to development branch only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/multi-source-course-forecasts/provider-probes/six-source-expansion/
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Xweather and WWO hourly forecasts for batch ${{ inputs.batch }}"
+            git commit -m "Archive automated Xweather and WWO hourly forecasts"
             git push origin HEAD:feature/six-provider-daylight-evaluation
           else
             echo "No snapshot changes to commit."
