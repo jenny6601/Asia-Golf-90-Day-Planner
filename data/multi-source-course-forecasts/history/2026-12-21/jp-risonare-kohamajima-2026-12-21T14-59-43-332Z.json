@@ -1,0 +1,5871 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "id": "jp-risonare-kohamajima",
+    "name": "Risonare Kohamajima Country Club",
+    "countryCode": "JP",
+    "subregionId": "JP-OKI-YAEYAMA",
+    "latitude": 24.346608,
+    "longitude": 123.980576,
+    "timezone": "Asia/Tokyo"
+  },
+  "generatedAt": "2026-12-21T15:10:11.556Z",
+  "range": {
+    "startDate": "2026-12-21",
+    "endDate": "2027-01-05"
+  },
+  "sources": {
+    "foreca": {
+      "provider": "Foreca",
+      "retrievedAt": "2026-12-21T15:09:39.862Z",
+      "timezone": "Asia/Tokyo",
+      "latitude": 24.346608,
+      "longitude": 123.980576,
+      "hourly": [
+        {
+          "time": "2026-12-22T00:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.01,
+          "precipitationProbability": 12,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-22T01:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 8,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-22T02:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 5,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-22T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-22T04:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-22T05:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-22T06:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-22T07:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-22T08:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-22T09:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-22T10:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T11:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T12:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T13:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T14:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-22T15:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-22T16:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T17:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-22T19:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-22T20:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-22T21:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 18,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-22T22:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.09,
+          "precipitationProbability": 28,
+          "conditions": "n210",
+          "symbol": "n210"
+        },
+        {
+          "time": "2026-12-22T23:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.02,
+          "precipitationProbability": 39,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-23T00:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.08,
+          "precipitationProbability": 49,
+          "conditions": "n210",
+          "symbol": "n210"
+        },
+        {
+          "time": "2026-12-23T01:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.35,
+          "precipitationProbability": 52,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-23T02:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.07,
+          "precipitationProbability": 55,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-23T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.06,
+          "precipitationProbability": 58,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-23T04:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.32,
+          "precipitationProbability": 61,
+          "conditions": "n320",
+          "symbol": "n320"
+        },
+        {
+          "time": "2026-12-23T05:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.03,
+          "precipitationProbability": 65,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-23T06:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.16,
+          "precipitationProbability": 68,
+          "conditions": "n210",
+          "symbol": "n210"
+        },
+        {
+          "time": "2026-12-23T07:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.34,
+          "precipitationProbability": 67,
+          "conditions": "n320",
+          "symbol": "n320"
+        },
+        {
+          "time": "2026-12-23T08:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.05,
+          "precipitationProbability": 65,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T09:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.21,
+          "precipitationProbability": 64,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-23T10:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.12,
+          "precipitationProbability": 57,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-23T11:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.09,
+          "precipitationProbability": 49,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-23T12:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.01,
+          "precipitationProbability": 42,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T13:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 37,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T14:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.02,
+          "precipitationProbability": 32,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T15:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.13,
+          "precipitationProbability": 28,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-23T16:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.03,
+          "precipitationProbability": 29,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T17:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.01,
+          "precipitationProbability": 31,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T18:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 33,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-23T19:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 30,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-23T20:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.02,
+          "precipitationProbability": 27,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-23T21:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.02,
+          "precipitationProbability": 24,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-23T22:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 22,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-23T23:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T00:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 18,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T01:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.02,
+          "precipitationProbability": 19,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T02:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-24T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 21,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-24T04:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 22,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T05:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 24,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-24T06:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-24T07:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 24,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T08:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 23,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-24T09:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 21,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-24T10:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 19,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-24T11:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 16,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-24T12:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 14,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-24T13:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-24T14:00+09:00",
+          "temperature": 25,
+          "feelsLike": 25,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "d400",
+          "symbol": "d400"
+        },
+        {
+          "time": "2026-12-24T15:00+09:00",
+          "temperature": 25,
+          "feelsLike": 25,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-24T16:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "d000",
+          "symbol": "d000"
+        },
+        {
+          "time": "2026-12-24T17:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "d000",
+          "symbol": "d000"
+        },
+        {
+          "time": "2026-12-24T18:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "d000",
+          "symbol": "d000"
+        },
+        {
+          "time": "2026-12-24T19:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T20:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-24T21:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-24T22:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-24T23:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T00:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T01:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T02:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T03:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T04:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T05:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 14,
+          "conditions": "n000",
+          "symbol": "n000"
+        },
+        {
+          "time": "2026-12-25T06:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-25T07:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-25T08:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-25T09:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "d000",
+          "symbol": "d000"
+        },
+        {
+          "time": "2026-12-25T10:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-25T11:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 24,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-25T12:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 29,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-25T13:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0.09,
+          "precipitationProbability": 41,
+          "conditions": "d210",
+          "symbol": "d210"
+        },
+        {
+          "time": "2026-12-25T14:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0.09,
+          "precipitationProbability": 52,
+          "conditions": "d310",
+          "symbol": "d310"
+        },
+        {
+          "time": "2026-12-25T15:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.09,
+          "precipitationProbability": 64,
+          "conditions": "d310",
+          "symbol": "d310"
+        },
+        {
+          "time": "2026-12-25T16:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.32,
+          "precipitationProbability": 73,
+          "conditions": "d320",
+          "symbol": "d320"
+        },
+        {
+          "time": "2026-12-25T17:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.32,
+          "precipitationProbability": 82,
+          "conditions": "d420",
+          "symbol": "d420"
+        },
+        {
+          "time": "2026-12-25T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.32,
+          "precipitationProbability": 91,
+          "conditions": "d420",
+          "symbol": "d420"
+        },
+        {
+          "time": "2026-12-25T19:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.63,
+          "precipitationProbability": 92,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-25T20:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.63,
+          "precipitationProbability": 94,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-25T21:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.63,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-25T22:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.23,
+          "precipitationProbability": 96,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-25T23:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.23,
+          "precipitationProbability": 97,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-26T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.23,
+          "precipitationProbability": 97,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-26T01:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.51,
+          "precipitationProbability": 97,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T02:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.51,
+          "precipitationProbability": 98,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.51,
+          "precipitationProbability": 98,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T04:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.57,
+          "precipitationProbability": 97,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T05:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.57,
+          "precipitationProbability": 97,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T06:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.57,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T07:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.59,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420"
+        },
+        {
+          "time": "2026-12-26T08:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.59,
+          "precipitationProbability": 97,
+          "conditions": "d420",
+          "symbol": "d420"
+        },
+        {
+          "time": "2026-12-26T09:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.59,
+          "precipitationProbability": 97,
+          "conditions": "d420",
+          "symbol": "d420"
+        },
+        {
+          "time": "2026-12-26T10:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.28,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T11:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.28,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.28,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T13:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.07,
+          "precipitationProbability": 93,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T14:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.07,
+          "precipitationProbability": 89,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T15:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.07,
+          "precipitationProbability": 85,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T16:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.09,
+          "precipitationProbability": 81,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T17:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0.09,
+          "precipitationProbability": 77,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T18:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.09,
+          "precipitationProbability": 74,
+          "conditions": "d410",
+          "symbol": "d410"
+        },
+        {
+          "time": "2026-12-26T19:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.03,
+          "precipitationProbability": 68,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-26T20:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.03,
+          "precipitationProbability": 62,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-26T21:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.03,
+          "precipitationProbability": 56,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-26T22:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.01,
+          "precipitationProbability": 54,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-26T23:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.01,
+          "precipitationProbability": 53,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-27T00:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.01,
+          "precipitationProbability": 52,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-27T01:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-27T02:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-27T03:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410"
+        },
+        {
+          "time": "2026-12-27T04:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 53,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-27T05:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 56,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-27T06:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "n400",
+          "symbol": "n400"
+        },
+        {
+          "time": "2026-12-27T07:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-27T08:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T09:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T10:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T11:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T12:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T13:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T14:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T15:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T16:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 50,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T17:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 42,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T18:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 35,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-27T19:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 27,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-27T20:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-27T21:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-27T22:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-27T23:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T00:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 8,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T01:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T02:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T03:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T04:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T05:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T06:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        },
+        {
+          "time": "2026-12-28T07:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n100",
+          "symbol": "n100"
+        },
+        {
+          "time": "2026-12-28T08:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-28T09:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-28T10:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100"
+        },
+        {
+          "time": "2026-12-28T11:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-28T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-28T13:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-28T14:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-28T15:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "d200",
+          "symbol": "d200"
+        },
+        {
+          "time": "2026-12-28T16:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-28T17:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-28T18:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 5,
+          "conditions": "d300",
+          "symbol": "d300"
+        },
+        {
+          "time": "2026-12-28T19:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-28T20:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-28T21:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-28T22:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.02,
+          "precipitationProbability": 8,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-28T23:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.02,
+          "precipitationProbability": 9,
+          "conditions": "n300",
+          "symbol": "n300"
+        },
+        {
+          "time": "2026-12-29T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.02,
+          "precipitationProbability": 10,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      ],
+      "threeHourly": [
+        {
+          "time": "2026-12-22T00:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.01,
+          "precipitationProbability": 12,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T06:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T09:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T12:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T15:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-22T21:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 18,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T00:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.19,
+          "precipitationProbability": 49,
+          "conditions": "n210",
+          "symbol": "n210",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.48,
+          "precipitationProbability": 58,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T06:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.51,
+          "precipitationProbability": 68,
+          "conditions": "n210",
+          "symbol": "n210",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T09:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.59,
+          "precipitationProbability": 64,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T12:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.22,
+          "precipitationProbability": 42,
+          "conditions": "d400",
+          "symbol": "d400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T15:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.15,
+          "precipitationProbability": 28,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T18:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.03,
+          "precipitationProbability": 33,
+          "conditions": "d400",
+          "symbol": "d400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-23T21:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.03,
+          "precipitationProbability": 24,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T00:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 18,
+          "conditions": "n100",
+          "symbol": "n100",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.02,
+          "precipitationProbability": 21,
+          "conditions": "n000",
+          "symbol": "n000",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T06:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T09:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 21,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T12:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 14,
+          "conditions": "d100",
+          "symbol": "d100",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T15:00+09:00",
+          "temperature": 25,
+          "feelsLike": 25,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "d100",
+          "symbol": "d100",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T18:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "d000",
+          "symbol": "d000",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-24T21:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T00:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T03:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n000",
+          "symbol": "n000",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T06:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "n100",
+          "symbol": "n100",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T09:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "d000",
+          "symbol": "d000",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T12:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 29,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T15:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.27,
+          "precipitationProbability": 64,
+          "conditions": "d310",
+          "symbol": "d310",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.96,
+          "precipitationProbability": 91,
+          "conditions": "d420",
+          "symbol": "d420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-25T21:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 1.89,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.69,
+          "precipitationProbability": 97,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 1.54,
+          "precipitationProbability": 98,
+          "conditions": "n420",
+          "symbol": "n420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T06:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 1.71,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T09:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 1.78,
+          "precipitationProbability": 97,
+          "conditions": "d420",
+          "symbol": "d420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.83,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T15:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.22,
+          "precipitationProbability": 85,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T18:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.28,
+          "precipitationProbability": 74,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-26T21:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.08,
+          "precipitationProbability": 56,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T00:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 52,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T03:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.19,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T06:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 59,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T09:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.06,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T12:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T15:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T18:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 35,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-27T21:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T00:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 8,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T03:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T06:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T09:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T15:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T18:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 5,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-28T21:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.06,
+          "precipitationProbability": 10,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T03:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.06,
+          "precipitationProbability": 14,
+          "conditions": "n400",
+          "symbol": "n400",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T06:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.27,
+          "precipitationProbability": 18,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T09:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.27,
+          "precipitationProbability": 23,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T12:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.74,
+          "precipitationProbability": 26,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T15:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.74,
+          "precipitationProbability": 30,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 1.11,
+          "precipitationProbability": 39,
+          "conditions": "d420",
+          "symbol": "d420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-29T21:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 1.11,
+          "precipitationProbability": 47,
+          "conditions": "n420",
+          "symbol": "n420",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T00:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.75,
+          "precipitationProbability": 55,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.75,
+          "precipitationProbability": 62,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T06:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.48,
+          "precipitationProbability": 67,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T09:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.48,
+          "precipitationProbability": 71,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T12:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.27,
+          "precipitationProbability": 73,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T15:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.27,
+          "precipitationProbability": 74,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T18:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.18,
+          "precipitationProbability": 76,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-30T21:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.18,
+          "precipitationProbability": 77,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T00:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.21,
+          "precipitationProbability": 76,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T03:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.21,
+          "precipitationProbability": 76,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T06:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.41,
+          "precipitationProbability": 77,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T09:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.41,
+          "precipitationProbability": 73,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T12:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.39,
+          "precipitationProbability": 63,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T15:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.39,
+          "precipitationProbability": 58,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T18:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.42,
+          "precipitationProbability": 64,
+          "conditions": "d410",
+          "symbol": "d410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2026-12-31T21:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.42,
+          "precipitationProbability": 71,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T00:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.39,
+          "precipitationProbability": 68,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.39,
+          "precipitationProbability": 66,
+          "conditions": "n410",
+          "symbol": "n410",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T06:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 68,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T09:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 70,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 68,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T15:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 66,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T18:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-01T21:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 68,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T00:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T06:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T09:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T12:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 62,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T15:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T18:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-02T21:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 60,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 61,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T03:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 62,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T06:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 60,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T09:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 59,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T12:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 60,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T15:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 60,
+          "conditions": "d100",
+          "symbol": "d100",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T18:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-03T21:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 75,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T00:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 82,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T03:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 89,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T06:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 84,
+          "conditions": "n200",
+          "symbol": "n200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T09:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 79,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T12:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 80,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T15:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 80,
+          "conditions": "d200",
+          "symbol": "d200",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T18:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 73,
+          "conditions": "d300",
+          "symbol": "d300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-04T21:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 66,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        },
+        {
+          "time": "2027-01-05T00:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.12,
+          "precipitationProbability": 73,
+          "conditions": "n300",
+          "symbol": "n300",
+          "resolutionHours": 3
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-12-22",
+          "high": 22,
+          "low": 17,
+          "feelsLikeHigh": 22,
+          "precipitation": 0.19,
+          "precipitationProbability": 2,
+          "conditions": "cloudy",
+          "confidence": "g"
+        },
+        {
+          "date": "2026-12-23",
+          "high": 24,
+          "low": 19,
+          "feelsLikeHigh": 24,
+          "precipitation": 2.02,
+          "precipitationProbability": 67,
+          "conditions": "showers",
+          "confidence": "g"
+        },
+        {
+          "date": "2026-12-24",
+          "high": 25,
+          "low": 20,
+          "feelsLikeHigh": 25,
+          "precipitation": 0.02,
+          "precipitationProbability": 24,
+          "conditions": "mostly clear",
+          "confidence": "g"
+        },
+        {
+          "date": "2026-12-25",
+          "high": 25,
+          "low": 18,
+          "feelsLikeHigh": 25,
+          "precipitation": 3.8,
+          "precipitationProbability": 91,
+          "conditions": "showers",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-26",
+          "high": 19,
+          "low": 14,
+          "feelsLikeHigh": 19,
+          "precipitation": 6.46,
+          "precipitationProbability": 97,
+          "conditions": "showers",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-27",
+          "high": 17,
+          "low": 13,
+          "feelsLikeHigh": 17,
+          "precipitation": 0.3,
+          "precipitationProbability": 59,
+          "conditions": "cloudy",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-28",
+          "high": 20,
+          "low": 16,
+          "feelsLikeHigh": 20,
+          "precipitation": 0.06,
+          "precipitationProbability": 5,
+          "conditions": "partly cloudy",
+          "confidence": "y"
+        },
+        {
+          "date": "2026-12-29",
+          "high": 21,
+          "low": 19,
+          "feelsLikeHigh": 21,
+          "precipitation": 5.05,
+          "precipitationProbability": 39,
+          "conditions": "showers",
+          "confidence": "o"
+        },
+        {
+          "date": "2026-12-30",
+          "high": 21,
+          "low": 19,
+          "feelsLikeHigh": 21,
+          "precipitation": 2.82,
+          "precipitationProbability": 76,
+          "conditions": "showers",
+          "confidence": "o"
+        },
+        {
+          "date": "2026-12-31",
+          "high": 20,
+          "low": 17,
+          "feelsLikeHigh": 20,
+          "precipitation": 3.03,
+          "precipitationProbability": 76,
+          "conditions": "showers",
+          "confidence": "o"
+        },
+        {
+          "date": "2027-01-01",
+          "high": 19,
+          "low": 17,
+          "feelsLikeHigh": 19,
+          "precipitation": 0.4,
+          "precipitationProbability": 70,
+          "conditions": "cloudy",
+          "confidence": "o"
+        },
+        {
+          "date": "2027-01-02",
+          "high": 20,
+          "low": 17,
+          "feelsLikeHigh": 20,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "cloudy",
+          "confidence": "o"
+        },
+        {
+          "date": "2027-01-03",
+          "high": 21,
+          "low": 18,
+          "feelsLikeHigh": 21,
+          "precipitation": 0,
+          "precipitationProbability": 67,
+          "conditions": "partly cloudy",
+          "confidence": "o"
+        },
+        {
+          "date": "2027-01-04",
+          "high": 21,
+          "low": 19,
+          "feelsLikeHigh": 21,
+          "precipitation": 0.12,
+          "precipitationProbability": 83,
+          "conditions": "partly cloudy",
+          "confidence": "o"
+        }
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "time": "2026-12-22T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T00:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.01,
+          "precipitationProbability": 12,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 12,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T01:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 8,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 8,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T02:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 5,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 5,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T04:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T05:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T06:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T07:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T08:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T09:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T10:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T11:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T12:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T13:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T14:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T15:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T16:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T17:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 2,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 2,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T19:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 7,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T20:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 13,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T21:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 18,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 18,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T22:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.09,
+          "precipitationProbability": 28,
+          "conditions": "n210",
+          "symbol": "n210"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 28,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-22T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-22T23:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.02,
+          "precipitationProbability": 39,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 39,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T00:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.08,
+          "precipitationProbability": 49,
+          "conditions": "n210",
+          "symbol": "n210"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 49,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T01:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.35,
+          "precipitationProbability": 52,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 52,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T02:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.07,
+          "precipitationProbability": 55,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 55,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.06,
+          "precipitationProbability": 58,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 58,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T04:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.32,
+          "precipitationProbability": 61,
+          "conditions": "n320",
+          "symbol": "n320"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 61,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T05:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.03,
+          "precipitationProbability": 65,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 65,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T06:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.16,
+          "precipitationProbability": 68,
+          "conditions": "n210",
+          "symbol": "n210"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 68,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T07:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.34,
+          "precipitationProbability": 67,
+          "conditions": "n320",
+          "symbol": "n320"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 67,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T08:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.05,
+          "precipitationProbability": 65,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 65,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T09:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.21,
+          "precipitationProbability": 64,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 64,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T10:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.12,
+          "precipitationProbability": 57,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 57,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T11:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.09,
+          "precipitationProbability": 49,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 49,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T12:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.01,
+          "precipitationProbability": 42,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 42,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T13:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 37,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 37,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T14:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.02,
+          "precipitationProbability": 32,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 32,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T15:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.13,
+          "precipitationProbability": 28,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 28,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T16:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.03,
+          "precipitationProbability": 29,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 29,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T17:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.01,
+          "precipitationProbability": 31,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 31,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T18:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 33,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 33,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T19:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 30,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 30,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T20:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.02,
+          "precipitationProbability": 27,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 27,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T21:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.02,
+          "precipitationProbability": 24,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 24,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T22:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 22,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 22,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-23T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-23T23:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 20,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T00:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 18,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 18,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T01:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.02,
+          "precipitationProbability": 19,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 19,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T02:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 20,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T03:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 21,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 21,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T04:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 22,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 22,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T05:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 24,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 24,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T06:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0,
+          "precipitationProbability": 26,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 26,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T07:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 24,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 24,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T08:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 23,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 23,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T09:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 21,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 21,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T10:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 19,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 19,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T11:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 16,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 16,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T12:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 14,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 14,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T13:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 13,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T14:00+09:00",
+          "temperature": 25,
+          "feelsLike": 25,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "d400",
+          "symbol": "d400"
+        }
+      },
+      "temperatureMean": 25,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 12,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T15:00+09:00",
+          "temperature": 25,
+          "feelsLike": 25,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 25,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 11,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T16:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "d000",
+          "symbol": "d000"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 11,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T17:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "d000",
+          "symbol": "d000"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 10,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T18:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "d000",
+          "symbol": "d000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 9,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T19:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 9,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T20:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 10,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T21:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 10,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T22:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 10,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 10,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-24T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-24T23:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 11,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T00:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 11,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T01:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 11,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T02:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 12,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T03:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 12,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T04:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 13,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 13,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T05:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 14,
+          "conditions": "n000",
+          "symbol": "n000"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 14,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T06:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 15,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T07:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 15,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T08:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 15,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T09:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0,
+          "precipitationProbability": 15,
+          "conditions": "d000",
+          "symbol": "d000"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 15,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T10:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 20,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T11:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 24,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 24,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T12:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0,
+          "precipitationProbability": 29,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 29,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T13:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0.09,
+          "precipitationProbability": 41,
+          "conditions": "d210",
+          "symbol": "d210"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 41,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T14:00+09:00",
+          "temperature": 24,
+          "feelsLike": 24,
+          "precipitation": 0.09,
+          "precipitationProbability": 52,
+          "conditions": "d310",
+          "symbol": "d310"
+        }
+      },
+      "temperatureMean": 24,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 52,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T15:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.09,
+          "precipitationProbability": 64,
+          "conditions": "d310",
+          "symbol": "d310"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 64,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T16:00+09:00",
+          "temperature": 23,
+          "feelsLike": 23,
+          "precipitation": 0.32,
+          "precipitationProbability": 73,
+          "conditions": "d320",
+          "symbol": "d320"
+        }
+      },
+      "temperatureMean": 23,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 73,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T17:00+09:00",
+          "temperature": 22,
+          "feelsLike": 22,
+          "precipitation": 0.32,
+          "precipitationProbability": 82,
+          "conditions": "d420",
+          "symbol": "d420"
+        }
+      },
+      "temperatureMean": 22,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 82,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T18:00+09:00",
+          "temperature": 21,
+          "feelsLike": 21,
+          "precipitation": 0.32,
+          "precipitationProbability": 91,
+          "conditions": "d420",
+          "symbol": "d420"
+        }
+      },
+      "temperatureMean": 21,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 91,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T19:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.63,
+          "precipitationProbability": 92,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 92,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T20:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.63,
+          "precipitationProbability": 94,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 94,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T21:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.63,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 96,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T22:00+09:00",
+          "temperature": 20,
+          "feelsLike": 20,
+          "precipitation": 0.23,
+          "precipitationProbability": 96,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 20,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 96,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-25T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-25T23:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.23,
+          "precipitationProbability": 97,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.23,
+          "precipitationProbability": 97,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T01:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.51,
+          "precipitationProbability": 97,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T02:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.51,
+          "precipitationProbability": 98,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 98,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T03:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.51,
+          "precipitationProbability": 98,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 98,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T04:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.57,
+          "precipitationProbability": 97,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T05:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.57,
+          "precipitationProbability": 97,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T06:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.57,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 96,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T07:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.59,
+          "precipitationProbability": 96,
+          "conditions": "n420",
+          "symbol": "n420"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 96,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T08:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.59,
+          "precipitationProbability": 97,
+          "conditions": "d420",
+          "symbol": "d420"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T09:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.59,
+          "precipitationProbability": 97,
+          "conditions": "d420",
+          "symbol": "d420"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T10:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.28,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T11:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.28,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.28,
+          "precipitationProbability": 97,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 97,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T13:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0.07,
+          "precipitationProbability": 93,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 93,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T14:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.07,
+          "precipitationProbability": 89,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 89,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T15:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.07,
+          "precipitationProbability": 85,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 85,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T16:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0.09,
+          "precipitationProbability": 81,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 81,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T17:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0.09,
+          "precipitationProbability": 77,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 77,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T18:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.09,
+          "precipitationProbability": 74,
+          "conditions": "d410",
+          "symbol": "d410"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 74,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T19:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.03,
+          "precipitationProbability": 68,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 68,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T20:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.03,
+          "precipitationProbability": 62,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 62,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T21:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.03,
+          "precipitationProbability": 56,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 56,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T22:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.01,
+          "precipitationProbability": 54,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 54,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-26T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-26T23:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.01,
+          "precipitationProbability": 53,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 53,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T00:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.01,
+          "precipitationProbability": 52,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 52,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T01:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 51,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T02:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 51,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T03:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.06,
+          "precipitationProbability": 51,
+          "conditions": "n410",
+          "symbol": "n410"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 51,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T04:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 53,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 53,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T05:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 56,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 56,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T06:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 59,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T07:00+09:00",
+          "temperature": 14,
+          "feelsLike": 14,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 14,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 59,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T08:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 59,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T09:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0.02,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 59,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T10:00+09:00",
+          "temperature": 15,
+          "feelsLike": 15,
+          "precipitation": 0,
+          "precipitationProbability": 59,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 15,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 59,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T11:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 58,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T12:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 58,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T13:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 58,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T14:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 58,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T15:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 58,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 58,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T16:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 50,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 50,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T17:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 42,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 42,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T18:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 35,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 35,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T19:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 27,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 27,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T20:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 20,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 20,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T21:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 12,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 12,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T22:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 11,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 11,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-27T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-27T23:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 9,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 9,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T00:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 8,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 8,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T01:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T01:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 7,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T02:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T02:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 6,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T03:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T03:00+09:00",
+          "temperature": 16,
+          "feelsLike": 16,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 16,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T04:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T04:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T05:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T05:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T06:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T06:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n200",
+          "symbol": "n200"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T07:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T07:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "n100",
+          "symbol": "n100"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T08:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T08:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T09:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T09:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T10:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T10:00+09:00",
+          "temperature": 17,
+          "feelsLike": 17,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d100",
+          "symbol": "d100"
+        }
+      },
+      "temperatureMean": 17,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T11:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T11:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T12:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T12:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T13:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T13:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T14:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T14:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 3,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T15:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T15:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 3,
+          "conditions": "d200",
+          "symbol": "d200"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 3,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T16:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T16:00+09:00",
+          "temperature": 18,
+          "feelsLike": 18,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 18,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T17:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T17:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 4,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 4,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T18:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T18:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 5,
+          "conditions": "d300",
+          "symbol": "d300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 5,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T19:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T19:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 6,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T20:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T20:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 6,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 6,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T21:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T21:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0,
+          "precipitationProbability": 7,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 7,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T22:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T22:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.02,
+          "precipitationProbability": 8,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 8,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-28T23:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-28T23:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.02,
+          "precipitationProbability": 9,
+          "conditions": "n300",
+          "symbol": "n300"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 9,
+      "availableSources": 1
+    },
+    {
+      "time": "2026-12-29T00:00",
+      "sources": {
+        "foreca": {
+          "time": "2026-12-29T00:00+09:00",
+          "temperature": 19,
+          "feelsLike": 19,
+          "precipitation": 0.02,
+          "precipitationProbability": 10,
+          "conditions": "n400",
+          "symbol": "n400"
+        }
+      },
+      "temperatureMean": 19,
+      "temperatureSpread": null,
+      "rainProbabilityMean": 10,
+      "availableSources": 1
+    }
+  ],
+  "errors": {
+    "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
+  },
+  "sourceCount": 1
+}
