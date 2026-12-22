@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:13:57.814Z",
+  "generatedAt": "2026-12-22T00:35:30.744Z",
   "range": {
-    "startDate": "2026-12-21",
-    "endDate": "2027-01-05"
+    "startDate": "2026-12-22",
+    "endDate": "2027-01-06"
   },
   "requestedCourseId": "all",
   "total": 80,
-  "success": 68,
-  "partial": 12,
+  "success": 80,
+  "partial": 0,
   "failed": 0,
   "results": [
     {
@@ -43,7 +43,7 @@
       "countryCode": "JP",
       "subregionId": "JP-HKD-HAKODATE",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -52,7 +52,7 @@
       "countryCode": "JP",
       "subregionId": "JP-THK-IWATE-APPI",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -61,7 +61,7 @@
       "countryCode": "JP",
       "subregionId": "JP-THK-MIYAGI-SENDAI",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -70,7 +70,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNT-TOCHIGI-NASU",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -79,7 +79,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNT-CHIBA-NARITA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -88,7 +88,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHB-FUJI-YAMANASHI",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -97,7 +97,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHB-MIE-ISE",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -106,7 +106,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHB-HOKURIKU",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -115,7 +115,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNS-OSAKA-HYOGO",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -124,7 +124,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNS-WAKAYAMA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -133,7 +133,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHG-SANIN",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -142,7 +142,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHG-SANYO",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -151,7 +151,7 @@
       "countryCode": "JP",
       "subregionId": "JP-SHK-EHIME-KOCHI",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -160,7 +160,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KYS-FUKUOKA-SAGA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -169,7 +169,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KYS-MIYAZAKI-KAGOSHIMA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -178,7 +178,7 @@
       "countryCode": "KR",
       "subregionId": "KR-CAP-01",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -187,7 +187,7 @@
       "countryCode": "KR",
       "subregionId": "KR-GW-01",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -196,7 +196,7 @@
       "countryCode": "KR",
       "subregionId": "KR-CC-01",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -205,7 +205,7 @@
       "countryCode": "KR",
       "subregionId": "KR-YN-01",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -214,7 +214,7 @@
       "countryCode": "KR",
       "subregionId": "KR-HN-01",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -223,7 +223,7 @@
       "countryCode": "KR",
       "subregionId": "KR-JJ-01",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -565,7 +565,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHB-SHIZUOKA-FUJI-IZU",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -574,7 +574,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHB-NAGANO-KARUIZAWA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -583,7 +583,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNT-GUNMA-SAITAMA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -592,7 +592,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNT-IBARAKI-TSUKUBA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -601,7 +601,7 @@
       "countryCode": "JP",
       "subregionId": "JP-THK-FUKUSHIMA-YAMAGATA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -610,7 +610,7 @@
       "countryCode": "JP",
       "subregionId": "JP-CHB-NAGOYA-GIFU",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -619,7 +619,7 @@
       "countryCode": "JP",
       "subregionId": "JP-KNT-TOKYO-KANAGAWA",
       "sourceCount": 2,
-      "vcRows": 384,
+      "vcRows": 360,
       "foreca3hRows": 113,
       "errors": {}
     },
@@ -627,133 +627,109 @@
       "courseId": "jp-izu-oshima",
       "countryCode": "JP",
       "subregionId": "JP-KNT-IZU-OSHIMA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-anan-cc",
       "countryCode": "JP",
       "subregionId": "JP-SHK-KAGAWA-TOKUSHIMA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-akita-kita-kuko",
       "countryCode": "JP",
       "subregionId": "JP-THK-AKITA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-aomori-cc",
       "countryCode": "JP",
       "subregionId": "JP-THK-AOMORI-AKITA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-ocean-links-miyako",
       "countryCode": "JP",
       "subregionId": "JP-OKI-OUTER-ISLANDS",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-risonare-kohamajima",
       "countryCode": "JP",
       "subregionId": "JP-OKI-YAEYAMA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-aino-cc",
       "countryCode": "JP",
       "subregionId": "JP-KYS-NAGASAKI-KUMAMOTO",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-amagase-onsen",
       "countryCode": "JP",
       "subregionId": "JP-KYS-OITA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-niseko-village-golf",
       "countryCode": "JP",
       "subregionId": "JP-HKD-NISEKO",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-kyoto-golf-club",
       "countryCode": "JP",
       "subregionId": "JP-KNS-KYOTO-SHIGA-NARA",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-sapporo-teine",
       "countryCode": "JP",
       "subregionId": "JP-HKD-SAPPORO",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     },
     {
       "courseId": "jp-nidom-classic",
       "countryCode": "JP",
       "subregionId": "JP-HKD-CHITOSE-TOMAKOMAI",
-      "sourceCount": 1,
-      "vcRows": 0,
+      "sourceCount": 2,
+      "vcRows": 360,
       "foreca3hRows": 113,
-      "errors": {
-        "visualCrossing": "HTTP 429 Maximum daily cost exceeded"
-      }
+      "errors": {}
     }
   ]
 }
