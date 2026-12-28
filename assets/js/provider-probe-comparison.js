@@ -32,14 +32,17 @@ function aggregateWwoDays(data) {
     if (!grouped.has(date)) grouped.set(date, []);
     grouped.get(date).push(row);
   }
-  return (data.daily || []).map(day => {
+  const dailyRows = Array.isArray(data.dailySummary) ? data.dailySummary : (data.daily || []);
+  return dailyRows.map(day => {
     const rows = grouped.get(day.date) || [];
     const rain = rows.map(row => row.precipitationMm);
     const complete = rows.length === 24 && rain.every(finite);
+    const maxC = finite(day.temperatureMaxC) ? day.temperatureMaxC : day.maxTemperatureC;
+    const minC = finite(day.temperatureMinC) ? day.temperatureMinC : day.minTemperatureC;
     return { date: day.date, precipitationMm: complete ? rain.reduce((a,b)=>a+b,0) : null,
       precipitationProbabilityPct: null,
-      temperatureMaxC: finite(day.temperatureMaxC) ? day.temperatureMaxC : null,
-      temperatureMinC: finite(day.temperatureMinC) ? day.temperatureMinC : null };
+      temperatureMaxC: finite(maxC) ? maxC : null,
+      temperatureMinC: finite(minC) ? minC : null };
   });
 }
 
