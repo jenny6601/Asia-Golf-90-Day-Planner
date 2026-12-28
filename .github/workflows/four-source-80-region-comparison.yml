@@ -1,4 +1,5 @@
 name: Four-source 80-region comparison
+# Development validation: syntax, repository tests, provider comparison, daily fusion
 
 on:
   push:
