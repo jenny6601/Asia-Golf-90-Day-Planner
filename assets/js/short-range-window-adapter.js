@@ -1,9 +1,10 @@
 /**
- * Build a compact 09:00-15:00 local-time daily feed from the existing
- * Visual Crossing and Foreca course cache. Provider values remain separately
- * visible in evidence; the planning summary is a simple mean across available
- * provider summaries, not a claim of calibrated ensemble skill.
+ * Build 09:00-15:00 local-time daily forecasts from every available provider.
+ * Each metric is fused independently; absent or invalid provider values are
+ * excluded and the remaining configured weights are renormalized.
  */
+import { fuseDailyForecast } from "./daily-weighted-fusion.js";
+
 const finite = value => typeof value === "number" && Number.isFinite(value);
 const localDateTime = value => {
   if (typeof value !== "string") return null;
@@ -42,6 +43,7 @@ function summarizeProviderHours(rows, date) {
   }).sort((a, b) => String(a.time).localeCompare(String(b.time)));
   if (!hours.length) return null;
   return {
+    date,
     providerHourCount: hours.length,
     temperatureMinEstimateC: min(hours.map(row => row.temperature)),
     temperatureMaxEstimateC: max(hours.map(row => row.temperature)),
@@ -63,41 +65,59 @@ function summarizeProviderHours(rows, date) {
   };
 }
 
-export function buildNineToFifteenDailyRows(snapshot, referenceDate, horizonDays = 16) {
+export function buildNineToFifteenDailyRows(snapshot, referenceDate, horizonDays = 16, providerWeights) {
   if (!snapshot || typeof snapshot !== "object" || !snapshot.sources) {
     return { rows: {}, coverage: { availableDays: 0, expectedDays: horizonDays } };
   }
   if (!Number.isInteger(horizonDays) || horizonDays < 1 || horizonDays > 16) {
     throw new RangeError("horizonDays must be 1..16");
   }
-  const sources = snapshot.sources;
   const rows = {};
+  const sources = snapshot.sources;
+  const providerKeys = Object.keys(sources);
   for (let offset = 0; offset < horizonDays; offset++) {
     const date = addDays(referenceDate, offset);
     const providerSummaries = {};
-    for (const [key, source] of Object.entries(sources)) {
+    for (const [provider, source] of Object.entries(sources)) {
       const summary = summarizeProviderHours(source?.hourly, date);
-      if (summary) providerSummaries[key] = summary;
+      if (summary) providerSummaries[provider] = summary;
     }
-    const summaries = Object.values(providerSummaries);
-    if (!summaries.length) continue;
-    const meanFields = key => mean(summaries.map(row => row[key]));
+    if (!Object.keys(providerSummaries).length) continue;
+
+    const fusionInput = Object.fromEntries(Object.entries(providerSummaries).map(([provider, summary]) => [
+      provider, {
+        date,
+        precipitationMm: summary.precipitationAmountEstimateMm,
+        precipitationProbabilityPct: summary.rainProbabilityPct,
+        temperatureMaxC: summary.temperatureMaxEstimateC,
+        temperatureMinC: summary.temperatureMinEstimateC,
+        feelsLikeMaxC: summary.feelsLikeMaxEstimateC,
+        feelsLikeMinC: summary.feelsLikeMinEstimateC
+      }
+    ]));
+    const fused = fuseDailyForecast(fusionInput, providerWeights);
+    const metric = key => fused.metrics[key].value;
     const allHourly = Object.entries(providerSummaries).flatMap(([provider, summary]) =>
       summary.hourly.map(hour => ({ provider, ...hour }))
     );
     rows[date] = {
-      temperatureMinEstimateC: meanFields("temperatureMinEstimateC"),
-      temperatureMaxEstimateC: meanFields("temperatureMaxEstimateC"),
-      feelsLikeMinEstimateC: meanFields("feelsLikeMinEstimateC"),
-      feelsLikeMaxEstimateC: meanFields("feelsLikeMaxEstimateC"),
-      precipitationAmountEstimateMm: meanFields("precipitationAmountEstimateMm"),
-      rainProbabilityPct: meanFields("rainProbabilityPct"),
-      weatherTendency: mode(summaries.map(row => row.weatherTendency)),
+      temperatureMinEstimateC: metric("temperatureMinC"),
+      temperatureMaxEstimateC: metric("temperatureMaxC"),
+      feelsLikeMinEstimateC: metric("feelsLikeMinC"),
+      feelsLikeMaxEstimateC: metric("feelsLikeMaxC"),
+      precipitationAmountEstimateMm: metric("precipitationMm"),
+      rainProbabilityPct: metric("precipitationProbabilityPct"),
+      weatherTendency: mode(Object.values(providerSummaries).map(row => row.weatherTendency)),
       playWindow: { localStart: "09:00", localEnd: "15:00", hourly: allHourly },
       sourceContribution: Object.fromEntries(Object.entries(providerSummaries).map(([provider, summary]) =>
         [provider, { providerHourCount: summary.providerHourCount }]
       )),
-      sourceCount: summaries.length
+      sourceCount: Object.keys(providerSummaries).length,
+      fusion: {
+        method: "dynamic-weighted-mean",
+        metrics: fused.metrics,
+        availableProviderCount: fused.availableProviderCount
+      }
     };
   }
   return {
@@ -105,7 +125,7 @@ export function buildNineToFifteenDailyRows(snapshot, referenceDate, horizonDays
     coverage: {
       availableDays: Object.keys(rows).length,
       expectedDays: horizonDays,
-      providerCounts: Object.keys(sources).reduce((acc, provider) => {
+      providerCounts: providerKeys.reduce((acc, provider) => {
         acc[provider] = Object.values(rows).filter(row => row.sourceContribution?.[provider]).length;
         return acc;
       }, {})
