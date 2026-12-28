@@ -34,8 +34,8 @@ export function fuseDailyForecast(sourcesByProvider, configuredWeights = DEFAULT
   for (const metric of DAILY_FUSION_METRICS) {
     const available = Object.entries(sourcesByProvider)
       .filter(([provider, row]) => row && row.date === date && finite(row[metric]) &&
-        finite(configuredWeights[provider]) && configuredWeights[provider] > 0)
-      .map(([provider, row]) => ({ provider, value: row[metric], baseWeight: configuredWeights[provider] }));
+        finite(configuredWeights[provider] ?? 1) && (configuredWeights[provider] ?? 1) > 0)
+      .map(([provider, row]) => ({ provider, value: row[metric], baseWeight: configuredWeights[provider] ?? 1 }));
     const totalWeight = available.reduce((sum, item) => sum + item.baseWeight, 0);
     const normalized = available.map(item => ({
       provider: item.provider, value: item.value, weight: item.baseWeight / totalWeight
