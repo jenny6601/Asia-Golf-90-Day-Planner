@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildNineToFifteenDailyRows } from "../assets/js/short-range-window-adapter.js";
+import { buildNineToFifteenDailyRows, attachProbeSourcesToSnapshot } from "../assets/js/short-range-window-adapter.js";
 
 test("builds 09:00-15:00 local daily summaries from VC and Foreca without mixing other hours", () => {
   const hours = (provider, offset = "") => Array.from({ length: 24 }, (_, hour) => ({
@@ -102,4 +102,43 @@ test("keeps a valid zero forecast and does not let a missing metric suppress oth
   assert.equal(row.temperatureMinEstimateC, 18);
   assert.equal(row.fusion.metrics.precipitationMm.sourceCount, 1);
   assert.equal(row.fusion.metrics.precipitationProbabilityPct.sourceCount, 1);
+});
+
+
+test("attaches successful Xweather and WWO hourly probes in provider-local time", () => {
+  const snapshot = { course: { timezone: "Asia/Tokyo" }, sources: {
+    visualCrossing: { hourly: [] }, foreca: { hourly: [] }
+  } };
+  const probe = { providers: {
+    xweather: { status: "success", data: {
+      provider: "Xweather", timezone: "Asia/Tokyo", retrievedAt: "2026-12-28T00:00:00Z",
+      hourly: [{ time: "2026-12-28T09:00:00+09:00", temperatureC: 12,
+        feelsLikeC: 10, precipitationMm: 0, precipitationProbabilityPct: 5, snowCm: 0 }]
+    } },
+    worldWeatherOnline: { status: "success", data: {
+      provider: "World Weather Online", timezone: "Asia/Tokyo",
+      hourly: [{ time: "2026-12-28T09:00", temperatureC: 13,
+        feelsLikeC: 11, precipitationMm: 0.2, precipitationProbabilityPct: 20 }]
+    } }
+  } };
+  const merged = attachProbeSourcesToSnapshot(snapshot, probe);
+  assert.equal(merged.sources.xweather.hourly[0].time, "2026-12-28T09:00:00+09:00");
+  assert.equal(merged.sources.xweather.hourly[0].temperature, 12);
+  assert.equal(merged.sources.xweather.hourly[0].precipitation, 0);
+  assert.equal(merged.sources.wwo.hourly[0].time, "2026-12-28T09:00");
+  assert.equal(merged.sources.wwo.hourly[0].precipitationProbability, 20);
+  assert.equal(snapshot.sources.xweather, undefined);
+  const daily = buildNineToFifteenDailyRows(merged, "2026-12-28", 1);
+  assert.equal(daily.rows["2026-12-28"].sourceCount, 4);
+  assert.equal(daily.rows["2026-12-28"].fusion.metrics.temperatureMinC.sourceCount, 4);
+});
+
+test("does not attach failed or empty probe responses", () => {
+  const snapshot = { sources: { visualCrossing: { hourly: [] } } };
+  const merged = attachProbeSourcesToSnapshot(snapshot, { providers: {
+    xweather: { status: "error", data: { hourly: [{ time: "2026-12-28T09:00", temperatureC: 10 }] } },
+    worldWeatherOnline: { status: "success", data: { hourly: [] } }
+  } });
+  assert.equal(merged.sources.xweather, undefined);
+  assert.equal(merged.sources.wwo, undefined);
 });
