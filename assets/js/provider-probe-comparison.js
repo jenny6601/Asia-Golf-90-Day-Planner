@@ -139,6 +139,13 @@ function buildThreeHourIntervals(item, snapshot) {
       const precipitationMm = rainComplete
         ? Math.round(rainValues.reduce((sum, value) => sum + value, 0) * 100) / 100
         : null;
+      const probabilityValues = rows.map(row =>
+        provider === "visualCrossing" || provider === "foreca"
+          ? row.precipitationProbability
+          : row.precipitationProbabilityPct
+      );
+      const probabilityComplete = probabilityValues.length === (hourly ? 3 : 1) && probabilityValues.every(finite);
+      const precipitationProbabilityMaxPct = probabilityComplete ? Math.max(...probabilityValues) : null;
       const startRow = rows.find(row => {
         const parsed = localIntervalKey(row.time);
         return parsed && parsed.startHour === Number(key.slice(11, 13));
@@ -151,6 +158,7 @@ function buildThreeHourIntervals(item, snapshot) {
         : null;
       sources[provider] = {
         precipitationMm,
+        precipitationProbabilityMaxPct,
         temperatureAtIntervalStartC: finite(temperatureC) ? temperatureC : null,
         feelsLikeAtIntervalStartC: finite(feelsLikeC) ? feelsLikeC : null,
         sourceRows: rows.length,
@@ -164,6 +172,7 @@ function buildThreeHourIntervals(item, snapshot) {
       sources,
       metrics: {
         precipitationMm: metricSpread(sources, "precipitationMm"),
+        precipitationProbabilityMaxPct: metricSpread(sources, "precipitationProbabilityMaxPct"),
         temperatureAtIntervalStartC: metricSpread(sources, "temperatureAtIntervalStartC"),
         feelsLikeAtIntervalStartC: metricSpread(sources, "feelsLikeAtIntervalStartC")
       }
