@@ -14,6 +14,7 @@ on:
       - "tests/daily-weighted-fusion.test.js"
       - "tests/provider-probe-comparison.test.js"
       - "scripts/compare-provider-probes.mjs"
+      - "scripts/build-four-source-daily-fusion.mjs"
       - ".github/workflows/four-source-80-region-comparison.yml"
   workflow_dispatch:
 
@@ -43,10 +44,13 @@ jobs:
           node --check assets/js/daily-weighted-fusion.js
           node --check assets/js/short-range-window-adapter.js
           node --check scripts/compare-provider-probes.mjs
+          node --check scripts/build-four-source-daily-fusion.mjs
       - name: Run repository tests
         run: npm test
       - name: Run four-source 80-region comparison
         run: node scripts/compare-provider-probes.mjs
+      - name: Build development four-source daily fusion
+        run: node scripts/build-four-source-daily-fusion.mjs
       - name: Upload comparison reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,5 +59,7 @@ jobs:
           path: |
             data/multi-source-course-forecasts/provider-probes/four-source-80-region-comparison.json
             data/multi-source-course-forecasts/provider-probes/four-source-80-region-summary.json
+            data/multi-source-course-forecasts/provider-probes/four-source-daily-fusion-development.json
+            data/multi-source-course-forecasts/provider-probes/four-source-daily-fusion-summary.json
           if-no-files-found: warn
           retention-days: 30
