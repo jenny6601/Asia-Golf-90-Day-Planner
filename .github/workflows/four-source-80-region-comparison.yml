@@ -1,0 +1,52 @@
+name: Four-source 80-region comparison
+
+on:
+  push:
+    branches:
+      - feature/four-source-80-region-comparison
+    paths:
+      - "data/multi-source-course-forecasts/provider-probes/six-source-expansion/**"
+      - "data/multi-source-course-forecasts/*.json"
+      - "assets/js/provider-probe-comparison.js"
+      - "scripts/compare-provider-probes.mjs"
+      - ".github/workflows/four-source-80-region-comparison.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: four-source-80-region-comparison
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/four-source-80-region-comparison
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check comparison modules
+        run: |
+          node --check assets/js/provider-probe-comparison.js
+          node --check scripts/compare-provider-probes.mjs
+      - name: Run repository tests
+        run: npm test
+      - name: Run four-source 80-region comparison
+        run: node scripts/compare-provider-probes.mjs
+      - name: Upload comparison reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-source-80-region-comparison
+          path: |
+            data/multi-source-course-forecasts/provider-probes/four-source-80-region-comparison.json
+            data/multi-source-course-forecasts/provider-probes/four-source-80-region-summary.json
+          if-no-files-found: warn
+          retention-days: 30
