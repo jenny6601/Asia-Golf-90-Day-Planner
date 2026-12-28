@@ -1,22 +1,35 @@
 import fs from "node:fs/promises";
 import { buildProviderProbeComparison } from "../assets/js/provider-probe-comparison.js";
 
-// Six-source diagnostic path: joins the four-source probe with the isolated Xweather/WWO snapshot.
 const root = new URL("../", import.meta.url);
-const probePath = new URL("data/multi-source-course-forecasts/provider-probes/latest.json", root);
-const probe = JSON.parse(await fs.readFile(probePath, "utf8"));
-const xweatherWwoPath = new URL("data/multi-source-course-forecasts/provider-probes/xweather-wwo/latest.json", root);
-const xweatherWwo = JSON.parse(await fs.readFile(xweatherWwoPath, "utf8"));
-const extraByCourseId = new Map((xweatherWwo.results || []).map(item => [item.representativeCourseId, item]));
-for (const item of probe.results || []) {
-  const extra = extraByCourseId.get(item.representativeCourseId);
-  if (extra) {
-    item.providers.xweather = extra.providers?.xweather || null;
-    item.providers.wwo = extra.providers?.wwo || null;
-  }
+const batchRoot = new URL("data/multi-source-course-forecasts/provider-probes/six-source-expansion/", root);
+const results = [];
+for (let batch = 1; batch <= 8; batch += 1) {
+  const name = "batch-" + String(batch).padStart(2, "0") + "/latest.json";
+  const payload = JSON.parse(await fs.readFile(new URL(name, batchRoot), "utf8"));
+  results.push(...(payload.results || []));
 }
+const unique = new Map(results.map(item => [item.representativeCourseId, item]));
+if (unique.size !== 80) throw new Error("Expected 80 unique regions; found " + unique.size);
+
+const probe = {
+  schemaVersion: 1,
+  generatedAt: new Date().toISOString(),
+  scope: "eight-country-80-region-xweather-wwo-with-vc-foreca-snapshots",
+  results: [...unique.values()].map(item => ({
+    countryCode: item.countryCode,
+    subregionId: item.subregionId,
+    representativeCourseId: item.representativeCourseId,
+    timezone: item.timezone,
+    providers: {
+      xweather: item.providers?.xweather || null,
+      wwo: item.providers?.worldWeatherOnline || null
+    }
+  }))
+};
+
 const snapshots = {};
-for (const item of probe.results || []) {
+for (const item of probe.results) {
   const id = item.representativeCourseId;
   try {
     snapshots[id] = JSON.parse(await fs.readFile(new URL("data/multi-source-course-forecasts/" + id + ".json", root), "utf8"));
@@ -27,16 +40,22 @@ for (const item of probe.results || []) {
 const report = buildProviderProbeComparison(probe, snapshots);
 const outputDir = new URL("data/multi-source-course-forecasts/provider-probes/", root);
 await fs.mkdir(outputDir, { recursive: true });
-const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-await fs.writeFile(new URL("comparison-latest.json", outputDir), JSON.stringify(report, null, 2) + "\n");
-await fs.writeFile(new URL("comparison-" + stamp + ".json", outputDir), JSON.stringify(report, null, 2) + "\n");
-console.log(JSON.stringify({ ...report.totals, providerCount: 6, xweatherWwoRetrievedAt: xweatherWwo.generatedAt }));
-for (const region of report.regions) {
-  const first = region.days.find(day => day.metrics.precipitationMm.sourceCount > 0);
-  console.log(JSON.stringify({
-    countryCode: region.countryCode,
-    courseId: region.representativeCourseId,
-    sourceCoverage: region.sourceCoverage,
-    firstRainComparison: first ? { date: first.date, sources: first.sources, spreadMm: first.metrics.precipitationMm.spread } : null
-  }));
-}
+await fs.writeFile(new URL("four-source-80-region-comparison.json", outputDir), JSON.stringify(report, null, 2) + "\\n");
+const sourceSuccess = Object.fromEntries(["visualCrossing", "foreca", "xweather", "wwo"].map(provider => [
+  provider,
+  report.regions.filter(region => region.sourceCoverage[provider] > 0).length
+]));
+const summary = {
+  generatedAt: report.generatedAt,
+  regionCount: report.totals.regions,
+  sourceSuccess,
+  regionsWithAllFourSources: report.regions.filter(region =>
+    ["visualCrossing", "foreca", "xweather", "wwo"].every(provider => region.sourceCoverage[provider] > 0)
+  ).length,
+  daysWithAllFourSources: report.regions.reduce((sum, region) => sum + region.days.filter(day =>
+    ["visualCrossing", "foreca", "xweather", "wwo"].every(provider => day.sources[provider])
+  ).length, 0),
+  interpretation: "Four-source forecast coverage and disagreement only; not an accuracy score because verifying observations are not included."
+};
+await fs.writeFile(new URL("four-source-80-region-summary.json", outputDir), JSON.stringify(summary, null, 2) + "\\n");
+console.log(JSON.stringify(summary));
