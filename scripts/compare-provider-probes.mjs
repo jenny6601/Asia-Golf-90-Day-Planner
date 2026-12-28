@@ -40,7 +40,7 @@ for (const item of probe.results) {
 const report = buildProviderProbeComparison(probe, snapshots);
 const outputDir = new URL("data/multi-source-course-forecasts/provider-probes/", root);
 await fs.mkdir(outputDir, { recursive: true });
-await fs.writeFile(new URL("four-source-80-region-comparison.json", outputDir), JSON.stringify(report, null, 2) + "\\n");
+await fs.writeFile(new URL("four-source-80-region-comparison.json", outputDir), JSON.stringify(report, null, 2) + "\n");
 const sourceSuccess = Object.fromEntries(["visualCrossing", "foreca", "xweather", "wwo"].map(provider => [
   provider,
   report.regions.filter(region => region.sourceCoverage[provider] > 0).length
@@ -57,5 +57,5 @@ const summary = {
   ).length, 0),
   interpretation: "Four-source forecast coverage and disagreement only; not an accuracy score because verifying observations are not included."
 };
-await fs.writeFile(new URL("four-source-80-region-summary.json", outputDir), JSON.stringify(summary, null, 2) + "\\n");
+await fs.writeFile(new URL("four-source-80-region-summary.json", outputDir), JSON.stringify(summary, null, 2) + "\n");
 console.log(JSON.stringify(summary));
