@@ -122,7 +122,11 @@ function buildThreeHourIntervals(item, snapshot) {
     }
     grouped[provider] = { map, resolution: config.resolution };
   }
-  const keys = [...new Set(Object.values(grouped).flatMap(value => [...value.map.keys()]))].sort();
+  const keys = [...new Set(Object.values(grouped).flatMap(value => [...value.map.keys()]))]
+    .filter(key => {
+      const hour = Number(key.slice(11, 13));
+      return hour >= 9 && hour < 15;
+    }).sort();
   return keys.map(key => {
     const sources = {};
     for (const [provider, config] of Object.entries(grouped)) {
@@ -142,9 +146,13 @@ function buildThreeHourIntervals(item, snapshot) {
       const temperatureC = startRow
         ? (provider === "visualCrossing" || provider === "foreca" ? startRow.temperature : startRow.temperatureC)
         : null;
+      const feelsLikeC = startRow
+        ? (provider === "visualCrossing" || provider === "foreca" ? startRow.feelsLike : startRow.feelsLikeC)
+        : null;
       sources[provider] = {
         precipitationMm,
         temperatureAtIntervalStartC: finite(temperatureC) ? temperatureC : null,
+        feelsLikeAtIntervalStartC: finite(feelsLikeC) ? feelsLikeC : null,
         sourceRows: rows.length,
         expectedRows: hourly ? 3 : 1,
         resolution: config.resolution
@@ -156,7 +164,8 @@ function buildThreeHourIntervals(item, snapshot) {
       sources,
       metrics: {
         precipitationMm: metricSpread(sources, "precipitationMm"),
-        temperatureAtIntervalStartC: metricSpread(sources, "temperatureAtIntervalStartC")
+        temperatureAtIntervalStartC: metricSpread(sources, "temperatureAtIntervalStartC"),
+        feelsLikeAtIntervalStartC: metricSpread(sources, "feelsLikeAtIntervalStartC")
       }
     };
   });
