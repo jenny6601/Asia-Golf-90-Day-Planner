@@ -7,7 +7,7 @@ on:
     paths:
       - "data/multi-source-course-forecasts/provider-probes/six-source-expansion/**"
       - "data/multi-source-course-forecasts/*.json"
-      - "assets/js/provider-probe-comparison.js"
+      - "assets/js/provider-probe-comparison.js"\n      - "assets/js/daily-weighted-fusion.js"\n      - "tests/daily-weighted-fusion.test.js"
       - "tests/provider-probe-comparison.test.js"
       - "scripts/compare-provider-probes.mjs"
       - ".github/workflows/four-source-80-region-comparison.yml"
