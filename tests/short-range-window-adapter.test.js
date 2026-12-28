@@ -46,3 +46,60 @@ test("preserves provider-local dates when timestamps carry UTC offsets", () => {
   assert.equal(result.rows["2026-12-01"].temperatureMinEstimateC, 21);
   assert.equal(result.rows["2026-12-01"].playWindow.hourly[0].time, "2026-12-01T09:00+09:00");
 });
+
+test("uses available providers and renormalizes weights independently when one provider is absent", () => {
+  const hours = (offset, date = "2026-12-02") => Array.from({ length: 7 }, (_, index) => ({
+    time: date + "T" + String(index + 9).padStart(2, "0") + ":00:00",
+    temperature: offset + index,
+    feelsLike: offset + index - 2,
+    precipitation: 1,
+    precipitationProbability: offset,
+    conditions: "cloudy"
+  }));
+  const snapshot = { sources: {
+    visualCrossing: { hourly: hours(10) },
+    xweather: { hourly: hours(30) },
+    wwo: { hourly: [] }
+  } };
+  const result = buildNineToFifteenDailyRows(snapshot, "2026-12-02", 1, {
+    visualCrossing: 3,
+    xweather: 1,
+    wwo: 2
+  });
+  const row = result.rows["2026-12-02"];
+  assert.equal(row.temperatureMinEstimateC, 15);
+  assert.equal(row.rainProbabilityPct, 15);
+  assert.equal(row.precipitationAmountEstimateMm, 7);
+  assert.equal(row.fusion.metrics.temperatureMinC.sourceCount, 2);
+  assert.deepEqual(row.fusion.metrics.temperatureMinC.weights, {
+    visualCrossing: 0.75,
+    xweather: 0.25
+  });
+  assert.equal(row.fusion.metrics.precipitationMm.sourceCount, 2);
+  assert.equal(result.coverage.providerCounts.wwo, 0);
+});
+
+test("keeps a valid zero forecast and does not let a missing metric suppress other metrics", () => {
+  const snapshot = { sources: {
+    visualCrossing: { hourly: Array.from({ length: 7 }, (_, index) => ({
+      time: "2026-12-03T" + String(index + 9).padStart(2, "0") + ":00:00",
+      temperature: 18 + index,
+      feelsLike: null,
+      precipitation: 0,
+      precipitationProbability: null
+    })) },
+    foreca: { hourly: Array.from({ length: 7 }, (_, index) => ({
+      time: "2026-12-03T" + String(index + 9).padStart(2, "0") + ":00:00",
+      temperature: null,
+      feelsLike: null,
+      precipitation: null,
+      precipitationProbability: 70
+    })) }
+  } };
+  const row = buildNineToFifteenDailyRows(snapshot, "2026-12-03", 1).rows["2026-12-03"];
+  assert.equal(row.precipitationAmountEstimateMm, 0);
+  assert.equal(row.rainProbabilityPct, 70);
+  assert.equal(row.temperatureMinEstimateC, 18);
+  assert.equal(row.fusion.metrics.precipitationMm.sourceCount, 1);
+  assert.equal(row.fusion.metrics.precipitationProbabilityPct.sourceCount, 1);
+});
