@@ -8,7 +8,9 @@ on:
       - "data/multi-source-course-forecasts/provider-probes/six-source-expansion/**"
       - "data/multi-source-course-forecasts/*.json"
       - "assets/js/provider-probe-comparison.js"
-      - "assets/js/daily-weighted-fusion.js"\n      - "assets/js/short-range-window-adapter.js"\n      - "tests/short-range-window-adapter.test.js"
+      - "assets/js/daily-weighted-fusion.js"
+      - "assets/js/short-range-window-adapter.js"
+      - "tests/short-range-window-adapter.test.js"
       - "tests/daily-weighted-fusion.test.js"
       - "tests/provider-probe-comparison.test.js"
       - "scripts/compare-provider-probes.mjs"
@@ -38,7 +40,8 @@ jobs:
       - name: Syntax-check comparison modules
         run: |
           node --check assets/js/provider-probe-comparison.js
-          node --check assets/js/daily-weighted-fusion.js\n          node --check assets/js/short-range-window-adapter.js
+          node --check assets/js/daily-weighted-fusion.js
+          node --check assets/js/short-range-window-adapter.js
           node --check scripts/compare-provider-probes.mjs
       - name: Run repository tests
         run: npm test
