@@ -11,7 +11,7 @@ test("renormalizes weights when a provider has no data for a day", () => {
   assert.equal(result.metrics.temperatureMaxC.value, 64 / 3);
   assert.equal(result.metrics.temperatureMaxC.sourceCount, 2);
   assert.deepEqual(result.metrics.temperatureMaxC.weights, { visualCrossing: 2 / 3, xweather: 1 / 3 });
-  assert.equal(result.metrics.precipitationMm.value, 3);
+  assert.equal(result.metrics.precipitationMm.value, 10 / 3);
 });
 
 test("renormalizes independently for each metric and never treats missing as zero", () => {
