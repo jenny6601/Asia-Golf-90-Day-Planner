@@ -8,6 +8,7 @@ on:
       - "data/multi-source-course-forecasts/provider-probes/six-source-expansion/**"
       - "data/multi-source-course-forecasts/*.json"
       - "assets/js/provider-probe-comparison.js"
+      - "tests/provider-probe-comparison.test.js"
       - "scripts/compare-provider-probes.mjs"
       - ".github/workflows/four-source-80-region-comparison.yml"
   workflow_dispatch:
