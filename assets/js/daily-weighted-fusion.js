@@ -9,20 +9,18 @@ export const DEFAULT_PROVIDER_WEIGHTS = Object.freeze({
   openWeather: 1
 });
 
-const METRICS = [
+export const DAILY_FUSION_METRICS = Object.freeze([
   "precipitationMm",
   "precipitationProbabilityPct",
   "temperatureMaxC",
-  "temperatureMinC"
-];
+  "temperatureMinC",
+  "feelsLikeMaxC",
+  "feelsLikeMinC"
+]);
 
 /**
  * Fuses one local calendar day using only valid values for each metric.
- * Missing/invalid values are excluded, never coerced to zero. Weights are
- * normalized independently for each metric and day.
- *
- * Input: { providerName: { date, precipitationMm, precipitationProbabilityPct,
- *                          temperatureMaxC, temperatureMinC } }
+ * Weights are normalized independently for each metric and day.
  */
 export function fuseDailyForecast(sourcesByProvider, configuredWeights = DEFAULT_PROVIDER_WEIGHTS) {
   if (!sourcesByProvider || typeof sourcesByProvider !== "object" || Array.isArray(sourcesByProvider)) {
@@ -32,37 +30,30 @@ export function fuseDailyForecast(sourcesByProvider, configuredWeights = DEFAULT
   const dates = [...new Set(rows.map(row => row.date))];
   if (dates.length > 1) throw new Error("All source rows must refer to the same local date");
   const date = dates[0] || null;
-
   const metrics = {};
-  for (const metric of METRICS) {
+  for (const metric of DAILY_FUSION_METRICS) {
     const available = Object.entries(sourcesByProvider)
       .filter(([provider, row]) => row && row.date === date && finite(row[metric]) &&
         finite(configuredWeights[provider]) && configuredWeights[provider] > 0)
       .map(([provider, row]) => ({ provider, value: row[metric], baseWeight: configuredWeights[provider] }));
     const totalWeight = available.reduce((sum, item) => sum + item.baseWeight, 0);
     const normalized = available.map(item => ({
-      provider: item.provider,
-      value: item.value,
-      weight: item.baseWeight / totalWeight
+      provider: item.provider, value: item.value, weight: item.baseWeight / totalWeight
     }));
     metrics[metric] = {
-      value: totalWeight > 0
-        ? normalized.reduce((sum, item) => sum + item.value * item.weight, 0)
-        : null,
+      value: totalWeight > 0 ? normalized.reduce((sum, item) => sum + item.value * item.weight, 0) : null,
       sourceCount: normalized.length,
       providers: normalized.map(item => item.provider),
       weights: Object.fromEntries(normalized.map(item => [item.provider, item.weight]))
     };
   }
   return {
-    date,
-    metrics,
+    date, metrics,
     availableProviderCount: Object.values(sourcesByProvider).filter(row => row && row.date === date).length,
     rule: "Per-day, per-metric dynamic weight normalization; missing values excluded, never imputed."
   };
 }
 
-/** Fuses all dates present in any provider input, retaining partial coverage. */
 export function fuseDailyForecastSeries(sourceSeriesByProvider, configuredWeights = DEFAULT_PROVIDER_WEIGHTS) {
   if (!sourceSeriesByProvider || typeof sourceSeriesByProvider !== "object" || Array.isArray(sourceSeriesByProvider)) {
     throw new TypeError("sourceSeriesByProvider must be an object");
