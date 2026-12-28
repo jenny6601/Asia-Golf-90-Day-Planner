@@ -35,7 +35,7 @@ jobs:
           node-version: 20
       - name: Syntax-check comparison modules
         run: |
-          node --check assets/js/provider-probe-comparison.js
+          node --check assets/js/provider-probe-comparison.js\n          node --check assets/js/daily-weighted-fusion.js
           node --check scripts/compare-provider-probes.mjs
       - name: Run repository tests
         run: npm test
