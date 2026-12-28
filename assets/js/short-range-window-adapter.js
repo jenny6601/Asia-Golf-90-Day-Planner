@@ -132,3 +132,43 @@ export function buildNineToFifteenDailyRows(snapshot, referenceDate, horizonDays
     }
   };
 }
+
+/**
+ * Attach independently probed providers to a forecast snapshot without
+ * mutating the original cache record. Only successful, non-empty hourly
+ * responses are attached; timestamps remain in provider-local time.
+ */
+export function attachProbeSourcesToSnapshot(snapshot, probeResult) {
+  if (!snapshot || typeof snapshot !== "object" || !snapshot.sources) {
+    throw new TypeError("snapshot with sources is required");
+  }
+  if (!probeResult || typeof probeResult !== "object") {
+    return { ...snapshot, sources: { ...snapshot.sources } };
+  }
+  const sources = { ...snapshot.sources };
+  const candidates = {
+    xweather: probeResult.providers?.xweather,
+    wwo: probeResult.providers?.worldWeatherOnline
+  };
+  for (const [provider, response] of Object.entries(candidates)) {
+    const data = response?.status === "success" ? response.data : null;
+    if (!Array.isArray(data?.hourly) || data.hourly.length === 0) continue;
+    sources[provider] = {
+      provider: data.provider || provider,
+      retrievedAt: data.retrievedAt || null,
+      timezone: data.timezone || snapshot.course?.timezone || null,
+      hourly: data.hourly.map(row => ({
+        time: row.time || row.localTime || null,
+        temperature: finite(row.temperatureC) ? row.temperatureC : null,
+        feelsLike: finite(row.feelsLikeC) ? row.feelsLikeC : null,
+        precipitation: finite(row.precipitationMm) ? row.precipitationMm : null,
+        precipitationProbability: finite(row.precipitationProbabilityPct)
+          ? row.precipitationProbabilityPct : null,
+        conditions: row.condition ?? null,
+        icon: row.icon ?? null,
+        snowCm: finite(row.snowCm) ? row.snowCm : null
+      }))
+    };
+  }
+  return { ...snapshot, sources };
+}
