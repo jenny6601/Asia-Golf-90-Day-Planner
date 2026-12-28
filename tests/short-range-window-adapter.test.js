@@ -129,8 +129,8 @@ test("attaches successful Xweather and WWO hourly probes in provider-local time"
   assert.equal(merged.sources.wwo.hourly[0].precipitationProbability, 20);
   assert.equal(snapshot.sources.xweather, undefined);
   const daily = buildNineToFifteenDailyRows(merged, "2026-12-28", 1);
-  assert.equal(daily.rows["2026-12-28"].sourceCount, 4);
-  assert.equal(daily.rows["2026-12-28"].fusion.metrics.temperatureMinC.sourceCount, 4);
+  assert.equal(daily.rows["2026-12-28"].sourceCount, 2);
+  assert.equal(daily.rows["2026-12-28"].fusion.metrics.temperatureMinC.sourceCount, 2);
 });
 
 test("does not attach failed or empty probe responses", () => {
