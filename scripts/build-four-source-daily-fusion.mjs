@@ -45,6 +45,48 @@ for (const probe of unique.values()) {
   });
 }
 const providers = ["visualCrossing", "foreca", "xweather", "wwo"];
+const metricNames = [
+  "precipitationMm", "precipitationProbabilityPct",
+  "temperatureMaxC", "temperatureMinC", "feelsLikeMaxC", "feelsLikeMinC"
+];
+const sourceCountDistribution = Object.fromEntries(metricNames.map(metric => [metric, {}]));
+let fusionRecordsChecked = 0;
+let fusionAuditFailures = 0;
+for (const region of regions) {
+  if (region.status !== "processed") continue;
+  for (const [date, day] of Object.entries(region.daily || {})) {
+    for (const metric of metricNames) {
+      const result = day.fusion?.metrics?.[metric];
+      fusionRecordsChecked += 1;
+      if (!result) { fusionAuditFailures += 1; continue; }
+      const count = result.sourceCount;
+      sourceCountDistribution[metric][String(count)] =
+        (sourceCountDistribution[metric][String(count)] || 0) + 1;
+      const providers = Array.isArray(result.providers) ? result.providers : [];
+      const weights = result.weights && typeof result.weights === "object" ? result.weights : {};
+      const weightTotal = Object.values(weights).reduce((sum, value) =>
+        sum + (typeof value === "number" && Number.isFinite(value) ? value : 0), 0);
+      const valid = Number.isInteger(count) && count >= 0 &&
+        providers.length === count && Object.keys(weights).length === count &&
+        (count === 0
+          ? result.value === null
+          : result.value !== null && Number.isFinite(result.value) &&
+            Math.abs(weightTotal - 1) < 1e-9);
+      if (!valid) fusionAuditFailures += 1;
+    }
+  }
+}
+if (regions.length !== 80 || regions.some(region => region.status !== "processed")) {
+  throw new Error("Fusion audit failed: all 80 regions must be processed.");
+}
+if (fusionAuditFailures > 0) {
+  throw new Error("Fusion audit failed: " + fusionAuditFailures + " invalid metric records.");
+}
+const fusionAudit = {
+  recordsChecked: fusionRecordsChecked,
+  failures: fusionAuditFailures,
+  sourceCountDistribution
+};
 const summary = {
   generatedAt: new Date().toISOString(),
   reportType: "development-four-source-dynamic-daily-fusion",
@@ -54,6 +96,7 @@ const summary = {
     regions.filter(region => region.sourceAvailability?.[provider]).length
   ])),
   dailyRows: regions.reduce((sum, region) => sum + Object.keys(region.daily || {}).length, 0),
+  fusionAudit,
   interpretation: "Development-only 09:00-15:00 local daily fusion. Missing provider/metric values are excluded and remaining weights are renormalized. This is forecast fusion, not observation-verified accuracy."
 };
 const output = { schemaVersion: 1, summary, regions };
